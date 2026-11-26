@@ -42,9 +42,11 @@ export function createState() {
   ;[1, 2, 3, 4].forEach((id) => set(id))                                                         // đến hạn ôn
   set(5, { status: 'MASTERED', repetitions: 6, intervalDays: 40, nextReviewAt: iso(now + 20 * DAY) })    // đã thuộc, chưa đến hạn
   set(6, { status: 'LEARNING', repetitions: 0, intervalDays: 0, lapses: 2, nextReviewAt: iso(now + 3600000) })
+  set(7, { repetitions: 0, intervalDays: 0, pendingChecks: 2, nextReviewAt: iso(now - 60000) })            // xếp Dễ, đến lượt kiểm tra lại
   return {
     user: { userId: 7, username: 'Học viên thử', email: 'learner@example.com', role: 'LEARNER', status: 'ACTIVE', hasPassword: true, createdAt: '2026-10-29T08:00:00Z' },
-    progress, reviews: [], mine: [{ userVocabId: 1, vocabId: null, word: 'sample', meaning: 'mẫu', example: 'A sample sentence.', pos: 'n', cefr: null, ipa: null, createdAt: iso(now) }], nextMineId: 2,
+    progress, reviews: [], mine: [{ userVocabId: 1, userVocabSetId: null, vocabId: null, word: 'sample', meaning: 'mẫu', example: 'A sample sentence.', pos: 'n', cefr: null, ipa: null, createdAt: iso(now) }], nextMineId: 2,
+    sets: [], nextSetId: 1,
   }
 }
 
@@ -54,11 +56,20 @@ const wordDto = (state, w) => {
   return {
     vocabId: w.vocabId, lemma: w.lemma, posCode: w.posCode, ipaUs: w.ipaUs, ipaUk: null, cefrLevel: w.cefrLevel, meaningVi: w.meaningVi, definitionEn: w.definitionEn,
     status: p?.status ?? 'NEW', isDue: due, intervalDays: p?.intervalDays ?? 0, repetitions: p?.repetitions ?? 0, lapses: p?.lapses ?? 0,
-    nextReviewAt: p?.nextReviewAt ?? null, lastReviewedAt: p?.lastReviewedAt ?? null,
+    nextReviewAt: p?.nextReviewAt ?? null, lastReviewedAt: p?.lastReviewedAt ?? null, pendingChecks: p?.pendingChecks ?? 0,
+    exampleEn: w.exampleEn, exampleVi: w.exampleVi,
   }
 }
+const setVocabIds = (state, setId) => new Set(state.mine.filter((m) => m.vocabId && (setId === 0 ? m.userVocabSetId == null : m.userVocabSetId === setId)).map((m) => m.vocabId))
+
+// Như máy chủ: chưa có tiến độ → NEW; đang chờ kiểm tra lại và đã đến hạn → CHECK; còn lại REVIEW.
+function kindOf(state, id) {
+  const p = state.progress.get(id)
+  if (!p) return 'NEW'
+  return p.pendingChecks > 0 && Date.parse(p.nextReviewAt) <= Date.now() ? 'CHECK' : 'REVIEW'
+}
 const cardDto = (state, w) => ({
-  word: wordDto(state, w), kind: state.progress.has(w.vocabId) ? 'REVIEW' : 'NEW', previewMinutes: [10, 1440, 4320, 10080],
+  word: wordDto(state, w), kind: kindOf(state, w.vocabId), previewMinutes: [10, 1440, 4320, 10080],
   contexts: [{ surfaceForm: w.lemma, meaningVi: null, exampleEn: w.exampleEn, exampleVi: w.exampleVi }],
 })
 
@@ -131,6 +142,7 @@ export function handle(state, method, url, body, auth) {
   if (path === '/vocab/words') {
     const page = Number(q.get('page')) || 1, size = Number(q.get('pageSize')) || 30, status = q.get('status'), search = (q.get('search') || '').toLowerCase(), cefr = q.get('cefrLevel')
     let list = VOCAB.map((w) => wordDto(state, w))
+    if (q.get('userSetId') !== null) list = list.filter((w) => setVocabIds(state, Number(q.get('userSetId'))).has(w.vocabId))
     if (status === 'NEW') list = list.filter((w) => w.status === 'NEW')
     if (status === 'DUE') list = list.filter((w) => w.isDue)
     if (status === 'LEARNING') list = list.filter((w) => w.status === 'LEARNING')
@@ -141,7 +153,8 @@ export function handle(state, method, url, body, auth) {
   }
   if (path === '/vocab/study') {
     const mode = q.get('mode') || 'MIXED', limit = Number(q.get('limit')) || 20
-    const dto = VOCAB.map((w) => wordDto(state, w))
+    let dto = VOCAB.map((w) => wordDto(state, w))
+    if (q.get('userSetId') !== null) dto = dto.filter((w) => setVocabIds(state, Number(q.get('userSetId'))).has(w.vocabId))
     const due = dto.filter((w) => w.isDue), fresh = dto.filter((w) => w.status === 'NEW')
     let picked
     if (mode === 'PRACTICE') picked = dto.slice().sort(() => Math.random() - 0.5).slice(0, limit)
@@ -157,19 +170,69 @@ export function handle(state, method, url, body, auth) {
   }
   const review = path.match(/^\/vocab\/(\d+)\/review$/)
   if (review && method === 'POST') {
-    const id = Number(review[1]), grade = body?.grade
+    const id = Number(review[1]), grade = body?.grade, kind = body?.kind ?? 'REVIEW'
     if (!Number.isInteger(grade) || grade < 0 || grade > 3) return fail(400, 'VALIDATION_ERROR', 'Grade không hợp lệ')
-    const next = nextProgress(state.progress.get(id), grade)
+    if (!['REVIEW', 'EASY'].includes(kind)) return fail(400, 'VALIDATION_ERROR', 'Kind không hợp lệ')
+    const old = state.progress.get(id)
+    let next
+    // Giống VocabScheduler: EASY chỉ cho từ mới → chờ 2 lượt kiểm tra; từ đang chờ được chấm như lượt kiểm tra.
+    if (kind === 'EASY') {
+      if (old) return fail(409, 'VOCAB_ALREADY_STARTED', 'Từ này đã có tiến độ học')
+      next = { status: 'LEARNING', repetitions: 0, intervalDays: 0, lapses: 0, pendingChecks: 2, lastReviewedAt: iso(Date.now()), nextReviewAt: iso(Date.now()) }
+    } else if (old?.pendingChecks > 0) {
+      if (grade === 0) next = { ...old, repetitions: 0, intervalDays: 0, pendingChecks: 0, nextReviewAt: iso(Date.now()) }
+      else if (old.pendingChecks > 1) next = { ...old, pendingChecks: old.pendingChecks - 1, nextReviewAt: iso(Date.now() + DAY) }
+      else next = { ...nextProgress({ ...old, repetitions: 0 }, grade), pendingChecks: 0 }
+    } else next = { ...nextProgress(old, grade), pendingChecks: 0 }
     state.progress.set(id, next)
-    state.reviews.push({ vocabId: id, grade })
-    return ok({ vocabId: id, status: next.status, intervalDays: next.intervalDays, repetitions: next.repetitions, lapses: next.lapses, easeFactor: 2.5, nextReviewAt: next.nextReviewAt })
+    state.reviews.push({ vocabId: id, grade, kind, check: old?.pendingChecks > 0 })
+    return ok({ vocabId: id, status: next.status, intervalDays: next.intervalDays, repetitions: next.repetitions, lapses: next.lapses, easeFactor: 2.5, nextReviewAt: next.nextReviewAt, pendingChecks: next.pendingChecks })
   }
 
-  if (path === '/me/vocabulary' && method === 'GET') return ok({ items: state.mine, totalCount: state.mine.length, page: 1, pageSize: 30 })
+  // Bộ từ riêng (CHG-010): giống UserVocabularyService — tên không trùng, từ không trùng trong cùng bộ, Id 0 = từ lưu trước khi có bộ.
+  const inSet = (m, setId) => (setId === 0 ? m.userVocabSetId == null : m.userVocabSetId === setId)
+  const setDto = (set) => ({ ...set, wordCount: state.mine.filter((m) => inSet(m, set.userVocabSetId)).length, learnableCount: state.mine.filter((m) => inSet(m, set.userVocabSetId) && m.vocabId).length, isUnsorted: false })
+  if (path === '/me/vocabulary/sets' && method === 'GET') {
+    const list = state.sets.map(setDto)
+    const unsorted = state.mine.filter((m) => m.userVocabSetId == null)
+    if (unsorted.length) list.push({ userVocabSetId: 0, name: 'Từ đã lưu trước đây', isUnsorted: true, wordCount: unsorted.length, learnableCount: unsorted.filter((m) => m.vocabId).length, createdAt: null })
+    return ok(list)
+  }
+  if (path === '/me/vocabulary/sets' && method === 'POST') {
+    const name = String(body?.name ?? '').trim()
+    if (!name) return fail(400, 'VOCAB_SET_NAME_INVALID', 'Nhập tên bộ từ')
+    if (state.sets.some((set) => set.name === name)) return fail(409, 'VOCAB_SET_EXISTS', 'Bạn đã có bộ từ trùng tên')
+    state.sets.push({ userVocabSetId: state.nextSetId++, name, createdAt: iso(Date.now()) })
+    return ok(setDto(state.sets.at(-1)), 201)
+  }
+  const setPath = path.match(/^\/me\/vocabulary\/sets\/(\d+)$/)
+  if (setPath) {
+    const set = state.sets.find((entry) => entry.userVocabSetId === Number(setPath[1]))
+    if (!set) return fail(404, 'VOCAB_SET_NOT_FOUND', 'Không tìm thấy bộ từ của bạn')
+    if (method === 'PUT') {
+      const name = String(body?.name ?? '').trim()
+      if (state.sets.some((entry) => entry !== set && entry.name === name)) return fail(409, 'VOCAB_SET_EXISTS', 'Bạn đã có bộ từ trùng tên')
+      set.name = name
+      return ok(setDto(set))
+    }
+    if (method === 'DELETE') {
+      state.mine = state.mine.filter((m) => m.userVocabSetId !== set.userVocabSetId)
+      state.sets = state.sets.filter((entry) => entry !== set)
+      return { status: 204, data: null }
+    }
+  }
+  if (path === '/me/vocabulary' && method === 'GET') {
+    const setId = q.get('setId') === null ? null : Number(q.get('setId'))
+    const items = state.mine.filter((m) => setId === null || inSet(m, setId))
+    return ok({ items, totalCount: items.length, page: 1, pageSize: 30 })
+  }
   if (path === '/me/vocabulary' && method === 'POST') {
-    if (body?.vocabId && state.mine.some((m) => m.vocabId === body.vocabId)) return fail(409, 'VOCAB_EXISTS', 'Từ này đã có trong bộ từ của bạn')
+    const setId = body?.userVocabSetId
+    if (!setId) return fail(400, 'VOCAB_SET_REQUIRED', 'Chọn bộ từ để lưu từ này')
+    if (!state.sets.some((set) => set.userVocabSetId === setId)) return fail(404, 'VOCAB_SET_NOT_FOUND', 'Không tìm thấy bộ từ của bạn')
+    if (state.mine.some((m) => m.userVocabSetId === setId && (body?.vocabId ? m.vocabId === body.vocabId : m.word === body?.customWord))) return fail(409, 'VOCAB_EXISTS', 'Từ này đã có trong bộ từ này')
     const w = body?.vocabId ? VOCAB[body.vocabId - 1] : null
-    state.mine.push({ userVocabId: state.nextMineId++, vocabId: body?.vocabId ?? null, word: w?.lemma ?? body?.customWord, meaning: w?.meaningVi ?? body?.customMeaning, example: body?.customExample ?? null, pos: w?.posCode ?? null, cefr: w?.cefrLevel ?? null, ipa: null, createdAt: iso(Date.now()) })
+    state.mine.push({ userVocabId: state.nextMineId++, userVocabSetId: setId, vocabId: body?.vocabId ?? null, word: w?.lemma ?? body?.customWord, meaning: w?.meaningVi ?? body?.customMeaning, example: body?.customExample ?? null, pos: w?.posCode ?? null, cefr: w?.cefrLevel ?? null, ipa: null, createdAt: iso(Date.now()) })
     return ok(state.mine.at(-1), 201)
   }
   const mine = path.match(/^\/me\/vocabulary\/(\d+)$/)

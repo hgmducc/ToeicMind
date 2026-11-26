@@ -10,4 +10,5 @@ public class VocabReviewResultDto
     public short Lapses { get; set; }
     public decimal EaseFactor { get; set; }
     public DateTime NextReviewAt { get; set; }
+    public byte PendingChecks { get; set; }
 }

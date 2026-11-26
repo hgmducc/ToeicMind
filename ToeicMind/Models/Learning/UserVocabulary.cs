@@ -3,13 +3,15 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ToeicMind.Models.Learning;
 
-/// <summary>Từ trong bộ từ cá nhân: hoặc tham chiếu từ hệ thống (VocabId), hoặc từ tự thêm (CustomWord + CustomMeaning).</summary>
+/// <summary>Từ trong bộ từ cá nhân: hoặc tham chiếu từ hệ thống (VocabId), hoặc từ tự thêm (CustomWord + CustomMeaning).
+/// UserVocabSetId: bộ từ riêng chứa từ này (null = từ lưu trước khi có bộ riêng). Một từ có thể nằm ở nhiều bộ, không trùng trong cùng bộ.</summary>
 [Table("UserVocabulary", Schema = "dbo")]
 public class UserVocabulary
 {
     [Key]
     public int UserVocabId { get; set; }
     public int UserId { get; set; }
+    public int? UserVocabSetId { get; set; }
     public int? VocabId { get; set; }
     [MaxLength(100)]
     public string? CustomWord { get; set; }

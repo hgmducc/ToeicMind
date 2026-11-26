@@ -23,11 +23,11 @@ try {
   // ---------- Đăng nhập, quay lại trang định mở, điều hướng ----------
   await loginAt('/vocab')
   await page.waitForURL(`${WEB}/vocab`)
-  await page.getByText('Từ đến hạn ôn').first().waitFor()
+  await page.locator('.vh-exam').first().waitFor()
   assert.equal(await page.locator('.learner-nav-item').count(), 8)   // gồm "Lộ trình" (CHG-007)
   assert.equal(await page.locator('.learner-nav-item[aria-current=page]').innerText(), 'Từ vựng')
   await page.reload()
-  await page.getByText('Từ đến hạn ôn').first().waitFor()
+  await page.locator('.vh-exam').first().waitFor()
   step('đăng nhập → về đúng trang đang mở, giữ phiên sau khi tải lại')
 
   await nav('Trang chủ').click()
@@ -156,10 +156,18 @@ try {
   await page.getByRole('switch', { name: /Script & bản dịch|Bản dịch/ }).click()
   await panels.getByText('Người quản lý ____ lịch làm việc.', { exact: true }).waitFor()
   await page.getByRole('button', { name: 'Lưu vào bộ từ: manager' }).click()   // tên đọc chứa chữ hiển thị (WCAG 2.5.3)
-  await page.getByText('Đã lưu “manager” vào bộ từ của bạn.').waitFor()
+  // Chưa có bộ từ riêng → tạo bộ ngay trong hộp thoại chọn bộ.
+  await dialog().getByText('Bạn chưa có bộ từ nào').waitFor()
+  await dialog().getByRole('button', { name: 'Tạo và lưu' }).click()
+  await dialog().getByText('Nhập tên bộ từ.').waitFor()
+  await dialog().getByLabel('Hoặc tạo bộ mới').fill('Từ Part 5')
+  await dialog().getByRole('button', { name: 'Tạo và lưu' }).click()
+  await page.getByText('Đã lưu “manager” vào bộ “Từ Part 5”.').waitFor()
   await page.getByRole('button', { name: 'Đã lưu vào bộ từ: manager' }).waitFor()
   await page.getByRole('button', { name: 'Lưu tất cả (2)' }).click()
-  await page.getByText('Đã lưu 2 từ vào bộ từ của bạn.').waitFor()
+  assert.equal(await dialog().getByRole('radio', { name: /Từ Part 5/ }).isChecked(), true, 'chọn sẵn bộ vừa dùng')
+  await dialog().getByRole('button', { name: 'Lưu vào bộ này' }).click()
+  await page.getByText('Đã lưu 2 từ vào bộ “Từ Part 5”.').waitFor()
   assert.equal(await panels.locator('.vocab-card[data-saved=true]').count(), 3)
   // Đánh dấu sao → bảng câu hỏi hiện ô đánh dấu.
   await q4.getByRole('button', { name: 'Đánh dấu câu 4' }).click()
@@ -543,6 +551,11 @@ try {
   step('lịch sử: danh sách, xóa có xác nhận')
 
   await page.goto(`${WEB}/vocab/mine`)
+  // Danh sách bộ riêng: bộ vừa tạo (3 từ) + nhóm từ lưu trước khi có bộ.
+  await page.locator('.set-card', { hasText: 'Từ Part 5' }).getByText('3 từ').waitFor()
+  await page.locator('.set-card', { hasText: 'Từ đã lưu trước đây' }).waitFor()
+  await page.locator('.set-card', { hasText: 'Từ Part 5' }).getByRole('link', { name: 'Mở bộ' }).click()
+  await page.getByRole('heading', { name: /Từ Part 5/ }).waitFor()
   await page.getByRole('button', { name: 'Thêm từ' }).click()
   await dialog().getByRole('button', { name: 'Lưu từ' }).click()
   await dialog().getByText('Nhập từ và nghĩa.').waitFor()
@@ -553,7 +566,7 @@ try {
   await page.locator('tr', { hasText: 'hello' }).locator('[aria-label^="Xóa từ"]').click()
   await dialog().getByRole('button', { name: 'Xóa' }).click()
   await page.waitForFunction(() => !document.body.innerText.includes('xin chào'))
-  step('từ của tôi: thêm (kiểm tra bắt buộc), xóa có xác nhận')
+  step('từ của tôi: bộ từ riêng, thêm từ vào bộ (kiểm tra bắt buộc), xóa có xác nhận')
 
   await page.goto(`${WEB}/reports`)
   await page.getByText('Đáp án sai thử').waitFor()
@@ -663,7 +676,7 @@ try {
   await page.getByRole('button', { name: 'Để sau, vào Trang chủ' }).click()
   await page.waitForURL(`${WEB}/vocab`)                                        // về trang định mở
   await page.reload()
-  await page.getByText('Từ đến hạn ôn').first().waitFor()                     // không còn bị chặn
+  await page.locator('.vh-exam').first().waitFor()                     // không còn bị chặn
   await page.goto(`${WEB}/welcome`)
   await page.waitForURL(`${WEB}/plan`)                                         // đã thiết lập thì /welcome chuyển tới Lộ trình
   // Lộ trình: hàng tổng quan 3 thẻ (Mục tiêu | Kết quả kiểm tra đầu vào | Trình độ) rồi hai cột việc cần làm | phân tích.

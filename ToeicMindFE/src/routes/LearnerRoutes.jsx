@@ -8,6 +8,12 @@ import { onboardingRedirect } from '../features/plan/planModel.js'
 import { useProfileGate } from '../features/plan/useProfileGate.js'
 import { safeReturnPath } from './learnerRoutes.js'
 
+// Trang chọn cách học cũ: nay mở thẳng lượt học (tùy chọn nằm trong hộp thoại của lượt học), giữ nguyên phạm vi trên URL.
+function VocabLearnRedirect() {
+  const { search } = useLocation()
+  return <Navigate replace to={`/vocab/play${search}`} />
+}
+
 // Mỗi nhóm trang tải theo nhu cầu để bản đầu nhẹ; trang làm bài, nghe chép và từ vựng chỉ tải khi mở.
 const TestsPage = lazy(() => import('../features/exams/TestsPage.jsx'))
 const AttemptPage = lazy(() => import('../features/exams/AttemptPage.jsx'))
@@ -18,7 +24,6 @@ const BankPage = lazy(() => import('../features/bank/BankPage.jsx'))
 const DictationItemsPage = lazy(() => import('../features/dictation/DictationItemsPage.jsx'))
 const DictationTrainerPage = lazy(() => import('../features/dictation/DictationTrainerPage.jsx'))
 const VocabHomePage = lazy(() => import('../features/vocab/VocabHomePage.jsx'))
-const VocabSetupPage = lazy(() => import('../features/vocab/VocabSetupPage.jsx'))
 const VocabPlayPage = lazy(() => import('../features/vocab/VocabPlayPage.jsx'))
 const VocabWordsPage = lazy(() => import('../features/vocab/VocabWordsPage.jsx'))
 const MyVocabPage = lazy(() => import('../features/vocab/MyVocabPage.jsx'))
@@ -72,7 +77,7 @@ export default function LearnerRoutes({ session, onLogout, onUpdateUser, onRepla
         <Route path="/dictation/item/:itemId" element={<DictationTrainerPage />} />
 
         <Route path="/vocab" element={<VocabHomePage />} />
-        <Route path="/vocab/learn" element={<VocabSetupPage />} />
+        <Route path="/vocab/learn" element={<VocabLearnRedirect />} />
         <Route path="/vocab/play" element={<VocabPlayPage />} />
         <Route path="/vocab/words" element={<VocabWordsPage />} />
         <Route path="/vocab/mine" element={<MyVocabPage />} />

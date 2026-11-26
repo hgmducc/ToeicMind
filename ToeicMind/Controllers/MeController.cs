@@ -43,12 +43,30 @@ public class MeController : ApiControllerBase
     public async Task<IActionResult> Dashboard([FromQuery] LearnerDashboardRequestDto query) =>
         Ok(await _learner.GetDashboardAsync(UserId, query));
 
-    /// <summary>Bộ từ cá nhân (tìm theo từ hoặc nghĩa).</summary>
+    /// <summary>Các bộ từ riêng của người học kèm số từ; có thêm nhóm "Từ đã lưu trước đây" (Id 0) nếu còn từ lưu trước khi có bộ riêng.</summary>
+    [HttpGet("vocabulary/sets")]
+    public async Task<IActionResult> VocabularySets() => Ok(await _vocabulary.ListSetsAsync(UserId));
+
+    /// <summary>Tạo bộ từ riêng (tên không trùng trong cùng người học).</summary>
+    [HttpPost("vocabulary/sets")]
+    public async Task<IActionResult> CreateVocabularySet([FromBody] SaveUserVocabSetRequestDto dto) =>
+        Respond(await _vocabulary.CreateSetAsync(UserId, dto), StatusCodes.Status201Created);
+
+    /// <summary>Đổi tên bộ từ riêng.</summary>
+    [HttpPut("vocabulary/sets/{id:int:min(1)}")]
+    public async Task<IActionResult> RenameVocabularySet(int id, [FromBody] SaveUserVocabSetRequestDto dto) =>
+        Respond(await _vocabulary.RenameSetAsync(UserId, id, dto));
+
+    /// <summary>Xóa bộ từ riêng cùng các từ trong bộ (tiến độ ôn của từ hệ thống được giữ).</summary>
+    [HttpDelete("vocabulary/sets/{id:int:min(1)}")]
+    public async Task<IActionResult> DeleteVocabularySet(int id) => Respond(await _vocabulary.DeleteSetAsync(UserId, id));
+
+    /// <summary>Từ trong bộ từ cá nhân (lọc theo bộ bằng SetId, tìm theo từ hoặc nghĩa).</summary>
     [HttpGet("vocabulary")]
     public async Task<IActionResult> Vocabulary([FromQuery] UserVocabularyListRequestDto query) =>
         Ok(await _vocabulary.ListAsync(UserId, query));
 
-    /// <summary>Lưu một từ vào bộ từ cá nhân: từ hệ thống (VocabId) hoặc từ tự thêm (CustomWord + CustomMeaning).</summary>
+    /// <summary>Lưu một từ vào một bộ từ riêng (UserVocabSetId): từ hệ thống (VocabId) hoặc từ tự thêm (CustomWord + CustomMeaning).</summary>
     [HttpPost("vocabulary")]
     public async Task<IActionResult> SaveVocabulary([FromBody] SaveUserVocabularyRequestDto dto) =>
         Respond(await _vocabulary.SaveAsync(UserId, dto), StatusCodes.Status201Created);

@@ -6,6 +6,15 @@ import { FamiliarityBadge, ResultChips, WordLine } from './WordParts.jsx'
 const HEAD = { wrong: 'Chưa đúng', slow: 'Đúng, nhưng hơi chậm', good: 'Chính xác!', fast: 'Chính xác và nhanh!' }
 const WORST = ['wrong', 'slow', 'good', 'fast']
 
+// Lượt kiểm tra lại của từ đã xếp Dễ.
+function CheckNote({ check }) {
+  if (!check) return null
+  if (!check.passed) {
+    return <p className="vq-fb-note"><b>Kiểm tra lại: chưa đạt.</b> {check.followUp ? `Hệ thống sẽ đánh giá lại từ này bằng ${check.followUp} câu nữa trong lượt này.` : 'Từ này được đưa về học lại từ đầu.'}</p>
+  }
+  return <p className="vq-fb-note"><b>Kiểm tra lại: đạt.</b> {check.remaining > 1 ? 'Còn 1 lần kiểm tra nữa sau 1 ngày.' : 'Đã qua cả 2 lần kiểm tra — từ chuyển sang lịch ôn bình thường.'}</p>
+}
+
 function CompletedWord({ outcome, results }) {
   const { evaluation } = outcome
   return (
@@ -35,6 +44,7 @@ export function SessionFeedback({ feedback, resultsOf }) {
               <Pill tone={outcome.record.cls === 'wrong' ? 'danger' : outcome.record.cls === 'slow' ? 'warning' : 'success'}>{CLS_LABEL[outcome.record.cls]}</Pill>
             </div>
             <p className="muted small">Câu {outcome.position}/{outcome.total} của từ này</p>
+            <CheckNote check={outcome.check} />
             {outcome.complete && <CompletedWord outcome={outcome} results={resultsOf(outcome.id)} />}
           </div>
         ))}
@@ -52,6 +62,7 @@ export function SessionFeedback({ feedback, resultsOf }) {
         <span className="muted small"> · {formatSeconds(outcome.record.ms)} giây{outcome.record.hint ? ' · có dùng gợi ý' : ''}</span>
       </p>
       {outcome.note && <p className="vq-fb-note">{outcome.note}</p>}
+      <CheckNote check={outcome.check} />
       <div className="vq-fb-line"><WordLine word={word} /></div>
       {example && <p className="muted small vq-fb-example">{example.exampleEn}{example.exampleVi && <><br />{example.exampleVi}</>}</p>}
       {outcome.complete && <CompletedWord outcome={outcome} results={resultsOf(outcome.id)} />}

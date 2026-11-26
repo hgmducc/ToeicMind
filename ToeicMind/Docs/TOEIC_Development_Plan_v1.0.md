@@ -109,7 +109,7 @@ Các đề xuất dưới đây phục vụ lập kế hoạch, **không phải 
 | ISSUE-029 / ASM-10 | Lượt BANK tối đa 20 câu, cấu hình được; xác định giới hạn này cho cả ôn sai/làm lại | P07-02 | OPEN |
 | ISSUE-030 / ASM-11 | Hướng dẫn Part khi PRACTICE là tùy chọn | P06-02 | OPEN |
 | ISSUE-031 / ASM-09 | Reading nhiều câu: trả lời trong nhóm rồi nhấn Tiếp; chỉ khóa khi rời nhóm | P08-02 | OPEN |
-| ASM-02 | Thoát rõ ràng ghi ABANDONED; PRACTICE giữ đáp án/tiến độ; phân biệt đóng tab và mất kết nối theo Q02 | P06-01, P08-03 | OPEN |
+| ASM-02 | Thoát rõ ràng ghi ABANDONED; PRACTICE giữ đáp án/tiến độ; phân biệt đóng tab và mất kết nối theo Q02 | P06-01, P08-03 | **CONFIRMED (thay đổi) — DEC-036, 25/11/2026:** Luyện thi thoát là nộp và chấm ngay (mất tín hiệu quá 90 giây cũng vậy); Luyện tập một lượt dở mỗi bài, chọn làm tiếp/làm lại. Đặc tả UC-38; chưa triển khai |
 | ASM-06 | Trong EXAM không mở luồng báo lỗi/lưu từ | P08-02, P09-01 | OPEN |
 | ASM-07 | Được bỏ qua hướng dẫn khi thi; thời gian hướng dẫn vẫn tính riêng | P08-01 | OPEN |
 | ASM-08 | Reading bắt đầu sau hướng dẫn vào Part 5; Listening kết thúc theo audio; cần thống nhất với 45/120 phút tại Q01 | P08-01 | OPEN |

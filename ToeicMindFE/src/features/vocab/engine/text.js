@@ -93,3 +93,10 @@ export function blankOf(item) {
     ? { kind: 'def', before: '', after: '', defText: maskWord(word.definitionEn, word.lemma), form: word.lemma, vi: '' }
     : null
 }
+
+// Câu ví dụ đầu tiên để hiện trên thẻ lật: từ ngữ cảnh của thẻ học, hoặc từ trường ví dụ của danh sách từ.
+export function exampleOf(item) {
+  const context = (item.contexts || []).find((c) => c.exampleEn)
+  if (context) return { en: context.exampleEn, vi: context.exampleVi }
+  return item.word?.exampleEn ? { en: item.word.exampleEn, vi: item.word.exampleVi } : null
+}

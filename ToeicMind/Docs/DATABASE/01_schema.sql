@@ -604,6 +604,7 @@ CREATE TABLE dbo.UserVocabulary (
     SourceQuestionId   INT            NULL,
     SourceClipId       INT            NULL,
     SourceVocabGroupId INT            NULL,
+    UserVocabSetId     INT            NULL,    -- bộ từ riêng (CHG-010); null = lưu trước khi có bộ
     CreatedAt          DATETIME2      NOT NULL CONSTRAINT DF_UserVocabulary_CreatedAt DEFAULT (SYSUTCDATETIME()),
     CONSTRAINT PK_UserVocabulary PRIMARY KEY (UserVocabId),
     CONSTRAINT CK_UserVocabulary_WordOrCustom CHECK (
@@ -613,6 +614,19 @@ CREATE TABLE dbo.UserVocabulary (
         (CASE WHEN SourceQuestionId IS NULL THEN 0 ELSE 1 END
        + CASE WHEN SourceClipId IS NULL THEN 0 ELSE 1 END
        + CASE WHEN SourceVocabGroupId IS NULL THEN 0 ELSE 1 END) <= 1)
+);
+GO
+
+-- A7.1b. Bộ từ vựng riêng của người học (CHG-010). Từ trong UserVocabulary thuộc một bộ qua UserVocabSetId (null = từ lưu trước khi có bộ).
+IF OBJECT_ID(N'dbo.UserVocabSet',N'U') IS NULL
+CREATE TABLE dbo.UserVocabSet (
+    UserVocabSetId INT IDENTITY(1,1) NOT NULL,
+    UserId         INT           NOT NULL,
+    [Name]         NVARCHAR(100) NOT NULL,
+    CreatedAt      DATETIME2     NOT NULL CONSTRAINT DF_UserVocabSet_CreatedAt DEFAULT (SYSUTCDATETIME()),
+    UpdatedAt      DATETIME2     NOT NULL CONSTRAINT DF_UserVocabSet_UpdatedAt DEFAULT (SYSUTCDATETIME()),
+    CONSTRAINT PK_UserVocabSet PRIMARY KEY (UserVocabSetId),
+    CONSTRAINT CK_UserVocabSet_Name CHECK (LEN(LTRIM(RTRIM([Name]))) > 0)
 );
 GO
 
@@ -629,12 +643,14 @@ CREATE TABLE dbo.UserVocabProgress (
     TotalReviews   INT          NOT NULL CONSTRAINT DF_UserVocabProgress_Total DEFAULT (0),
     CorrectReviews INT          NOT NULL CONSTRAINT DF_UserVocabProgress_Correct DEFAULT (0),
     LastGrade      TINYINT      NOT NULL CONSTRAINT DF_UserVocabProgress_Grade DEFAULT (0),           -- 0 Quên, 1 Khó, 2 Nhớ, 3 Dễ
+    PendingChecks  TINYINT      NOT NULL CONSTRAINT DF_UserVocabProgress_Checks DEFAULT (0),          -- lượt kiểm tra lại còn lại của từ xếp Dễ (0–2)
     FirstSeenAt    DATETIME2    NOT NULL,
     LastReviewedAt DATETIME2    NOT NULL,
     NextReviewAt   DATETIME2    NOT NULL,
     CONSTRAINT PK_UserVocabProgress PRIMARY KEY (UserId, VocabId),
     CONSTRAINT CK_UserVocabProgress_Status CHECK ([Status] IN ('LEARNING','MASTERED')),
-    CONSTRAINT CK_UserVocabProgress_Grade CHECK (LastGrade BETWEEN 0 AND 3)
+    CONSTRAINT CK_UserVocabProgress_Grade CHECK (LastGrade BETWEEN 0 AND 3),
+    CONSTRAINT CK_UserVocabProgress_Checks CHECK (PendingChecks BETWEEN 0 AND 2)
 );
 GO
 
@@ -689,6 +705,10 @@ IF COL_LENGTH(N'dbo.Exam',N'ExamSetId') IS NULL ALTER TABLE dbo.Exam ADD ExamSet
 IF COL_LENGTH(N'dbo.Exam',N'ExamCode') IS NULL ALTER TABLE dbo.Exam ADD ExamCode VARCHAR(30) NOT NULL;
 IF COL_LENGTH(N'dbo.Question',N'OptionExplanations') IS NULL ALTER TABLE dbo.Question ADD OptionExplanations NVARCHAR(MAX) NULL;
 IF COL_LENGTH(N'dbo.StudyDay',N'VocabReviewCount') IS NULL ALTER TABLE dbo.StudyDay ADD VocabReviewCount INT NOT NULL CONSTRAINT DF_StudyDay_VocabReviewCount DEFAULT (0);
+-- CHG-010: từ của tôi chia theo bộ từ riêng.
+IF COL_LENGTH(N'dbo.UserVocabulary',N'UserVocabSetId') IS NULL ALTER TABLE dbo.UserVocabulary ADD UserVocabSetId INT NULL;
+-- CHG-009: từ xếp Dễ ở bước phân loại chờ 2 lượt kiểm tra lại.
+IF COL_LENGTH(N'dbo.UserVocabProgress',N'PendingChecks') IS NULL ALTER TABLE dbo.UserVocabProgress ADD PendingChecks TINYINT NOT NULL CONSTRAINT DF_UserVocabProgress_Checks DEFAULT (0);
 IF COL_LENGTH(N'dbo.VocabularyContext',N'ContextMeaningVi') IS NULL ALTER TABLE dbo.VocabularyContext ADD ContextMeaningVi NVARCHAR(500) NULL;
 IF EXISTS(SELECT 1 FROM sys.columns WHERE object_id=OBJECT_ID(N'dbo.Media') AND name=N'MimeType' AND is_nullable=0)
     ALTER TABLE dbo.Media ALTER COLUMN MimeType VARCHAR(100) NULL;
@@ -820,6 +840,11 @@ IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'
 ALTER TABLE dbo.UserVocabulary ADD CONSTRAINT FK_UserVocabulary_SrcClip FOREIGN KEY (SourceClipId) REFERENCES dbo.ListeningClip (ClipId);
 IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.UserVocabulary') AND name=N'FK_UserVocabulary_SrcGroup')
 ALTER TABLE dbo.UserVocabulary ADD CONSTRAINT FK_UserVocabulary_SrcGroup FOREIGN KEY (SourceVocabGroupId) REFERENCES dbo.VocabularyGroup (VocabGroupId);
+-- CHG-010: bộ từ riêng. Từ → bộ không cascade (Users đã cascade tới cả hai bảng); API xóa từ trong bộ trước khi xóa bộ.
+IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.UserVocabSet') AND name=N'FK_UserVocabSet_User')
+ALTER TABLE dbo.UserVocabSet ADD CONSTRAINT FK_UserVocabSet_User FOREIGN KEY (UserId) REFERENCES dbo.Users (UserId) ON DELETE CASCADE;
+IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.UserVocabulary') AND name=N'FK_UserVocabulary_Set')
+ALTER TABLE dbo.UserVocabulary ADD CONSTRAINT FK_UserVocabulary_Set FOREIGN KEY (UserVocabSetId) REFERENCES dbo.UserVocabSet (UserVocabSetId);
 
 IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.UserVocabProgress') AND name=N'FK_UserVocabProgress_User')
 ALTER TABLE dbo.UserVocabProgress ADD CONSTRAINT FK_UserVocabProgress_User FOREIGN KEY (UserId) REFERENCES dbo.Users (UserId);
@@ -894,10 +919,17 @@ IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Vocabula
 CREATE UNIQUE INDEX UX_VocabularyContext_Clip ON dbo.VocabularyContext (ClipId, VocabId, SurfaceForm) WHERE ClipId IS NOT NULL AND IsDeleted = 0;
 IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.VocabularyGroup') AND name=N'UX_VocabularyGroup_Name')
 CREATE UNIQUE INDEX UX_VocabularyGroup_Name ON dbo.VocabularyGroup (Name) WHERE IsDeleted = 0;
-IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.UserVocabulary') AND name=N'UX_UserVocabulary_Vocab')
-CREATE UNIQUE INDEX UX_UserVocabulary_Vocab ON dbo.UserVocabulary (UserId, VocabId) WHERE VocabId IS NOT NULL;
-IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.UserVocabulary') AND name=N'UX_UserVocabulary_Custom')
-CREATE UNIQUE INDEX UX_UserVocabulary_Custom ON dbo.UserVocabulary (UserId, CustomWord) WHERE CustomWord IS NOT NULL;
+-- CHG-010: một từ được nằm ở nhiều bộ riêng, không trùng trong cùng bộ → thay hai unique theo người dùng bằng unique theo (người dùng, bộ).
+IF EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.UserVocabulary') AND name=N'UX_UserVocabulary_Vocab')
+    DROP INDEX UX_UserVocabulary_Vocab ON dbo.UserVocabulary;
+IF EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.UserVocabulary') AND name=N'UX_UserVocabulary_Custom')
+    DROP INDEX UX_UserVocabulary_Custom ON dbo.UserVocabulary;
+IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.UserVocabulary') AND name=N'UX_UserVocabulary_SetVocab')
+CREATE UNIQUE INDEX UX_UserVocabulary_SetVocab ON dbo.UserVocabulary (UserId, UserVocabSetId, VocabId) WHERE VocabId IS NOT NULL;
+IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.UserVocabulary') AND name=N'UX_UserVocabulary_SetCustom')
+CREATE UNIQUE INDEX UX_UserVocabulary_SetCustom ON dbo.UserVocabulary (UserId, UserVocabSetId, CustomWord) WHERE CustomWord IS NOT NULL;
+IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.UserVocabSet') AND name=N'UX_UserVocabSet_User_Name')
+CREATE UNIQUE INDEX UX_UserVocabSet_User_Name ON dbo.UserVocabSet (UserId, [Name]);
 IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Report') AND name=N'UX_Report_Open')
 CREATE UNIQUE INDEX UX_Report_Open ON dbo.Report (ReporterId, QuestionId, VocabId, ArticleId, ListeningItemId) WHERE [Status] <> 'RESOLVED' AND [Status] <> 'REJECTED';
 -- CHG-009 (18/11/2026): mỗi chủ điểm ngữ pháp chỉ có một bài chưa xóa (ISSUE-012 chốt: một bài/chủ điểm).

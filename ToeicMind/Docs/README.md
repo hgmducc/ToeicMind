@@ -26,6 +26,11 @@ Thư mục này giữ tài liệu đang dùng, bằng chứng triển khai và b
 - `API_CLEANUP_2026-11-13.md`: bằng chứng gỡ API cũ.
 - `API_OPTIMIZATION_2026-11-13.md`: thay đổi tiếp sau đợt dọn API; không thay thế bằng chứng kiểm tra của báo cáo trước.
 
+## Phân tích nghiệp vụ
+
+- `BA_REVIEW_2026-11-25.md`: rà soát BA toàn dự án; khoảng trống so với đặc tả, rủi ro, đề xuất chức năng mới và lộ trình (đề xuất, chưa phải quyết định).
+- `BA_SPEC_LEARNING_LOOP_2026-11-25.md`: đặc tả đề xuất UC-40 Sổ tay câu sai và gắn cờ, UC-41 Phân tích sau thi thử, UC-42/43 Nhắc học và cài đặt thông báo, cùng 10 cải thiện nhanh I-01 đến I-10.
+
 ## Script SQL
 
 Mọi thay đổi đã được hợp nhất vào [DATABASE/01_schema.sql](DATABASE/01_schema.sql):

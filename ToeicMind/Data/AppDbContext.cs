@@ -40,6 +40,7 @@ public class AppDbContext : DbContext
     public DbSet<GrammarTopic> GrammarTopics { get; set; }
     public DbSet<GrammarArticle> GrammarArticles { get; set; }
     public DbSet<UserVocabulary> UserVocabularies { get; set; }
+    public DbSet<UserVocabSet> UserVocabSets { get; set; }
     public DbSet<Report> Reports { get; set; }
     public DbSet<VipPlan> VipPlans { get; set; }
     public DbSet<PaymentOrder> PaymentOrders { get; set; }

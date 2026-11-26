@@ -2,9 +2,9 @@
 
 | Mục | Nội dung |
 |---|---|
-| Phiên bản | **v1.3** (thay thế v1.2; đồng bộ với `TOEIC_DatabaseDesign_v1.3.md`; bổ sung auth theo triển khai 27/10/2026: refresh token, đăng nhập Google, đặt lại mật khẩu) |
-| Ngày | 29/10/2026 |
-| Phạm vi | Use Case **MVP** (26 UC), Use Case **Version 2** (2 UC có đặc tả, danh sách còn lại), Phân tích nghiệp vụ (Phase 7) |
+| Phiên bản | **v1.4** (25/11/2026): đồng bộ các quy tắc đã đổi qua CHG-002 đến CHG-010 và nhật ký kế hoạch, xem mục 0A. Tên file giữ `v1.3` để không làm hỏng các liên kết hiện có. Bản trước: v1.3 (29/10/2026) |
+| Ngày | 25/11/2026 (v1.4); 29/10/2026 (v1.3) |
+| Phạm vi | Use Case **MVP** (26 UC), Use Case **Version 2** (2 UC có đặc tả, danh sách còn lại), Use Case **đã triển khai ngoài kế hoạch ban đầu** (UC-30 đến UC-37, tóm tắt), Use Case **đề xuất** (UC-40 đến UC-43, đặc tả ở [BA_SPEC_LEARNING_LOOP_2026-11-25.md](BA_SPEC_LEARNING_LOOP_2026-11-25.md)), Phân tích nghiệp vụ (Phase 7) |
 | Không bao gồm | Use Case Diagram (Phase 6, bỏ qua theo yêu cầu), API, giao diện |
 | Cơ sở | Khảo sát 5 nhóm, 3 màn hình chọn chế độ và học, 2 màn hình hướng dẫn, dữ liệu demo, các quyết định đã chốt (mục 3) |
 
@@ -24,6 +24,34 @@
 | Nhóm câu hỏi | Các câu dùng chung audio hoặc đoạn văn (Part 3, 4, 6, 7); Part 1, 2, 5 mỗi nhóm một câu |
 | Hướng dẫn | Văn bản, audio, hình hiển thị trước phần Listening, phần Reading và từng Part |
 | ASM | Assumption: giả định tạm của BA, chờ bạn xác nhận |
+| VIP | Quyền dùng nội dung trả phí theo gói còn hạn (thay cho "PRO" ở bản trước) |
+| Kiểm tra đầu vào | Bài ngắn do Admin ghép từ nhóm câu đã xuất bản, `Scope = PLACEMENT`, dùng để ước tính điểm và Level |
+
+---
+
+## 0A. NHẬT KÝ THAY ĐỔI v1.4 (25/11/2026)
+
+Nguồn: nhật ký trong `TOEIC_Development_Plan_v1.0.md`, các báo cáo CHG, và đối chiếu mã ngày 25/11/2026. Mục nào chỉ là thực tế triển khai, chưa có quyết định của người dùng thì ghi "chờ xác nhận", không tự nâng thành quyết định.
+
+| # | Nội dung thay đổi | Mục bị ảnh hưởng | Nguồn |
+|---|---|---|---|
+| 1 | Luyện thi được xem bảng đáp án và giải thích **sau khi nộp** | BR-09, UC-11, UC-12, DEC-024 | Người dùng yêu cầu 17/11/2026 |
+| 2 | Luyện tập có tùy chọn "Hiện đáp án ngay" (tắt thì chấm khi xem hoặc khi nộp) | UC-05, BR-43, DEC-025 | 17/11/2026 |
+| 3 | Mọi đề dùng **một bộ hướng dẫn chung**, bỏ bản riêng theo đề | BR-25, UC-09, UC-22, DEC-026 | Người dùng yêu cầu 13/11/2026 |
+| 4 | Admin quản lý người dùng (tạo, đổi vai trò, khóa, thu hồi phiên, thống kê); **không** sửa tên, email, mật khẩu của người khác | BR-16, BR-45, UC-35, DEC-027 | CHG-002 (03/11, 13/11) |
+| 5 | Quy đổi điểm cho cả Luyện tập khi đủ 100 câu một kỹ năng; tự đặt giờ cho mọi phạm vi Luyện thi | BR-05, BR-07, BR-10, UC-04, UC-05, DEC-028 | CHG-004 (05/11) |
+| 6 | Ngân hàng câu hỏi mở cho **Part 1–7**; thẻ Level, chủ điểm, "Tất cả", "Ngữ pháp" | UC-06, ASM-13, DEC-028 | CHG-004 |
+| 7 | Luyện thi liền mạch: hướng dẫn tự phát, có nút bỏ qua; Part 1–2 chỉ hiện A/B/C/D; Nghe chép 3 tab; học từ vựng theo SM-2 | UC-04, UC-09, UC-27, UC-32, ISSUE-017, DEC-029 | CHG-005 (06/11) |
+| 8 | VIP: quyền Miễn phí/VIP theo bộ đề cho 4 tính năng, ghi đè theo đề, thanh toán VNPay | DEC-012 (thay thế), BR-35 đến BR-39, UC-33, UC-34, DEC-030 | CHG-006 (13/11) |
+| 9 | Lịch sử VIP; Admin cấp VIP bằng "cộng thêm N ngày" có lý do; người dùng tự sửa tên hiển thị | BR-39, BR-45, UC-34, UC-37, DEC-031 | CHG-008 (18/11) |
+| 10 | Kiểm tra đầu vào, mục tiêu học tập, lộ trình gợi ý | BR-40, BR-41, UC-30, UC-31, UC-36, DEC-032 | CHG-007 (17/11) |
+| 11 | Mỗi chủ điểm ngữ pháp **một bài**, dạng bài học tương tác | BR-44, UC-18, UC-25, ISSUE-012, DEC-033 | Người dùng chốt 18/11 (CHG-009) |
+| 12 | Báo lỗi cho 4 loại nội dung, chống trùng theo nội dung; tác vụ nền tự nộp bài hết giờ; bộ clip sưu tầm (TH2) | BR-15, BR-42, UC-04, UC-14, UC-26, UC-28, DEC-034 | CHG-009 (18/11) |
+| 13 | Danh sách đề, bộ đề, thẻ, bộ clip, gói VIP xem được khi chưa đăng nhập (API) | FR-G01 (một phần), DEC-035 | Tối ưu API 13/11 |
+| 14 | **Chênh lệch chưa có quyết định:** Luyện thi ghi tiến độ theo câu khi nộp, trái DEC-007/BR-26 | BR-26, ISSUE-035 | Đối chiếu mã 25/11 |
+| 15 | **Đã quyết định (DEC-036):** Luyện thi: thoát bài là nộp và chấm điểm ngay, hết giờ thì tự nộp có điểm. Luyện tập: mỗi bài chỉ có một lượt dở; mở lại bài thì chọn "Làm tiếp" hoặc "Làm lại từ đầu" | ASM-02, UC-03, UC-04 E1/E2, UC-05 A4, UC-06, UC-38 (mới), BR-46, BR-47, ISSUE-036 | Người dùng chốt 25/11/2026 |
+| 16 | **Đã quyết định (DEC-037):** access token 15 phút; đã sửa cấu hình | UC-02, ISSUE-037 | Người dùng chốt 25/11/2026 |
+| 17 | Bổ sung danh sách Use Case đã triển khai (UC-30 đến UC-37) và Use Case đề xuất (UC-40 đến UC-43) | Mục 2.4, 2.5 | Bản rà soát BA 25/11 |
 
 ---
 
@@ -31,10 +59,13 @@
 
 | Actor | Vai trò |
 |---|---|
-| **Khách** | MVP: đăng ký và đăng nhập. Xem và làm bài công khai: Version 2 |
-| **Người học** | Luyện thi, luyện tập, học theo ngân hàng, học từ vựng và ngữ pháp, xem kết quả và lịch sử, báo lỗi |
-| **Admin** | Một loại Admin duy nhất: quản lý đề, câu hỏi, hướng dẫn, từ vựng, ngữ pháp, nhập Excel, xử lý báo cáo |
-| Hệ thống | Không phải Actor; thực hiện các bước tự động (chấm điểm, đếm giờ, chuyển câu) |
+| **Khách** | Đăng ký, đăng nhập, quên mật khẩu. API đã cho xem danh sách đề, thẻ, bộ clip, gói VIP khi chưa đăng nhập (DEC-035), nhưng giao diện người học chưa có trang cho khách. Làm bài công khai: Version 2 |
+| **Người học** | Luyện thi, luyện tập, học theo ngân hàng, nghe chép, học từ vựng và ngữ pháp, kiểm tra đầu vào, mục tiêu và lộ trình, mua VIP, xem kết quả và lịch sử, báo lỗi |
+| **Admin** | Một loại Admin duy nhất: quản lý bộ đề, đề, câu hỏi, hướng dẫn, media, ngữ pháp, clip sưu tầm, kiểm tra đầu vào, nhập Excel, xử lý báo cáo, người dùng, gói VIP và đơn hàng. Chưa có màn quản lý từ vựng (UC-23, UC-24) |
+| Hệ thống | Không phải Actor; thực hiện các bước tự động (chấm điểm, đếm giờ, chuyển câu, tự nộp bài hết giờ) |
+| Bên ngoài | VNPay (thanh toán), Google (đăng nhập), máy chủ email (OTP), Cloudflare R2 (lưu media) |
+
+Người học và Admin dùng **hai ứng dụng riêng** (`ToeicMindFE`, `ToeicMindAdmin`), mỗi ứng dụng chỉ nhận phiên của vai trò tương ứng (thay ASM-04).
 
 ---
 
@@ -60,12 +91,12 @@
 | UC-14 | Báo cáo lỗi nội dung | Người học | FR-L15 | |
 | UC-15 | Học nhóm từ vựng có sẵn | Người học | FR-L16 | extend UC-16 |
 | UC-16 | Lưu từ vựng vào bộ cá nhân | Người học | FR-L17 | |
-| UC-17 | Xem và quản lý bộ từ vựng cá nhân | Người học | FR-L18 (phần xem) | **đề xuất MUST, chờ ISSUE-011** |
+| UC-17 | Xem và quản lý bộ từ vựng cá nhân | Người học | FR-L18 (phần xem) | Đã triển khai (ISSUE-011 chờ xác nhận chính thức) |
 | UC-18 | Đọc bài ngữ pháp | Người học | FR-L20 | |
 | UC-19 | Quản lý đề thi (kể cả mã đề) | Admin | FR-A01 | include UC-20 khi nhập nội dung |
 | UC-20 | Quản lý nhóm câu hỏi, câu hỏi và đáp án | Admin | FR-A02 | |
 | UC-21 | Nhập đề và dữ liệu từ Excel | Admin | FR-A11 | |
-| UC-22 | Quản lý hướng dẫn (mặc định và riêng từng đề) | Admin | FR-A12 | |
+| UC-22 | Quản lý hướng dẫn (bộ chung cho mọi đề, DEC-026) | Admin | FR-A12 | |
 | UC-23 | Quản lý từ vựng và chủ đề từ vựng | Admin | FR-A03 | |
 | UC-24 | Quản lý nhóm từ vựng | Admin | FR-A04 | |
 | UC-25 | Quản lý bài ngữ pháp | Admin | FR-A05 | |
@@ -79,7 +110,21 @@
 | UC-27 | Luyện nghe theo clip | Người học | FR-L31 |
 | UC-28 | Quản lý clip nghe (TH1 và TH2) | Admin | FR-A13 |
 
-Chưa viết chi tiết (viết khi vào Version 2): Khách xem và làm bài công khai (FR-G01 đến G03), quên mật khẩu (FR-G06), thông tin cá nhân và đổi mật khẩu (FR-L01, L02), tự xóa tài khoản sau 30 ngày (FR-L03, S01), hồ sơ tiến độ, target, ngày thi, test đầu vào (FR-L21 đến L23), checklist và streak (FR-L24, L25, S03), gắn cờ và luyện lại câu (FR-L12, L13), học lại từ vựng đã lưu (FR-L19), danh sách người dùng, khóa tài khoản, thống kê Admin (FR-A06 đến A08), gợi ý lộ trình AI (FR-L26, Future), gói PRO và thanh toán (Future).
+Trạng thái các chức năng Version 2/Future khác (cập nhật v1.4):
+
+| Chức năng | FR | Trạng thái 25/11/2026 |
+|---|---|---|
+| Khách xem và làm bài công khai | FR-G01 đến G03 | API danh sách công khai đã có; giao diện khách và làm bài công khai chưa có |
+| Quên mật khẩu | FR-G06 | Đã triển khai (OTP email, ISSUE-033) |
+| Thông tin cá nhân, đổi mật khẩu | FR-L01, L02 | Đã triển khai (UC-37) |
+| Tự xóa tài khoản sau 30 ngày | FR-L03, S01 | Chưa có |
+| Hồ sơ, mục tiêu, ngày thi, kiểm tra đầu vào | FR-L21 đến L23 | Đã triển khai (UC-30, UC-31) |
+| Checklist và streak | FR-L24, L25, S03 | Streak đã có trên dashboard; checklist thay bằng "Hôm nay nên học"; nhắc học đề xuất ở UC-42 |
+| Gắn cờ và luyện lại câu | FR-L12, L13 | Chưa có; đề xuất UC-40 |
+| Học lại từ vựng đã lưu | FR-L19 | Đã triển khai (UC-32) |
+| Danh sách người dùng, khóa tài khoản, thống kê Admin | FR-A06 đến A08 | Đã triển khai (UC-35) |
+| Gợi ý lộ trình | FR-L26 | Đã có bản theo quy tắc (UC-31); bản AI chưa có |
+| Gói trả phí và thanh toán | Future | Đã triển khai dưới tên VIP (UC-33, UC-34) |
 
 ### 2.3. Chức năng phát sinh từ Change Request (FR mới)
 
@@ -95,6 +140,36 @@ Chưa viết chi tiết (viết khi vào Version 2): Khách xem và làm bài c�
 | FR-A13 | Quản lý clip nghe | CR-001 |
 
 CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và Luyện tập) đưa FR-L08 (Thi Listening, Thi Reading) từ Version 2 lên **MVP**.
+
+### 2.4. Use Case đã triển khai ngoài kế hoạch ban đầu (tóm tắt, v1.4)
+
+Các UC dưới đây đã chạy trong sản phẩm. Đặc tả đầy đủ (luồng, API, bằng chứng) nằm ở tài liệu nguồn; bảng này ghi điểm nghiệp vụ chính để tra cứu.
+
+| UC | Tên | Actor | Tóm tắt nghiệp vụ | BR | Tài liệu nguồn |
+|---|---|---|---|---|---|
+| UC-30 | Làm kiểm tra đầu vào | Người học | Bắt đầu bài đang dùng (có lượt dở thì tiếp tục); làm như Luyện thi; nộp xong có điểm ước tính, Level từng kỹ năng, được xem lại đáp án | BR-40 | `PERSONALIZATION_2026-11-17.md` |
+| UC-31 | Đặt mục tiêu và xem lộ trình | Người học | Lần đầu đăng nhập phải đặt mục tiêu ở `/welcome`; lộ trình tính điểm hiện tại, kỹ năng ưu tiên, Level nên luyện, Part và chủ điểm yếu, gợi ý bài và kế hoạch hôm nay | BR-41 | `PERSONALIZATION_2026-11-17.md` |
+| UC-32 | Học và ôn từ vựng theo lịch | Người học | Từ vựng chia theo bộ đề/đề/Part và bộ từ cá nhân; phiên học có từ mới và từ đến hạn; 7 dạng bài; lịch ôn SM-2 cải biên (mức Quên/Khó/Nhớ/Dễ, từ 21 ngày trở lên là đã thuộc) | BR-14, BR-37 | `VocabScheduler.cs`, CHG-005, CHG-010 |
+| UC-33 | Mua VIP | Người học | Chọn gói → đơn `PENDING` → VNPay → chốt đơn một lần → cộng VIP nối tiếp; xem lịch sử VIP và đơn | BR-35 đến BR-39 | `VIP_PAYMENT_2026-11-13.md` |
+| UC-34 | Quản lý VIP | Admin | Quản lý gói, xem đơn, cấp hoặc thu hồi VIP có lý do, xem lịch sử VIP từng người | BR-38, BR-39 | `VIP_HISTORY_2026-11-18.md` |
+| UC-35 | Quản lý người dùng | Admin | Danh sách, tổng quan, thống kê và lịch sử làm bài từng người; tạo tài khoản; đổi vai trò; khóa/mở khóa; thu hồi phiên | BR-16, BR-45 | `TOEIC_Development_Plan_v1.0.md` (CHG-002) |
+| UC-36 | Quản lý bài kiểm tra đầu vào | Admin | Ghép trọn nhóm câu của đề đã xuất bản (thủ công hoặc gợi ý tự động theo số câu mỗi Part); tối đa một bài đang dùng; xóa mềm | BR-40 | `PERSONALIZATION_2026-11-17.md` |
+| UC-37 | Quản lý hồ sơ cá nhân | Người học, Admin | Sửa tên hiển thị; đổi mật khẩu (sai mật khẩu cũ không đăng xuất); đặt mật khẩu cho tài khoản Google | BR-45 | `VIP_HISTORY_2026-11-18.md` |
+
+### 2.5. Use Case đề xuất (chưa duyệt)
+
+| UC | Tên | FR | Đặc tả |
+|---|---|---|---|
+| UC-40 | Gắn cờ câu hỏi và Sổ tay câu sai | FR-L12, L13 | [BA_SPEC_LEARNING_LOOP_2026-11-25.md](BA_SPEC_LEARNING_LOOP_2026-11-25.md) mục 1 |
+| UC-41 | Phân tích sau thi thử | Mới | Cùng tài liệu, mục 2 |
+| UC-42 | Nhắc học | FR-L24, L25 | Cùng tài liệu, mục 3 |
+| UC-43 | Cài đặt thông báo | Mới | Cùng tài liệu, mục 3 |
+
+### 2.6. Use Case đã chốt, chưa triển khai
+
+| UC | Tên | Actor | Quyết định | Đặc tả |
+|---|---|---|---|---|
+| UC-38 | Làm tiếp hoặc làm lại lượt Luyện tập dở; nộp bài thi khi thoát | Người học, Hệ thống | DEC-036 | Mục 4, sau UC-29 |
 
 ---
 
@@ -115,7 +190,7 @@ CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và L
 | DEC-009 | Ngữ pháp có 15 chủ điểm, chỉ ở Part 5; Part 6 chỉ phân loại theo loại văn bản | UC-18, UC-20 |
 | DEC-010 | Nội dung do Admin quản lý chỉ xóa mềm; dữ liệu cá nhân của người học xóa thật sau 30 ngày khi tự xóa tài khoản (V2) | Mọi UC quản lý |
 | DEC-011 | Xác thực dùng JWT access token ngắn hạn và refresh token; không lưu session đăng nhập. Refresh token chỉ lưu dưới dạng hash trong `RefreshTokens`, có hạn dùng và có thể thu hồi; một vai trò mỗi người dùng, không có bảng `Roles` | UC-02, UC-03 |
-| DEC-012 | Gói PRO, nạp tiền, khóa nội dung theo gói thuộc Future | UC-06 (thẻ PRO) |
+| DEC-012 | ~~Gói PRO, nạp tiền, khóa nội dung theo gói thuộc Future~~ **Thay bằng DEC-030** (VIP đã triển khai 13/11/2026) | UC-06 (thẻ khóa) |
 | DEC-013 | Chấp nhận CR-001 đến CR-005 (CR-001 ở đầu Version 2; CR-002 giới hạn phiên bản đầu ở Part 5) | Mục 2 |
 | DEC-014 | Mã nhóm trong file nhập (`{Mã đề}_Part {n}_{phạm vi câu}`, điền ở mọi dòng) chỉ dùng để nhập liệu và kiểm tra; database không lưu mã này | DB-DEC-18 |
 | DEC-015 | Giải thích đáp án là một ô `option_explanations` cho mỗi câu, không tách theo đáp án | DB-DEC-19 |
@@ -127,39 +202,58 @@ CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và L
 | DEC-021 | Báo cáo nhập ghi nhận từ có nghĩa gốc khác nhau, không cần Admin xử lý | ASM-DB-03 đã chốt |
 | DEC-022 | Cấp bộ đề: bộ đề (`ExamSet`) gồm nhiều đề; mỗi đề thuộc đúng một bộ; mã đề và tên đề duy nhất trong bộ | Yêu cầu người dùng 29/10/2026; DB-DEC-24 |
 | DEC-023 | Bộ đề chỉ xóa mềm khi không còn đề chưa xóa; bộ chỉ hiện cho người học khi có đề đã xuất bản | DB-DEC-25 |
+| DEC-024 | Luyện thi **sau khi nộp** được xem bảng đáp án và đáp án chi tiết kèm giải thích; trong lúc thi vẫn không lộ đúng/sai. Bật/tắt bằng `Learning:AllowExamReview` (mặc định bật) | BR-09, UC-11, UC-12 · người dùng 17/11/2026 |
+| DEC-025 | Luyện tập có tùy chọn "Hiện đáp án ngay" (mặc định bật, lưu trên máy). Tắt thì chỉ lưu lựa chọn, đổi được; câu được chấm khi người học bấm xem đáp án hoặc khi nộp; câu đã chấm thì khóa | UC-05, BR-43 · 17/11/2026 |
+| DEC-026 | Mọi đề dùng **bộ hướng dẫn chung** (`ExamId = NULL`). Bản riêng cũ giữ trong database nhưng không còn được dùng; không còn thao tác tạo bản riêng | BR-25, UC-09, UC-22 · người dùng 13/11/2026 |
+| DEC-027 | Admin quản lý tài khoản người dùng: tạo, đổi vai trò, khóa/mở khóa, thu hồi phiên, xem thống kê. **Không** sửa tên, email, đặt lại mật khẩu của người khác; không tự đổi vai trò hoặc tự khóa; luôn còn ít nhất một ADMIN hoạt động; không xóa cứng | BR-16, BR-45, UC-35 · CHG-002 (03/11, 13/11/2026) |
+| DEC-028 | Luyện thi: Full, Listening, Reading, một hoặc nhiều Part, được tự đặt giờ cho mọi phạm vi (60–14.400 giây). Quy đổi điểm khi phủ đủ 100 câu một kỹ năng, áp dụng cả Luyện tập. Ngân hàng câu hỏi mở Part 1–7 | BR-05, BR-07, BR-10, UC-04 đến UC-06 · CHG-004 (05/11/2026) |
+| DEC-029 | Luyện thi liền mạch: hướng dẫn tự phát, có nút bỏ qua, không tính giờ; Listening tự chuyển khi hết audio; Reading có nút "Câu tiếp"; Part 1–2 chỉ hiện nhãn A/B/C/D (đóng ISSUE-017). Nghe chép dùng clip cắt với 3 tab. Từ vựng học theo SM-2 cải biên | UC-04, UC-09, UC-27, UC-32 · CHG-005 (06/11/2026) |
+| DEC-030 | Mô hình VIP: nội dung FREE hoặc VIP; đặt theo bộ đề cho 4 tính năng (làm đề, từ vựng, Nghe, Đọc), đề được ghi đè quyền làm đề; thanh toán VNPay | BR-35 đến BR-39, UC-33, UC-34 · CHG-006 (13/11/2026) |
+| DEC-031 | Mọi thay đổi hạn VIP ghi `VipHistory`; VIP Admin cấp không tạo đơn thanh toán; Admin cấp bằng "cộng thêm N ngày" kèm lý do bắt buộc; người dùng tự sửa tên hiển thị | BR-39, BR-45, UC-34, UC-37 · CHG-008 (18/11/2026) |
+| DEC-032 | Kiểm tra đầu vào do Admin ghép từ nhóm câu đã xuất bản, lượt `Scope = PLACEMENT`; mục tiêu học tập và lộ trình gợi ý tính lại mỗi lần xem (không lưu) | BR-40, BR-41, UC-30, UC-31, UC-36 · CHG-007 (17/11/2026) |
+| DEC-033 | Mỗi chủ điểm ngữ pháp đúng **một bài**, dạng bài học tương tác (lý thuyết → cấu trúc → ví dụ → câu "Thử ngay"; mẹo TOEIC; bài tập tổng hợp); đóng ISSUE-012 | BR-44, UC-18, UC-25 · người dùng 18/11/2026 |
+| DEC-034 | Báo lỗi cho câu hỏi, từ vựng, bài ngữ pháp, bộ clip; chống trùng theo nội dung (không theo loại lỗi). Tác vụ nền tự nộp bài hết giờ. Bộ clip sưu tầm (TH2) do Admin tạo, miễn phí | BR-15, BR-42, UC-14, UC-26, UC-28 · CHG-009 (18/11/2026) |
+| DEC-035 | Danh sách bộ đề, đề, chế độ đề, thẻ ngân hàng, chủ điểm, bộ clip, tổng quan từ vựng, gói VIP xem được khi chưa đăng nhập; nội dung và ghi tiến độ cần đăng nhập. Danh sách từ (`/api/vocab/words`) và đọc bài ngữ pháp vẫn cần đăng nhập | FR-G01 · tối ưu API 13/11/2026 |
+| DEC-036 | **Phiên làm bài.** (a) **Luyện thi** (mọi lượt `Mode = EXAM`): thoát bài là kết thúc phiên, nộp và chấm điểm ngay với đáp án hiện có; hết giờ thì tự nộp và có điểm. Không còn trạng thái "tạm rời". (b) **Luyện tập** (Luyện tập theo đề và ngân hàng): lượt dở được lưu; mỗi người học chỉ có **một lượt dở cho mỗi bài**; khi bắt đầu bài đang có lượt dở, hệ thống hỏi "Làm tiếp" hoặc "Làm lại từ đầu" để lịch sử không tích lũy nhiều lượt "Đang làm". Thay ASM-02 | BR-46, BR-47, UC-03, UC-04, UC-05, UC-06, UC-38 · người dùng 25/11/2026 (đóng ISSUE-036) |
+| DEC-037 | Access token hết hạn sau **15 phút** (`Jwt:ExpireMinutes = 15`); refresh token giữ 7 ngày; client tự làm mới token | UC-02 · người dùng 25/11/2026 (đóng ISSUE-037) |
 
 ### 3.2. Giả định tạm (ASM)
 
-| ID | Giả định | UC |
-|---|---|---|
-| ASM-01 | Đăng ký bằng email và mật khẩu; không xác thực email, không đăng nhập Google | UC-01, 02 |
-| ASM-02 | Thoát giữa chừng (đóng tab, đăng xuất): Luyện thi ghi trạng thái "Bỏ dở", không có điểm; Luyện tập và học theo ngân hàng giữ các đáp án đã trả lời và tiến độ đã ghi | UC-03, 04, 05, 06 |
-| ASM-03 | Lưu từ vựng: tự điền nghĩa nếu từ có trong từ điển; không có thì người học tự nhập nghĩa | UC-16 |
-| ASM-04 | Đăng nhập chung một form cho Người học và Admin, hệ thống chuyển trang theo vai trò | UC-02 |
-| ASM-05 | Báo cáo có 4 trạng thái: Mới, Đang xử lý, Đã xử lý, Từ chối | UC-14, 26 |
-| ASM-06 | Trong Luyện thi không cho báo lỗi và lưu từ (tránh gián đoạn quy chế thi) | UC-04, 14, 16 |
-| ASM-07 | Nút "Bỏ qua phần này" ở màn hình hướng dẫn dùng được cả khi thi (không ảnh hưởng thời gian) | UC-09 |
-| ASM-08 | Đồng hồ Reading 75 phút bắt đầu khi người học vào Part 5 (sau hướng dẫn); Listening không có đồng hồ riêng, kết thúc theo audio | UC-04 |
-| ASM-09 | Với nhóm nhiều câu (Part 6, 7), người học trả lời các câu của nhóm rồi nhấn "Tiếp" để sang nhóm sau (ISSUE-031) | UC-04 |
-| ASM-10 | Học theo ngân hàng: mỗi lượt gồm tối đa 20 câu chưa luyện, cấu hình được (ISSUE-029) | UC-06 |
-| ASM-11 | Luyện tập: hướng dẫn của Part không bắt buộc hiển thị, người học có thể xem tùy chọn (ISSUE-030) | UC-05 |
-| ASM-12 | Luyện tập: audio nghe lại không giới hạn số lần (khi thi giới hạn theo `PartSetting.AudioPlayLimit`) | UC-05 |
-| ASM-13 | Phiên bản đầu của học theo ngân hàng chỉ có Part 5 (Level và 4 chủ điểm); Part 6, 7 mở sau | UC-06 |
-| ASM-14 | Người học gỡ từ khỏi bộ cá nhân bằng xóa thật (dữ liệu cá nhân, không phải nội dung Admin) | UC-17 |
+Cột "Trạng thái v1.4" ghi kết quả đối chiếu mã ngày 25/11/2026. "Đã triển khai theo ASM" nghĩa là sản phẩm đang chạy đúng giả định nhưng **chưa có xác nhận chính thức**; chủ dự án chỉ cần duyệt để chuyển thành DEC.
+
+| ID | Giả định | UC | Trạng thái v1.4 |
+|---|---|---|---|
+| ASM-01 | Đăng ký bằng email và mật khẩu; không xác thực email, không đăng nhập Google | UC-01, 02 | **Đã thay đổi một phần:** có đăng nhập Google (28/10); vẫn chưa xác minh email khi đăng ký |
+| ASM-02 | Thoát giữa chừng (đóng tab, đăng xuất): Luyện thi ghi trạng thái "Bỏ dở", không có điểm; Luyện tập và học theo ngân hàng giữ các đáp án đã trả lời và tiến độ đã ghi | UC-03, 04, 05, 06 | **Thay bằng DEC-036 (25/11/2026):** Luyện thi thoát là nộp và chấm điểm ngay (không còn "Bỏ dở không điểm"); Luyện tập giữ lượt dở, mỗi bài một lượt, mở lại thì chọn làm tiếp hoặc làm lại |
+| ASM-03 | Lưu từ vựng: tự điền nghĩa nếu từ có trong từ điển; không có thì người học tự nhập nghĩa | UC-16 | Đã triển khai theo ASM (`CustomWord`, `CustomMeaning`) |
+| ASM-04 | Đăng nhập chung một form cho Người học và Admin, hệ thống chuyển trang theo vai trò | UC-02 | **Đã thay đổi:** hai ứng dụng riêng, mỗi ứng dụng có form đăng nhập và chỉ nhận phiên của vai trò tương ứng |
+| ASM-05 | Báo cáo có 4 trạng thái: Mới, Đang xử lý, Đã xử lý, Từ chối | UC-14, 26 | Đã triển khai theo ASM (`NEW`, `IN_PROGRESS`, `RESOLVED`, `REJECTED`) |
+| ASM-06 | Trong Luyện thi không cho báo lỗi và lưu từ (tránh gián đoạn quy chế thi) | UC-04, 14, 16 | Đã triển khai theo ASM |
+| ASM-07 | Nút "Bỏ qua phần này" ở màn hình hướng dẫn dùng được cả khi thi (không ảnh hưởng thời gian) | UC-09 | Đã triển khai theo ASM (DEC-029) |
+| ASM-08 | Đồng hồ Reading 75 phút bắt đầu khi người học vào Part 5 (sau hướng dẫn); Listening không có đồng hồ riêng, kết thúc theo audio | UC-04 | **Cần xác minh:** mã có hạn chót chung cho lượt (Full 7.200 giây, Reading 4.500 giây); chưa thấy đồng hồ Reading riêng trong lượt Full |
+| ASM-09 | Với nhóm nhiều câu (Part 6, 7), người học trả lời các câu của nhóm rồi nhấn "Tiếp" để sang nhóm sau (ISSUE-031) | UC-04 | Đã triển khai theo ASM (nút "Câu tiếp", DEC-029) |
+| ASM-10 | Học theo ngân hàng: mỗi lượt gồm tối đa 20 câu chưa luyện, cấu hình được (ISSUE-029) | UC-06 | Đã triển khai: mặc định 20, cấu hình `Learning:BankBatchQuestions` trong khoảng 5–100; áp dụng cả ôn sai và làm lại |
+| ASM-11 | Luyện tập: hướng dẫn của Part không bắt buộc hiển thị, người học có thể xem tùy chọn (ISSUE-030) | UC-05 | Đã triển khai theo ASM (nút "Hướng dẫn" trong màn luyện) |
+| ASM-12 | Luyện tập: audio nghe lại không giới hạn số lần (khi thi giới hạn theo `PartSetting.AudioPlayLimit`) | UC-05 | Đã triển khai theo ASM (nút và phím tắt "Nghe lại") |
+| ASM-13 | Phiên bản đầu của học theo ngân hàng chỉ có Part 5 (Level và 4 chủ điểm); Part 6, 7 mở sau | UC-06 | **Đã thay thế bởi DEC-028:** Part 1–7 |
+| ASM-14 | Người học gỡ từ khỏi bộ cá nhân bằng xóa thật (dữ liệu cá nhân, không phải nội dung Admin) | UC-17 | Đã triển khai theo ASM (xóa thật; xóa bộ từ thì xóa các từ trong bộ) |
 
 ### 3.3. Issue còn mở
 
-| Issue | Vấn đề | Mức độ | Gợi ý |
-|---|---|---|---|
-| ISSUE-011 | Có nâng "xem danh sách từ đã lưu" lên MUST không (UC-17)? | MEDIUM | Đề xuất: MUST (lưu mà không xem được thì không có giá trị khi demo) |
-| ISSUE-012 | Mỗi chủ điểm ngữ pháp một hay nhiều bài? | MEDIUM | Thiết kế hỗ trợ nhiều bài |
-| ISSUE-014 | Danh sách chủ đề từ vựng | MEDIUM | Dùng cách mặc định: seed sẵn, Admin thêm; gợi ý lấy 18 chủ đề tình huống của Part 3, 4 |
-| ISSUE-017 | Part 1, 2: hiện chữ đáp án khi thi hay chỉ A/B/C/D như đề thật? | LOW | Chữ đáp án chỉ hiện khi xem lại |
-| ISSUE-029 | Số câu mỗi lượt khi học theo ngân hàng | LOW | Đề xuất 20 |
-| ISSUE-033 | Quên mật khẩu: triển khai đã có bảng `PasswordResetOtps`; đưa vào MVP (UC-02 A1) hay giữ V2? | MEDIUM | Đề xuất MVP vì hạ tầng đã có; cần viết thêm UC chi tiết |
-| ISSUE-034 | Đăng nhập Google khi email đã có tài khoản mật khẩu: tự liên kết hay từ chối? | MEDIUM | Đề xuất: chỉ liên kết khi Google xác nhận email đã được xác minh; nếu không thì yêu cầu đăng nhập bằng mật khẩu |
-| ISSUE-030 | Luyện tập có hiển thị hướng dẫn Part không | LOW | Đề xuất: tùy chọn |
-| ISSUE-031 | Reading khi thi: nhóm nhiều câu chuyển khi nào | LOW | Đề xuất: nhấn "Tiếp" |
+| Issue | Vấn đề | Mức độ | Gợi ý | Trạng thái v1.4 |
+|---|---|---|---|---|
+| ISSUE-011 | Có nâng "xem danh sách từ đã lưu" lên MUST không (UC-17)? | MEDIUM | Đề xuất: MUST (lưu mà không xem được thì không có giá trị khi demo) | Đã triển khai; chờ xác nhận để đóng |
+| ISSUE-012 | Mỗi chủ điểm ngữ pháp một hay nhiều bài? | MEDIUM | Thiết kế hỗ trợ nhiều bài | **Đóng:** một bài/chủ điểm (DEC-033) |
+| ISSUE-014 | Danh sách chủ đề từ vựng | MEDIUM | Dùng cách mặc định: seed sẵn, Admin thêm; gợi ý lấy 18 chủ đề tình huống của Part 3, 4 | Mở. Từ vựng đang chia theo bộ đề/đề/Part; chưa có màn quản lý chủ đề (UC-23) |
+| ISSUE-017 | Part 1, 2: hiện chữ đáp án khi thi hay chỉ A/B/C/D như đề thật? | LOW | Chữ đáp án chỉ hiện khi xem lại | **Đóng:** chỉ A/B/C/D khi thi (DEC-029) |
+| ISSUE-029 | Số câu mỗi lượt khi học theo ngân hàng | LOW | Đề xuất 20 | Đã triển khai 20 (cấu hình 5–100); chờ xác nhận để đóng |
+| ISSUE-033 | Quên mật khẩu: triển khai đã có bảng `PasswordResetOtps`; đưa vào MVP (UC-02 A1) hay giữ V2? | MEDIUM | Đề xuất MVP vì hạ tầng đã có; cần viết thêm UC chi tiết | **Đóng:** đã triển khai 28/10/2026 (OTP 6 số, tối đa 5 lần thử, có thời gian chờ gửi lại) |
+| ISSUE-034 | Đăng nhập Google khi email đã có tài khoản mật khẩu: tự liên kết hay từ chối? | MEDIUM | Đề xuất: chỉ liên kết khi Google xác nhận email đã được xác minh; nếu không thì yêu cầu đăng nhập bằng mật khẩu | Đã triển khai theo đề xuất (từ chối token có email chưa xác minh; không ghi đè liên kết Google đã có); chờ xác nhận để đóng |
+| ISSUE-030 | Luyện tập có hiển thị hướng dẫn Part không | LOW | Đề xuất: tùy chọn | Đã triển khai tùy chọn; chờ xác nhận để đóng |
+| ISSUE-031 | Reading khi thi: nhóm nhiều câu chuyển khi nào | LOW | Đề xuất: nhấn "Tiếp" | Đã triển khai (nút "Câu tiếp"); chờ xác nhận để đóng |
+| ISSUE-035 | **Mới (v1.4).** Luyện thi đang ghi `UserQuestionProgress` khi nộp, trái DEC-007/BR-26. Hệ quả: câu đã thi tính là "đã luyện", không còn trong lượt "câu mới" của thẻ ngân hàng | HIGH | Giữ dữ liệu đúng/sai của Luyện thi cho Sổ tay câu sai (UC-40) và lộ trình, nhưng không tính "đã luyện" khi chọn câu mới cho ngân hàng (cần cột nguồn hoặc bảng riêng) | Mở, chặn UC-40 |
+| ISSUE-036 | **Mới (v1.4).** Đóng tab khi thi không ghi "Bỏ dở" như ASM-02/UC-04 E2; lượt được tự nộp và có điểm khi hết giờ | MEDIUM | Chấp nhận hành vi hiện tại (khớp UC-04 E1 "mất kết nối không dừng đồng hồ") và sửa ASM-02, UC-04 E2; thêm nút "Thoát bài" có hai lựa chọn (đề xuất I-06) | **Đóng 25/11/2026 bằng DEC-036.** Chưa triển khai trong mã (UC-38, BR-46, BR-47) |
+| ISSUE-037 | **Mới (v1.4).** Access token cấu hình 60 phút, UC-02 ghi mặc định 15 phút | LOW | 15 phút (đã có làm mới token tự động) | **Đóng 25/11/2026 bằng DEC-037.** Đã sửa `appsettings.json`, `appsettings.Development.json`, `.env.example`; cần khởi động lại backend. Môi trường triển khai đặt `Jwt__ExpireMinutes` thì phải đổi theo |
 
 **Hợp đồng triển khai auth 27/10/2026:** API nhận `username` là tên hiển thị/họ tên theo DTO và schema hiện có, cùng `email`, `password`, `confirmPassword`; email được trim/chuyển chữ thường. Mật khẩu tối thiểu 6 ký tự, tối đa 72 byte UTF-8 với BCrypt. Client không được gửi vai trò; tài khoản mới luôn `LEARNER`, `ACTIVE`. Xem [TOEIC_Auth_Implementation.md](TOEIC_Auth_Implementation.md) cho route, validation, mã lỗi và kiểm thử.
 
@@ -206,10 +300,10 @@ CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và L
 4. Hệ thống cấp **access token JWT** ngắn hạn mang vai trò và **refresh token** để cấp lại access token khi access token hết hạn. Refresh token chỉ lưu dưới dạng hash ở phía máy chủ.
 5. Hệ thống chuyển đến trang theo vai trò: Người học vào trang học, Admin vào trang quản trị.
 
-**Alternative Flow:** A1 "Quên mật khẩu" → chờ quyết định ISSUE-033 (đã có hạ tầng `PasswordResetOtps`; mặc định V2 cho đến khi chốt). A2 đã đăng nhập mà mở lại trang đăng nhập → chuyển thẳng đến trang chính.
+**Alternative Flow:** A1 "Quên mật khẩu" (đã triển khai, ISSUE-033 đóng): người dùng nhập email → hệ thống gửi OTP 6 số qua email (hết hạn theo `Email:OtpExpiryMinutes`, mặc định 5 phút; tối đa 5 lần nhập sai; có thời gian chờ trước khi gửi lại) → người dùng nhập OTP và mật khẩu mới. A2 đã đăng nhập mà mở lại trang đăng nhập → chuyển thẳng đến trang chính (hoặc trang định mở trước khi đăng nhập). A3 Đăng nhập Google: chỉ nhận token có email đã được Google xác minh; email đã có tài khoản mật khẩu thì liên kết Google vào tài khoản đó (không ghi đè liên kết Google khác đã có); tài khoản Google chưa có mật khẩu được mời đặt mật khẩu (UC-37).
 **Exception Flow:** E1 sai email hoặc mật khẩu: thông báo chung "Email hoặc mật khẩu không đúng"; E2 tài khoản bị khóa; E3 thiếu trường; E4 tài khoản chờ xóa 30 ngày: xử lý ở V2.
 **Postconditions:** Có access token hợp lệ gắn vai trò và refresh token còn hạn để tái xác thực. **Business Rules:** BR-03, BR-04.
-**Triển khai backend 27/10/2026 (ADR-001):** access token mặc định 15 phút, refresh token 7 ngày; kiểm tra chữ ký/issuer/audience/hạn/thuật toán và `Users.Status`/vai trò hiện tại trên mỗi request được bảo vệ. Refresh xoay vòng nguyên transaction, từ chối dùng lại và thu hồi các refresh token còn hạn của user. Cấu hình có thể điều chỉnh theo môi trường; tích hợp lưu token phía frontend và bài thi dài còn thuộc P08/P10.
+**Triển khai backend 27/10/2026 (ADR-001):** access token 15 phút (DEC-037, `Jwt:ExpireMinutes = 15` từ 25/11/2026; trước đó cấu hình để 60), refresh token 7 ngày; kiểm tra chữ ký/issuer/audience/hạn/thuật toán và `Users.Status`/vai trò hiện tại trên mỗi request được bảo vệ. Refresh xoay vòng nguyên transaction, từ chối dùng lại và thu hồi các refresh token còn hạn của user. Cấu hình có thể điều chỉnh theo môi trường; tích hợp lưu token phía frontend và bài thi dài còn thuộc P08/P10.
 
 **Lưu ý:** vì dùng JWT, khóa tài khoản có hiệu lực ngay khi API kiểm tra `Users.Status` ở mỗi yêu cầu hoặc dùng token ngắn hạn (quyết định ở Phase kiến trúc).
 
@@ -225,7 +319,7 @@ CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và L
 
 **Main Flow:** (1) Người dùng nhấn "Đăng xuất"; (2) client gọi API logout; (3) hệ thống thu hồi refresh token hiện tại; (4) client xóa access token và refresh token; (5) hệ thống chuyển về trang chủ hoặc đăng nhập.
 **Alternative Flow:** A1 access token hết hạn: client dùng refresh token còn hạn để lấy access token mới; nếu refresh token hết hạn hoặc bị thu hồi thì coi như đã đăng xuất và chuyển về trang đăng nhập.
-**Exception Flow:** E1 đang làm Luyện thi: cảnh báo "đăng xuất sẽ bỏ dở bài thi"; xác nhận thì bài ghi "Bỏ dở" (ASM-02), từ chối thì quay lại bài. E2 đang Luyện tập hoặc học theo ngân hàng: cảnh báo; xác nhận thì giữ đáp án đã trả lời, bài ghi "Bỏ dở".
+**Exception Flow:** E1 đang làm Luyện thi: ~~cảnh báo "đăng xuất sẽ bỏ dở bài thi"; xác nhận thì bài ghi "Bỏ dở" (ASM-02)~~ **v1.4 (DEC-036):** màn thi không có menu Đăng xuất; nếu phiên đăng nhập kết thúc trong lúc thi thì bài được nộp và chấm theo BR-47. E2 đang Luyện tập hoặc học theo ngân hàng: ~~cảnh báo; xác nhận thì giữ đáp án đã trả lời, bài ghi "Bỏ dở"~~ **v1.4:** không cần cảnh báo; lượt giữ trạng thái "Đang làm" để làm tiếp sau (UC-38).
 **Postconditions:** Access token không còn được client sử dụng và refresh token hiện tại không còn hiệu lực. **Related:** UC-02.
 
 ---
@@ -244,14 +338,14 @@ CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và L
 **Main Flow**
 1. Người học chọn bộ đề, rồi chọn một đề trong bộ; hệ thống hiển thị hộp "Chọn chế độ" với tab Luyện thi. Bộ đề chỉ hiện khi có ít nhất một đề đã xuất bản (BR-34).
 2. Hệ thống hiển thị bốn lựa chọn kèm số câu và thời gian: Full Test, Thi Listening, Thi Reading, Thi theo Part.
-3. Người học chọn một lựa chọn. Với Thi theo Part: chọn các Part (nhiều Part), hệ thống hiển thị tổng số câu và **thời gian đề xuất** (số câu nghe × 27 giây + số câu đọc × 45 giây, làm tròn); người học có thể bật "Tự đặt" để nhập thời gian khác.
+3. Người học chọn một lựa chọn. Với Thi theo Part: chọn các Part (nhiều Part), hệ thống hiển thị tổng số câu và **thời gian đề xuất** (số câu nghe × 27 giây + số câu đọc × 45 giây, hoặc số giây/câu cấu hình trong `PartSetting`). **v1.4 (DEC-028):** người học được bật "Tự đặt" với **mọi** lựa chọn (Full, Listening, Reading, Part), trong khoảng 60–14.400 giây. Đề thuộc bộ VIP mà người học chưa có VIP: hộp chọn chế độ hiện cảnh báo, bắt đầu thì nhận lời mời nâng cấp (BR-36).
 4. Người học nhấn "Bắt đầu"; hệ thống hiển thị **quy chế thi** (theo thứ tự, không quay lại, không xem lại chi tiết sau khi nộp, audio phát một lần) và yêu cầu xác nhận.
 5. Hệ thống tạo lần làm bài (`EXAM`) và tạo sẵn dòng đáp án cho mọi câu thuộc phạm vi.
 6. Trước mỗi phần thi và mỗi Part, hệ thống thực hiện **UC-09** (hướng dẫn); thời gian xem hướng dẫn không tính vào đồng hồ.
 7. **Phần Listening:** hệ thống phát audio của từng nhóm đúng một lần và hiển thị câu hỏi tương ứng; người học chọn đáp án (đổi được khi audio còn chạy); khi audio kết thúc hệ thống **tự chuyển** sang nhóm kế tiếp.
 8. **Phần Reading:** đồng hồ **75 phút chạy chung cho Part 5, 6, 7** (ASM-08). Người học làm theo thứ tự; chọn đáp án thì hệ thống tự chuyển câu, hoặc người học nhấn "Tiếp"; với nhóm nhiều câu, nhấn "Tiếp" sau khi trả lời (ASM-09). Không quay lại câu đã qua.
-9. Hết câu cuối cùng hoặc hết thời gian, hệ thống **tự nộp**; thực hiện **UC-10**; lưu lần làm bài vào lịch sử.
-10. Hệ thống chuyển đến UC-11 (chỉ tổng kết).
+9. Hết câu cuối cùng hoặc hết thời gian, hệ thống **tự nộp**; thực hiện **UC-10**; lưu lần làm bài vào lịch sử. **v1.4 (BR-42):** khi người học không còn gửi yêu cầu (đóng tab, mất mạng), tác vụ nền tự nộp sau hạn chót cộng thời gian chờ (mặc định 120 giây); thời điểm nộp ghi bằng hạn chót.
+10. Hệ thống chuyển đến UC-11: tổng kết, bảng đáp án và đáp án chi tiết (DEC-024).
 
 **Alternative Flow**
 - A1: Nhấn "Tiếp" khi chưa chọn đáp án: cảnh báo một lần, câu đó tính chưa trả lời.
@@ -260,13 +354,17 @@ CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và L
 - A4: Thi Listening hoặc Thi Reading đủ 100 câu: có điểm quy đổi cho kỹ năng đó.
 
 **Exception Flow**
-- E1: Mất kết nối: đồng hồ máy chủ **không dừng**; đáp án đã chọn được giữ; kết nối lại thì tiếp tục tại vị trí hiện tại theo đồng hồ.
-- E2: Thoát, đóng tab hoặc đăng xuất: lần làm bài ghi "Bỏ dở", không có điểm (ASM-02).
-- E3: Audio không tải được: báo lỗi, cho thử tải lại; nếu thất bại, ghi nhận lỗi và hủy lần thi, không tính điểm.
+- E1: Mất kết nối: đồng hồ máy chủ **không dừng**; đáp án đã chọn được giữ; kết nối lại thì tiếp tục tại vị trí hiện tại theo đồng hồ. **v1.4 (DEC-036):** chỉ tiếp tục được nếu kết nối lại trong thời gian chờ (`Learning:ExamExitGraceSeconds`, mặc định 90 giây); quá thời gian chờ thì bài được nộp và chấm như E2.
+- E2: **v1.4 (DEC-036, BR-47), thay nội dung cũ "ghi Bỏ dở, không có điểm":** người học thoát bài thì hệ thống **nộp và chấm điểm ngay** với các đáp án đã chọn; câu chưa làm tính sai; chuyển tới UC-11. Các cách thoát:
+  - E2a: bấm "Thoát bài" hoặc nút Quay lại (của ứng dụng hoặc trình duyệt): hộp xác nhận "Thoát bây giờ sẽ nộp bài và chấm điểm với x/y câu đã làm." Đồng ý thì nộp ngay; Hủy thì ở lại bài, đồng hồ vẫn chạy.
+  - E2b: đóng tab, đóng trình duyệt, tắt máy, mất mạng: trình duyệt cảnh báo khi đóng hoặc tải lại tab (nếu trình duyệt cho phép). Máy chủ không còn nhận tín hiệu từ màn thi quá thời gian chờ (mặc định 90 giây) thì nộp và chấm; thời điểm nộp ghi bằng lần cuối máy chủ nhận tín hiệu.
+  - E2c: tải lại trang hoặc quay lại trong thời gian chờ: tiếp tục bài như E1.
+  - E2d: bắt đầu một bài Luyện thi hoặc kiểm tra đầu vào khác khi bài này còn mở: bài đang mở được nộp và chấm trước, rồi mới tạo bài mới (mỗi người học tối đa một lượt `EXAM` đang làm).
+- E3: Audio không tải được: báo lỗi, cho thử tải lại; nếu thất bại, ghi nhận lỗi và hủy lần thi, không tính điểm. **Thực tế v1.4:** hệ thống tự lấy lại liên kết audio một lần, thất bại thì cho bấm "Câu tiếp"; các câu đó **vẫn tính điểm**. Đề xuất sửa ở I-07 của [BA_SPEC_LEARNING_LOOP_2026-11-25.md](BA_SPEC_LEARNING_LOOP_2026-11-25.md).
 - E4: Lỗi khi tự nộp: thử gửi lại; thất bại thì ghi trạng thái "Lỗi" để Admin kiểm tra.
 
-**Postconditions:** Lần làm bài "Đã nộp" có kết quả; hoặc "Bỏ dở". Không ghi tiến độ theo câu (DEC-007).
-**Business Rules:** BR-05, BR-07, BR-09, BR-10, BR-12, BR-19, BR-26 (không ghi tiến độ), BR-27, BR-28.
+**Postconditions:** Lần làm bài "Đã nộp" có kết quả (v1.4: kể cả khi thoát giữa chừng, DEC-036); trạng thái "Bỏ dở" chỉ còn cho dữ liệu cũ. Không ghi tiến độ theo câu (DEC-007). **Thực tế v1.4:** có ghi tiến độ theo câu khi nộp, chờ quyết định ISSUE-035.
+**Business Rules:** BR-05, BR-07, BR-09, BR-10, BR-12, BR-19, BR-26 (không ghi tiến độ), BR-27, BR-28, BR-36, BR-42, BR-47.
 **Related UC:** UC-09, UC-10, UC-11.
 
 ---
@@ -289,6 +387,8 @@ CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và L
 5. Người học chọn đáp án.
 6. Hệ thống **chấm ngay**, hiển thị đáp án đúng, giải thích, và với Listening là transcript và bản dịch; hiển thị danh sách từ vựng của câu.
 7. Hệ thống ghi **tiến độ theo câu** (đúng hoặc sai lần gần nhất).
+
+**v1.4 (DEC-025, BR-43):** bước 6–7 áp dụng khi bật "Hiện đáp án ngay" (mặc định). Khi tắt: hệ thống chỉ lưu lựa chọn, người học đổi hoặc bỏ chọn được; câu được chấm và ghi tiến độ khi người học bấm "Xem đáp án" của câu, "Xem đáp án các câu đã chọn", hoặc khi nộp. Câu đã chấm thì khóa lựa chọn.
 8. Người học sang câu hoặc nhóm tiếp theo; lặp lại bước 4 đến 7.
 9. Hết các câu, hệ thống kết thúc lần làm bài và thực hiện **UC-10**; chuyển đến UC-11.
 
@@ -296,7 +396,8 @@ CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và L
 - A1: Lưu từ mới trong lúc làm: **extend** UC-16.
 - A2: Gặp lỗi nội dung: **extend** UC-14.
 - A3: Xem hướng dẫn của Part (tùy chọn, ASM-11): thực hiện UC-09 ở chế độ xem.
-- A4: Thoát giữa chừng: lần làm bài "Bỏ dở"; các đáp án đã trả lời và tiến độ vẫn giữ (ASM-02).
+- A4: Thoát giữa chừng: ~~lần làm bài "Bỏ dở"~~ **v1.4 (DEC-036):** lượt giữ trạng thái "Đang làm"; các đáp án đã trả lời và tiến độ vẫn giữ. Lần sau bắt đầu lại cùng bài thì thực hiện UC-38 (làm tiếp hoặc làm lại từ đầu).
+- A6 (v1.4): Bắt đầu bài khi đã có lượt dở của cùng bài: **include** UC-38.
 - A5: Nếu bài phủ đủ 100 câu của một kỹ năng hoặc đủ 200 câu (ví dụ chọn cả 7 Part), UC-10 cũng quy đổi điểm (BR-07).
 
 **Exception Flow:** E1 audio không tải được: thông báo, cho tải lại; E2 lỗi lưu đáp án: báo lỗi, giữ đáp án trên màn hình để gửi lại.
@@ -313,10 +414,12 @@ CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và L
 | Goal | Học xuyên mọi đề theo mức độ khó hoặc chủ điểm |
 | Preconditions | Đã đăng nhập; có câu hỏi thuộc phạm vi chọn |
 | Trigger | Mở mục "Đọc", chọn Part, chọn một thẻ, nhấn "Học ngay" |
-| Priority | MUST (phiên bản đầu: Part 5, ASM-13) |
+| Priority | MUST (v1.4: Part 1–7, DEC-028) |
+
+**Cập nhật v1.4:** ngân hàng mở cho Part 1–7: mục "Nghe" có Part 1–4, mục "Đọc" có Part 5–7 và tab Ngữ pháp. Mỗi Part có các loại thẻ: Level (`level-N`), chủ điểm theo cây phân loại (`cat-N`), "Tất cả" (`all`); Part 5 có thêm thẻ "Ngữ pháp" (`grammar`, gồm 15 chủ điểm). Khi bắt đầu, người học chọn `NEW` (câu chưa luyện), `WRONG` (câu sai gần nhất) hoặc `ALL`. Lô mặc định 20 câu, cấu hình 5–100 (`Learning:BankBatchQuestions`). Người chưa có VIP chỉ nhận câu của bộ đề có quyền Nghe/Đọc miễn phí; thẻ hiện số câu bị khóa (`lockedCount`); hết câu miễn phí mà còn câu VIP thì nhận lời mời nâng cấp thay vì "hết câu". Các bước bên dưới giữ nguyên ý nghĩa, đọc "Part 5" là "Part đã chọn".
 
 **Main Flow**
-1. Người học mở mục "Đọc" và chọn Part (phiên bản đầu: Part 5).
+1. Người học mở mục "Đọc" (hoặc "Nghe") và chọn Part.
 2. Hệ thống hiển thị **4 thẻ Level** (Level 1 – Dưới 200, 2 – 200–300, 3 – 300–400, 4 – 400–495) và **4 thẻ chủ điểm** (Từ vựng, Từ loại, Động từ, Ngữ pháp khác, mỗi thẻ liệt kê các loại con). Mỗi thẻ hiện tổng số câu của toàn ngân hàng và trạng thái, ví dụ "Chưa luyện tập · 724 câu", tính từ tiến độ của người học.
 3. Người học chọn một thẻ và nhấn "Học ngay".
 4. Hệ thống tạo lần làm bài (`PRACTICE`, `BANK`, không thuộc đề nào) gồm các câu **chưa luyện** của thẻ, tối đa 20 câu mỗi lượt (ASM-10); với Part 6, 7 chọn theo **nhóm câu** (BR-19).
@@ -325,8 +428,9 @@ CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và L
 
 **Alternative Flow**
 - A1: Thẻ hết câu chưa luyện: hệ thống gợi ý ôn câu sai hoặc làm lại (UC-07).
-- A2: Thẻ PRO (Level 3, 4 và một số chủ điểm): khóa, hiện nút "Nâng cấp"; chức năng thuộc Future (DEC-012), MVP mở hết.
+- A2: ~~Thẻ PRO (Level 3, 4 và một số chủ điểm): khóa, hiện nút "Nâng cấp"; chức năng thuộc Future (DEC-012), MVP mở hết.~~ **v1.4:** khóa theo quyền Nghe/Đọc của bộ đề chứa câu (BR-35, BR-36), không khóa theo Level hay chủ điểm.
 - A3: Lưu từ (UC-16), báo lỗi (UC-14) như UC-05.
+- A4 (v1.4, DEC-036): Thẻ đang có lượt dở: **include** UC-38 trước bước 4.
 
 **Exception Flow:** E1 thẻ không có câu nào: thông báo "Đang cập nhật"; E2 lỗi lưu đáp án: như UC-05.
 **Postconditions:** Lần làm bài `BANK`; tiến độ theo câu cập nhật.
@@ -391,7 +495,7 @@ CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và L
 | Priority | MUST |
 
 **Main Flow**
-1. Hệ thống lấy **hướng dẫn hiệu lực** của đề cho mục sắp vào: bản riêng của đề nếu có, không thì bản mặc định.
+1. Hệ thống lấy **hướng dẫn** cho mục sắp vào từ **bộ hướng dẫn chung** (v1.4, DEC-026; trước đây: bản riêng của đề nếu có, không thì bản mặc định).
 2. Hệ thống hiển thị tiêu đề (ví dụ "LISTENING TEST", "PART 1"), nội dung hướng dẫn, hình ví dụ và ô giải thích câu ví dụ nếu có.
 3. Nếu có audio hướng dẫn, hệ thống tự phát ("Playing directions...").
 4. Người học đọc, nghe hết hoặc nhấn "Bỏ qua phần này" (ASM-07).
@@ -454,7 +558,7 @@ CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và L
 | Mục | Nội dung |
 |---|---|
 | Actor | Người học |
-| Preconditions | Lần làm bài đã nộp, thuộc người học, **không** phải Luyện thi |
+| Preconditions | Lần làm bài đã nộp, thuộc người học. **v1.4 (DEC-024):** gồm cả Luyện thi và kiểm tra đầu vào; Luyện thi chỉ bị chặn khi đặt `Learning:AllowExamReview = false` |
 | Trigger | Nhấn "Xem lại chi tiết" ở UC-11 |
 | Priority | MUST |
 
@@ -464,7 +568,7 @@ CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và L
 3. Người học điều hướng giữa các câu; lọc câu sai, đúng, chưa làm.
 
 **Alternative Flow:** A1 lưu từ: **extend** UC-16; A2 báo lỗi: **extend** UC-14.
-**Exception Flow:** E1 lần làm bài thuộc Luyện thi: chặn và thông báo "Bài thi không cho xem lại chi tiết"; E2 câu hỏi đã bị ẩn (xóa mềm): vẫn hiển thị dữ liệu.
+**Exception Flow:** E1 ~~lần làm bài thuộc Luyện thi: chặn và thông báo "Bài thi không cho xem lại chi tiết"~~ **v1.4:** chỉ chặn khi tắt `Learning:AllowExamReview`; E2 câu hỏi đã bị ẩn (xóa mềm): vẫn hiển thị dữ liệu.
 **Postconditions:** Không thay đổi dữ liệu. **Business Rules:** BR-08, BR-09, BR-11, BR-17.
 
 ---
@@ -494,13 +598,14 @@ CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và L
 | Priority | MUST |
 
 **Main Flow**
-1. Người học nhấn "Báo cáo"; hệ thống hiển thị form: loại lỗi (sai đáp án, sai giải thích, lỗi audio hoặc hình, lỗi chính tả, khác) và mô tả.
+1. Người học nhấn "Báo cáo"; hệ thống hiển thị form: loại lỗi (sai đáp án, sai giải thích, lỗi audio hoặc hình, lỗi chính tả, khác) và mô tả. **v1.4 (DEC-034):** đối tượng báo lỗi gồm câu hỏi, từ vựng, bài ngữ pháp, bộ clip Nghe chép; mỗi loại đối tượng có danh sách loại lỗi riêng.
 2. Người học nhập và gửi.
 3. Hệ thống tạo báo cáo gắn với đối tượng và người báo, trạng thái "Mới".
 4. Hệ thống thông báo đã gửi.
 
 **Alternative Flow:** A1 hủy.
-**Exception Flow:** E1 chọn "khác" mà không có mô tả: yêu cầu nhập; E2 đã có báo cáo chưa xử lý của cùng người cho cùng nội dung: thông báo, không tạo trùng; E3 lỗi hệ thống.
+**Exception Flow:** E1 chọn "khác" mà không có mô tả: yêu cầu nhập; E2 đã có báo cáo chưa xử lý của cùng người cho cùng nội dung (**bất kể loại lỗi**, v1.4): thông báo `REPORT_DUPLICATE`, không tạo trùng, kể cả khi gửi đồng thời; E3 lỗi hệ thống.
+**Alternative Flow (v1.4):** A2 người học xem "Báo lỗi của tôi": tên nội dung, trạng thái, ghi chú phản hồi của Admin, nhãn "Nội dung đã xóa".
 **Postconditions:** Có báo cáo "Mới". **Business Rules:** BR-15. **Related:** UC-26.
 
 ---
@@ -546,13 +651,15 @@ CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và L
 
 ---
 
-### UC-17: Xem và quản lý bộ từ vựng cá nhân *(đề xuất MUST, chờ ISSUE-011)*
+### UC-17: Xem và quản lý bộ từ vựng cá nhân *(đã triển khai; ISSUE-011 chờ xác nhận)*
 
 | Mục | Nội dung |
 |---|---|
 | Actor | Người học |
 | Preconditions | Đã đăng nhập |
 | Priority | MUST (đề xuất) |
+
+**Cập nhật v1.4:** người học tạo được nhiều **bộ từ riêng** (tên không trùng trong cùng người học, CHG-010 đang hoàn thiện); mỗi từ đã lưu thuộc một bộ; từ ngoài từ điển lưu kèm nghĩa và ví dụ tự nhập (ASM-03). Học lại từ đã lưu (A2) đã có qua UC-32. Xóa bộ thì xóa thật các từ trong bộ.
 
 **Main Flow:** (1) Hệ thống liệt kê các từ đã lưu, mới nhất trước: từ, loại từ, phiên âm, nghĩa, nguồn; (2) người học tìm kiếm, lọc theo CEFR; (3) người học xem chi tiết một từ (ví dụ, cụm từ, đồng nghĩa nếu là từ của hệ thống).
 **Alternative Flow:** A1 gỡ một từ khỏi bộ (xóa thật, ASM-14); A2 học lại từ đã lưu (flashcard): V2 (FR-L19).
@@ -569,10 +676,10 @@ CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và L
 | Preconditions | Đã đăng nhập |
 | Priority | MUST |
 
-**Main Flow:** (1) Hệ thống hiển thị 15 chủ điểm ngữ pháp, chia theo nhóm Từ loại, Động từ, Ngữ pháp khác; (2) người học chọn một chủ điểm; (3) hệ thống hiển thị các bài viết của chủ điểm (ISSUE-012) và nội dung bài (gồm ví dụ minh họa).
-**Alternative Flow:** A1 báo lỗi nội dung: UC-14.
+**Main Flow:** (1) Hệ thống hiển thị 15 chủ điểm ngữ pháp, chia theo nhóm Từ loại, Động từ, Ngữ pháp khác (danh sách xem được khi chưa đăng nhập); (2) người học chọn một chủ điểm; (3) hệ thống hiển thị **bài học duy nhất** của chủ điểm (DEC-033): mục lục các phần, nội dung theo nhịp lý thuyết → cấu trúc → ví dụ → câu "Thử ngay", mẹo TOEIC, bài tập tổng hợp; (4) người học chọn đáp án ở câu "Thử ngay": hệ thống báo đúng/sai, tô đáp án đúng, hiện giải thích, cho làm lại; mục lục đánh dấu phần đã làm xong và thanh tiến độ "Đã làm x/y · đúng z" (chỉ lưu trên trình duyệt, không ghi lên máy chủ); (5) cuối bài có nút "Luyện chủ điểm này" mở thẻ ngân hàng tương ứng.
+**Alternative Flow:** A1 báo lỗi bài ngữ pháp: UC-14 (đối tượng `GRAMMAR_ARTICLE`).
 **Exception Flow:** E1 chủ điểm chưa có bài: thông báo "Đang cập nhật".
-**Postconditions:** Không đổi dữ liệu. **Business Rules:** BR-06.
+**Postconditions:** Không đổi dữ liệu. **Business Rules:** BR-06, BR-44.
 
 ---
 
@@ -660,7 +767,9 @@ CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và L
 
 ---
 
-### UC-22: Quản lý hướng dẫn (mặc định và riêng từng đề)
+### UC-22: Quản lý hướng dẫn (bộ chung cho mọi đề)
+
+**Cập nhật v1.4 (DEC-026):** chỉ còn **bộ hướng dẫn chung** gồm 9 mục, dùng cho mọi đề. Bỏ A1, A2 (bản riêng của đề). Bản riêng tạo trước 13/11/2026 được giữ trong database nhưng không còn được dùng. Admin tải được ảnh ví dụ Part 1. Có thao tác "Khởi tạo" khi thiếu mục: chỉ thêm mục còn thiếu, giữ nội dung đã sửa. Hướng dẫn đã được lượt làm bài sử dụng vẫn bị khóa sửa theo chính sách Q05.
 
 | Mục | Nội dung |
 |---|---|
@@ -718,9 +827,9 @@ CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và L
 | Actor | Admin |
 | Priority | MUST |
 
-**Main Flow:** (1) Admin chọn một trong 15 chủ điểm (danh sách cố định); (2) nhập tiêu đề, nội dung có định dạng và ví dụ minh họa, thứ tự bài; (3) lưu; bài có hiệu lực ngay.
-**Alternative Flow:** A1 sửa; A2 xóa mềm; A3 sửa từ báo cáo (UC-26).
-**Exception Flow:** E1 thiếu tiêu đề hoặc nội dung; E2 chủ điểm không thuộc danh sách.
+**Main Flow:** (1) Admin mở bảng 15 chủ điểm (danh sách cố định), mỗi dòng hiện "Chưa có bài" hoặc tiêu đề bài hiện hành; (2) chọn "Soạn bài" ở chủ điểm chưa có bài: hệ thống mở khung bài học mẫu điền sẵn; (3) Admin nhập tiêu đề và nội dung bằng trình soạn: Phần (H2), Mục (H3), danh sách, khối Cấu trúc / Ví dụ / Mẹo TOEIC, chế độ HTML; nút "+ Bài tập" mở form câu "Thử ngay" (câu hỏi, 2–4 lựa chọn, đáp án đúng, giải thích); (4) hệ thống gợi ý (không chặn) khi phần học thiếu ví dụ hoặc bài tập, bài thiếu mẹo TOEIC, bài tập sai cấu trúc; (5) lưu; HTML được lọc (chỉ giữ các class khung bài và bài tập); bài có hiệu lực ngay. Thứ tự bài không còn dùng (v1.4).
+**Alternative Flow:** A1 sửa; A2 xóa mềm (thùng rác vẫn sửa được); A3 sửa từ báo cáo (UC-26); A4 khôi phục bài đã xóa.
+**Exception Flow:** E1 thiếu tiêu đề hoặc nội dung (kể cả nội dung chỉ còn thẻ rỗng sau khi lọc HTML); E2 chủ điểm không thuộc danh sách; **E3 (v1.4, DEC-033)** chủ điểm đã có bài: tạo bài thứ hai, đổi bài sang chủ điểm đã có bài, hoặc khôi phục khi chủ điểm đã có bài khác đều bị từ chối (`GRAMMAR_ARTICLE_EXISTS`); ràng buộc có ở cả máy chủ ứng dụng và database (`UX_GrammarArticle_Topic`).
 **Postconditions:** Bài ngữ pháp được cập nhật. **Related:** UC-18.
 
 ---
@@ -738,8 +847,10 @@ CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và L
 3. Admin xác định lỗi có thật; nếu có, mở màn hình sửa tương ứng (**include** UC-20, UC-23 hoặc UC-25) và lưu.
 4. Admin cập nhật trạng thái "Đã xử lý" kèm ghi chú.
 
-**Alternative Flow:** A1 "Từ chối" kèm ghi chú; A2 chuyển "Đang xử lý"; A3 đóng hàng loạt các báo cáo cùng nội dung sau khi sửa.
-**Exception Flow:** E1 nội dung bị xóa mềm: đóng báo cáo kèm ghi chú; E2 lỗi hệ thống.
+**Alternative Flow:** A1 "Từ chối" kèm ghi chú; A2 chuyển "Đang xử lý"; A3 đóng hàng loạt các báo cáo cùng nội dung sau khi sửa (**v1.4: chưa triển khai**); A4 (v1.4) mở lại báo cáo đã đóng.
+**Exception Flow:** E1 nội dung bị xóa mềm: báo cáo hiện nhãn "Nội dung đã xóa", đóng kèm ghi chú; E2 lỗi hệ thống; E3 (v1.4) mở lại báo cáo khi người báo đã có báo cáo khác đang mở cho cùng nội dung: từ chối `REPORT_REOPEN_CONFLICT`.
+
+**Cập nhật v1.4:** nút "Mở nội dung" dẫn tới màn sửa đề, bài ngữ pháp hoặc bộ clip. Báo cáo từ vựng chưa có màn sửa vì UC-23 chưa triển khai.
 **Postconditions:** Báo cáo có trạng thái mới; nội dung được sửa nếu cần. **Business Rules:** BR-15. **Related:** UC-14.
 
 ---
@@ -765,6 +876,97 @@ CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và L
 
 ---
 
+### UC-38: Làm tiếp hoặc làm lại lượt Luyện tập dở; nộp bài thi khi thoát *(v1.4, DEC-036, chưa triển khai)*
+
+| Mục | Nội dung |
+|---|---|
+| Actor | Người học; Hệ thống (phần B) |
+| Goal | (A) Mỗi bài Luyện tập chỉ có một lượt dở, lịch sử gọn. (B) Bài thi luôn kết thúc bằng kết quả có điểm |
+| Preconditions | Đã đăng nhập |
+| Trigger | (A) Bắt đầu một bài Luyện tập hoặc thẻ ngân hàng. (B) Rời màn Luyện thi hoặc kiểm tra đầu vào |
+| Priority | MUST |
+
+**Hiện trạng (đối chiếu mã 25/11/2026):** mỗi lần bấm "Bắt đầu" luôn tạo lượt mới. Người học bỏ ngang nhiều lần thì Lịch sử có nhiều dòng "Đang làm" cho cùng bài (ví dụ nhiều dòng "Ngân hàng câu hỏi · Đang làm"). Lượt ngân hàng không lưu thẻ đã chọn nên không biết hai lượt có cùng bài hay không. Màn Luyện thi đã hỏi máy chủ trạng thái bài mỗi 30 giây (trừ lúc đang xem hướng dẫn).
+
+#### Phần A: Luyện tập (Luyện tập theo đề, ngân hàng)
+
+**Định nghĩa "cùng một bài" (khóa bài, `SourceKey`):**
+
+| Loại | Khóa | Ví dụ |
+|---|---|---|
+| Luyện tập theo đề | `EXAM:{examId}:{scope}:{các Part tăng dần}` | `EXAM:12:PART:1,3` · `EXAM:12:FULL` |
+| Ngân hàng | `BANK:{partNo}:{cardKey}` + bộ lọc chủ điểm/Level nếu có | `BANK:5:cat-41` · `BANK:5:all:lv2` |
+| Sổ tay (khi có UC-40) | `NOTEBOOK` | |
+
+Kiểu chọn câu của ngân hàng (`NEW`, `WRONG`, `ALL`) **không** thuộc khóa: một thẻ có tối đa một lượt dở. Muốn đổi kiểu chọn thì chọn "Làm lại từ đầu".
+
+**Main Flow A**
+1. Người học bấm "Bắt đầu" ở hộp chọn chế độ (tab Luyện tập) hoặc "Học ngay" ở một thẻ ngân hàng.
+2. Hệ thống tính khóa bài và tìm lượt `PRACTICE` đang làm của người học có cùng khóa.
+3. Không có: tạo lượt mới như UC-05/UC-06.
+4. Có: hệ thống hiển thị hộp "Bạn đang làm dở bài này" với tên bài, số câu đã làm/tổng (ví dụ "7/20 câu"), lần làm gần nhất; ba lựa chọn:
+   - **Làm tiếp** (mặc định): mở lại lượt cũ tại câu chưa làm đầu tiên.
+   - **Làm lại từ đầu**: hệ thống ẩn lượt cũ khỏi lịch sử (trạng thái "Bỏ dở", xóa mềm) và tạo lượt mới trong cùng một giao dịch. Kết quả các câu đã chấm ở lượt cũ **vẫn tính vào tiến độ** (R09). Hộp thoại ghi rõ điều này.
+   - **Hủy**: đóng hộp, không đổi gì.
+5. Từ trang Lịch sử hoặc Trang chủ, nút "Làm tiếp" mở thẳng lượt dở (giữ như hiện tại).
+
+**Alternative Flow A**
+- A1: Người học xóa một lượt dở ở trang Lịch sử (biểu tượng thùng rác, có xác nhận): lượt chuyển "Bỏ dở" và bị ẩn; tiến độ giữ nguyên.
+- A2: Lượt Luyện tập không có hoạt động trong `Learning:PracticeIdleDays` ngày (mặc định 30; 0 là tắt): hệ thống tự chuyển "Bỏ dở". Lượt chưa trả lời câu nào thì ẩn luôn khỏi lịch sử.
+- A3: Hai tab cùng bấm "Bắt đầu" một bài: chỉ một lượt được tạo; tab còn lại nhận hộp ở bước 4.
+
+**Exception Flow A**
+- E1: "Làm tiếp" nhưng nội dung lượt cũ thuộc bộ đề VIP và người học đã hết VIP: nhận lời mời nâng cấp (BR-37); hộp vẫn cho chọn "Làm lại từ đầu".
+- E2: "Làm lại từ đầu" nhưng không tạo được lượt mới (thẻ hết câu, câu đều bị khóa VIP): giữ nguyên lượt cũ, báo lỗi như UC-06 E1/A2.
+- E3: Lượt cũ đã bị nộp hoặc ẩn ở tab khác trước khi người học chọn: tạo lượt mới bình thường.
+
+#### Phần B: Luyện thi và kiểm tra đầu vào (`Mode = EXAM`)
+
+**Main Flow B** (chi tiết các cách thoát ở UC-04 E2a–E2d)
+1. Trong lúc làm bài, màn thi gửi tín hiệu "đang làm" lên máy chủ định kỳ (dùng lời gọi đọc trạng thái bài mỗi 30 giây đã có; **phải gửi cả khi đang xem hướng dẫn**). Máy chủ ghi thời điểm nhận tín hiệu cuối (`LastSeenAt`).
+2. Người học chủ động thoát (nút "Thoát bài", nút Quay lại): xác nhận → hệ thống nộp và chấm ngay (UC-10), chuyển tới UC-11.
+3. Người học rời trang không qua nút (đóng tab, mất mạng): tác vụ nền phát hiện lượt `EXAM` đang làm có `LastSeenAt` cũ hơn thời gian chờ (mặc định 90 giây) thì nộp và chấm; `SubmittedAt = LastSeenAt`; đánh dấu tự nộp.
+4. Hết giờ: tự nộp như BR-42.
+5. Lần sau người học mở Lịch sử hoặc Trang chủ: thấy kết quả có điểm, không còn dòng "Đang làm" của bài thi.
+
+**Exception Flow B**
+- E1: Tải lại trang trong thời gian chờ: tiếp tục bài, đồng hồ không dừng.
+- E2: Bắt đầu bài `EXAM` mới khi còn bài `EXAM` đang làm: nộp bài cũ trước rồi tạo bài mới.
+- E3: Phiên đăng nhập hết hạn và không làm mới được: màn thi không gửi được tín hiệu; bài được nộp theo bước 3.
+- E4: Nộp tay, tự nộp vì thoát và tự nộp vì hết giờ xảy ra cùng lúc: chỉ một lần chốt (BR-42).
+
+#### Dữ liệu và API (đề xuất triển khai)
+
+| Hạng mục | Thay đổi |
+|---|---|
+| Bảng `Attempt` | Thêm `SourceKey VARCHAR(120) NULL` (chỉ lượt `PRACTICE`), `LastSeenAt DATETIME2 NULL` (lượt `EXAM`) |
+| Ràng buộc | Unique có điều kiện `UX_Attempt_User_Source_Open (UserId, SourceKey) WHERE Status = 'IN_PROGRESS' AND SourceKey IS NOT NULL`: chặn tạo hai lượt dở cùng bài kể cả khi gửi đồng thời |
+| Index | `IX_Attempt_Exam_Open (Status, Mode, LastSeenAt) WHERE Status = 'IN_PROGRESS'` cho tác vụ nền |
+| `POST /api/attempts`, `POST /api/bank/attempts` | Thêm `onExisting`: `ASK` (mặc định) / `RESUME` / `RESTART`. `ASK` gặp lượt dở → `409 ATTEMPT_IN_PROGRESS_EXISTS` kèm `existing { attemptId, answeredCount, totalQuestions, startedAt, lastActivityAt }`. `RESUME` → 200 lượt cũ. `RESTART` → ẩn lượt cũ và 201 lượt mới trong một giao dịch |
+| `GET /api/attempts/{id}` | Với lượt `EXAM` đang làm: cập nhật `LastSeenAt` |
+| `DELETE /api/attempts/{id}` | Cho phép với lượt `PRACTICE` đang làm (chuyển "Bỏ dở" và ẩn) |
+| Tác vụ nền | Mở rộng `AttemptAutoSubmitWorker`: nộp lượt `EXAM` có `LastSeenAt` quá hạn chờ; chuyển "Bỏ dở" lượt `PRACTICE` quá `PracticeIdleDays` |
+| Cấu hình | `Learning:ExamExitGraceSeconds` (90, khoảng 30–600), `Learning:PracticeIdleDays` (30, 0 là tắt) |
+| Dữ liệu cũ (chạy một lần) | Lượt `PRACTICE` đang làm chưa trả lời câu nào → "Bỏ dở" và ẩn. Lượt `EXAM` đang làm quá hạn → nộp và chấm. Lượt `PRACTICE` cũ còn đáp án giữ nguyên (không có khóa bài nên không bị gộp); người học tự làm tiếp hoặc xóa |
+
+#### Tiêu chí chấp nhận
+
+| # | Given | When | Then |
+|---|---|---|---|
+| AC-38-1 | Có lượt Luyện tập dở 7/20 câu của thẻ `BANK:5:cat-41` | Bấm "Học ngay" ở thẻ đó | Hiện hộp "Bạn đang làm dở bài này · 7/20 câu" với Làm tiếp / Làm lại từ đầu / Hủy |
+| AC-38-2 | Như trên | Chọn "Làm tiếp" | Mở lượt cũ tại câu 8; Lịch sử vẫn chỉ có một dòng "Đang làm" cho thẻ này |
+| AC-38-3 | Như trên | Chọn "Làm lại từ đầu" | Lượt cũ biến khỏi Lịch sử; có một lượt mới; 7 câu đã chấm vẫn được tính trong số câu đã luyện của thẻ |
+| AC-38-4 | Hai tab cùng gửi bắt đầu một bài | Đồng thời | Chỉ một lượt được tạo |
+| AC-38-5 | Đang Luyện thi Full Test, đã làm 50 câu | Bấm Quay lại và xác nhận | Bài được nộp, chuyển tới trang kết quả có điểm; Lịch sử không còn "Đang làm" |
+| AC-38-6 | Đang Luyện thi | Đóng tab | Sau khoảng 90 giây (cộng chu kỳ quét), bài có trạng thái "Đã nộp", tự nộp, có điểm; thời điểm nộp ≈ lúc đóng tab |
+| AC-38-7 | Đang Luyện thi | Tải lại trang | Tiếp tục đúng câu; đồng hồ không bị cộng thêm |
+| AC-38-8 | Đang xem hướng dẫn Part 3 dài 2 phút | Không thao tác | Bài **không** bị tự nộp (vẫn gửi tín hiệu khi xem hướng dẫn) |
+| AC-38-9 | Có bài thi đang mở ở tab khác | Bắt đầu bài thi mới | Bài cũ được nộp và chấm trước khi tạo bài mới |
+
+**Business Rules:** BR-42, BR-46, BR-47. **Related:** UC-03, UC-04, UC-05, UC-06, UC-13.
+
+---
+
 ## 5. ĐẶC TẢ USE CASE VERSION 2
 
 ### UC-27: Luyện nghe theo clip
@@ -775,6 +977,13 @@ CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và L
 | Goal | Luyện nghe từng câu ngắn: chép chính tả, bổ sung từ thiếu, lặp lại theo (shadowing) |
 | Preconditions | Đã đăng nhập; có bộ clip đã xuất bản |
 | Priority | SHOULD (đầu Version 2) |
+
+**Cập nhật v1.4 (đã triển khai, DEC-029, DEC-034):**
+- Nguồn bộ clip: clip cắt từ đề gốc và **bộ clip sưu tầm** (`source = EXAM | STANDALONE`). Lọc theo bộ đề, đề, Part, loại bài, Level, dạng đặc biệt; lọc theo bộ đề/đề/dạng đặc biệt chỉ trả bộ cắt từ đề.
+- Chế độ luyện thực tế là **3 tab**: Nghe chép, Nghe check, Nghe full, với mức ẩn script 30–100%. Bốn chế độ (a)–(d) ở bước 2 bên dưới là thiết kế ban đầu.
+- Danh sách bộ clip xem được khi chưa đăng nhập; mở bộ clip và ghi tiến độ cần đăng nhập.
+- Quyền: bộ cắt từ đề theo quyền Nghe của bộ đề (BR-35); bộ sưu tầm **luôn miễn phí** (chờ xác nhận, xem đề xuất I-04).
+- Báo lỗi bộ clip qua UC-14 (đối tượng `LISTENING_ITEM`).
 
 **Main Flow**
 1. Người học chọn Part (1 đến 4); hệ thống liệt kê các bộ clip đã xuất bản, lọc theo Level và loại. Bộ clip của đề gốc lấy phân loại và độ khó từ nhóm câu hỏi; bộ clip sưu tầm riêng có phân loại và độ khó riêng.
@@ -805,6 +1014,8 @@ CR-004 (cấu trúc lại chế độ làm bài thành hai tab Luyện thi và L
 6. Hệ thống cảnh báo (không chặn) nếu nối transcript các clip không khớp transcript của nhóm.
 
 **Alternative Flow (TH2: clip sưu tầm riêng):** A1 Admin tải file, không chọn đề; hệ thống tạo bộ clip không thuộc đề nào; A2 Admin gán loại và độ khó cho bộ clip (bắt buộc trước khi xuất bản); A3 xóa mềm, xuất bản, ẩn bộ clip.
+
+**Cập nhật v1.4 (TH2 đã triển khai, DEC-034):** Admin tạo bộ clip (Part, loại bài, Level, ghi chú nguồn), thêm từng clip (thứ tự, vai trò, script, bản dịch, người nói) và tải audio MP3/WAV cho từng clip. Xuất bản cần loại bài là **nút lá đúng Part**, có Level và ít nhất một clip. Không đổi Part khi bộ đã có clip. Trùng thứ tự hoặc vai trò trong bộ bị từ chối. Xóa mềm bộ clip đồng thời ẩn bộ; khôi phục giữ trạng thái ẩn. Không xóa được clip cuối của bộ đang xuất bản. **Chưa có:** nhập hàng loạt từ file (đề xuất I-04).
 **Exception Flow:** E1 vai trò clip không hợp lệ theo Part (ví dụ Part 3 có clip đáp án); E2 hai bộ clip cho cùng một nhóm; E3 trùng mã nhập liệu.
 **Postconditions:** Bộ clip được lưu. **Business Rules:** BR-17, BR-22.
 
@@ -959,18 +1170,18 @@ Cấu trúc đề chuẩn dùng để kiểm tra đủ điều kiện:
 | BR-02 | Mật khẩu lưu dạng băm | Bảo mật |
 | BR-03 | Tài khoản bị khóa không đăng nhập được | Khảo sát Nhóm 5 |
 | BR-04 | Admin chỉ vào khu quản trị; Người học không vào được | Khảo sát Nhóm 1 |
-| BR-05 | Luyện lẻ Part và học theo ngân hàng chỉ hiển thị số câu đúng, không quy đổi điểm | Khảo sát Nhóm 4 |
+| BR-05 | Luyện lẻ Part và học theo ngân hàng chỉ hiển thị số câu đúng, không quy đổi điểm. **v1.4:** ngoại lệ theo BR-07: bài Luyện thi hoặc Luyện tập phủ đủ 100 câu một kỹ năng thì được quy đổi kỹ năng đó; ngân hàng không bao giờ quy đổi | Khảo sát Nhóm 4; DEC-028 |
 | BR-06 | Ngữ pháp chỉ ở Part 5; chủ điểm suy ra từ phân loại; Part 6 chỉ có loại văn bản | DEC-009 |
-| BR-07 | Điểm quy đổi chỉ khi bài làm phủ đủ 100 câu Listening hoặc 100 câu Reading, hoặc đủ 200 câu | Khảo sát Nhóm 4, DEC-001 |
+| BR-07 | Điểm quy đổi chỉ khi bài làm phủ đủ 100 câu Listening hoặc 100 câu Reading, hoặc đủ 200 câu. **v1.4:** áp dụng cho mọi chế độ trừ ngân hàng; có một kỹ năng thì chỉ có điểm kỹ năng đó, tổng điểm chỉ có khi đủ cả hai. Kiểm tra đầu vào dùng **điểm ước tính** (BR-40), không theo quy tắc này | Khảo sát Nhóm 4, DEC-001, DEC-028 |
 | BR-08 | Mỗi câu có đáp án đúng, giải thích (`Explanation`) và giải thích từng phương án (`OptionExplanations`) (bắt buộc khi xuất bản) | Khảo sát Nhóm 3; DEC-015 |
 | BR-09 | Luyện thi: không lộ đúng/sai khi đang làm; **sau khi nộp** được xem kết quả từng câu và đáp án chi tiết (sửa 17/11/2026 theo yêu cầu người dùng; trước đây cấm xem lại, bật lại bằng `Learning:AllowExamReview = false`) | DEC-002 |
-| BR-10 | Luyện thi: làm theo thứ tự, không quay lại; Listening tự chuyển khi hết audio; Reading một đồng hồ 75 phút cho Part 5, 6, 7, chọn đáp án thì tự chuyển câu hoặc người học chuyển thủ công; tính giờ theo máy chủ | DEC-002, DEC-003 |
+| BR-10 | Luyện thi: làm theo thứ tự, không quay lại; Listening tự chuyển khi hết audio; Reading một đồng hồ 75 phút cho Part 5, 6, 7, chọn đáp án thì tự chuyển câu hoặc người học chuyển thủ công; tính giờ theo máy chủ. **v1.4:** người học được tự đặt giờ cho mọi phạm vi (60–14.400 giây); đáp án gửi sau hạn chót bị từ chối (`ATTEMPT_EXPIRED`) | DEC-002, DEC-003, DEC-028 |
 | BR-11 | Luyện tập và học theo ngân hàng: xem đáp án và giải thích ngay; không có đồng hồ bắt buộc | DEC-001, DEC-008 |
 | BR-12 | Mọi lần làm bài đã nộp được lưu vào lịch sử | Khảo sát Nhóm 4 |
 | BR-13 | Từ vựng bắt buộc có mức CEFR; chủ đề bắt buộc sau khi chốt danh sách chủ đề | Khảo sát Nhóm 3 |
 | BR-14 | Một từ chỉ xuất hiện một lần trong bộ từ cá nhân của mỗi người học | BA đề xuất |
-| BR-15 | Báo cáo gắn với một nội dung cụ thể và có trạng thái; không tạo trùng báo cáo chưa xử lý của cùng người | Khảo sát Nhóm 5 |
-| BR-16 | Admin không xóa được tài khoản người dùng, chỉ khóa | Khảo sát Nhóm 5 |
+| BR-15 | Báo cáo gắn với một nội dung cụ thể và có trạng thái; không tạo trùng báo cáo chưa xử lý của cùng người. **v1.4:** nội dung là câu hỏi, từ vựng, bài ngữ pháp hoặc bộ clip (đúng một đối tượng); chống trùng theo nội dung, **không** theo loại lỗi; Admin không mở lại được báo cáo nếu người báo đã có báo cáo khác đang mở cho cùng nội dung | Khảo sát Nhóm 5; DEC-034 |
+| BR-16 | Admin không xóa được tài khoản người dùng, chỉ khóa. **v1.4:** xem thêm BR-45 về phạm vi quyền của Admin với tài khoản người khác | Khảo sát Nhóm 5; DEC-027 |
 | BR-17 | Nội dung do Admin quản lý chỉ xóa mềm | DEC-010 |
 | BR-18 | Chỉ người dùng đã đăng nhập mới lưu được kết quả (Khách làm bài: Version 2) | Quyết định Khách |
 | BR-19 | Câu hỏi thuộc nhóm (Part 3, 4, 6, 7) dùng chung audio hoặc đoạn văn, không tách rời | Đặc thù đề TOEIC |
@@ -979,8 +1190,8 @@ Cấu trúc đề chuẩn dùng để kiểm tra đủ điều kiện:
 | BR-22 | Clip của đề gốc phải khớp một nhóm theo `group_code` và số câu đầu nhóm; không khớp thì từ chối cả lần nhập | Câu trả lời grill-me; DEC-014 |
 | BR-23 | Đáp án chọn thuộc đúng câu; câu cùng đề với nhóm | Toàn vẹn dữ liệu |
 | BR-24 | Một từ vựng (từ gốc, loại từ) chỉ tồn tại một lần, dùng chung cho mọi đề; khi đề mới có nghĩa gốc khác thì giữ nghĩa cũ | DEC-011, DEC-017 |
-| BR-25 | Mỗi phần thi và mỗi Part có hướng dẫn: dùng bản riêng của đề nếu có, không thì bản mặc định | CR-005 |
-| BR-26 | Tiến độ theo câu chỉ ghi ở Luyện tập và học theo ngân hàng (không tính Luyện thi); "câu sai" là lần trả lời gần nhất sai; "xóa tiến độ" giữ lịch sử làm bài | DEC-005, 006, 007 |
+| BR-25 | Mỗi phần thi và mỗi Part có hướng dẫn. **v1.4:** mọi đề dùng bộ hướng dẫn chung; bản riêng theo đề không còn được dùng | CR-005; DEC-026 |
+| BR-26 | Tiến độ theo câu chỉ ghi ở Luyện tập và học theo ngân hàng (không tính Luyện thi); "câu sai" là lần trả lời gần nhất sai; "xóa tiến độ" giữ lịch sử làm bài. **v1.4:** mã hiện ghi cả câu đã chọn khi nộp Luyện thi và kiểm tra đầu vào; chờ ISSUE-035 | DEC-005, 006, 007 |
 | BR-27 | Thời gian xem hướng dẫn không tính vào đồng hồ thi | DEC-004 |
 | BR-28 | Khi thi, audio Part 1 đến 4 chỉ phát số lần cho phép (hiện là một lần) | DEC-002 |
 | BR-29 | Mã đề (`ExamCode`) duy nhất trong bộ đề chưa xóa; tiền tố mã nhóm trong file nhập phải khớp mã đề của đề đang chọn trong bộ, không khớp thì từ chối cả file | DEC-018, DEC-022 |
@@ -989,6 +1200,19 @@ Cấu trúc đề chuẩn dùng để kiểm tra đủ điều kiện:
 | BR-32 | Tệp media chỉ lưu khóa lưu trữ và loại file; không lưu kích thước, định dạng MIME, thời lượng | DEC-019 |
 | BR-33 | Mỗi đề thuộc đúng một bộ đề; mã đề và tên đề duy nhất trong bộ | DEC-022 |
 | BR-34 | Bộ đề chỉ xóa mềm khi không còn đề chưa xóa; bộ chỉ hiển thị cho người học khi có ít nhất một đề đã xuất bản | DEC-023 |
+| BR-35 | **(v1.4)** Quyền nội dung có hai mức FREE và VIP, mặc định FREE. Bộ đề đặt quyền riêng cho 4 tính năng: làm đề (`ExamAccess`), từ vựng (`VocabAccess`), Nghe gồm Nghe chép và ngân hàng Part 1–4 (`ListeningAccess`), Đọc gồm ngân hàng Part 5–7 và luyện theo chủ điểm ngữ pháp (`ReadingAccess`). Đề có thể ghi đè **chỉ quyền làm đề** (`Exam.AccessLevel`; để trống là theo bộ). Một từ thuộc nhiều bộ là miễn phí nếu ít nhất một bộ đặt từ vựng FREE; từ chưa gắn đề luôn miễn phí. Đổi quyền có hiệu lực ngay | DEC-030 |
+| BR-36 | **(v1.4)** Danh sách (bộ đề, đề, thẻ, bộ clip, bộ từ) luôn hiển thị cả nội dung VIP kèm cờ khóa. Chỉ việc tải nội dung và ghi tiến độ của nội dung VIP bị chặn với mã `402 VIP_REQUIRED`; giao diện mở hộp mời nâng cấp | DEC-030 |
+| BR-37 | **(v1.4)** VIP hết hạn: giữ nguyên lịch sử, kết quả và quyền xem lại bài đã làm; chỉ chặn bắt đầu hoặc tải thêm nội dung VIP | DEC-030 |
+| BR-38 | **(v1.4)** ADMIN luôn có toàn quyền nội dung, không mua gói (`ADMIN_NO_PURCHASE`) và không được cấp VIP (`VIP_TARGET_ADMIN`) | DEC-030, DEC-031 |
+| BR-39 | **(v1.4)** Thanh toán: đơn chụp lại giá và thời hạn gói lúc tạo; chữ ký VNPay chỉ được kiểm ở máy chủ; mỗi đơn chỉ được chốt một lần, gọi lặp không cộng VIP hai lần. Mua hoặc cấp khi còn VIP thì **cộng nối tiếp** từ hạn hiện tại. Mọi thay đổi hạn VIP ghi `VipHistory` (`PURCHASE`, `ADMIN_GRANT`, `ADMIN_REVOKE`); cấp/thu hồi bởi Admin bắt buộc có lý do; VIP do Admin cấp không tạo đơn thanh toán. Người học xem lịch sử VIP của mình nhưng không thấy lý do và người thực hiện | DEC-030, DEC-031 |
+| BR-40 | **(v1.4)** Kiểm tra đầu vào: tối đa một bài đang dùng; bài gồm trọn các nhóm câu của đề đã xuất bản; lượt là `Mode = EXAM`, `Scope = PLACEMENT`, không thuộc đề. Điểm ước tính = tỷ lệ đúng từng kỹ năng quy về 100 câu rồi tra `ScoreConversion`; Level theo `LevelBand`. Điểm ước tính không tính vào điểm cao nhất/gần nhất và thống kê Admin. Được xem lại đáp án sau khi nộp. Đang có lượt dở thì bắt đầu lại sẽ trả lượt đó | DEC-032 |
+| BR-41 | **(v1.4)** Mục tiêu học tập: điểm mục tiêu 10–990 và là bội số 5; ngày thi từ hôm nay đến tối đa 3 năm; thời lượng 5–600 phút/ngày. Người học chưa đặt mục tiêu phải qua trang thiết lập trước khi dùng các trang khác. Lộ trình và gợi ý chỉ trỏ tới nội dung có thật mà người học có quyền mở; được tính lại mỗi lần xem | DEC-032 |
+| BR-42 | **(v1.4)** Bài có giới hạn giờ được tự nộp sau hạn chót cộng thời gian chờ (`Learning:AutoSubmitGraceSeconds`, mặc định 120 giây), kể cả khi người học không còn mở trang; thời điểm nộp ghi bằng hạn chót; mỗi lượt chỉ được chốt một lần dù nộp tay và tự nộp chạy cùng lúc | DEC-034 |
+| BR-43 | **(v1.4)** Luyện tập tắt "Hiện đáp án ngay": lựa chọn đổi/bỏ được cho tới khi câu được chấm; câu chưa chấm được chấm và ghi tiến độ khi nộp; câu đã chấm thì khóa | DEC-025 |
+| BR-44 | **(v1.4)** Mỗi chủ điểm ngữ pháp có tối đa một bài chưa xóa. Nội dung bài được lọc HTML khi lưu và khi hiển thị. Đọc bài cần đăng nhập; danh sách chủ điểm công khai. Đáp án câu "Thử ngay" nằm trong nội dung gửi về trình duyệt và không được chấm điểm hay lưu tiến độ | DEC-033 |
+| BR-45 | **(v1.4)** Thông tin cá nhân (tên, email, mật khẩu) do chính chủ tài khoản quản lý; người dùng tự sửa tên hiển thị và mật khẩu. Admin được tạo tài khoản, đổi vai trò, khóa/mở khóa, thu hồi phiên, xem thống kê; không sửa tên/email, không đặt lại mật khẩu của người khác; không tự đổi vai trò hoặc tự khóa; hệ thống luôn còn ít nhất một ADMIN hoạt động | DEC-027, DEC-031 |
+| BR-46 | **(v1.4)** Luyện tập (theo đề và ngân hàng): mỗi người học có tối đa **một lượt đang làm cho mỗi bài** (khóa bài ở UC-38). Bắt đầu bài đang có lượt dở thì người học chọn làm tiếp hoặc làm lại từ đầu; làm lại thì lượt cũ chuyển "Bỏ dở" và bị ẩn khỏi lịch sử, tiến độ các câu đã chấm giữ nguyên | DEC-036 |
+| BR-47 | **(v1.4)** Luyện thi và kiểm tra đầu vào: thoát bài (chủ động, hoặc máy chủ không nhận tín hiệu từ màn thi quá thời gian chờ, mặc định 90 giây) là **nộp và chấm điểm ngay** với đáp án hiện có, câu chưa làm tính sai; hết giờ thì tự nộp (BR-42). Mỗi người học tối đa một lượt `EXAM` đang làm. Không còn kết thúc bài thi bằng "Bỏ dở không điểm" | DEC-036 |
 
 ---
 
@@ -1020,7 +1244,8 @@ Cấu trúc đề chuẩn dùng để kiểm tra đủ điều kiện:
 | Requirement → Use Case | Mọi FR MVP (kể cả FR mới L27 đến L30, A11, A12) có Use Case; FR V2 đã liệt kê ở mục 2.2 |
 | Use Case → Dữ liệu | Mọi UC có bảng hỗ trợ; 31/32 bảng của database v1.3 được ít nhất một UC hoặc Use Case V2 sử dụng |
 | Dữ liệu → Use Case | `StudyDay` và `UserListeningProgress` ghi từ MVP (UC-04, 05, 06, 10) nhưng chỉ hiển thị ở Version 2 (streak, tiến độ nghe) |
-| Mâu thuẫn đã xử lý | Luyện thi không xem lại chi tiết (DEC-002) so với FR-L10: xử lý ở UC-11, UC-12; Reading một đồng hồ 75 phút (DEC-003) thay cho đếm giờ từng câu |
+| Mâu thuẫn đã xử lý | Luyện thi không xem lại chi tiết (DEC-002) so với FR-L10: xử lý ở UC-11, UC-12, **v1.4 đổi sang cho xem lại sau nộp (DEC-024)**; Reading một đồng hồ 75 phút (DEC-003) thay cho đếm giờ từng câu |
+| Chênh lệch mã và đặc tả (v1.4) | ISSUE-035 (Luyện thi ghi tiến độ), ASM-08 (đồng hồ Reading riêng chưa xác minh), UC-04 E3 (audio lỗi vẫn tính điểm). DEC-036 (UC-38) đã chốt nhưng mã chưa làm. ISSUE-037 đã đóng và đã sửa cấu hình |
 | Rủi ro phạm vi | UC-04 (Luyện thi) và UC-20, UC-21 (nhập 7 Part, Excel) là các UC nặng nhất; UC-06 giới hạn Part 5 ở phiên bản đầu |
 | Requirement → Test | Mỗi UC có Main, Alternative, Exception Flow rõ ràng; BR kiểm thử được |
 
@@ -1036,10 +1261,16 @@ Cấu trúc đề chuẩn dùng để kiểm tra đủ điều kiện:
 | DATA | Thiết kế database v1.3 và script SQL v1.1 | 8 | REVIEW (thiết kế) / NOT STARTED (script) | 75% / 0% |
 | NFR-01 | Non-functional Requirement | 9 | NOT STARTED | 0% |
 
-### Cần bạn quyết định
-1. **ISSUE-011:** xác nhận UC-17 (xem bộ từ cá nhân) là MUST.
-2. Xác nhận hoặc đổi các giả định ASM-02, 06, 07, 08, 09, 10, 11, 13.
-3. Trả lời ISSUE-012 (một hay nhiều bài mỗi chủ điểm), ISSUE-014 (chủ đề từ vựng), ISSUE-017, 029, 030, 031 (đều có đề xuất mặc định).
+**Cập nhật v1.4 (25/11/2026):** đặc tả đã đồng bộ với các thay đổi đến CHG-010 (mục 0A). Trạng thái: **REVIEW**, chờ chủ dự án duyệt các mục "chờ xác nhận".
+
+### Cần bạn quyết định (v1.4)
+1. **ISSUE-035 (HIGH):** Luyện thi có ghi tiến độ theo câu không. Đây là điều kiện để làm Sổ tay câu sai (UC-40).
+2. ~~ISSUE-036~~ đã chốt DEC-036 (25/11/2026). ~~ISSUE-037~~ đã chốt DEC-037.
+3. Lên lịch triển khai UC-38 (DEC-036).
+4. Xác nhận để đóng các mục đã triển khai theo đề xuất: ISSUE-011, 029, 030, 031, 034; ASM-03, 05, 06, 07, 09, 10, 11, 12, 14.
+5. Xác minh ASM-08 (đồng hồ Reading riêng trong Full Test) và quyết định xử lý UC-04 E3 (audio lỗi).
+6. ISSUE-014 (chủ đề từ vựng) cùng phạm vi UC-23/UC-24.
+7. Duyệt Use Case đề xuất UC-40 đến UC-43.
 
 ### Công việc tiếp theo
 1. Bạn duyệt Use Case v1.1 và database v1.3.

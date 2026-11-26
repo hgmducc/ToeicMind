@@ -10,6 +10,7 @@ public interface IVocabLearningRepository
     Task<List<VocabLinkRow>> GetLinksAsync();
     Task<List<VocabContextRow>> GetContextsAsync(IReadOnlyCollection<int> vocabIds);
     Task<HashSet<int>> GetMineIdsAsync(int userId);
+    Task<HashSet<int>> GetSetIdsAsync(int userId, int setId);
     Task<List<UserVocabProgress>> GetProgressAsync(int userId);
     Task<UserVocabProgress?> GetOneProgressAsync(int userId, int vocabId);
     Task SaveProgressAsync(UserVocabProgress next, bool exists);

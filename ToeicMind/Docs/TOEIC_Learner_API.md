@@ -53,9 +53,13 @@ Quy ước chung (xác thực Bearer, lỗi `{ code, message, traceId }`, trang 
 | L19 | GET | `/api/me/progress` | Tiến độ 7 Part |
 | L20 | GET | `/api/me/study-days?from&to` | Các ngày đã học (lịch học) |
 | L21 | GET | `/api/me/score-history?limit` | Đường điểm các bài Luyện thi có điểm |
-| L22 | GET | `/api/me/vocabulary?search` | Bộ từ cá nhân |
-| L23 | POST | `/api/me/vocabulary` | Lưu từ (`vocabId` hoặc `customWord` + `customMeaning`) |
+| L22 | GET | `/api/me/vocabulary?setId&search` | Từ trong bộ từ cá nhân; CHG-010: `setId` lọc theo bộ riêng (0 = từ lưu trước khi có bộ), mỗi dòng có `userVocabSetId` |
+| L23 | POST | `/api/me/vocabulary` | Lưu từ vào một bộ riêng: `userVocabSetId` (bắt buộc từ CHG-010, thiếu → 400 `VOCAB_SET_REQUIRED`, không phải bộ của mình → 404 `VOCAB_SET_NOT_FOUND`) + `vocabId` hoặc `customWord` + `customMeaning`. Trùng trong cùng bộ → 409 `VOCAB_EXISTS`; cùng một từ được nằm ở nhiều bộ |
 | L24 | DELETE | `/api/me/vocabulary/{id}` | Xóa từ khỏi bộ |
+| L24a | GET | `/api/me/vocabulary/sets` | CHG-010: các bộ từ riêng `{ userVocabSetId, name, wordCount, learnableCount, isUnsorted, createdAt }` theo thứ tự tạo; thêm nhóm `userVocabSetId = 0` "Từ đã lưu trước đây" (`isUnsorted`) nếu còn từ lưu trước khi có bộ. `learnableCount` = số từ hệ thống (học được bằng lịch ôn) |
+| L24b | POST | `/api/me/vocabulary/sets` | Tạo bộ `{ name }` (≤ 100 ký tự); trùng tên → 409 `VOCAB_SET_EXISTS`, tên rỗng → 400 `VOCAB_SET_NAME_INVALID` |
+| L24c | PUT | `/api/me/vocabulary/sets/{id}` | Đổi tên bộ `{ name }` |
+| L24d | DELETE | `/api/me/vocabulary/sets/{id}` | Xóa bộ cùng các từ trong bộ (một giao dịch); tiến độ ôn của từ hệ thống được giữ |
 | L25 | GET | `/api/me/reports` | Báo lỗi tôi đã gửi |
 | L26 | POST | `/api/reports` | Báo lỗi nội dung: câu hỏi, từ vựng, bài ngữ pháp, bộ clip Nghe chép (CHG-009) |
 
@@ -79,7 +83,7 @@ Quy ước chung (xác thực Bearer, lỗi `{ code, message, traceId }`, trang 
 | L36 | GET | `/api/vocab/sets/{examSetId}/exams` | Các đề của bộ đề kèm số từ, tiến độ và các Part có từ vựng |
 | L37 | GET | `/api/vocab/words` | Danh sách từ, lọc `examSetId`, `examId`, `partNo`, `cefrLevel`, `status` (`NEW`, `LEARNING`, `MASTERED`, `DUE`), `search`, `mine`, `page`, `pageSize` |
 | L38 | GET | `/api/vocab/study` | Tạo phiên học; tham số `examSetId`, `examId`, `partNo`, `mine`, `cefrLevel`, `mode` (`MIXED` đến hạn rồi mới, `REVIEW`, `NEW`, `PRACTICE` luyện tự do: ngẫu nhiên mọi từ trong phạm vi), `limit` (≤100, mặc định 20), `newLimit`; hoặc `ids` (VocabId cách nhau dấu phẩy, ≤100) để học một bài. Trả thẻ kèm ngữ cảnh ví dụ, `previewMinutes` và `pool` (≤40 từ làm đáp án gây nhiễu cho trắc nghiệm/trò chơi) |
-| L39 | POST | `/api/vocab/{vocabId}/review` | Ghi một lượt ôn `{ grade }` (0 Quên, 1 Khó, 2 Nhớ, 3 Dễ); máy chủ tính lịch ôn kế tiếp và lưu tiến độ |
+| L39 | POST | `/api/vocab/{vocabId}/review` | Ghi một lượt ôn `{ grade }` (0 Quên, 1 Khó, 2 Nhớ, 3 Dễ); máy chủ tính lịch ôn kế tiếp và lưu tiến độ. CHG-009: `{ grade, kind: "EASY" }` cho từ mới được xếp Dễ ở bước phân loại → `PendingChecks = 2`, đến hạn ngay (từ đã có tiến độ → 409 `VOCAB_ALREADY_STARTED`). Từ có `PendingChecks > 0` được chấm như lượt kiểm tra: đúng (≥ 1) giảm lượt chờ, lượt 2 sau 1 ngày, hết lượt thì tính SM-2; sai (0) bỏ trạng thái chờ, về đầu chu kỳ, đến hạn ngay. `GET /study` trả `kind = CHECK` cho từ chờ kiểm tra đã đến hạn; CHG-010: `GET /study` và `GET /words` nhận `userSetId` để chỉ lấy từ hệ thống trong một bộ riêng (0 = từ lưu trước khi có bộ); `GET /words` có thêm `pendingChecks`, `exampleEn/exampleVi` |
 | L40 | DELETE | `/api/vocab/{vocabId}/progress` | Xóa tiến độ của một từ để học lại |
 | L41 | GET | `/api/vocab/lessons` | Chia từ trong phạm vi (`examSetId`, `examId`, `partNo`, `mine`, `cefrLevel`) thành các bài nhỏ `size` từ (5–30, mặc định 10) theo thứ tự nhập đề; mỗi bài có `wordIds`, tiến độ (`learnedCount`, `masteredCount`, `dueCount`) và vài từ xem trước |
 

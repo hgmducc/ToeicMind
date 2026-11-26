@@ -5,11 +5,12 @@ import { VOCAB } from './mock-learner-api.mjs'
 export const byLemma = new Map(VOCAB.map((w) => [w.lemma, w]))
 const byMeaning = new Map(VOCAB.map((w) => [w.meaningVi, w]))
 export const LABEL_TO_GRADE = { 'Chưa quen': 0, 'Mới quen': 1, Quen: 2, 'Rất quen': 3 }
+const MODE_NAME = { quiz: 'Word Quiz', match: 'Word Matching', scramble: 'Word Scramble', tf: 'True or False', fill: 'Fill in the Blank', flash: 'Memory Cards', missing: 'Missing Letters' }
 const nbsp = (text) => text.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim()
 const exact = (text) => new RegExp(`^${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`)
 
 export async function answer(page, wrong) {
-  const mode = (await page.locator('.vq-meta .pill').first().innerText()).trim()
+  const mode = MODE_NAME[await page.locator('.lc-card[data-mode]').getAttribute('data-mode')]
   const text = async (selector) => nbsp(await page.locator(selector).first().innerText())
   const pickOption = async (target) => {
     if (wrong) {
@@ -73,15 +74,36 @@ export async function answer(page, wrong) {
   return mode
 }
 
-export async function playSession(page, { wrongEvery = 4, onAsk } = {}) {
+// Bước phân loại: sort(lemma, index) trả 'unknown' | 'known' | 'known-slow' (chờ quá ngưỡng Dễ rồi mới bấm Đã biết).
+export async function sortDeck(page, sort = () => 'unknown') {
+  const decided = []
+  for (let guard = 0; guard < 60 && await page.locator('.sort-actions').count(); guard++) {
+    const lemma = nbsp(await page.locator('.fc-word').innerText()).replace(/\s*\(.*\)$/, '')
+    const choice = sort(lemma, decided.length)
+    if (choice === 'known-slow') await page.waitForTimeout(5600)
+    await page.locator('.sort-btn', { hasText: choice === 'unknown' ? 'Chưa biết' : 'Đã biết' }).click()
+    decided.push({ lemma, choice })
+    await page.waitForTimeout(40)
+  }
+  return decided
+}
+
+// wrongWhen({ asked, kind, word, mode }) → true để cố ý trả lời sai câu này. Mặc định sai mỗi `wrongEvery` câu.
+export async function playSession(page, { wrongEvery = 4, wrongWhen, sort } = {}) {
   let asked = 0
   const modes = []
-  for (let guard = 0; guard < 200; guard++) {
-    if (await page.locator('.vq-summary').count()) return { asked, modes }
+  const kinds = []
+  let sorted = []
+  for (let guard = 0; guard < 300; guard++) {
+    if (await page.locator('.vq-summary').count()) return { asked, modes, kinds, sorted }
+    if (await page.locator('.sort-actions').count()) { sorted = await sortDeck(page, sort); continue }
+    if (await page.locator('#sorted-title').count()) { await page.locator('.lc-card .btn-primary').click(); continue }
     if (await page.locator('.vq-feedback .vq-fb').count()) { await page.locator('.vq-feedback .btn-primary').click(); continue }
-    if (!(await page.locator('.vq-card').count())) { await page.waitForTimeout(80); continue }
-    if (onAsk) await onAsk(await page.locator('.vq-meta .pill').first().innerText(), asked)
-    modes.push(await answer(page, wrongEvery > 0 && asked % wrongEvery === wrongEvery - 1))
+    if (!(await page.locator('.lc-card[data-mode]').count())) { await page.waitForTimeout(80); continue }
+    const card = page.locator('.lc-card[data-mode]')
+    const info = { asked, kind: await card.getAttribute('data-kind'), word: Number(await card.getAttribute('data-word')), mode: await card.getAttribute('data-mode') }
+    kinds.push(info)
+    modes.push(await answer(page, wrongWhen ? wrongWhen(info) : wrongEvery > 0 && asked % wrongEvery === wrongEvery - 1))
     asked++
     await page.waitForTimeout(60)
   }

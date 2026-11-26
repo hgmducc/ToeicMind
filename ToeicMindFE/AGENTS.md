@@ -18,6 +18,8 @@
   - Trang VIP có "Lịch sử VIP" tách khỏi "Lịch sử thanh toán"; VIP do Admin tặng không tạo đơn thanh toán.
   - Chi tiết ở [LEARNER_INTEGRATION.md](docs/LEARNER_INTEGRATION.md) mục 5b.
 - Cập nhật 18/11/2026: trang **Đáp án chi tiết** (`/review/:id`) dùng không gian học như Luyện tập, toàn màn hình: hai khung, nhãn Đúng/Sai/Bỏ trống, bộ lọc ở thanh dưới, bảng chọn câu, phím ←/→, vị trí giữ trên `#q-{id}`. Chi tiết ở [LEARNER_INTEGRATION.md](docs/LEARNER_INTEGRATION.md) mục 5b.
+- Cập nhật 23/11/2026 (CHG-009): học từ vựng = phân loại từ mới bằng thẻ lật (bắt buộc) → luyện tập bằng các dạng câu hỏi hệ thống chọn → kết quả; từ Dễ được kiểm tra lại ở 2 lần học tới, sai thì đánh giá lại. Trang chủ từ vựng chỉ hiện tiến độ theo bộ/đề, không thống kê gộp. Không có ảnh, không có chức năng đặt câu. Chi tiết ở [LEARNER_INTEGRATION.md](docs/LEARNER_INTEGRATION.md) mục 2.
+- Cập nhật 25/11/2026 (CHG-010): Từ của tôi gồm nhiều bộ từ riêng do người học tạo; mọi nút lưu từ phải cho chọn bộ (`useSetPicker`), không lưu vào danh sách chung. Trang chủ từ vựng không có thẻ tiến độ chung của bộ đề.
 - Không ghi thông tin bí mật hoặc tài khoản thật vào source, log hay tài liệu. Đối chiếu mã backend trong `../ToeicMindBE/ToeicMind` khi thay đổi hợp đồng API.
 - Kiểm tra build, các trạng thái form bị ảnh hưởng và màn hình nhỏ sau thay đổi; ghi rõ kiểm tra dùng API thật hay mock. Không ghi nhận kiểm tra chưa chạy là đã đạt.
 - Chỉ dẫn mới nhất của người dùng và quyết định đã xác nhận trong phiên làm việc được ưu tiên; không tự thêm vòng xin phép cho lựa chọn kỹ thuật thông thường trong phạm vi đã giao.

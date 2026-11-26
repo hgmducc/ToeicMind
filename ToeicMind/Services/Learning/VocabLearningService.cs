@@ -145,7 +145,7 @@ public class VocabLearningService : IVocabLearningService
         var catalog = await CatalogAsync();
         var progress = await ProgressAsync(userId);
         var now = DateTime.UtcNow;
-        var ids = await ScopeAsync(catalog, userId, await _access.HasVipAsync(userId), query.ExamSetId, query.ExamId, query.PartNo, query.Mine);
+        var ids = await ScopeAsync(catalog, userId, await _access.HasVipAsync(userId), query.ExamSetId, query.ExamId, query.PartNo, query.Mine, query.UserSetId);
 
         IEnumerable<VocabWordRow> words = ids.Select(id => catalog.Words[id]);
         if (query.CefrLevel is { } cefr) words = words.Where(w => w.CefrLevel == cefr);
@@ -165,6 +165,15 @@ public class VocabLearningService : IVocabLearningService
         var list = words.OrderBy(w => w.Lemma, StringComparer.OrdinalIgnoreCase).ToList();
         var page = list.Skip((query.Page - 1) * query.PageSize).Take(query.PageSize)
             .Select(w => ToWord(w, progress.GetValueOrDefault(w.VocabId), now)).ToList();
+        // Câu ví dụ đầu tiên cho trang "Xem từ" (một truy vấn cho cả trang).
+        var examples = (await _repo.GetContextsAsync(page.Select(w => w.VocabId).ToList()))
+            .Where(c => c.ExampleEn != null).GroupBy(c => c.VocabId).ToDictionary(g => g.Key, g => g.First());
+        foreach (var word in page)
+        {
+            if (!examples.TryGetValue(word.VocabId, out var example)) continue;
+            word.ExampleEn = example.ExampleEn;
+            word.ExampleVi = example.ExampleVi;
+        }
         return new VocabWordPageDto { Items = page, Total = list.Count, Page = query.Page, PageSize = query.PageSize };
     }
 
@@ -174,7 +183,7 @@ public class VocabLearningService : IVocabLearningService
         var progress = await ProgressAsync(userId);
         var now = DateTime.UtcNow;
         var vip = await _access.HasVipAsync(userId);
-        var ids = (await ScopeAsync(catalog, userId, vip, query.ExamSetId, query.ExamId, query.PartNo, query.Mine)).ToList();
+        var ids = (await ScopeAsync(catalog, userId, vip, query.ExamSetId, query.ExamId, query.PartNo, query.Mine, query.UserSetId)).ToList();
         if (query.CefrLevel is { } cefr) ids = ids.Where(id => catalog.Words[id].CefrLevel == cefr).ToList();
 
         var due = ids.Where(id => progress.TryGetValue(id, out var p) && p.NextReviewAt <= now).OrderBy(id => progress[id].NextReviewAt).ToList();
@@ -214,7 +223,8 @@ public class VocabLearningService : IVocabLearningService
                 var existing = progress.GetValueOrDefault(id);
                 return new VocabCardDto
                 {
-                    Word = ToWord(catalog.Words[id], existing, now), Kind = existing is null ? "NEW" : "REVIEW",
+                    Word = ToWord(catalog.Words[id], existing, now),
+                    Kind = existing is null ? "NEW" : existing.PendingChecks > 0 && existing.NextReviewAt <= now ? "CHECK" : "REVIEW",
                     PreviewMinutes = VocabScheduler.PreviewMinutes(existing, now),
                     // Ưu tiên ngữ cảnh có câu ví dụ, tối đa 2.
                     Contexts = contexts[id].OrderByDescending(c => c.ExampleEn != null).Take(2)
@@ -251,21 +261,31 @@ public class VocabLearningService : IVocabLearningService
         if (!catalog.Words.ContainsKey(vocabId)) return (null, "VOCAB_SOURCE_NOT_FOUND");
         if (!Visible(catalog, await _access.HasVipAsync(userId)).Contains(vocabId)) return (null, "VIP_REQUIRED");
         var existing = await _repo.GetOneProgressAsync(userId, vocabId);
-        var next = VocabScheduler.Next(existing, userId, vocabId, dto.Grade, DateTime.UtcNow);
+        var now = DateTime.UtcNow;
+        UserVocabProgress next;
+        if (dto.Kind == "EASY")
+        {
+            // Chỉ từ chưa học mới được xếp Dễ; từ đã có tiến độ do hệ thống đánh giá qua câu hỏi.
+            if (existing is not null) return (null, "VOCAB_ALREADY_STARTED");
+            next = VocabScheduler.Easy(userId, vocabId, now);
+        }
+        else next = existing is { PendingChecks: > 0 }
+            ? VocabScheduler.Check(existing, dto.Grade, now)
+            : VocabScheduler.Next(existing, userId, vocabId, dto.Grade, now);
         await _repo.SaveProgressAsync(next, existing is not null);
         await _repo.TouchStudyDayAsync(userId, _config.StudyToday(), 1);
         return (new VocabReviewResultDto
         {
             VocabId = vocabId, Status = next.Status, IntervalDays = next.IntervalDays, Repetitions = next.Repetitions,
-            Lapses = next.Lapses, EaseFactor = next.EaseFactor, NextReviewAt = next.NextReviewAt
+            Lapses = next.Lapses, EaseFactor = next.EaseFactor, NextReviewAt = next.NextReviewAt, PendingChecks = next.PendingChecks
         }, null);
     }
 
     public async Task<string?> ResetAsync(int userId, int vocabId) =>
         await _repo.ResetProgressAsync(userId, vocabId) ? null : "VOCAB_PROGRESS_NOT_FOUND";
 
-    // Tập VocabId theo phạm vi: đề (+Part) > bộ đề (+Part) > Part > tất cả; Mine giao với bộ từ cá nhân.
-    private async Task<IReadOnlyCollection<int>> ScopeAsync(Catalog c, int? userId, bool vip, int? examSetId, int? examId, byte? partNo, bool mine)
+    // Tập VocabId theo phạm vi: đề (+Part) > bộ đề (+Part) > Part > tất cả; Mine giao với bộ từ cá nhân, userSetId giao với một bộ từ riêng.
+    private async Task<IReadOnlyCollection<int>> ScopeAsync(Catalog c, int? userId, bool vip, int? examSetId, int? examId, byte? partNo, bool mine, int? userSetId = null)
     {
         IEnumerable<int> ids;
         if (examId is { } e) ids = partNo is { } p1 ? c.ByExamPart.GetValueOrDefault((e, p1)) ?? [] : c.ByExam.GetValueOrDefault(e) ?? [];
@@ -282,6 +302,11 @@ public class VocabLearningService : IVocabLearningService
         {
             var own = userId is { } id ? await _repo.GetMineIdsAsync(id) : [];
             ids = ids.Where(own.Contains);
+        }
+        if (userSetId is { } set)
+        {
+            var inSet = userId is { } id ? await _repo.GetSetIdsAsync(id, set) : [];
+            ids = ids.Where(inSet.Contains);
         }
         return ids.ToList();
     }
@@ -307,7 +332,8 @@ public class VocabLearningService : IVocabLearningService
         VocabId = w.VocabId, Lemma = w.Lemma, PosCode = w.PosCode, IpaUs = w.IpaUs, IpaUk = w.IpaUk, CefrLevel = w.CefrLevel,
         MeaningVi = w.MeaningVi, DefinitionEn = w.DefinitionEn,
         Status = p?.Status ?? "NEW", IsDue = p is not null && p.NextReviewAt <= now, IntervalDays = p?.IntervalDays ?? 0,
-        Repetitions = p?.Repetitions ?? 0, Lapses = p?.Lapses ?? 0, NextReviewAt = p?.NextReviewAt, LastReviewedAt = p?.LastReviewedAt
+        Repetitions = p?.Repetitions ?? 0, Lapses = p?.Lapses ?? 0, NextReviewAt = p?.NextReviewAt, LastReviewedAt = p?.LastReviewedAt,
+        PendingChecks = p?.PendingChecks ?? 0
     };
 
     private int NewPerDay() => Math.Clamp(_config.GetValue<int?>("Learning:VocabNewPerDay") ?? 10, 1, 50);

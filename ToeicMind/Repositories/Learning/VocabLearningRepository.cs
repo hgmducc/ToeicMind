@@ -62,6 +62,12 @@ public class VocabLearningRepository : IVocabLearningRepository
         (await _db.UserVocabularies.AsNoTracking().Where(u => u.UserId == userId && u.VocabId != null)
             .Select(u => u.VocabId!.Value).ToListAsync()).ToHashSet();
 
+    // setId = 0: các từ lưu trước khi có bộ riêng (UserVocabSetId null).
+    public async Task<HashSet<int>> GetSetIdsAsync(int userId, int setId) =>
+        (await _db.UserVocabularies.AsNoTracking()
+            .Where(u => u.UserId == userId && u.VocabId != null && (setId == 0 ? u.UserVocabSetId == null : u.UserVocabSetId == setId))
+            .Select(u => u.VocabId!.Value).ToListAsync()).ToHashSet();
+
     public Task<List<UserVocabProgress>> GetProgressAsync(int userId) =>
         _db.UserVocabProgress.AsNoTracking().Where(p => p.UserId == userId).ToListAsync();
 
@@ -95,6 +101,7 @@ public class VocabLearningRepository : IVocabLearningRepository
                 .SetProperty(p => p.TotalReviews, next.TotalReviews)
                 .SetProperty(p => p.CorrectReviews, next.CorrectReviews)
                 .SetProperty(p => p.LastGrade, next.LastGrade)
+                .SetProperty(p => p.PendingChecks, next.PendingChecks)
                 .SetProperty(p => p.LastReviewedAt, next.LastReviewedAt)
                 .SetProperty(p => p.NextReviewAt, next.NextReviewAt));
     }

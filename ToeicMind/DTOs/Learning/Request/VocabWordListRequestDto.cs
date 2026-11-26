@@ -14,6 +14,8 @@ public class VocabWordListRequestDto
     public string? Status { get; set; }
     [MaxLength(100)] public string? Search { get; set; }
     public bool Mine { get; set; }
+    /// <summary>Chỉ lấy từ hệ thống trong một bộ từ riêng của người học (0 = từ lưu trước khi có bộ riêng).</summary>
+    [Range(0, int.MaxValue)] public int? UserSetId { get; set; }
     [Range(1, 1000000)] public int Page { get; set; } = 1;
     [Range(1, 100)] public int PageSize { get; set; } = 30;
 }

@@ -4,6 +4,7 @@ import { Icon } from '../../../components/ui/Icon.jsx'
 import { speak } from '../../../lib/speech.js'
 import { useToast } from '../../../providers/toastContext.js'
 import { saveMyVocab } from '../../vocab/services/vocabApi.js'
+import { useSetPicker } from '../../vocab/useSetPicker.jsx'
 import { ReportDialog } from '../../reports/ReportDialog.jsx'
 import { explanationSteps, pairTranscript, parseOptionAnalysis, splitSpeaker } from '../answerDetails.js'
 
@@ -107,6 +108,7 @@ function VocabCard({ vocab, saved, saving, onSave, onReport }) {
 
 export function VocabCards({ vocabularies = [], questionId }) {
   const toast = useToast()
+  const [pickSet, setDialog] = useSetPicker()
   const [saved, setSaved] = useState(() => new Set())
   const [saving, setSaving] = useState(() => new Set())
   const [bulk, setBulk] = useState(false)
@@ -116,10 +118,10 @@ export function VocabCards({ vocabularies = [], questionId }) {
   const mark = (setter, vocabId, on) => setter((current) => { const next = new Set(current); if (on) next.add(vocabId); else next.delete(vocabId); return next })
 
   // Trả 'saved' | 'exists' | lỗi (đã báo toast khi lưu từng từ).
-  async function persist(vocab) {
+  async function persist(vocab, set) {
     mark(setSaving, vocab.vocabId, true)
     try {
-      await saveMyVocab({ vocabId: vocab.vocabId, sourceQuestionId: questionId || null })
+      await saveMyVocab({ userVocabSetId: set.userVocabSetId, vocabId: vocab.vocabId, sourceQuestionId: questionId || null })
       mark(setSaved, vocab.vocabId, true)
       return 'saved'
     } catch (error) {
@@ -128,22 +130,27 @@ export function VocabCards({ vocabularies = [], questionId }) {
     } finally { mark(setSaving, vocab.vocabId, false) }
   }
 
+  // Người học chọn bộ từ riêng (hoặc tạo bộ mới) trước khi lưu.
   async function saveOne(vocab) {
+    const set = await pickSet(`Từ: ${vocab.term}`)
+    if (!set) return
     try {
-      const outcome = await persist(vocab)
-      toast(outcome === 'exists' ? `“${vocab.term}” đã có trong bộ từ.` : `Đã lưu “${vocab.term}” vào bộ từ của bạn.`, outcome === 'exists' ? 'info' : 'success')
+      const outcome = await persist(vocab, set)
+      toast(outcome === 'exists' ? `“${vocab.term}” đã có trong bộ “${set.name}”.` : `Đã lưu “${vocab.term}” vào bộ “${set.name}”.`, outcome === 'exists' ? 'info' : 'success')
     } catch (error) { toast(error.message, 'error') }
   }
 
   const unsaved = vocabularies.filter((vocab) => !saved.has(vocab.vocabId))
   async function saveAll() {
+    const set = await pickSet(`${unsaved.length} từ: ${unsaved.map((vocab) => vocab.term).join(', ')}`)
+    if (!set) return
     setBulk(true)
     let count = 0
     for (const vocab of unsaved) {
-      try { await persist(vocab); count += 1 } catch (error) { toast(error.message, 'error'); break }
+      try { await persist(vocab, set); count += 1 } catch (error) { toast(error.message, 'error'); break }
     }
     setBulk(false)
-    if (count) toast(`Đã lưu ${count} từ vào bộ từ của bạn.`, 'success')
+    if (count) toast(`Đã lưu ${count} từ vào bộ “${set.name}”.`, 'success')
   }
 
   return (
@@ -157,6 +164,7 @@ export function VocabCards({ vocabularies = [], questionId }) {
         ))}
       </div>
       {reporting && <ReportDialog targetType="VOCABULARY" targetId={reporting.vocabId} subtitle={`Từ: ${reporting.term}`} onClose={() => setReporting(null)} />}
+      {setDialog}
     </DetailCard>
   )
 }

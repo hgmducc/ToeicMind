@@ -48,7 +48,6 @@ export const paths = Object.freeze({
   result: (id) => `/result/${id}`,
   review: (id) => `/review/${id}`,
   dictationItem: (id) => `/dictation/item/${id}`,
-  vocabLearn: (query = '') => `/vocab/learn${query ? `?${query}` : ''}`,
   vocabPlay: (query = '') => `/vocab/play${query ? `?${query}` : ''}`,
 })
 

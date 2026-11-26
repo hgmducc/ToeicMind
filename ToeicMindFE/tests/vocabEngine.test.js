@@ -207,3 +207,71 @@ test('tiny sessions still plan without crashing and never drop below one questio
   }
   assert.deepEqual(planSession({ items: [], env }).slots, [])
 })
+
+// --- Lượt học: phân loại bằng thẻ lật → luyện tập; từ Dễ được kiểm tra lại ---
+import {
+  CHECK_EXCLUDED, SORTS, easyLimit, evaluatePlan, followUpModes, isPlanComplete, modeCountFor, planLearning, sortWord, withFollowUp,
+} from '../src/features/vocab/engine/lesson.js'
+
+const lessonConfig = { modeIds: MODE_IDS, diff: 'auto' }
+
+test('sorting: "Chưa biết" is Khó; "Đã biết" is Dễ only when recalled quickly, otherwise Vừa', () => {
+  assert.equal(sortWord({ known: false, ms: 500, lemma: 'budget' }), 'hard')
+  assert.equal(sortWord({ known: true, ms: 1500, lemma: 'budget' }), 'easy')
+  assert.equal(sortWord({ known: true, ms: easyLimit('budget') + 1, lemma: 'budget' }), 'medium')
+  assert.ok(easyLimit('accommodation') > easyLimit('tax'))
+  assert.equal(modeCountFor({ kind: 'NEW' }, 'hard'), SORTS.hard.modes)
+  assert.equal(modeCountFor({ kind: 'NEW' }, 'medium'), SORTS.medium.modes)
+  assert.equal(modeCountFor({ kind: 'CHECK' }, undefined), 1)
+})
+
+test('planLearning skips easy words, gives hard 3 / medium 2 questions, and checks get one objective question', () => {
+  for (let seed = 1; seed <= 30; seed++) {
+    const rng = seeded(seed)
+    const lessonItems = items.map((item, i) => ({ ...item, kind: i < 9 ? 'NEW' : 'CHECK' }))
+    const sorts = Object.fromEntries(lessonItems.slice(0, 9).map((item, i) => [idOf(item.word), { sort: ['hard', 'medium', 'easy'][i % 3] }]))
+    const { slots, plans } = planLearning({ items: lessonItems, env, sorts, config: lessonConfig, rng })
+    const byId = new Map(plans.map((plan) => [plan.id, plan]))
+    for (const item of lessonItems) {
+      const id = idOf(item.word)
+      const plan = byId.get(id)
+      const sort = sorts[id]?.sort
+      if (sort === 'easy') { assert.equal(plan, undefined); continue }
+      assert.ok(plan, `seed ${seed}: ${item.word.lemma} planned`)
+      if (item.kind === 'CHECK') {
+        assert.equal(plan.modes.length, 1)
+        assert.equal(plan.check, true)
+        assert.ok(!CHECK_EXCLUDED.includes(plan.modes[0]), `seed ${seed}: check uses ${plan.modes[0]}`)
+      } else {
+        assert.equal(plan.modes.length, SORTS[sort].modes)
+        assert.equal(new Set(plan.modes).size, plan.modes.length)
+      }
+    }
+    const asked = slots.flatMap((slot) => slot.items.map((item) => idOf(item.word)))
+    assert.ok(asked.every((id) => byId.has(id)))
+  }
+})
+
+test('a failed check adds follow-up questions of other types, spaced from the check, and only they are graded', () => {
+  const item = { ...items[0], kind: 'CHECK' }
+  const plan = { id: idOf(item.word), item, modes: ['quiz'], final: ['quiz'], check: true, reeval: false }
+  const others = [1, 2, 3, 4, 5].map((i) => ({ key: `s${i}`, mode: 'quiz', items: [items[i]] }))
+  const slots = [{ key: 's0', mode: 'quiz', items: [item] }, ...others]
+  const modes = followUpModes({ item, env, modeIds: MODE_IDS, used: ['quiz'], rng: seeded(4) })
+  assert.equal(modes.length, 2)
+  assert.ok(!modes.includes('quiz') && !modes.includes('match'))
+  assert.ok(modes.every((mode) => !CHECK_EXCLUDED.includes(mode)))
+  const next = withFollowUp({ slots, plans: [plan], plan, modes, index: 0 })
+  assert.equal(next.slots.length, slots.length + 2)
+  const positions = next.slots.map((slot, i) => (idOf(slot.items[0].word) === plan.id ? i : -1)).filter((i) => i >= 0)
+  assert.deepEqual(positions, [0, 4, 7])
+  assert.equal(next.plan.reeval, true)
+  assert.deepEqual(next.plan.modes, ['quiz', ...modes])
+
+  const wrong = { cls: 'wrong' }
+  assert.equal(isPlanComplete(next.plan, [wrong]), false)
+  assert.equal(isPlanComplete(next.plan, [wrong, { cls: 'fast' }, { cls: 'fast' }]), true)
+  assert.equal(evaluatePlan(next.plan, [wrong, { cls: 'fast' }, { cls: 'fast' }]).grade, 3)
+  assert.equal(evaluatePlan(plan, [{ cls: 'good' }]).grade, 2)
+  assert.equal(evaluatePlan(plan, [wrong]).grade, 0)
+})

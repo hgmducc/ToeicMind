@@ -1,6 +1,4 @@
 import { MODE_IDS, isModeId } from '../engine/modeCatalog.js'
-import { planSession } from '../engine/planner.js'
-import { levelFromProgress } from '../engine/scoring.js'
 import { idOf } from '../engine/text.js'
 import { getStudySession } from './vocabApi.js'
 
@@ -14,7 +12,7 @@ export const SOURCES = [
 export const WORD_COUNTS = [5, 10, 20]
 export const DIFFICULTIES = [['auto', 'Tự động'], ['1', 'Mức 1'], ['2', 'Mức 2'], ['3', 'Mức 3'], ['4', 'Mức 4']]
 export const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
-const SCOPE_KEYS = ['examSetId', 'examId', 'partNo', 'mine']
+const SCOPE_KEYS = ['examSetId', 'examId', 'partNo', 'mine', 'userSetId']
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 
 // Cấu hình phiên nằm trên URL để tải lại hoặc "Học tiếp" giữ nguyên lựa chọn.
@@ -50,16 +48,16 @@ export function buildEnv(items, pool = []) {
   return { words: [...byId.values()] }
 }
 
+// Các câu hỏi được lập sau bước phân loại (engine/lesson.js), nên ở đây chỉ tải thẻ và đáp án gây nhiễu.
 export async function loadSession(config) {
   const source = SOURCES.find((entry) => entry.id === config.src) || SOURCES[0]
   const response = await getStudySession({ ...config.scope, cefrLevel: config.cefr, mode: source.mode, limit: config.count })
-  const items = (response.cards || []).map((card) => ({ word: card.word, contexts: card.contexts || [], kind: card.kind }))
-  const env = buildEnv(items, response.pool)
-  const levelOf = (item) => (config.diff === 'auto' ? levelFromProgress(item.word) : config.diff)
-  const { slots, plans } = planSession({ items, env, modeIds: config.modeIds, levelOf })
+  const items = (response.cards || []).map((card) => ({ word: card.word, contexts: card.contexts || [], kind: card.kind || 'REVIEW' }))
   return {
-    id: Date.now(), items, env, slots, plans,
+    id: Date.now(), items, env: buildEnv(items, response.pool),
     dueTotal: response.dueTotal ?? 0, newTotal: response.newTotal ?? 0,
-    skipped: items.length - plans.length,
   }
 }
+
+// Phạm vi (bộ đề / đề / Part / từ của tôi) → query string, dùng cho liên kết Xem từ ↔ Học.
+export const scopeQuery = (scope) => new URLSearchParams(scope).toString()

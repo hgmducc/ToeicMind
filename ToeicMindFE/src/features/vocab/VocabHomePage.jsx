@@ -1,6 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import { Pill, ProgressBar, VipPill } from '../../components/ui/Badges.jsx'
-import { ChipLink } from '../../components/ui/Controls.jsx'
+import { ChipLink, PageHero } from '../../components/ui/Controls.jsx'
 import { EmptyState, ErrorState, Loading } from '../../components/ui/Feedback.jsx'
 import { Icon } from '../../components/ui/Icon.jsx'
 import { useAsync } from '../../hooks/useAsync.js'
@@ -9,40 +9,45 @@ import { percent } from '../../lib/format.js'
 import { VocabTabs } from './components/VocabTabs.jsx'
 import { getVocabOverview, getVocabSetExams } from './services/vocabApi.js'
 
-const Progress = ({ learned, mastered, total }) => (
-  <div>
+// Tiến độ của một đề (không gộp chung mọi bộ).
+const Progress = ({ learned, mastered, due, total }) => (
+  <div className="vh-progress">
     <ProgressBar value={percent(learned, total)} label={`${learned}/${total} từ đã học`} />
-    <p className="muted small">{learned}/{total} đã học · {mastered} đã thuộc</p>
+    <p className="muted small">{learned}/{total} đã học · {mastered} đã thuộc{due ? <> · <b className="bad-text">{due} đến hạn ôn</b></> : null}</p>
   </div>
 )
 
-function ExamList({ setId }) {
-  const { data, error, loading, reload } = useAsync(() => getVocabSetExams(setId), [setId])
+function ExamCard({ exam, setId, setName }) {
+  const base = `examSetId=${setId}&examId=${exam.examId}`
+  return (
+    <article className="exam-card vh-exam">
+      <p><Pill tone="accent">{setName}</Pill> <VipPill locked={exam.isLocked} /></p>
+      <h3>{exam.title}</h3>
+      <p className="muted small">{exam.wordCount} từ vựng</p>
+      <Progress learned={exam.learnedCount} mastered={exam.masteredCount} due={exam.dueCount} total={exam.wordCount} />
+      {exam.parts.length > 1 && (
+        <nav className="vh-parts" aria-label={`Các Part của ${exam.title}`}>
+          {exam.parts.map((part) => (
+            <Link key={part.partNo} className="vh-part" to={`/vocab/words?${base}&partNo=${part.partNo}`} title={`${part.partName}: ${part.learnedCount}/${part.wordCount} từ đã học`}>
+              Part {part.partNo}<span className="muted">{part.learnedCount}/{part.wordCount}</span>
+            </Link>
+          ))}
+        </nav>
+      )}
+      <div className="exam-card-actions vh-actions">
+        <Link className="btn btn-outline btn-sm" to={`/vocab/words?${base}`}><Icon name="eye" size={14} />Xem từ</Link>
+        <Link className="btn btn-primary btn-sm" to={`/vocab/play?${base}`}><Icon name="book" size={14} />Học</Link>
+      </div>
+    </article>
+  )
+}
+
+function ExamList({ set }) {
+  const { data, error, loading, reload } = useAsync(() => getVocabSetExams(set.examSetId), [set.examSetId])
   if (loading) return <Loading />
   if (error) return <ErrorState error={error} onRetry={reload} />
   if (!data.length) return <div className="card"><EmptyState>Bộ đề này chưa có từ vựng.</EmptyState></div>
-  return (
-    <div className="exam-grid">
-      {data.map((exam) => (
-        <article key={exam.examId} className="exam-card">
-          <h3>{exam.title} <VipPill locked={exam.isLocked} /></h3>
-          <p className="muted small">{exam.examCode} · {exam.wordCount} từ{exam.dueCount ? <> · <b className="bad-text">{exam.dueCount} đến hạn</b></> : null}</p>
-          <Progress learned={exam.learnedCount} mastered={exam.masteredCount} total={exam.wordCount} />
-          <div className="part-pick-grid">
-            {exam.parts.map((part) => (
-              <Link key={part.partNo} className="part-link" to={`/vocab/words?examSetId=${setId}&examId=${exam.examId}&partNo=${part.partNo}`}>
-                <span>Part {part.partNo}</span><span className="muted">{part.learnedCount}/{part.wordCount}</span>
-              </Link>
-            ))}
-          </div>
-          <div className="exam-card-actions">
-            <Link className="btn btn-primary btn-sm" to={`/vocab/learn?examSetId=${setId}&examId=${exam.examId}`}><Icon name="play" size={13} />Học đề này</Link>
-            <Link className="btn btn-outline btn-sm" to={`/vocab/words?examSetId=${setId}&examId=${exam.examId}`}>Xem từ</Link>
-          </div>
-        </article>
-      ))}
-    </div>
-  )
+  return <div className="exam-grid">{data.map((exam) => <ExamCard key={exam.examId} exam={exam} setId={set.examSetId} setName={set.name} />)}</div>
 }
 
 export default function VocabHomePage() {
@@ -51,49 +56,32 @@ export default function VocabHomePage() {
   const { data: overview, error, loading, reload } = useAsync(getVocabOverview, [])
   if (loading) return <Loading />
   if (error) return <ErrorState error={error} onRetry={reload} />
-  const setId = params.get('set') ? Number(params.get('set')) : overview.sets[0]?.examSetId || 0
+  const setId = Number(params.get('set')) || overview.sets[0]?.examSetId || 0
+  const set = overview.sets.find((entry) => entry.examSetId === setId) || overview.sets[0]
 
   return (
     <div className="stack">
+      <PageHero icon="book" eyebrow="Lặp lại ngắt quãng" title={<>Chinh phục <em>Từ vựng TOEIC</em></>}>
+        Lật thẻ để hệ thống phân loại từ, rồi luyện đúng những từ bạn chưa chắc. Từ dễ được kiểm tra lại ở những lần học sau.
+      </PageHero>
       <VocabTabs current="learn" />
-      <div className="stat-grid">
-        <div className="stat-card"><div className="stat-value">{overview.dueNow}</div><div className="stat-label">Từ đến hạn ôn</div></div>
-        <div className="stat-card"><div className="stat-value">{overview.newWords}</div><div className="stat-label">Từ mới chưa học</div></div>
-        <div className="stat-card"><div className="stat-value">{overview.learningWords}</div><div className="stat-label">Đang học</div></div>
-        <div className="stat-card"><div className="stat-value">{overview.masteredWords}</div><div className="stat-label">Đã thuộc</div></div>
-      </div>
-
-      <div className="card row">
-        <div className="spacer">
-          <b>Hôm nay</b>
-          <p className="muted small">Đã ôn {overview.reviewedToday} lượt · {overview.newToday} từ mới (mục tiêu {overview.newPerDay} từ mới/phiên)</p>
-        </div>
-        <Link className={`btn ${overview.dueNow ? 'btn-primary' : 'btn-outline'}`} to="/vocab/play?src=REVIEW"><Icon name="refresh" size={15} />Ôn {overview.dueNow} từ</Link>
-        <Link className="btn btn-primary" to="/vocab/learn"><Icon name="play" size={15} />Học ngay</Link>
-      </div>
-
-      {overview.sets.length > 0 && (
-        <nav className="chip-row" aria-label="Bộ đề">
-          {overview.sets.map((set) => (
-            <ChipLink key={set.examSetId} to={`/vocab?set=${set.examSetId}`} active={set.examSetId === setId}>
-              {set.name} <span className="small">{set.wordCount}</span>{set.isLocked && <VipPill />}
-            </ChipLink>
-          ))}
-        </nav>
-      )}
-      {overview.lockedWords > 0 && (
-        <p className="muted small"><Pill tone="warning">VIP</Pill> {overview.lockedWords} từ thuộc nội dung VIP chưa được mở khóa. <Link className="text-link" to="/vip">Nâng cấp VIP</Link></p>
-      )}
 
       {!overview.sets.length ? (
         <div className="card"><EmptyState>Chưa có từ vựng nào gắn với đề thi đã xuất bản.</EmptyState></div>
       ) : (
         <>
-          <div className="row">
-            <Link className="btn btn-outline btn-sm" to={`/vocab/words?examSetId=${setId}`}>Xem tất cả từ của bộ đề</Link>
-            <Link className="btn btn-primary btn-sm" to={`/vocab/learn?examSetId=${setId}`}><Icon name="play" size={13} />Học cả bộ đề</Link>
-          </div>
-          <ExamList setId={setId} />
+          <nav className="chip-row" aria-label="Bộ từ vựng">
+            {overview.sets.map((entry) => (
+              <ChipLink key={entry.examSetId} to={`/vocab?set=${entry.examSetId}`} active={entry.examSetId === set.examSetId}>
+                {entry.name}{entry.isLocked && <VipPill />}
+              </ChipLink>
+            ))}
+          </nav>
+
+          {set.isLocked && (
+            <p className="muted small"><Pill tone="warning">VIP</Pill> Bộ từ vựng này dành cho tài khoản VIP. <Link className="text-link" to="/vip">Nâng cấp VIP</Link></p>
+          )}
+          <ExamList set={set} />
         </>
       )}
     </div>

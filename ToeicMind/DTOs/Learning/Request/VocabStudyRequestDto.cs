@@ -14,6 +14,8 @@ public class VocabStudyRequestDto
     [Range(1, int.MaxValue)] public int? ExamId { get; set; }
     [Range(1, 7)] public byte? PartNo { get; set; }
     public bool Mine { get; set; }
+    /// <summary>Chỉ lấy từ hệ thống trong một bộ từ riêng của người học (0 = từ lưu trước khi có bộ riêng).</summary>
+    [Range(0, int.MaxValue)] public int? UserSetId { get; set; }
     [RegularExpression("^(MIXED|REVIEW|NEW|PRACTICE)$", ErrorMessage = "Mode chỉ nhận MIXED, REVIEW, NEW hoặc PRACTICE")]
     public string Mode { get; set; } = "MIXED";
     [Range(1, 100)] public int? Limit { get; set; }

@@ -4,6 +4,7 @@ namespace ToeicMind.DTOs.Learning.Response;
 public class UserVocabularyDto
 {
     public int UserVocabId { get; set; }
+    public int? UserVocabSetId { get; set; }
     public int? VocabId { get; set; }
     public string Word { get; set; } = string.Empty;
     public string? Meaning { get; set; }
