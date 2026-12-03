@@ -38,10 +38,6 @@ public class VipController : ApiControllerBase
     [HttpGet("orders")]
     public async Task<IActionResult> MyOrders([FromQuery] OrderListRequestDto query) => Ok(await _vip.ListOrdersAsync(query, UserId));
 
-    /// <summary>Một đơn của tôi (để trang kết quả hiển thị trạng thái).</summary>
-    [HttpGet("orders/{id:int:min(1)}")]
-    public async Task<IActionResult> Order(int id) => Respond(await _vip.GetOrderAsync(UserId, id));
-
     /// <summary>
     /// VNPay đưa trình duyệt về đây sau khi thanh toán (vnp_ReturnUrl). Xác thực chữ ký, chốt đơn (idempotent) rồi chuyển hướng
     /// về trang kết quả của frontend kèm ?txnRef=&amp;status=PAID|FAILED|INVALID|NOT_FOUND. Không có FrontendResultUrl thì trả JSON.

@@ -22,7 +22,6 @@ public interface IVipService
     Task<VipStatusDto> GetStatusAsync(int userId);
     Task<(CreateOrderResultDto? Result, string? Error)> CreateOrderAsync(int userId, CreateOrderRequestDto dto, string ipAddress);
     Task<OrderPageDto> ListOrdersAsync(OrderListRequestDto query, int? onlyUserId);
-    Task<(PaymentOrderDto? Result, string? Error)> GetOrderAsync(int userId, int orderId);
 
     // Xử lý tham số vnp_* VNPay gửi về (cùng một logic cho IPN và return URL).
     Task<(VnPayOutcome Outcome, PaymentOrderDto? Order)> ConfirmPaymentAsync(IReadOnlyDictionary<string, string> query);

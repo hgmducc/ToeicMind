@@ -106,9 +106,6 @@ public class VocabLearningRepository : IVocabLearningRepository
                 .SetProperty(p => p.NextReviewAt, next.NextReviewAt));
     }
 
-    public async Task<bool> ResetProgressAsync(int userId, int vocabId) =>
-        await _db.UserVocabProgress.Where(p => p.UserId == userId && p.VocabId == vocabId).ExecuteDeleteAsync() > 0;
-
     public async Task TouchStudyDayAsync(int userId, DateOnly date, int reviews)
     {
         var updated = await _db.StudyDays.Where(d => d.UserId == userId && d.StudyDate == date)

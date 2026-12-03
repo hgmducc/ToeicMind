@@ -22,8 +22,6 @@ public interface IVipRepository
 
     Task<PaymentOrder> CreateOrderAsync(PaymentOrder order);
     Task<PaymentOrder?> GetOrderByTxnRefAsync(string txnRef);
-    // userId != null: chỉ đơn của người đó.
-    Task<PaymentOrder?> GetOrderAsync(int orderId, int? userId);
     Task<(List<OrderRow> Items, int TotalCount)> ListOrdersAsync(OrderListRequestDto query, int? onlyUserId);
 
     // Chốt đơn đang PENDING (chỉ một lần, an toàn khi VNPay gọi IPN và trình duyệt quay về cùng lúc). Thành công: cộng thời hạn VIP cho người mua trong cùng giao dịch.

@@ -25,6 +25,7 @@ Thư mục này giữ tài liệu đang dùng, bằng chứng triển khai và b
 
 - `API_CLEANUP_2026-11-13.md`: bằng chứng gỡ API cũ.
 - `API_OPTIMIZATION_2026-11-13.md`: thay đổi tiếp sau đợt dọn API; không thay thế bằng chứng kiểm tra của báo cáo trước.
+- `API_CLEANUP_2026-12-03.md`: gỡ 3 API không có màn hình gọi (bài học từ vựng, xóa tiến độ một từ, xem một đơn VIP).
 
 ## Phân tích nghiệp vụ
 

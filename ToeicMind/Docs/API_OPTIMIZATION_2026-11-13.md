@@ -11,7 +11,7 @@ Nguyên tắc: endpoint chỉ trả **danh mục/danh sách/cấu trúc** (khôn
 | Đề thi | `GET /api/exam-sets`, `GET /api/exams`, `GET /api/exam-catalogs`, `GET /api/exams/{id}/modes` | `GET /api/exams/{id}/directions`, `/parts/{n}`, `/parts/{n}/media`; toàn bộ `/api/attempts/*` |
 | Ngân hàng, ngữ pháp | `GET /api/bank/parts/{n}/cards`, `GET /api/grammar/topics` | `POST /api/bank/attempts`, `DELETE …/cards/{key}/progress` |
 | Nghe chép | `GET /api/dictation/sets`, `/sets/{id}/exams`, `/topics`, `/items` | `GET /api/dictation/items/{id}` (script, audio), `POST …/progress` |
-| Từ vựng hệ thống | `GET /api/vocab/overview`, `/sets/{id}/exams`, `/lessons` | `GET /api/vocab/words`, `/study`; `POST /{id}/review`; `DELETE /{id}/progress` |
+| Từ vựng hệ thống | `GET /api/vocab/overview`, `/sets/{id}/exams` | `GET /api/vocab/words`, `/study`; `POST /{id}/review` (`/lessons` và `DELETE /{id}/progress` đã gỡ 03/12/2026) |
 | Khác | Các API đăng ký/đăng nhập/quên mật khẩu như cũ | `/api/me/*`, `/api/reports`, `/api/Auth/me`, đổi/đặt mật khẩu, toàn bộ `/api/admin/*` |
 
 Lưu ý:

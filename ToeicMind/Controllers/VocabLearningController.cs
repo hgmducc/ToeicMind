@@ -6,7 +6,7 @@ namespace ToeicMind.Controllers;
 
 /// <summary>
 /// API học từ vựng hệ thống: danh sách theo bộ đề → đề → Part, phiên học và ôn tập lặp lại ngắt quãng (SM-2 cải biên), lưu tiến độ trong DB.
-/// Tổng quan, danh sách đề và danh sách bài học công khai (khách chưa có tiến độ); danh sách từ, học và ôn tập cần đăng nhập.
+/// Tổng quan và danh sách đề công khai (khách chưa có tiến độ); danh sách từ, học và ôn tập cần đăng nhập.
 /// Bộ từ cá nhân (tự thêm/lưu từ) vẫn ở /api/me/vocabulary.
 /// </summary>
 [Route("api/vocab")]
@@ -29,10 +29,6 @@ public class VocabLearningController : ApiControllerBase
     [HttpGet("words")]
     public async Task<IActionResult> Words([FromQuery] VocabWordListRequestDto query) => Ok(await _vocab.GetWordsAsync(UserId, query));
 
-    /// <summary>Các "bài học" nhỏ (mặc định 10 từ/bài) của một phạm vi từ vựng, kèm tiến độ từng bài. Dùng Ids của bài với /study để học đúng bài đó.</summary>
-    [AllowAnonymous, HttpGet("lessons")]
-    public async Task<IActionResult> Lessons([FromQuery] VocabLessonListRequestDto query) => Ok(await _vocab.GetLessonsAsync(UserIdOrNull, query));
-
     /// <summary>Tạo phiên học: MIXED (đến hạn rồi mới), REVIEW, NEW hoặc PRACTICE (luyện tự do); hoặc Ids để học một bài. Kèm ngữ cảnh ví dụ, thời gian ôn kế tiếp và Pool đáp án gây nhiễu cho trắc nghiệm/trò chơi.</summary>
     [HttpGet("study")]
     public async Task<IActionResult> Study([FromQuery] VocabStudyRequestDto query) => Ok(await _vocab.GetStudySessionAsync(UserId, query));
@@ -41,8 +37,4 @@ public class VocabLearningController : ApiControllerBase
     [HttpPost("{vocabId:int:min(1)}/review")]
     public async Task<IActionResult> Review(int vocabId, [FromBody] ReviewVocabRequestDto dto) =>
         Respond(await _vocab.ReviewAsync(UserId, vocabId, dto));
-
-    /// <summary>Xóa tiến độ của một từ để học lại từ đầu.</summary>
-    [HttpDelete("{vocabId:int:min(1)}/progress")]
-    public async Task<IActionResult> Reset(int vocabId) => Respond(await _vocab.ResetAsync(UserId, vocabId));
 }

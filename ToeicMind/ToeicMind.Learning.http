@@ -126,19 +126,12 @@ GET {{host}}/api/vocab/study?examSetId=1&mode=MIXED&limit=20&newLimit=10
 ### Luyện tự do (mọi từ, kể cả chưa đến hạn) và lọc CEFR
 GET {{host}}/api/vocab/study?examSetId=1&mode=PRACTICE&limit=10&cefrLevel=B2
 
-### Các bài học nhỏ (10 từ/bài) của một bộ đề (công khai)
-GET {{host}}/api/vocab/lessons?examSetId=1&size=10
-
 ### Từ vựng: ghi lượt ôn (0 Quên, 1 Khó, 2 Nhớ, 3 Dễ)
 POST {{host}}/api/vocab/100/review
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 { "grade": 2 }
-
-### Từ vựng: xóa tiến độ để học lại
-DELETE {{host}}/api/vocab/100/progress
-Authorization: Bearer {{token}}
 
 ### Tổng quan học tập (gồm tiến độ Part, 84 ngày học gần nhất, đường điểm 20 bài gần nhất)
 GET {{host}}/api/me/dashboard?days=84&scoreLimit=20

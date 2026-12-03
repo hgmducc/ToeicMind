@@ -84,8 +84,8 @@ Quy ước chung (xác thực Bearer, lỗi `{ code, message, traceId }`, trang 
 | L37 | GET | `/api/vocab/words` | Danh sách từ, lọc `examSetId`, `examId`, `partNo`, `cefrLevel`, `status` (`NEW`, `LEARNING`, `MASTERED`, `DUE`), `search`, `mine`, `page`, `pageSize` |
 | L38 | GET | `/api/vocab/study` | Tạo phiên học; tham số `examSetId`, `examId`, `partNo`, `mine`, `cefrLevel`, `mode` (`MIXED` đến hạn rồi mới, `REVIEW`, `NEW`, `PRACTICE` luyện tự do: ngẫu nhiên mọi từ trong phạm vi), `limit` (≤100, mặc định 20), `newLimit`; hoặc `ids` (VocabId cách nhau dấu phẩy, ≤100) để học một bài. Trả thẻ kèm ngữ cảnh ví dụ, `previewMinutes` và `pool` (≤40 từ làm đáp án gây nhiễu cho trắc nghiệm/trò chơi) |
 | L39 | POST | `/api/vocab/{vocabId}/review` | Ghi một lượt ôn `{ grade }` (0 Quên, 1 Khó, 2 Nhớ, 3 Dễ); máy chủ tính lịch ôn kế tiếp và lưu tiến độ. CHG-009: `{ grade, kind: "EASY" }` cho từ mới được xếp Dễ ở bước phân loại → `PendingChecks = 2`, đến hạn ngay (từ đã có tiến độ → 409 `VOCAB_ALREADY_STARTED`). Từ có `PendingChecks > 0` được chấm như lượt kiểm tra: đúng (≥ 1) giảm lượt chờ, lượt 2 sau 1 ngày, hết lượt thì tính SM-2; sai (0) bỏ trạng thái chờ, về đầu chu kỳ, đến hạn ngay. `GET /study` trả `kind = CHECK` cho từ chờ kiểm tra đã đến hạn; CHG-010: `GET /study` và `GET /words` nhận `userSetId` để chỉ lấy từ hệ thống trong một bộ riêng (0 = từ lưu trước khi có bộ); `GET /words` có thêm `pendingChecks`, `exampleEn/exampleVi` |
-| L40 | DELETE | `/api/vocab/{vocabId}/progress` | Xóa tiến độ của một từ để học lại |
-| L41 | GET | `/api/vocab/lessons` | Chia từ trong phạm vi (`examSetId`, `examId`, `partNo`, `mine`, `cefrLevel`) thành các bài nhỏ `size` từ (5–30, mặc định 10) theo thứ tự nhập đề; mỗi bài có `wordIds`, tiến độ (`learnedCount`, `masteredCount`, `dueCount`) và vài từ xem trước |
+
+L40 (`DELETE /api/vocab/{vocabId}/progress`) và L41 (`GET /api/vocab/lessons`) đã gỡ ngày 03/12/2026 vì không có màn hình nào gọi; xem [API_CLEANUP_2026-12-03.md](API_CLEANUP_2026-12-03.md).
 
 ### 1.5. Admin — ADMIN
 
@@ -245,7 +245,6 @@ Luyện thi (EXAM) chạy tuần tự như thi thật: màn **Hướng dẫn** l
 | `REPORT_REOPEN_CONFLICT` | 409 | Admin mở lại (`IN_PROGRESS`) báo cáo đã đóng trong khi người học đã có báo cáo khác đang mở cho cùng nội dung |
 | `DICTATION_ITEM_NOT_FOUND` | 404 | Bộ clip Nghe chép không tồn tại hoặc đã xóa |
 | `VOCAB_SOURCE_NOT_FOUND` | 404 | Từ vựng hệ thống không tồn tại (L39) |
-| `VOCAB_PROGRESS_NOT_FOUND` | 404 | Từ chưa có tiến độ để xóa (L40) |
 | `VOCAB_SCHEMA_MISSING` | 503 | Thiếu bảng `UserVocabProgress` hoặc cột `StudyDay.VocabReviewCount`; áp dụng `Docs/DATABASE/01_schema.sql` trên đúng database đích |
 | `EXAM_NOT_FOUND` | 404 | Đề không tồn tại hoặc chưa xuất bản (vào đề/làm bài) |
 
@@ -277,4 +276,4 @@ Luyện thi (EXAM) chạy tuần tự như thi thật: màn **Hướng dẫn** l
 
 ### Thể loại học từ vựng (giao diện)
 
-Giao diện chọn thể loại ở `#/vocab/learn`: Thẻ ghi nhớ; Chọn nghĩa; Chọn từ; Nghe & chọn; Gõ từ; Điền chỗ trống (câu ví dụ); Xếp chữ; trò chơi Ghép cặp, Lật thẻ trí nhớ, Đua 60 giây. Tất cả dùng chung phiên học L38 và đáp án gây nhiễu `pool`. Kết quả mỗi từ được ghi bằng L39 **một lần mỗi phiên và chỉ với từ mới hoặc đã đến hạn** (đúng nhanh = 3 Dễ, đúng = 2 Nhớ, ghép/lật có sai = 1 Khó, sai = 0 Quên), nên luyện tự do (`PRACTICE`) không làm lệch lịch ôn của từ chưa đến hạn. Học theo bài ở `#/vocab/lessons` (L41).
+Giao diện chọn thể loại ở `#/vocab/learn`: Thẻ ghi nhớ; Chọn nghĩa; Chọn từ; Nghe & chọn; Gõ từ; Điền chỗ trống (câu ví dụ); Xếp chữ; trò chơi Ghép cặp, Lật thẻ trí nhớ, Đua 60 giây. Tất cả dùng chung phiên học L38 và đáp án gây nhiễu `pool`. Kết quả mỗi từ được ghi bằng L39 **một lần mỗi phiên và chỉ với từ mới hoặc đã đến hạn** (đúng nhanh = 3 Dễ, đúng = 2 Nhớ, ghép/lật có sai = 1 Khó, sai = 0 Quên), nên luyện tự do (`PRACTICE`) không làm lệch lịch ôn của từ chưa đến hạn.

@@ -72,12 +72,6 @@ public class VipService : IVipService
         };
     }
 
-    public async Task<(PaymentOrderDto? Result, string? Error)> GetOrderAsync(int userId, int orderId)
-    {
-        var order = await _repo.GetOrderAsync(orderId, userId);
-        return order is null ? (null, "ORDER_NOT_FOUND") : (VipMapper.ToDto(order), null);
-    }
-
     public async Task<(VnPayOutcome Outcome, PaymentOrderDto? Order)> ConfirmPaymentAsync(IReadOnlyDictionary<string, string> query)
     {
         if (!_vnpay.VerifySignature(query)) return (VnPayOutcome.InvalidSignature, null);

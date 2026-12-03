@@ -65,7 +65,7 @@ Mới (xem thêm `ToeicMind.Learning.http`):
 | GET | `/api/vip/plans` | Công khai | Gói đang bán |
 | GET | `/api/vip/me` | Đăng nhập | `{ isVip, isAdmin, expiresAt, daysLeft }` |
 | POST | `/api/vip/orders` | Đăng nhập | Body `{ planCode }` → 201 `{ orderId, txnRef, amount, paymentUrl, expiresAt }` |
-| GET | `/api/vip/orders`, `/api/vip/orders/{id}` | Đăng nhập | Đơn của tôi |
+| GET | `/api/vip/orders` | Đăng nhập | Đơn của tôi (`/api/vip/orders/{id}` đã gỡ 03/12/2026, không có màn hình gọi) |
 | GET | `/api/vip/vnpay-return`, `/api/vip/vnpay-ipn` | Công khai (ký HMAC) | Do VNPay gọi |
 | GET/POST/PUT | `/api/admin/vip/plans[/{id}]` | ADMIN | Quản lý gói |
 | GET | `/api/admin/vip/orders` | ADMIN | Lọc `status`, `userId` |
@@ -78,7 +78,7 @@ Trường mới/đổi trong API hiện có:
 - `GET /api/exams/{id}/modes`: `access`.
 - Thẻ ngân hàng và chủ điểm ngữ pháp: `lockedCount`. Nghe chép: `isLocked` (bộ clip, đề), `access`/`isLocked` (bộ đề). Từ vựng: `lockedWords`, bộ đề `access`/`isLocked`, đề `isLocked`.
 - `UserDto`, `AdminUserDto`: `isVip`, `vipExpiresAt`.
-- Lỗi mới: `402 VIP_REQUIRED`, `503 PAYMENT_NOT_CONFIGURED`, `404 VIP_PLAN_NOT_FOUND`/`ORDER_NOT_FOUND`, `409 ADMIN_NO_PURCHASE`/`VIP_PLAN_CODE_EXISTS`.
+- Lỗi mới: `402 VIP_REQUIRED`, `503 PAYMENT_NOT_CONFIGURED`, `404 VIP_PLAN_NOT_FOUND`, `409 ADMIN_NO_PURCHASE`/`VIP_PLAN_CODE_EXISTS`.
 - Thay đổi chữ ký service nội bộ: các API nội dung đề (`directions`, `parts`, `media`) cần `userId`; không đổi route.
 
 ## 5. Frontend

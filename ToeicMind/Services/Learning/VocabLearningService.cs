@@ -13,7 +13,7 @@ namespace ToeicMind.Services.Learning;
 /// Nghiệp vụ học từ vựng. Danh mục từ + liên kết từ–đề–Part được cache 10 phút trong bộ nhớ; tiến độ của từng người đọc một lần mỗi request
 /// rồi lọc/đếm trong bộ nhớ (không N+1). Lịch ôn tính bằng <see cref="VocabScheduler"/> (SM-2 cải biên).
 /// Từ "mới" là từ chưa có dòng tiến độ; thứ tự học mới theo VocabId (thứ tự nhập đề).
-/// Tổng quan, danh sách đề và danh sách bài học công khai: userId null là khách, chưa có tiến độ. Danh sách từ, phiên học và ôn tập cần đăng nhập.
+/// Tổng quan và danh sách đề công khai: userId null là khách, chưa có tiến độ. Danh sách từ, phiên học và ôn tập cần đăng nhập.
 /// </summary>
 public class VocabLearningService : IVocabLearningService
 {
@@ -234,27 +234,6 @@ public class VocabLearningService : IVocabLearningService
         };
     }
 
-    public async Task<VocabLessonListDto> GetLessonsAsync(int? userId, VocabLessonListRequestDto query)
-    {
-        var catalog = await CatalogAsync();
-        var progress = await ProgressAsync(userId);
-        var now = DateTime.UtcNow;
-        var ids = (await ScopeAsync(catalog, userId, await _access.HasVipAsync(userId), query.ExamSetId, query.ExamId, query.PartNo, query.Mine)).ToList();
-        if (query.CefrLevel is { } cefr) ids = ids.Where(id => catalog.Words[id].CefrLevel == cefr).ToList();
-        ids.Sort();   // thứ tự nhập đề ổn định: bài học không đổi giữa các lần xem
-        var lessons = ids.Chunk(query.Size).Select((chunk, i) =>
-        {
-            var set = chunk.ToHashSet();
-            var (learned, mastered, due) = Count(set, progress, now);
-            return new VocabLessonDto
-            {
-                Number = i + 1, WordIds = chunk.ToList(), WordCount = chunk.Length, LearnedCount = learned, MasteredCount = mastered, DueCount = due,
-                Preview = chunk.Take(4).Select(id => catalog.Words[id].Lemma).ToList()
-            };
-        }).ToList();
-        return new VocabLessonListDto { TotalWords = ids.Count, Size = query.Size, Lessons = lessons };
-    }
-
     public async Task<(VocabReviewResultDto? Result, string? Error)> ReviewAsync(int userId, int vocabId, ReviewVocabRequestDto dto)
     {
         var catalog = await CatalogAsync();
@@ -280,9 +259,6 @@ public class VocabLearningService : IVocabLearningService
             Lapses = next.Lapses, EaseFactor = next.EaseFactor, NextReviewAt = next.NextReviewAt, PendingChecks = next.PendingChecks
         }, null);
     }
-
-    public async Task<string?> ResetAsync(int userId, int vocabId) =>
-        await _repo.ResetProgressAsync(userId, vocabId) ? null : "VOCAB_PROGRESS_NOT_FOUND";
 
     // Tập VocabId theo phạm vi: đề (+Part) > bộ đề (+Part) > Part > tất cả; Mine giao với bộ từ cá nhân, userSetId giao với một bộ từ riêng.
     private async Task<IReadOnlyCollection<int>> ScopeAsync(Catalog c, int? userId, bool vip, int? examSetId, int? examId, byte? partNo, bool mine, int? userSetId = null)

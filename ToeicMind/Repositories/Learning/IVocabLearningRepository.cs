@@ -14,7 +14,6 @@ public interface IVocabLearningRepository
     Task<List<UserVocabProgress>> GetProgressAsync(int userId);
     Task<UserVocabProgress?> GetOneProgressAsync(int userId, int vocabId);
     Task SaveProgressAsync(UserVocabProgress next, bool exists);
-    Task<bool> ResetProgressAsync(int userId, int vocabId);
     Task TouchStudyDayAsync(int userId, DateOnly date, int reviews);
     Task<int> GetReviewedOnAsync(int userId, DateOnly date);
 }

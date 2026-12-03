@@ -25,7 +25,6 @@ internal static class ApiErrors
         ["VOCAB_NOT_FOUND"] = (NotFound, "Không tìm thấy từ trong bộ từ của bạn"),
         ["SOURCE_QUESTION_NOT_FOUND"] = (NotFound, "Không tìm thấy câu hỏi nguồn"),
         ["VOCAB_SOURCE_NOT_FOUND"] = (NotFound, "Không tìm thấy từ vựng hệ thống"),
-        ["VOCAB_PROGRESS_NOT_FOUND"] = (NotFound, "Từ này chưa có tiến độ học"),
         ["VOCAB_SET_NOT_FOUND"] = (NotFound, "Không tìm thấy bộ từ của bạn"),
         ["REPORT_TARGET_NOT_FOUND"] = (NotFound, "Không tìm thấy nội dung cần báo lỗi"),
         ["REPORT_NOT_FOUND"] = (NotFound, "Không tìm thấy báo cáo"),
@@ -68,7 +67,6 @@ internal static class ApiErrors
 
         // Khác
         ["VIP_PLAN_NOT_FOUND"] = (NotFound, "Không tìm thấy gói VIP"),
-        ["ORDER_NOT_FOUND"] = (NotFound, "Không tìm thấy đơn thanh toán"),
         ["VIP_REQUIRED"] = (StatusCodes.Status402PaymentRequired, "Nội dung này dành cho tài khoản VIP. Vui lòng nâng cấp VIP để sử dụng."),
         ["PAYMENT_NOT_CONFIGURED"] = (StatusCodes.Status503ServiceUnavailable, "Cổng thanh toán VNPay chưa được cấu hình. Vui lòng thử lại sau."),
         ["ADMIN_NO_PURCHASE"] = (StatusCodes.Status409Conflict, "Quản trị viên đã có toàn quyền, không cần mua VIP"),

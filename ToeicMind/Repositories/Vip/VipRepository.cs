@@ -64,9 +64,6 @@ public class VipRepository : IVipRepository
     public Task<PaymentOrder?> GetOrderByTxnRefAsync(string txnRef) =>
         _db.PaymentOrders.AsNoTracking().FirstOrDefaultAsync(o => o.TxnRef == txnRef);
 
-    public Task<PaymentOrder?> GetOrderAsync(int orderId, int? userId) =>
-        _db.PaymentOrders.AsNoTracking().FirstOrDefaultAsync(o => o.OrderId == orderId && (userId == null || o.UserId == userId));
-
     public async Task<(List<OrderRow> Items, int TotalCount)> ListOrdersAsync(OrderListRequestDto query, int? onlyUserId)
     {
         var orders = _db.PaymentOrders.AsNoTracking().AsQueryable();
