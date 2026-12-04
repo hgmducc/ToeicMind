@@ -21,6 +21,5 @@ public class UserVocabulary
     public string? CustomExample { get; set; }
     public int? SourceQuestionId { get; set; }
     public int? SourceClipId { get; set; }
-    public int? SourceVocabGroupId { get; set; }
     public DateTime CreatedAt { get; set; }
 }

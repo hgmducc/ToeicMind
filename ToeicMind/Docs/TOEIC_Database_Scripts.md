@@ -10,6 +10,27 @@ Theo yêu cầu người dùng ngày 30/10/2026, nguồn chuẩn là thư mục 
 
 **Cập nhật 25/11/2026 — CHG-010 (bộ từ riêng):** thêm bảng `UserVocabSet` (A7.1b, FK `Users` ON DELETE CASCADE, unique `(UserId, Name)`), cột `UserVocabulary.UserVocabSetId INT NULL` (ALTER có guard) và FK `FK_UserVocabulary_Set` (không cascade vì `Users` đã cascade tới cả hai bảng; API xóa từ trong bộ trước khi xóa bộ). Thay `UX_UserVocabulary_Vocab`/`UX_UserVocabulary_Custom` (unique theo người dùng) bằng `UX_UserVocabulary_SetVocab`/`UX_UserVocabulary_SetCustom` (unique theo người dùng + bộ) để một từ nằm được ở nhiều bộ. Từ đã lưu trước đó giữ `UserVocabSetId = NULL` (không tự chuyển dữ liệu), API hiện thành nhóm "Từ đã lưu trước đây". Kiểm chứng 25/11/2026 trên SQL Server `localhost\SQLEXPRESS`, database tạm (đã xóa): chạy `01` bản trước thay đổi → `01` mới → `01` lần nữa đều thành công; cùng từ ở 2 bộ + nhóm cũ được, trùng trong một bộ bị chặn (2601), trùng tên bộ bị chặn (2601), xóa bộ còn từ bị FK chặn (547), xóa người dùng xóa cả bộ và từ. Chưa chạy trên database ứng dụng.
 
+**Cập nhật 04/12/2026 — CHG-011 (bỏ 5 bảng không dùng, 43 → 38 bảng):** người dùng chốt bỏ `PartOfSpeech`, `VocabTopic`, `VocabularyRelation`, `VocabularyGroup`, `VocabularyGroupItem`. Lý do: backend không đọc/ghi các bảng này (không có trong `AppDbContext`), các bảng đều trống (riêng `PartOfSpeech` chỉ có 7 dòng seed).
+
+- `01_schema.sql`: bỏ CREATE TABLE của 5 bảng, bỏ cột `Vocabulary.VocabTopicId` và `UserVocabulary.SourceVocabGroupId`, bỏ các FK `FK_Vocabulary_Pos`, `FK_Vocabulary_Topic`, `FK_VocabularyRelation_Vocab`, `FK_VocabularyGroup_Topic`, `FK_VGI_Group`, `FK_VGI_Vocab`, `FK_UserVocabulary_SrcGroup` và các index `UX_VocabularyRelation_Item`, `UX_VocabularyGroup_Name`, `IX_Vocabulary_TopicCefr`. Loại từ giờ kiểm tra bằng `CK_Vocabulary_Pos` (7 mã `n, v, adj, adv, prep, phr, phr.v`, khớp regex của `SaveVocabularyRequestDto`). `CK_UserVocabulary_OneSource` còn hai nguồn: câu hỏi hoặc clip.
+- `01_schema.sql`, **phần H**: nâng cấp database đã có. Phần này kiểm tra dữ liệu trước; nếu 4 bảng còn dòng, `PartOfSpeech`/`Vocabulary.PosCode` có mã ngoài 7 mã, hoặc hai cột sắp bỏ còn giá trị thì dừng với lỗi **51004**, rollback toàn bộ, không bỏ gì. Không còn dữ liệu thì bỏ FK, index, CHECK cũ, hai cột, rồi bỏ 5 bảng và thêm lại CHECK theo định nghĩa mới. Đây là ngoại lệ duy nhất của quy tắc "không DROP bảng có sẵn".
+- `02_views_procs_triggers.sql`: bỏ `TR_VocabularyRelation_BlockDelete`, `TR_VocabularyGroup_BlockDelete` (còn 11 trigger chặn xóa).
+- `03_seed.sql`: bỏ khối seed `PartOfSpeech` và dòng kiểm tra số dòng của bảng này.
+- Backend: bỏ thuộc tính `Vocabulary.VocabTopicId` và `UserVocabulary.SourceVocabGroupId` trong model. Phải chạy `01` mới trước khi chạy backend mới, và ngược lại backend cũ sẽ lỗi cột khi gặp database đã bỏ cột.
+
+Kiểm chứng 04/12/2026 trên `localhost\SQLEXPRESS`:
+
+| Kiểm tra | Kết quả |
+|---|---|
+| Tạo mới: database trống → `01 → 02 → 03`, chạy lại lần 2 | Đạt. 38 bảng, 11 trigger, seed khớp kỳ vọng |
+| Nâng cấp bản sao `ToeicDb_test_v1`, có 1 dòng thử trong `VocabTopic` | Dừng với 51004, vẫn 43 bảng, không còn transaction mở |
+| Nâng cấp bản sao khi đã trống → `01 → 02 → 03`, chạy lại lần 2 | Đạt. 38 bảng; số dòng và checksum dữ liệu 38 bảng giữ lại giống hệt bản gốc |
+| `dotnet build` | Đạt, 0 warning / 0 error |
+| Chạy backend trên bản sao đã nâng cấp: đăng ký, đăng nhập, `GET /api/vocab/overview`, `/vocab/words`, `/vocab/study`, tạo bộ từ, lưu từ, đọc bộ từ | Đạt (200/201), log không có lỗi SQL |
+| **Áp dụng vào database ứng dụng `ToeicDb_test_v1`** | Đạt. 38 bảng; checksum dữ liệu 38 bảng giống hệt trước khi áp dụng |
+
+Có backup trước khi áp dụng; sau khi kiểm chứng, theo yêu cầu người dùng đã xóa mọi file backup (`ToeicDb_test_v1_TruocBo5Bang_20261204.bak` và `G:\ToeicDb_Test_v1.bak` ngày 20/11) để chỉ còn một database 38 bảng. Cùng ngày xóa 35 bảng ToeicMind rỗng bị tạo nhầm trong `master` ngày 09/11/2026 (chạy `01_schema.sql` khi đang chọn `master`). Hai database tạm dùng để kiểm thử đã xóa. `TOEIC_DatabaseDesign_v1.3.md` và `TOEIC_UseCase_Spec_v1.3.md` là bản đặc tả gốc nên chưa sửa theo CHG-011.
+
 ## Các file được sửa
 
 CHG-003/CHG-005 cũng đã hợp nhất đầy đủ vào `01_schema.sql`: bảng `UserVocabProgress` ở A7.2, cột `StudyDay.VocabReviewCount` ở baseline và phần ALTER có guard, hai FK ở phần B, các index ở C2/C3. Đã bổ sung 10 index còn thiếu so với script hiệu năng: khác cột INCLUDE, bộ lọc hoặc thứ tự khóa nên không được coi là tương đương chỉ vì trùng cột đầu. Riêng index theo `QuestionGroupTag.GroupId` đã được PK clustered `(GroupId, SpecialTagId)` bao phủ đủ, không tạo thêm bản trùng. Index cũ giữ nguyên; chỉ tạo index còn thiếu theo tên, không DROP hoặc rebuild index dữ liệu hiện có.
@@ -24,7 +45,7 @@ CHG-003/CHG-005 cũng đã hợp nhất đầy đủ vào `01_schema.sql`: bản
 
 `01` có transaction và preflight: nếu đề cũ có dữ liệu nhưng thiếu ExamSetId/ExamCode, dừng với 51003 để cung cấp mapping; không tự gán bộ, không sinh lại ID hoặc xóa đề cũ. Index tên đề toàn cục được thay bằng unique trong bộ theo quyết định đã chốt. Giữ filtered index GroupOrder đang có trong script gốc; không áp thêm quy tắc unfiltered từ bộ schema rút gọn trước đây.
 
-Không có DROP DATABASE, DROP TABLE hoặc TRUNCATE trong `01`–`03`; không xóa cột legacy. Các thao tác DROP INDEX/CHECK chỉ thay ràng buộc cũ cần sửa, không xóa hàng dữ liệu.
+Không có DROP DATABASE hoặc TRUNCATE trong `01`–`03`; không xóa cột legacy. DROP TABLE/COLUMN chỉ có ở phần H (CHG-011) cho 5 bảng không dùng và 2 cột trỏ sang chúng, có kiểm tra rỗng trước. Các thao tác DROP INDEX/CHECK khác chỉ thay ràng buộc cũ cần sửa, không xóa hàng dữ liệu.
 
 ## Database đã có
 

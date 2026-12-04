@@ -4,13 +4,17 @@
    Existing database: 01_schema -> 02_views_procs_triggers -> 03_seed; skip 00_create_database.
    Quy ước: PK_/FK_/UQ_/CK_/DF_/UX_ (unique có điều kiện)/IX_ + tên bảng
    Thời gian lưu giờ UTC. Nội dung do Admin quản lý chỉ xóa mềm (IsDeleted).
-   Database có sẵn: cập nhật tại chỗ; không DROP/CREATE database hoặc bảng có sẵn.
+   Database có sẵn: cập nhật tại chỗ; không DROP/CREATE database hoặc bảng có sẵn
+   (ngoại lệ duy nhất: phần H bỏ 5 bảng không dùng, chỉ khi các bảng/cột đó không có dữ liệu).
    Có thể chạy lại: giữ dữ liệu/ID; chỉ thêm đối tượng còn thiếu và ALTER phần cần đổi.
    Phần A: bảng | Phần B: khóa ngoại | Phần C: index | Phần D: VIP/VNPay | Phần E: cá nhân hóa | Phần F: lịch sử VIP
+   Phần G: bỏ dòng trắng trong bản dịch | Phần H: bỏ 5 bảng không dùng
    Đã gộp: CHG-005 (UserVocabProgress, StudyDay.VocabReviewCount) và CHG-003 (index tải đề/API học tập).
    CHG-006: cột quyền FREE/VIP, VipPlan, PaymentOrder và gói VIP mặc định khi bảng còn trống.
    CHG-007: LearnerProfile, PlacementTest, PlacementTestGroup, PlacementAttempt; Attempt nhận Scope = PLACEMENT.
    CHG-008: VipHistory (mua gói / quản trị viên tặng / thu hồi VIP), bổ sung lịch sử cho các đơn đã thanh toán.
+   CHG-011: bỏ PartOfSpeech, VocabTopic, VocabularyRelation, VocabularyGroup, VocabularyGroupItem (code không dùng),
+            cột Vocabulary.VocabTopicId, UserVocabulary.SourceVocabGroupId; loại từ kiểm tra bằng CK_Vocabulary_Pos. Còn 38 bảng.
    ===================================================================== */
 USE ToeicDb;
 GO
@@ -128,14 +132,6 @@ CREATE TABLE dbo.LevelBand (
     ShortLabel NVARCHAR(20) NOT NULL,
     CONSTRAINT PK_LevelBand PRIMARY KEY (LevelNo),
     CONSTRAINT CK_LevelBand_LevelNo CHECK (LevelNo BETWEEN 1 AND 4)
-);
-GO
-
-IF OBJECT_ID(N'dbo.PartOfSpeech',N'U') IS NULL
-CREATE TABLE dbo.PartOfSpeech (
-    PosCode VARCHAR(10)  NOT NULL,
-    NameVi  NVARCHAR(50) NOT NULL,
-    CONSTRAINT PK_PartOfSpeech PRIMARY KEY (PosCode)
 );
 GO
 
@@ -501,16 +497,6 @@ CREATE TABLE dbo.UserQuestionProgress (
 GO
 
 -- A7. Từ vựng
-IF OBJECT_ID(N'dbo.VocabTopic',N'U') IS NULL
-CREATE TABLE dbo.VocabTopic (
-    VocabTopicId INT IDENTITY(1,1) NOT NULL,
-    Name         NVARCHAR(100) NOT NULL,
-    [Description] NVARCHAR(300) NULL,
-    CONSTRAINT PK_VocabTopic PRIMARY KEY (VocabTopicId),
-    CONSTRAINT UQ_VocabTopic_Name UNIQUE (Name)
-);
-GO
-
 IF OBJECT_ID(N'dbo.Vocabulary',N'U') IS NULL
 CREATE TABLE dbo.Vocabulary (
     VocabId      INT IDENTITY(1,1) NOT NULL,
@@ -521,31 +507,16 @@ CREATE TABLE dbo.Vocabulary (
     CefrLevel    CHAR(2)        NOT NULL,
     MeaningVi    NVARCHAR(500)  NOT NULL,
     DefinitionEn NVARCHAR(1000) NULL,
-    VocabTopicId INT            NULL,          -- bắt buộc sau khi chốt danh sách chủ đề
     IsDeleted     BIT NOT NULL CONSTRAINT DF_Vocabulary_IsDeleted DEFAULT (0),
     DeletedAt     DATETIME2 NULL,
     CreatedAt     DATETIME2 NOT NULL CONSTRAINT DF_Vocabulary_CreatedAt DEFAULT (SYSUTCDATETIME()),
     UpdatedAt     DATETIME2 NOT NULL CONSTRAINT DF_Vocabulary_UpdatedAt DEFAULT (SYSUTCDATETIME()),
     CONSTRAINT PK_Vocabulary PRIMARY KEY (VocabId),
     CONSTRAINT UQ_Vocabulary_LemmaPos UNIQUE (Lemma, PosCode),   -- một từ chỉ một lần, không lọc xóa mềm
+    -- 7 mã loại từ, khớp regex của SaveVocabularyRequestDto (CHG-011 thay bảng PartOfSpeech)
+    CONSTRAINT CK_Vocabulary_Pos CHECK (PosCode IN ('n','v','adj','adv','prep','phr','phr.v')),
     CONSTRAINT CK_Vocabulary_Cefr CHECK (CefrLevel IN ('A1','A2','B1','B2','C1','C2')),
     CONSTRAINT CK_Vocabulary_SoftDelete CHECK ((IsDeleted = 0 AND DeletedAt IS NULL) OR (IsDeleted = 1 AND DeletedAt IS NOT NULL))
-);
-GO
-
-IF OBJECT_ID(N'dbo.VocabularyRelation',N'U') IS NULL
-CREATE TABLE dbo.VocabularyRelation (
-    RelationId       INT IDENTITY(1,1) NOT NULL,
-    VocabId          INT           NOT NULL,
-    RelationType     VARCHAR(12)   NOT NULL,
-    RelatedText      NVARCHAR(200) NOT NULL,
-    RelatedMeaningVi NVARCHAR(300) NULL,
-    SortOrder        TINYINT       NOT NULL CONSTRAINT DF_VocabularyRelation_SortOrder DEFAULT (1),
-    IsDeleted     BIT NOT NULL CONSTRAINT DF_VocabularyRelation_IsDeleted DEFAULT (0),
-    DeletedAt     DATETIME2 NULL,
-    CONSTRAINT PK_VocabularyRelation PRIMARY KEY (RelationId),
-    CONSTRAINT CK_VocabularyRelation_Type CHECK (RelationType IN ('COLLOCATION','SYNONYM','ANTONYM','WORD_FAMILY')),
-    CONSTRAINT CK_VocabularyRelation_SoftDelete CHECK ((IsDeleted = 0 AND DeletedAt IS NULL) OR (IsDeleted = 1 AND DeletedAt IS NOT NULL))
 );
 GO
 
@@ -568,31 +539,6 @@ CREATE TABLE dbo.VocabularyContext (
 );
 GO
 
-IF OBJECT_ID(N'dbo.VocabularyGroup',N'U') IS NULL
-CREATE TABLE dbo.VocabularyGroup (
-    VocabGroupId INT IDENTITY(1,1) NOT NULL,
-    Name         NVARCHAR(150) NOT NULL,
-    VocabTopicId INT           NULL,
-    [Description] NVARCHAR(500) NULL,
-    IsPublished  BIT           NOT NULL CONSTRAINT DF_VocabularyGroup_IsPublished DEFAULT (0),
-    IsDeleted     BIT NOT NULL CONSTRAINT DF_VocabularyGroup_IsDeleted DEFAULT (0),
-    DeletedAt     DATETIME2 NULL,
-    CreatedAt     DATETIME2 NOT NULL CONSTRAINT DF_VocabularyGroup_CreatedAt DEFAULT (SYSUTCDATETIME()),
-    UpdatedAt     DATETIME2 NOT NULL CONSTRAINT DF_VocabularyGroup_UpdatedAt DEFAULT (SYSUTCDATETIME()),
-    CONSTRAINT PK_VocabularyGroup PRIMARY KEY (VocabGroupId),
-    CONSTRAINT CK_VocabularyGroup_SoftDelete CHECK ((IsDeleted = 0 AND DeletedAt IS NULL) OR (IsDeleted = 1 AND DeletedAt IS NOT NULL))
-);
-GO
-
-IF OBJECT_ID(N'dbo.VocabularyGroupItem',N'U') IS NULL
-CREATE TABLE dbo.VocabularyGroupItem (
-    VocabGroupId INT      NOT NULL,
-    VocabId      INT      NOT NULL,
-    SortOrder    SMALLINT NOT NULL CONSTRAINT DF_VocabularyGroupItem_SortOrder DEFAULT (1),
-    CONSTRAINT PK_VocabularyGroupItem PRIMARY KEY (VocabGroupId, VocabId)
-);
-GO
-
 IF OBJECT_ID(N'dbo.UserVocabulary',N'U') IS NULL
 CREATE TABLE dbo.UserVocabulary (
     UserVocabId        INT IDENTITY(1,1) NOT NULL,
@@ -603,17 +549,13 @@ CREATE TABLE dbo.UserVocabulary (
     CustomExample      NVARCHAR(1000) NULL,
     SourceQuestionId   INT            NULL,
     SourceClipId       INT            NULL,
-    SourceVocabGroupId INT            NULL,
     UserVocabSetId     INT            NULL,    -- bộ từ riêng (CHG-010); null = lưu trước khi có bộ
     CreatedAt          DATETIME2      NOT NULL CONSTRAINT DF_UserVocabulary_CreatedAt DEFAULT (SYSUTCDATETIME()),
     CONSTRAINT PK_UserVocabulary PRIMARY KEY (UserVocabId),
     CONSTRAINT CK_UserVocabulary_WordOrCustom CHECK (
         (VocabId IS NOT NULL AND CustomWord IS NULL AND CustomMeaning IS NULL AND CustomExample IS NULL)
      OR (VocabId IS NULL AND CustomWord IS NOT NULL AND CustomMeaning IS NOT NULL)),
-    CONSTRAINT CK_UserVocabulary_OneSource CHECK (
-        (CASE WHEN SourceQuestionId IS NULL THEN 0 ELSE 1 END
-       + CASE WHEN SourceClipId IS NULL THEN 0 ELSE 1 END
-       + CASE WHEN SourceVocabGroupId IS NULL THEN 0 ELSE 1 END) <= 1)
+    CONSTRAINT CK_UserVocabulary_OneSource CHECK (SourceQuestionId IS NULL OR SourceClipId IS NULL)
 );
 GO
 
@@ -811,24 +753,12 @@ ALTER TABLE dbo.UserQuestionProgress ADD CONSTRAINT FK_UQP_User FOREIGN KEY (Use
 IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.UserQuestionProgress') AND name=N'FK_UQP_Question')
 ALTER TABLE dbo.UserQuestionProgress ADD CONSTRAINT FK_UQP_Question FOREIGN KEY (QuestionId) REFERENCES dbo.Question (QuestionId);
 
-IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.Vocabulary') AND name=N'FK_Vocabulary_Pos')
-ALTER TABLE dbo.Vocabulary ADD CONSTRAINT FK_Vocabulary_Pos FOREIGN KEY (PosCode) REFERENCES dbo.PartOfSpeech (PosCode);
-IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.Vocabulary') AND name=N'FK_Vocabulary_Topic')
-ALTER TABLE dbo.Vocabulary ADD CONSTRAINT FK_Vocabulary_Topic FOREIGN KEY (VocabTopicId) REFERENCES dbo.VocabTopic (VocabTopicId);
-IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.VocabularyRelation') AND name=N'FK_VocabularyRelation_Vocab')
-ALTER TABLE dbo.VocabularyRelation ADD CONSTRAINT FK_VocabularyRelation_Vocab FOREIGN KEY (VocabId) REFERENCES dbo.Vocabulary (VocabId);
 IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.VocabularyContext') AND name=N'FK_VocabularyContext_Vocab')
 ALTER TABLE dbo.VocabularyContext ADD CONSTRAINT FK_VocabularyContext_Vocab FOREIGN KEY (VocabId) REFERENCES dbo.Vocabulary (VocabId);
 IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.VocabularyContext') AND name=N'FK_VocabularyContext_Question')
 ALTER TABLE dbo.VocabularyContext ADD CONSTRAINT FK_VocabularyContext_Question FOREIGN KEY (QuestionId) REFERENCES dbo.Question (QuestionId);
 IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.VocabularyContext') AND name=N'FK_VocabularyContext_Clip')
 ALTER TABLE dbo.VocabularyContext ADD CONSTRAINT FK_VocabularyContext_Clip FOREIGN KEY (ClipId) REFERENCES dbo.ListeningClip (ClipId);
-IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.VocabularyGroup') AND name=N'FK_VocabularyGroup_Topic')
-ALTER TABLE dbo.VocabularyGroup ADD CONSTRAINT FK_VocabularyGroup_Topic FOREIGN KEY (VocabTopicId) REFERENCES dbo.VocabTopic (VocabTopicId);
-IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.VocabularyGroupItem') AND name=N'FK_VGI_Group')
-ALTER TABLE dbo.VocabularyGroupItem ADD CONSTRAINT FK_VGI_Group FOREIGN KEY (VocabGroupId) REFERENCES dbo.VocabularyGroup (VocabGroupId);
-IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.VocabularyGroupItem') AND name=N'FK_VGI_Vocab')
-ALTER TABLE dbo.VocabularyGroupItem ADD CONSTRAINT FK_VGI_Vocab FOREIGN KEY (VocabId) REFERENCES dbo.Vocabulary (VocabId);
 
 IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.UserVocabulary') AND name=N'FK_UserVocabulary_User')
 ALTER TABLE dbo.UserVocabulary ADD CONSTRAINT FK_UserVocabulary_User FOREIGN KEY (UserId) REFERENCES dbo.Users (UserId) ON DELETE CASCADE;
@@ -838,8 +768,6 @@ IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'
 ALTER TABLE dbo.UserVocabulary ADD CONSTRAINT FK_UserVocabulary_SrcQuestion FOREIGN KEY (SourceQuestionId) REFERENCES dbo.Question (QuestionId);
 IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.UserVocabulary') AND name=N'FK_UserVocabulary_SrcClip')
 ALTER TABLE dbo.UserVocabulary ADD CONSTRAINT FK_UserVocabulary_SrcClip FOREIGN KEY (SourceClipId) REFERENCES dbo.ListeningClip (ClipId);
-IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.UserVocabulary') AND name=N'FK_UserVocabulary_SrcGroup')
-ALTER TABLE dbo.UserVocabulary ADD CONSTRAINT FK_UserVocabulary_SrcGroup FOREIGN KEY (SourceVocabGroupId) REFERENCES dbo.VocabularyGroup (VocabGroupId);
 -- CHG-010: bộ từ riêng. Từ → bộ không cascade (Users đã cascade tới cả hai bảng); API xóa từ trong bộ trước khi xóa bộ.
 IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.UserVocabSet') AND name=N'FK_UserVocabSet_User')
 ALTER TABLE dbo.UserVocabSet ADD CONSTRAINT FK_UserVocabSet_User FOREIGN KEY (UserId) REFERENCES dbo.Users (UserId) ON DELETE CASCADE;
@@ -911,14 +839,10 @@ IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Listenin
 CREATE UNIQUE INDEX UX_ListeningClip_Role ON dbo.ListeningClip (ItemId, ClipRole) WHERE ClipRole <> 'SENTENCE' AND IsDeleted = 0;
 IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.ListeningClip') AND name=N'UX_ListeningClip_ExternalId')
 CREATE UNIQUE INDEX UX_ListeningClip_ExternalId ON dbo.ListeningClip (ExternalId) WHERE ExternalId IS NOT NULL;
-IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.VocabularyRelation') AND name=N'UX_VocabularyRelation_Item')
-CREATE UNIQUE INDEX UX_VocabularyRelation_Item ON dbo.VocabularyRelation (VocabId, RelationType, RelatedText) WHERE IsDeleted = 0;
 IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.VocabularyContext') AND name=N'UX_VocabularyContext_Question')
 CREATE UNIQUE INDEX UX_VocabularyContext_Question ON dbo.VocabularyContext (QuestionId, VocabId, SurfaceForm) WHERE QuestionId IS NOT NULL AND IsDeleted = 0;
 IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.VocabularyContext') AND name=N'UX_VocabularyContext_Clip')
 CREATE UNIQUE INDEX UX_VocabularyContext_Clip ON dbo.VocabularyContext (ClipId, VocabId, SurfaceForm) WHERE ClipId IS NOT NULL AND IsDeleted = 0;
-IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.VocabularyGroup') AND name=N'UX_VocabularyGroup_Name')
-CREATE UNIQUE INDEX UX_VocabularyGroup_Name ON dbo.VocabularyGroup (Name) WHERE IsDeleted = 0;
 -- CHG-010: một từ được nằm ở nhiều bộ riêng, không trùng trong cùng bộ → thay hai unique theo người dùng bằng unique theo (người dùng, bộ).
 IF EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.UserVocabulary') AND name=N'UX_UserVocabulary_Vocab')
     DROP INDEX UX_UserVocabulary_Vocab ON dbo.UserVocabulary;
@@ -954,8 +878,6 @@ IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.AttemptA
 CREATE INDEX IX_AttemptAnswer_Question ON dbo.AttemptAnswer (QuestionId);
 IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.ListeningItem') AND name=N'IX_ListeningItem_PartPublished')
 CREATE INDEX IX_ListeningItem_PartPublished ON dbo.ListeningItem (PartNo, IsPublished);
-IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Vocabulary') AND name=N'IX_Vocabulary_TopicCefr')
-CREATE INDEX IX_Vocabulary_TopicCefr ON dbo.Vocabulary (VocabTopicId, CefrLevel);
 IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.VocabularyContext') AND name=N'IX_VocabularyContext_Vocab')
 CREATE INDEX IX_VocabularyContext_Vocab ON dbo.VocabularyContext (VocabId);
 IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.VocabularyContext') AND name=N'IX_VocabularyContext_Question')
@@ -1268,7 +1190,86 @@ UPDATE g SET TranslationVi = NULLIF(v.T, N'') FROM dbo.QuestionGroup g JOIN @vi 
 UPDATE c SET TranslationVi = NULLIF(v.T, N'') FROM dbo.ListeningClip c JOIN @vi v ON v.Kind = 'C' AND v.Id = c.ClipId;
 GO
 
+/* ===================== PHẦN H. BỎ 5 BẢNG KHÔNG DÙNG (CHG-011, 04/12/2026) ===================== */
+-- Backend không đọc/ghi 5 bảng này (không có trong AppDbContext): PartOfSpeech, VocabTopic, VocabularyRelation,
+-- VocabularyGroup, VocabularyGroupItem. Bỏ kèm cột Vocabulary.VocabTopicId và UserVocabulary.SourceVocabGroupId;
+-- loại từ kiểm tra bằng CK_Vocabulary_Pos thay cho FK_Vocabulary_Pos. Trigger chặn xóa của 2 bảng mất theo bảng.
+-- Database tạo mới từ file này không có các đối tượng trên nên phần H không làm gì.
+-- Còn dữ liệu (PartOfSpeech: mã ngoài 7 mã chuẩn) thì dừng với 51004 và rollback toàn bộ script, không bỏ gì.
+-- Cả phần H là một batch để lỗi 51004 chặn luôn các lệnh DROP phía sau.
+
+-- H1. Kiểm tra dữ liệu trước khi bỏ (SQL động vì bảng/cột có thể đã bỏ ở lần chạy trước).
+DECLARE @kiemTra TABLE (Nhan NVARCHAR(100) NOT NULL, CauLenh NVARCHAR(400) NOT NULL);
+INSERT @kiemTra (Nhan, CauLenh)
+SELECT Nhan, CauLenh FROM (VALUES
+    (N'VocabTopic',          CASE WHEN OBJECT_ID(N'dbo.VocabTopic',N'U') IS NOT NULL THEN N'SELECT @n = COUNT(*) FROM dbo.VocabTopic' END),
+    (N'VocabularyRelation',  CASE WHEN OBJECT_ID(N'dbo.VocabularyRelation',N'U') IS NOT NULL THEN N'SELECT @n = COUNT(*) FROM dbo.VocabularyRelation' END),
+    (N'VocabularyGroup',     CASE WHEN OBJECT_ID(N'dbo.VocabularyGroup',N'U') IS NOT NULL THEN N'SELECT @n = COUNT(*) FROM dbo.VocabularyGroup' END),
+    (N'VocabularyGroupItem', CASE WHEN OBJECT_ID(N'dbo.VocabularyGroupItem',N'U') IS NOT NULL THEN N'SELECT @n = COUNT(*) FROM dbo.VocabularyGroupItem' END),
+    (N'PartOfSpeech (mã ngoài 7 mã chuẩn)',
+        CASE WHEN OBJECT_ID(N'dbo.PartOfSpeech',N'U') IS NOT NULL THEN N'SELECT @n = COUNT(*) FROM dbo.PartOfSpeech WHERE PosCode NOT IN (''n'',''v'',''adj'',''adv'',''prep'',''phr'',''phr.v'')' END),
+    (N'Vocabulary.PosCode (mã ngoài 7 mã chuẩn)',
+        N'SELECT @n = COUNT(*) FROM dbo.Vocabulary WHERE PosCode NOT IN (''n'',''v'',''adj'',''adv'',''prep'',''phr'',''phr.v'')'),
+    (N'Vocabulary.VocabTopicId',
+        CASE WHEN COL_LENGTH(N'dbo.Vocabulary',N'VocabTopicId') IS NOT NULL THEN N'SELECT @n = COUNT(*) FROM dbo.Vocabulary WHERE VocabTopicId IS NOT NULL' END),
+    (N'UserVocabulary.SourceVocabGroupId',
+        CASE WHEN COL_LENGTH(N'dbo.UserVocabulary',N'SourceVocabGroupId') IS NOT NULL THEN N'SELECT @n = COUNT(*) FROM dbo.UserVocabulary WHERE SourceVocabGroupId IS NOT NULL' END)
+) v(Nhan, CauLenh)
+WHERE CauLenh IS NOT NULL;
+
+DECLARE @nhan NVARCHAR(100), @cauLenh NVARCHAR(400), @n INT, @conDuLieu NVARCHAR(1000) = N'';
+DECLARE cKiemTra CURSOR LOCAL FAST_FORWARD FOR SELECT Nhan, CauLenh FROM @kiemTra;
+OPEN cKiemTra;
+FETCH NEXT FROM cKiemTra INTO @nhan, @cauLenh;
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    EXEC sp_executesql @cauLenh, N'@n INT OUTPUT', @n = @n OUTPUT;
+    IF @n > 0 SET @conDuLieu += N'; ' + @nhan + N': ' + CAST(@n AS NVARCHAR(10)) + N' dòng';
+    FETCH NEXT FROM cKiemTra INTO @nhan, @cauLenh;
+END
+CLOSE cKiemTra;
+DEALLOCATE cKiemTra;
+
+IF @conDuLieu <> N''
+BEGIN
+    DECLARE @loi NVARCHAR(2048) = N'CHG-011: còn dữ liệu nên không bỏ 5 bảng (' + STUFF(@conDuLieu, 1, 2, N'')
+        + N'). Xử lý dữ liệu này trước rồi chạy lại.';
+    THROW 51004, @loi, 1;
+END
+
+-- H2. Khóa ngoại từ bảng còn giữ trỏ sang bảng sắp bỏ.
+IF EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.Vocabulary') AND name=N'FK_Vocabulary_Pos')
+    ALTER TABLE dbo.Vocabulary DROP CONSTRAINT FK_Vocabulary_Pos;
+IF EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.Vocabulary') AND name=N'FK_Vocabulary_Topic')
+    ALTER TABLE dbo.Vocabulary DROP CONSTRAINT FK_Vocabulary_Topic;
+IF EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.UserVocabulary') AND name=N'FK_UserVocabulary_SrcGroup')
+    ALTER TABLE dbo.UserVocabulary DROP CONSTRAINT FK_UserVocabulary_SrcGroup;
+
+-- H3. Index và CHECK đang dùng cột sắp bỏ.
+IF EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Vocabulary') AND name=N'IX_Vocabulary_TopicCefr')
+    DROP INDEX IX_Vocabulary_TopicCefr ON dbo.Vocabulary;
+IF EXISTS(SELECT 1 FROM sys.check_constraints WHERE parent_object_id=OBJECT_ID(N'dbo.UserVocabulary') AND name=N'CK_UserVocabulary_OneSource' AND definition LIKE N'%SourceVocabGroupId%')
+    ALTER TABLE dbo.UserVocabulary DROP CONSTRAINT CK_UserVocabulary_OneSource;
+
+-- H4. Cột, rồi thêm lại CHECK theo định nghĩa mới (giống phần A).
+IF COL_LENGTH(N'dbo.Vocabulary',N'VocabTopicId') IS NOT NULL
+    ALTER TABLE dbo.Vocabulary DROP COLUMN VocabTopicId;
+IF COL_LENGTH(N'dbo.UserVocabulary',N'SourceVocabGroupId') IS NOT NULL
+    ALTER TABLE dbo.UserVocabulary DROP COLUMN SourceVocabGroupId;
+IF NOT EXISTS(SELECT 1 FROM sys.check_constraints WHERE parent_object_id=OBJECT_ID(N'dbo.UserVocabulary') AND name=N'CK_UserVocabulary_OneSource')
+    ALTER TABLE dbo.UserVocabulary WITH CHECK ADD CONSTRAINT CK_UserVocabulary_OneSource CHECK (SourceQuestionId IS NULL OR SourceClipId IS NULL);
+IF NOT EXISTS(SELECT 1 FROM sys.check_constraints WHERE parent_object_id=OBJECT_ID(N'dbo.Vocabulary') AND name=N'CK_Vocabulary_Pos')
+    ALTER TABLE dbo.Vocabulary WITH CHECK ADD CONSTRAINT CK_Vocabulary_Pos CHECK (PosCode IN ('n','v','adj','adv','prep','phr','phr.v'));
+
+-- H5. Bảng: bảng con trước, bảng cha sau. Index, FK nội bộ và trigger chặn xóa mất theo bảng.
+IF OBJECT_ID(N'dbo.VocabularyGroupItem',N'U') IS NOT NULL DROP TABLE dbo.VocabularyGroupItem;
+IF OBJECT_ID(N'dbo.VocabularyGroup',N'U') IS NOT NULL DROP TABLE dbo.VocabularyGroup;
+IF OBJECT_ID(N'dbo.VocabularyRelation',N'U') IS NOT NULL DROP TABLE dbo.VocabularyRelation;
+IF OBJECT_ID(N'dbo.VocabTopic',N'U') IS NOT NULL DROP TABLE dbo.VocabTopic;
+IF OBJECT_ID(N'dbo.PartOfSpeech',N'U') IS NOT NULL DROP TABLE dbo.PartOfSpeech;
+GO
+
 COMMIT;
 GO
-PRINT N'01_schema.sql: baseline 38 bảng, gồm CHG-006 VIP/VNPay, CHG-007 (4 bảng cá nhân hóa/kiểm tra đầu vào) và CHG-008 (VipHistory); cập nhật tại chỗ, giữ nguyên dữ liệu/ID đã có.';
+PRINT N'01_schema.sql: 38 bảng, gồm CHG-006 VIP/VNPay, CHG-007 (4 bảng cá nhân hóa/kiểm tra đầu vào), CHG-008 (VipHistory) và CHG-011 (bỏ 5 bảng không dùng); cập nhật tại chỗ, giữ nguyên dữ liệu/ID đã có.';
 GO

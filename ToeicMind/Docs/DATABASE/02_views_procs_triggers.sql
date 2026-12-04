@@ -323,15 +323,6 @@ BEGIN
 END;
 GO
 
-CREATE OR ALTER TRIGGER dbo.TR_VocabularyRelation_BlockDelete ON dbo.VocabularyRelation
-INSTEAD OF DELETE
-AS
-BEGIN
-    SET NOCOUNT ON;
-    THROW 50010, N'Bảng VocabularyRelation: chỉ được xóa mềm (UPDATE IsDeleted = 1), lệnh DELETE bị chặn.', 1;
-END;
-GO
-
 CREATE OR ALTER TRIGGER dbo.TR_VocabularyContext_BlockDelete ON dbo.VocabularyContext
 INSTEAD OF DELETE
 AS
@@ -341,14 +332,6 @@ BEGIN
 END;
 GO
 
-CREATE OR ALTER TRIGGER dbo.TR_VocabularyGroup_BlockDelete ON dbo.VocabularyGroup
-INSTEAD OF DELETE
-AS
-BEGIN
-    SET NOCOUNT ON;
-    THROW 50010, N'Bảng VocabularyGroup: chỉ được xóa mềm (UPDATE IsDeleted = 1), lệnh DELETE bị chặn.', 1;
-END;
-GO
-
-PRINT N'02_views_procs_triggers.sql: 6 views, 2 procedures, 1 function and 13 delete-blocking triggers ready.';
+-- CHG-011: TR_VocabularyRelation_BlockDelete và TR_VocabularyGroup_BlockDelete đã bỏ cùng hai bảng.
+PRINT N'02_views_procs_triggers.sql: 6 views, 2 procedures, 1 function and 11 delete-blocking triggers ready.';
 GO

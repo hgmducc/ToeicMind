@@ -36,16 +36,8 @@ IF NOT EXISTS (SELECT 1 FROM dbo.LevelBand)
         (3, N'Level 3 – 300–400', N'300-400'),
         (4, N'Level 4 – 400–495', N'400-495');
 
--- 3. PartOfSpeech: giữ 7 mã. Người dùng duyệt v.phr -> phr.v, n.phr/adv.phr -> phr khi nhập; ghi báo cáo từng dòng.
-IF NOT EXISTS (SELECT 1 FROM dbo.PartOfSpeech)
-    INSERT dbo.PartOfSpeech (PosCode, NameVi)
-    VALUES ('n', N'Danh từ'),
-        ('v', N'Động từ'),
-        ('adj', N'Tính từ'),
-        ('adv', N'Trạng từ'),
-        ('prep', N'Giới từ'),
-        ('phr', N'Cụm từ'),
-        ('phr.v', N'Cụm động từ');
+-- 3. Loại từ: CHG-011 bỏ bảng PartOfSpeech. 7 mã (n, v, adj, adv, prep, phr, phr.v) giữ bằng CK_Vocabulary_Pos
+--    ở 01_schema.sql. Người dùng duyệt v.phr -> phr.v, n.phr/adv.phr -> phr khi nhập; ghi báo cáo từng dòng.
 
 -- 4. SpecialTag (cờ đặc biệt Part 3, 4)
 IF NOT EXISTS (SELECT 1 FROM dbo.SpecialTag)
@@ -274,7 +266,6 @@ SELECT TableName, ActualRows, ExpectedRows, CASE WHEN ActualRows = ExpectedRows 
 FROM (
     SELECT 'PartSetting' AS TableName, (SELECT COUNT(*) FROM dbo.PartSetting) AS ActualRows, 7 AS ExpectedRows
     UNION ALL SELECT 'LevelBand', (SELECT COUNT(*) FROM dbo.LevelBand), 4
-    UNION ALL SELECT 'PartOfSpeech', (SELECT COUNT(*) FROM dbo.PartOfSpeech), 7
     UNION ALL SELECT 'SpecialTag', (SELECT COUNT(*) FROM dbo.SpecialTag), 5
     UNION ALL SELECT 'QuestionCategory', (SELECT COUNT(*) FROM dbo.QuestionCategory), 119
     UNION ALL SELECT 'GrammarTopic', (SELECT COUNT(*) FROM dbo.GrammarTopic), 15
