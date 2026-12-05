@@ -1,6 +1,6 @@
 # Tiến độ bộ bài học ngữ pháp TOEIC
 
-Bài học tương tác cho 15 chủ điểm ngữ pháp Part 5 (`dbo.GrammarTopic`, seed trong `ToeicMind/Docs/DATABASE/03_seed.sql`).
+Bài học tương tác cho 15 chủ điểm ngữ pháp Part 5 (phân loại Part 5 có `dbo.QuestionCategory.GrammarSortOrder` — trước CHG-012 là bảng `dbo.GrammarTopic`; seed trong `ToeicMind/Docs/DATABASE/03_seed.sql`).
 Mỗi file là HTML fragment, dán vào ô "Mã nguồn HTML" của màn Admin "Bài ngữ pháp" cho đúng chủ điểm.
 File mẫu gốc `samples/bai-ngu-phap-danh-tu.txt` giữ nguyên; bài Danh từ chuyên sâu nằm trong thư mục này.
 

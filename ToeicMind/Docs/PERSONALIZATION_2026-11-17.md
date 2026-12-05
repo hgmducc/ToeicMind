@@ -11,7 +11,7 @@
 ## 1. Quyết định thiết kế
 
 - **Bài kiểm tra đầu vào do Admin ghép từ nhóm câu của đề đã xuất bản**, không phải một đề riêng: `sp_PublishExam` bắt buộc đề đủ 200 câu theo cấu trúc chuẩn, nên đề ngắn không xuất bản được. Ghép trọn nhóm (giữ audio, đoạn văn, giải thích) và tái dùng toàn bộ nội dung đã biên tập.
-- **Lượt làm bài là `Attempt` với `Scope = PLACEMENT`**, `Mode = EXAM` (có giờ, không báo đúng/sai), `ExamId = NULL`, nội dung gửi kèm như lượt ngân hàng. Liên kết lượt ↔ bài kiểm tra nằm ở bảng riêng `PlacementAttempt` (không thêm cột vào `Attempt`) để **chức năng cũ vẫn chạy khi database chưa áp dụng phần E**; các API mới khi đó trả `503 PERSONALIZATION_SCHEMA_MISSING`.
+- **Lượt làm bài là `Attempt` với `Scope = PLACEMENT`**, `Mode = EXAM` (có giờ, không báo đúng/sai), `ExamId = NULL`, nội dung gửi kèm như lượt ngân hàng. Liên kết lượt ↔ bài kiểm tra nằm ở bảng riêng `PlacementAttempt` (không thêm cột vào `Attempt`) để **chức năng cũ vẫn chạy khi database chưa áp dụng phần E**; các API mới khi đó trả `503 PERSONALIZATION_SCHEMA_MISSING`. **Từ CHG-012 (05/12/2026)** liên kết này là cột `Attempt.PlacementTestId`, mục tiêu người học là 4 cột trong `Users`; hai bảng `PlacementAttempt`, `LearnerProfile` đã bỏ (xem `TOEIC_Database_Scripts.md`).
 - **Điểm ước tính** = tỷ lệ đúng của từng kỹ năng quy về 100 câu, tra bảng `ScoreConversion`; lưu ở `ListeningScaled/ReadingScaled/TotalScaled` của lượt. Level = `LevelBand` theo điểm kỹ năng (Level 1 dưới 200, 2: 200–300, 3: 300–400, 4: 400–495).
 - Điểm ước tính hiện trên đường điểm (có `scope = PLACEMENT`) nhưng **không** tính vào "điểm cao nhất/gần nhất" của người học và điểm trung bình trên dashboard Admin.
 - Sau khi nộp, người học **được xem lại đáp án/giải thích** (khác Luyện thi thường): câu hỏi lấy từ ngân hàng vốn đã xem được giải thích khi luyện.
@@ -78,6 +78,7 @@ Thời lượng ước tính: thẻ ngân hàng ≈ min(lô 20 câu, số câu c
 - E1 `LearnerProfile` (PK `UserId`, FK Users CASCADE, CHECK điểm 10–990 bội số 5, phút 5–600).
 - E2 `PlacementTest` (xóa mềm, CHECK thời gian 60–14400, `UX_PlacementTest_Active` unique lọc `IsActive = 1`) và `PlacementTestGroup` (PK `(PlacementTestId, GroupId)`, `SortOrder`, FK tới `QuestionGroup`).
 - E3 `PlacementAttempt` (PK `AttemptId`, FK Attempt CASCADE, FK PlacementTest).
+- CHG-012 (05/12/2026): E1 và E3 gộp vào `Users` (`TargetScore`, `ExamDate`, `DailyMinutes`, `ProfileUpdatedAt`) và `Attempt.PlacementTestId`; ràng buộc giữ nguyên quy tắc cũ, ở phần I.
 - E4 nới `CK_Attempt_Scope` và `CK_Attempt_ExamScope` để nhận `PLACEMENT` (ExamId NULL), thêm `CK_Attempt_PlacementExam` (PLACEMENT luôn EXAM). Chỉ thay ràng buộc khi định nghĩa cũ chưa có `PLACEMENT`; dữ liệu cũ thỏa ràng buộc mới.
 
 Chạy trên database đã có: sửa dòng `USE` cho đúng database đích (máy hiện tại backend dùng `ToeicDb_test_v1`) rồi `01 → 02 → 03` như [hướng dẫn database](TOEIC_Database_Scripts.md). Không có DROP bảng/dữ liệu.

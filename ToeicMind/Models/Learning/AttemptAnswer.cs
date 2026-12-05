@@ -15,6 +15,5 @@ public class AttemptAnswer
 
     /// <summary>PRACTICE: có ngay khi trả lời; EXAM: chốt khi nộp.</summary>
     public bool? IsCorrect { get; set; }
-    public DateTime? DisplayedAt { get; set; }
     public DateTime? AnsweredAt { get; set; }
 }

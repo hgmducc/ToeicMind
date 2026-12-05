@@ -22,7 +22,7 @@ Tất cả dòng Vocab và Audio_Segments được gắn đúng câu/nhóm. Test
 
 **Hai file nguồn hiện chưa đủ điều kiện nhập theo hợp đồng backend.** Test_1 có nhiều giải thích chỉ là bản dịch hoặc thiếu nhãn Đúng/Sai. Test_3 có 19 câu lặp nhãn hoặc nhãn không đúng quy tắc. Client và API thật cùng phát hiện 185/19 lỗi. Hai lần nhập thử bị từ chối và không ghi dòng đề/câu/từ vựng nào. Không sửa file nguồn, suy đoán lý do hoặc đổi đáp án để vượt validation.
 
-Danh sách 204 lỗi theo file, sheet, dòng Excel và số câu: [excel-errors.csv](../artifacts/admin-audit/excel-errors.csv).
+Danh sách 204 lỗi theo file, sheet, dòng Excel và số câu được ghi ra `artifacts/admin-audit/excel-errors.csv` khi chạy `scripts/check-admin-ui.mjs` (thư mục `artifacts/` là kết quả sinh ra khi kiểm thử, đã dọn ngày 04/12/2026; chạy lại script để tạo lại).
 
 `Dict`/`Media` và mọi sheet bổ sung được lưu nguyên dữ liệu vào `Exam.ImportSourceJson` khi nội dung hợp lệ, có API đọc lại và bảng xem tất cả cột, tìm kiếm, phân trang. Đây là bản đối soát nguồn; nội dung hiện hành được đọc riêng từ API nhóm/câu. Sheet `Media` chứa đường dẫn/URL tham chiếu, không tự tải URL bên ngoài. Tệp không có liên kết được liệt kê rõ và chưa upload.
 
@@ -50,7 +50,7 @@ Danh sách 204 lỗi theo file, sheet, dòng Excel và số câu: [excel-errors.
 - Backend: 86/86 test SQL Server, không skip; `tests/ToeicMind.Tests/TestResults/admin-all.trx`. Có ca nhập một đề nháp tổng hợp đầy đủ 200 câu/103 nhóm/1.812 vocab/201 segments và đọc lại đủ 5 sheet; rollback lô, nghĩa gốc/ngữ cảnh, `phr.v`, giữ ID, ownership, phân quyền, khóa lịch sử và slot media riêng.
 - Browser API thật + SQL Server riêng: đọc và đối soát hai bộ Excel; từ chối nguồn sai không ghi dữ liệu; nhập đề nháp tổng hợp hợp lệ, mở lại đủ câu/vocab/clip/sheet; phát audio chính và clip thật, giải mã ảnh từ URL ký R2.
 - Browser Google/OTP/onboarding dùng mock SDK/API: `scripts/check-auth-ui.cjs` qua trên cả hai frontend. Không tuyên bố đăng nhập bằng Google thật hoặc gửi email OTP thật.
-- Responsive kiểm tra không tràn ngang ở 320/375/760/1024/1440px; ảnh và kết quả JSON trong `artifacts/admin-audit/`. Các kiểm tra lỗi 503/tệp lỗi được ghi rõ là mock trong kết quả.
+- Responsive kiểm tra không tràn ngang ở 320/375/760/1024/1440px; ảnh và kết quả JSON được ghi vào `artifacts/admin-audit/` khi chạy script (đã dọn 04/12/2026). Các kiểm tra lỗi 503/tệp lỗi được ghi rõ là mock trong kết quả.
 - 13 nhóm kiểm tra browser qua: gồm CRUD/khôi phục bộ đề và đề, sửa nội dung/metadata, hướng dẫn riêng, phân trang/tìm kiếm, menu bàn phím, lỗi 503 và một clip lỗi rồi thử lại. Đã kiểm tra riêng HTML preview loại script/event và giữ nội dung an toàn ở 375px bằng API mock.
 - Quên mật khẩu/OTP/reset: hai frontend qua validation/focus, chặn gửi lặp, INVALID_OTP, OTP_COOLDOWN, đổi email, thành công xóa mật khẩu và không tạo phiên; dùng API mock.
 - Đã dọn 6 object R2 của lượt browser cuối và xóa database thử; dữ liệu kiểm thử không được giữ trong database ứng dụng.

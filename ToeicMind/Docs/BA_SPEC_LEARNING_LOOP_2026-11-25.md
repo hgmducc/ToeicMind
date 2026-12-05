@@ -21,7 +21,7 @@ Mục 0 ghi hiện trạng đã kiểm tra trong mã. Mọi đề xuất bên d�
 | H-02 | Luyện tập ghi tiến độ khi hiện đáp án; **Luyện thi cũng ghi tiến độ khi nộp** (trái DEC-007, xem ISSUE-035) | `Services/Learning/AttemptService.cs`, đoạn chốt bài | Sổ tay sẽ có câu sai của Luyện thi; cần chốt ISSUE-035 |
 | H-03 | Thẻ ngân hàng chọn câu `NEW` = chưa có dòng tiến độ, `WRONG` = `LastIsCorrect = 0` | `ProgressRepository.PickBankGroupsAsync` | Sổ tay dùng lại cơ chế chọn nhóm |
 | H-04 | `AttemptService.StartBankAsync(userId, groupIds)` tạo lượt `PRACTICE/BANK` từ danh sách nhóm; lô mặc định 20 câu (`Learning:BankBatchQuestions`, 5–100) | `LearnerService.StartBankAttemptAsync` | Sổ tay tạo lượt luyện lại bằng hàm này |
-| H-05 | `AttemptAnswer.AnsweredAt` được ghi mỗi lần lưu đáp án; **`DisplayedAt` có cột nhưng không bao giờ được ghi** | `AttemptRepository` | Phân tích thời gian cần bổ sung ghi `DisplayedAt` (UC-41, bước chuẩn bị) |
+| H-05 | `AttemptAnswer.AnsweredAt` được ghi mỗi lần lưu đáp án; **`DisplayedAt` không bao giờ được ghi; CHG-013 (05/12/2026) đã bỏ cột này** | `AttemptRepository` | Phân tích thời gian cần bổ sung ghi `DisplayedAt` (UC-41, bước chuẩn bị) |
 | H-06 | Kết quả bài có điểm quy đổi, số câu đúng theo Part, đáp án từng câu; **không** có thống kê theo dạng câu, Level, thời gian | `AttemptResultDto`, `PartResultDto` | UC-41 thêm API phân tích riêng |
 | H-07 | Ngày học theo UTC+7 (`Learning:UtcOffsetHours`); streak tính từ `StudyDay`; dashboard có `CurrentStreak`, `LongestStreak`, `StudiedToday` | `StudyClock`, `LearnerService.Streaks` | Điều kiện nhắc "giữ streak" |
 | H-08 | `LearnerProfile` có `TargetScore`, `ExamDate`, `DailyMinutes`; `Users.VipExpiresAt`; `UserVocabProgress.NextReviewAt` | Models | Điều kiện nhắc ngày thi, VIP, từ đến hạn |
@@ -31,7 +31,7 @@ Mục 0 ghi hiện trạng đã kiểm tra trong mã. Mọi đề xuất bên d�
 | H-12 | Audio lỗi khi thi: tự lấy lại URL ký một lần, sau đó hiện "Không phát được âm thanh. Bấm Câu tiếp"; **câu vẫn tính điểm** | `ExamRunner.jsx` | I-07 |
 | H-13 | Trang "Báo lỗi của tôi" đã hiện `adminNote` | `ReportsPage.jsx` | F-03 chỉ còn thông báo khi trạng thái đổi (UC-42, loại `REPORT_UPDATED`) |
 | H-14 | Bộ từ cá nhân đã nhận từ ngoài từ điển (`CustomWord`, `CustomMeaning`, `CustomExample`) và đã có bộ từ riêng `UserVocabSet` (CHG-010, chưa commit) | `UserVocabularyService` | I-10 thu hẹp còn nhập/xuất danh sách |
-| H-15 | `Exam.IsPublic` đã có trong model | `Models/Exams/Exam.cs` | Không thuộc tài liệu này (F-06) |
+| H-15 | `Exam.IsPublic` từng có trong model nhưng chưa dùng; CHG-013 đã bỏ cột | `Models/Exams/Exam.cs` | Không thuộc tài liệu này (F-06) |
 
 ---
 
@@ -202,6 +202,8 @@ Biến kết quả bài thi thành chẩn đoán có hành động: người h�
 ### 2.2. Bước chuẩn bị bắt buộc: ghi thời điểm hiển thị câu
 
 Hiện `DisplayedAt` không được ghi (H-05), nên không đo được thời gian làm từng câu.
+
+> CHG-013 (05/12/2026) đã bỏ cột `AttemptAnswer.DisplayedAt` vì chưa dùng. Khi làm bước này cần thêm lại cột (`DATETIME2 NULL`, ALTER có guard trong `01_schema.sql`) cùng API ghi.
 
 - **Thêm API** `POST /api/attempts/{id}/views` body `{ groupId }`. Máy chủ ghi `DisplayedAt = SYSUTCDATETIME()` cho các câu của nhóm **chỉ khi đang NULL** (gửi lại không ghi đè). Chỉ nhận khi lượt `IN_PROGRESS` và nhóm thuộc lượt. Không nhận giờ từ client.
 - FE gọi khi một nhóm Reading (Part 5–7) xuất hiện trên màn hình của Luyện thi và kiểm tra đầu vào. Listening do audio dẫn nhịp nên không cần ghi.

@@ -65,6 +65,6 @@ Các kiểm tra trên không phải nghiệm thu tích hợp SQL/R2 hoặc kiể
 
 ## 5. Sao lưu và áp dụng
 
-Mã nguồn backend trước khi dọn được lưu tại `artifacts/api-cleanup-backup-20261113-180835.zip`. Archive gồm controller, service/repository/DTO phần Exams và tài liệu API trước thay đổi; có thể lấy lại các file đã xóa từ đây. Không khôi phục toàn bộ archive đè lên công việc mới nếu chỉ cần một phần mã.
+Mã nguồn backend trước khi dọn từng được lưu tại `artifacts/api-cleanup-backup-20261113-180835.zip` (controller, service/repository/DTO phần Exams và tài liệu API trước thay đổi). Archive này đã xóa ngày 04/12/2026 khi dọn dự án; lịch sử git bắt đầu từ 18/11/2026 nên không còn bản mã trước đợt dọn này.
 
 Backend đang chạy của người dùng không bị dừng/khởi động lại. Cần triển khai binary mới hoặc khởi động lại backend từ source đã sửa để danh sách endpoint mới có hiệu lực trên cổng ứng dụng chính.

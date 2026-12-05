@@ -67,7 +67,7 @@ function ArticleEditor({ token, topic, articleId, onClose, onSaved }) {
     if (!articleId) return undefined
     let active = true
     getGrammarArticle(token, articleId)
-      .then((a) => active && setForm({ title: a.title, content: a.content || '', isDeleted: a.isDeleted, topicId: a.grammarTopicId }))
+      .then((a) => active && setForm({ title: a.title, content: a.content || '', isDeleted: a.isDeleted, categoryId: a.categoryId }))
       .catch((e) => active && setError(e.message))
     return () => { active = false }
   }, [token, articleId])
@@ -82,7 +82,7 @@ function ArticleEditor({ token, topic, articleId, onClose, onSaved }) {
     setBusy(true)
     setError('')
     try {
-      const saved = await saveGrammarArticle(token, articleId, { grammarTopicId: form.topicId ?? topic.grammarTopicId, title: form.title.trim(), content: form.content })
+      const saved = await saveGrammarArticle(token, articleId, { categoryId: form.categoryId ?? topic.categoryId, title: form.title.trim(), content: form.content })
       onSaved(saved, !articleId)
     } catch (e) {
       setError(e.message)
@@ -199,7 +199,7 @@ export function GrammarArticlesView({ session }) {
     if (!linkedArticle || !topics) return undefined
     let active = true
     getGrammarArticle(token, linkedArticle)
-      .then((a) => { if (active) setEditing({ topic: topics.find((t) => t.grammarTopicId === a.grammarTopicId), articleId: a.articleId }) })
+      .then((a) => { if (active) setEditing({ topic: topics.find((t) => t.categoryId === a.categoryId), articleId: a.articleId }) })
       .catch((e) => active && setNotice(errorNotice(e)))
     return () => { active = false }
   }, [token, linkedArticle, topics, setNotice])
@@ -232,7 +232,7 @@ export function GrammarArticlesView({ session }) {
             <tbody>
               {!topics ? <tr><td colSpan={4}>{topicsError ? 'Chưa tải được dữ liệu.' : 'Đang tải chủ điểm…'}</td></tr>
                 : topics.map((t) => (
-                  <tr key={t.grammarTopicId}>
+                  <tr key={t.categoryId}>
                     <td><b>{t.name}</b>{t.groupName && <div className="muted">{t.groupName}</div>}</td>
                     <td>{t.articleId ? t.articleTitle : <span className="status-badge" data-status="NEW">Chưa có bài</span>}</td>
                     <td>{fmt(t.articleUpdatedAt)}</td>

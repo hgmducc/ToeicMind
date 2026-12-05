@@ -33,8 +33,8 @@ public class GrammarController : ApiControllerBase
 
     /// <summary>
     /// Bài học duy nhất của chủ điểm (UC-18): lý thuyết, cấu trúc, ví dụ mẫu, bài tập mẫu, mẹo TOEIC (HTML đã lọc).
-    /// Article null = chủ điểm "Đang cập nhật".
+    /// Article null = chủ điểm "Đang cập nhật". Mã chủ điểm là CategoryId của phân loại Part 5.
     /// </summary>
-    [HttpGet("topics/{grammarTopicId:int:min(1)}/article")]
-    public async Task<IActionResult> TopicArticle(int grammarTopicId) => Respond(await _articles.GetTopicArticleAsync(grammarTopicId));
+    [HttpGet("topics/{categoryId:int:min(1)}/article")]
+    public async Task<IActionResult> TopicArticle(int categoryId) => Respond(await _articles.GetTopicArticleAsync(categoryId));
 }

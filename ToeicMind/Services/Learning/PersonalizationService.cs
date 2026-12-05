@@ -65,7 +65,7 @@ public class PersonalizationService : IPersonalizationService
     public async Task<LearnerProfileDto> SaveProfileAsync(int userId, SaveLearnerProfileRequestDto dto) =>
         ToDto(await _profiles.SaveAsync(userId, dto.TargetScore, dto.ExamDate, dto.DailyMinutes));
 
-    private LearnerProfileDto ToDto(LearnerProfile? profile)
+    private LearnerProfileDto ToDto(LearnerProfileRow? profile)
     {
         var today = _config.StudyToday();
         return new LearnerProfileDto

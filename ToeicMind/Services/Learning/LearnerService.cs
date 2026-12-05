@@ -121,8 +121,8 @@ public partial class LearnerService : ILearnerService
         var result = new GrammarTopicsDto();
         // Nhóm theo phân loại cha (Từ loại, Động từ, Ngữ pháp khác); chủ điểm không có cha tự thành một nhóm.
         var groups = topics.GroupBy(t => byId[t.CategoryId].ParentCategoryId ?? t.CategoryId)
-            .Select(g => new { GroupId = g.Key, Topics = g.OrderBy(t => t.SortOrder).ToList() })
-            .OrderBy(g => g.Topics.Min(t => t.SortOrder)).ToList();
+            .Select(g => new { GroupId = g.Key, Topics = g.OrderBy(t => t.GrammarSortOrder).ToList() })
+            .OrderBy(g => g.Topics.Min(t => t.GrammarSortOrder)).ToList();
         foreach (var group in groups)
         {
             if (parentCategoryId is { } wanted && wanted != group.GroupId) continue;
@@ -134,8 +134,8 @@ public partial class LearnerService : ILearnerService
                 var card = Card($"cat-{topic.CategoryId}", "CATEGORY", byId[topic.CategoryId].NameVi, inside, vip);
                 dto.Topics.Add(new GrammarTopicDto
                 {
-                    GrammarTopicId = topic.GrammarTopicId, HasArticle = withArticle.Contains(topic.GrammarTopicId),
-                    CategoryId = topic.CategoryId, CardKey = card.CardKey, Name = card.Name, Summary = topic.Summary, TotalQuestions = card.TotalQuestions,
+                    HasArticle = withArticle.Contains(topic.CategoryId),
+                    CategoryId = topic.CategoryId, CardKey = card.CardKey, Name = card.Name, TotalQuestions = card.TotalQuestions,
                     PracticedCount = card.PracticedCount, CorrectCount = card.CorrectCount, WrongCount = card.WrongCount, Status = card.Status,
                     LockedCount = card.LockedCount
                 });

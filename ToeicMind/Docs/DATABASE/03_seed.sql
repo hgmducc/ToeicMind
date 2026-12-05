@@ -19,14 +19,14 @@ BEGIN TRANSACTION;
 
 -- 1. PartSetting (7 Part; thời gian mỗi câu 27/45 giây khớp 45/75 phút của file hướng dẫn)
 IF NOT EXISTS (SELECT 1 FROM dbo.PartSetting)
-    INSERT dbo.PartSetting (PartNo, PartName, Skill, StandardQuestionCount, OptionCount, DefaultSecondsPerQuestion, AudioPlayLimit)
-    VALUES (1, N'Photographs', 'LISTENING', 6, 4, 27, 1),
-        (2, N'Question-Response', 'LISTENING', 25, 3, 27, 1),
-        (3, N'Conversations', 'LISTENING', 39, 4, 27, 1),
-        (4, N'Talks', 'LISTENING', 30, 4, 27, 1),
-        (5, N'Incomplete Sentences', 'READING', 30, 4, 45, NULL),
-        (6, N'Text Completion', 'READING', 16, 4, 45, NULL),
-        (7, N'Reading Comprehension', 'READING', 54, 4, 45, NULL);
+    INSERT dbo.PartSetting (PartNo, PartName, Skill, StandardQuestionCount, OptionCount, DefaultSecondsPerQuestion)
+    VALUES (1, N'Photographs', 'LISTENING', 6, 4, 27),
+        (2, N'Question-Response', 'LISTENING', 25, 3, 27),
+        (3, N'Conversations', 'LISTENING', 39, 4, 27),
+        (4, N'Talks', 'LISTENING', 30, 4, 27),
+        (5, N'Incomplete Sentences', 'READING', 30, 4, 45),
+        (6, N'Text Completion', 'READING', 16, 4, 45),
+        (7, N'Reading Comprehension', 'READING', 54, 4, 45);
 
 -- 2. LevelBand (4 mức độ khó theo điểm mục tiêu)
 IF NOT EXISTS (SELECT 1 FROM dbo.LevelBand)
@@ -182,13 +182,15 @@ BEGIN
     LEFT JOIN dbo.QuestionCategory p ON p.PartNo = v.PartNo AND p.Code = v.ParentCode;
 END;
 
--- 6. GrammarTopic: 15 chủ điểm = 15 loại ngữ pháp của Part 5 (từ loại, động từ, ngữ pháp khác)
-IF NOT EXISTS (SELECT 1 FROM dbo.GrammarTopic)
-    INSERT dbo.GrammarTopic (CategoryId, PartNo, SortOrder)
-    SELECT c.CategoryId, 5, CAST(ROW_NUMBER() OVER (ORDER BY p.SortOrder, c.SortOrder) AS TINYINT)
+-- 6. Chủ điểm ngữ pháp: 15 loại ngữ pháp của Part 5 (từ loại, động từ, ngữ pháp khác) được đánh số GrammarSortOrder
+--    (CHG-012: trước là bảng GrammarTopic). Chỉ đánh số khi chưa loại nào có số, không ghi đè thứ tự Admin đã sửa.
+IF NOT EXISTS (SELECT 1 FROM dbo.QuestionCategory WHERE GrammarSortOrder IS NOT NULL)
+    UPDATE c SET GrammarSortOrder = x.SortNo
     FROM dbo.QuestionCategory c
-    JOIN dbo.QuestionCategory p ON p.CategoryId = c.ParentCategoryId AND p.PartNo = 5
-    WHERE c.PartNo = 5 AND p.Code IN ('part_of_speech', 'verb', 'other_grammar');
+    JOIN (SELECT ch.CategoryId, CAST(ROW_NUMBER() OVER (ORDER BY p.SortOrder, ch.SortOrder) AS TINYINT) AS SortNo
+          FROM dbo.QuestionCategory ch
+          JOIN dbo.QuestionCategory p ON p.CategoryId = ch.ParentCategoryId AND p.PartNo = 5
+          WHERE ch.PartNo = 5 AND p.Code IN ('part_of_speech', 'verb', 'other_grammar')) x ON x.CategoryId = c.CategoryId;
 
 -- 7. ScoreConversion (202 dòng: 101 mức x 2 kỹ năng, từ toeic_conversion_tables.csv)
 IF NOT EXISTS (SELECT 1 FROM dbo.ScoreConversion)
@@ -268,7 +270,7 @@ FROM (
     UNION ALL SELECT 'LevelBand', (SELECT COUNT(*) FROM dbo.LevelBand), 4
     UNION ALL SELECT 'SpecialTag', (SELECT COUNT(*) FROM dbo.SpecialTag), 5
     UNION ALL SELECT 'QuestionCategory', (SELECT COUNT(*) FROM dbo.QuestionCategory), 119
-    UNION ALL SELECT 'GrammarTopic', (SELECT COUNT(*) FROM dbo.GrammarTopic), 15
+    UNION ALL SELECT 'Chủ điểm ngữ pháp (GrammarSortOrder)', (SELECT COUNT(*) FROM dbo.QuestionCategory WHERE GrammarSortOrder IS NOT NULL), 15
     UNION ALL SELECT 'ScoreConversion', (SELECT COUNT(*) FROM dbo.ScoreConversion), 202
     UNION ALL SELECT 'ExamDirection (mặc định)', (SELECT COUNT(*) FROM dbo.ExamDirection WHERE ExamId IS NULL), 9
 ) t;

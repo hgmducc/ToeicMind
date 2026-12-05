@@ -66,7 +66,7 @@ public class ExamRepository : IExamRepository
     private static IQueryable<Exam> Headers(IQueryable<Exam> query) => query.Select(e => new Exam
     {
         ExamId = e.ExamId, ExamSetId = e.ExamSetId, ExamCode = e.ExamCode, Title = e.Title, Description = e.Description,
-        Status = e.Status, IsPublic = e.IsPublic, AccessLevel = e.AccessLevel, EffectiveAccess = e.AccessLevel ?? e.ExamSet.ExamAccess, IsDeleted = e.IsDeleted, DeletedAt = e.DeletedAt,
+        Status = e.Status, AccessLevel = e.AccessLevel, EffectiveAccess = e.AccessLevel ?? e.ExamSet.ExamAccess, IsDeleted = e.IsDeleted, DeletedAt = e.DeletedAt,
         CreatedBy = e.CreatedBy, CreatedAt = e.CreatedAt, UpdatedAt = e.UpdatedAt
     });
 

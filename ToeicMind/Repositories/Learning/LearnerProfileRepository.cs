@@ -1,44 +1,25 @@
-using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using ToeicMind.Data;
 
 namespace ToeicMind.Repositories.Learning;
 
-/// <summary>Truy cập dữ liệu cá nhân hóa: bảng LearnerProfile và các lượt làm bài có điểm của người học.</summary>
+/// <summary>Truy cập dữ liệu cá nhân hóa: mục tiêu học (các cột mục tiêu của Users, CHG-012) và các lượt làm bài có điểm của người học.</summary>
 public class LearnerProfileRepository : ILearnerProfileRepository
 {
     private readonly AppDbContext _db;
     public LearnerProfileRepository(AppDbContext db) => _db = db;
 
-    public Task<LearnerProfile?> GetAsync(int userId) =>
-        _db.LearnerProfiles.AsNoTracking().FirstOrDefaultAsync(p => p.UserId == userId);
+    public Task<LearnerProfileRow?> GetAsync(int userId) =>
+        _db.Users.AsNoTracking().Where(u => u.UserId == userId && u.ProfileUpdatedAt != null)
+            .Select(u => new LearnerProfileRow(u.TargetScore, u.ExamDate, u.DailyMinutes, u.ProfileUpdatedAt!.Value))
+            .FirstOrDefaultAsync();
 
-    public async Task<LearnerProfile> SaveAsync(int userId, short? targetScore, DateOnly? examDate, short? dailyMinutes)
+    // Mỗi người học đúng một dòng Users nên chỉ cần UPDATE; ProfileUpdatedAt có giá trị = đã đặt mục tiêu.
+    public async Task<LearnerProfileRow> SaveAsync(int userId, short? targetScore, DateOnly? examDate, short? dailyMinutes)
     {
-        var now = DateTime.UtcNow;
-        var updated = await _db.LearnerProfiles.Where(p => p.UserId == userId)
-            .ExecuteUpdateAsync(s => s.SetProperty(p => p.TargetScore, targetScore).SetProperty(p => p.ExamDate, examDate)
-                .SetProperty(p => p.DailyMinutes, dailyMinutes).SetProperty(p => p.UpdatedAt, now));
-        if (updated == 0)
-        {
-            try
-            {
-                _db.LearnerProfiles.Add(new LearnerProfile
-                {
-                    UserId = userId, TargetScore = targetScore, ExamDate = examDate, DailyMinutes = dailyMinutes, CreatedAt = now, UpdatedAt = now
-                });
-                await _db.SaveChangesAsync();
-            }
-            catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
-            {
-                // Request khác vừa tạo dòng: ghi đè bằng giá trị của request này.
-                _db.ChangeTracker.Clear();
-                await _db.LearnerProfiles.Where(p => p.UserId == userId)
-                    .ExecuteUpdateAsync(s => s.SetProperty(p => p.TargetScore, targetScore).SetProperty(p => p.ExamDate, examDate)
-                        .SetProperty(p => p.DailyMinutes, dailyMinutes).SetProperty(p => p.UpdatedAt, now));
-            }
-            finally { _db.ChangeTracker.Clear(); }
-        }
+        await _db.Users.Where(u => u.UserId == userId)
+            .ExecuteUpdateAsync(s => s.SetProperty(u => u.TargetScore, targetScore).SetProperty(u => u.ExamDate, examDate)
+                .SetProperty(u => u.DailyMinutes, dailyMinutes).SetProperty(u => u.ProfileUpdatedAt, DateTime.UtcNow));
         return (await GetAsync(userId))!;
     }
 

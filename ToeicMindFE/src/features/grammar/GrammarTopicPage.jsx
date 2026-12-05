@@ -128,7 +128,6 @@ export default function GrammarTopicPage() {
         <h1 className="page-title">{topic.name}</h1>
         {topic.groupName && <Pill tone="muted">{topic.groupName}</Pill>}
       </div>
-      {topic.summary && <p className="muted">{topic.summary}</p>}
       {article ? <Article key={article.articleId} topic={topic} article={article} /> : (
         <div className="card">
           <EmptyState title="Đang cập nhật" action={<button type="button" className="btn btn-primary" onClick={() => startBank(5, `cat-${topic.categoryId}`, 'NEW')}><Icon name="play" size={14} />Luyện chủ điểm này</button>}>

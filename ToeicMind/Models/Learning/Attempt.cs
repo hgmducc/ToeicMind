@@ -11,7 +11,7 @@ public class Attempt
     public int AttemptId { get; set; }
     public int UserId { get; set; }
 
-    /// <summary>NULL khi Scope = BANK.</summary>
+    /// <summary>NULL khi Scope = BANK hoặc PLACEMENT.</summary>
     public int? ExamId { get; set; }
 
     [Column(TypeName = "varchar(10)")]
@@ -19,6 +19,9 @@ public class Attempt
 
     [Column(TypeName = "varchar(10)")]
     public string Scope { get; set; } = AttemptScope.Full;
+
+    /// <summary>Bài kiểm tra đầu vào đã dùng; chỉ có khi Scope = PLACEMENT (CHG-012, trước ở bảng PlacementAttempt).</summary>
+    public int? PlacementTestId { get; set; }
 
     [Column(TypeName = "varchar(12)")]
     public string Status { get; set; } = AttemptStatus.InProgress;

@@ -96,8 +96,8 @@ public class AttemptService : IAttemptService
         {
             UserId = userId, ExamId = null, Mode = AttemptMode.Exam, Scope = AttemptScope.Placement, Status = AttemptStatus.InProgress,
             TimeLimitSeconds = Math.Clamp(timeLimitSeconds, ExamTimeRules.MinSeconds, ExamTimeRules.MaxSeconds), StartedAt = DateTime.UtcNow,
-            TotalQuestions = (short)questions.Count
-        }, questions.Select(q => q.QuestionId).ToList(), placementTestId);
+            TotalQuestions = (short)questions.Count, PlacementTestId = placementTestId
+        }, questions.Select(q => q.QuestionId).ToList());
         return (await BuildAsync(attempt), null);
     }
 
@@ -344,7 +344,7 @@ public class AttemptService : IAttemptService
         var rows = await OrderedRowsAsync(attempt);
         var placement = attempt.Scope == AttemptScope.Placement;
         var title = placement
-            ? (await _repo.GetPlacementTitlesAsync([attempt.AttemptId])).GetValueOrDefault(attempt.AttemptId) ?? "Kiểm tra đầu vào"
+            ? await _repo.GetPlacementTitleAsync(attempt.PlacementTestId) ?? "Kiểm tra đầu vào"
             : await _repo.GetExamTitleAsync(attempt.ExamId);
         var result = new AttemptResultDto
         {

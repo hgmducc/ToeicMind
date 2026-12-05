@@ -9,8 +9,9 @@ public class GrammarArticleListRequestDto
     public int Page { get; set; } = 1;
     [Range(1, 100)]
     public int PageSize { get; set; } = 20;
+    /// <summary>Chủ điểm (CategoryId của phân loại Part 5).</summary>
     [Range(1, int.MaxValue)]
-    public int? GrammarTopicId { get; set; }
+    public int? CategoryId { get; set; }
     [MaxLength(200)]
     public string? Search { get; set; }
     public bool IsDeleted { get; set; }

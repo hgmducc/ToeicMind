@@ -11,5 +11,5 @@ public interface IGrammarArticleService
     Task<(GrammarArticleDto? Result, string? Error)> GetAsync(int articleId, bool includeDeleted);
     Task<(GrammarArticleDto? Result, string? Error)> SaveAsync(int? articleId, SaveGrammarArticleRequestDto dto);
     Task<string?> SetDeletedAsync(int articleId, bool deleted);
-    Task<(GrammarTopicArticleDto? Result, string? Error)> GetTopicArticleAsync(int grammarTopicId);
+    Task<(GrammarTopicArticleDto? Result, string? Error)> GetTopicArticleAsync(int categoryId);
 }

@@ -76,8 +76,8 @@ export const generatePlacement = (token, body) => postJson('/admin/placement-tes
 
 /* Bài ngữ pháp (UC-25): 15 chủ điểm cố định của Part 5, nhiều bài mỗi chủ điểm, xóa mềm/khôi phục */
 export const getGrammarTopics = (token) => getJson('/admin/grammar-articles/topics', auth(token))
-export const getGrammarArticles = (token, { page = 1, pageSize = 10, grammarTopicId, search, isDeleted } = {}) =>
-  getJson(`/admin/grammar-articles${qs({ page, pageSize, grammarTopicId, search: search?.trim(), isDeleted: isDeleted || undefined })}`, auth(token))
+export const getGrammarArticles = (token, { page = 1, pageSize = 10, categoryId, search, isDeleted } = {}) =>
+  getJson(`/admin/grammar-articles${qs({ page, pageSize, categoryId, search: search?.trim(), isDeleted: isDeleted || undefined })}`, auth(token))
 export const getGrammarArticle = (token, id) => getJson(`/admin/grammar-articles/${id}`, auth(token))
 export const saveGrammarArticle = (token, id, body) =>
   id ? putJson(`/admin/grammar-articles/${id}`, body, auth(token)) : postJson('/admin/grammar-articles', body, auth(token))

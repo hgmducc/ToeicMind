@@ -20,6 +20,5 @@ public class UserVocabulary
     [MaxLength(1000)]
     public string? CustomExample { get; set; }
     public int? SourceQuestionId { get; set; }
-    public int? SourceClipId { get; set; }
     public DateTime CreatedAt { get; set; }
 }

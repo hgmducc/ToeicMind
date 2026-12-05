@@ -32,13 +32,12 @@ public class AttemptRepository : IAttemptRepository
 
     public Task<List<PartSetting>> GetPartSettingsAsync() => _db.PartSettings.AsNoTracking().OrderBy(p => p.PartNo).ToListAsync();
 
-    public async Task<Attempt> CreateAsync(Attempt attempt, IReadOnlyCollection<int> questionIds, int? placementTestId = null)
+    public async Task<Attempt> CreateAsync(Attempt attempt, IReadOnlyCollection<int> questionIds)
     {
         await using var transaction = await _db.Database.BeginTransactionAsync();
         _db.Attempts.Add(attempt);
         await _db.SaveChangesAsync();
         _db.AttemptAnswers.AddRange(questionIds.Select(id => new AttemptAnswer { AttemptId = attempt.AttemptId, QuestionId = id }));
-        if (placementTestId is { } testId) _db.PlacementAttempts.Add(new PlacementAttempt { AttemptId = attempt.AttemptId, PlacementTestId = testId });
         await _db.SaveChangesAsync();
         await transaction.CommitAsync();
         _db.ChangeTracker.Clear();
@@ -78,14 +77,9 @@ public class AttemptRepository : IAttemptRepository
     public async Task<string?> GetExamTitleAsync(int? examId) =>
         examId is null ? null : await _db.Exams.AsNoTracking().Where(e => e.ExamId == examId).Select(e => e.Title).FirstOrDefaultAsync();
 
-    public async Task<Dictionary<int, string>> GetPlacementTitlesAsync(IReadOnlyCollection<int> attemptIds)
-    {
-        var ids = attemptIds.Distinct().ToList();
-        if (ids.Count == 0) return [];
-        return await _db.PlacementAttempts.AsNoTracking().Where(p => ids.Contains(p.AttemptId))
-            .Join(_db.PlacementTests, p => p.PlacementTestId, t => t.PlacementTestId, (p, t) => new { p.AttemptId, t.Title })
-            .ToDictionaryAsync(x => x.AttemptId, x => x.Title);
-    }
+    public async Task<string?> GetPlacementTitleAsync(int? placementTestId) =>
+        placementTestId is null ? null
+            : await _db.PlacementTests.AsNoTracking().Where(t => t.PlacementTestId == placementTestId).Select(t => t.Title).FirstOrDefaultAsync();
 
     public async Task<AnswerTarget?> GetAnswerTargetAsync(int attemptId, int questionId, int? optionId)
     {
@@ -216,19 +210,14 @@ public class AttemptRepository : IAttemptRepository
             .Select(a => new AttemptSummaryDto
             {
                 AttemptId = a.AttemptId, ExamId = a.ExamId,
-                ExamTitle = _db.Exams.Where(e => e.ExamId == a.ExamId).Select(e => e.Title).FirstOrDefault(),
+                // Lượt kiểm tra đầu vào không thuộc đề: hiện tên bài kiểm tra (Attempt.PlacementTestId).
+                ExamTitle = a.PlacementTestId != null
+                    ? _db.PlacementTests.Where(t => t.PlacementTestId == a.PlacementTestId).Select(t => t.Title).FirstOrDefault() ?? "Kiểm tra đầu vào"
+                    : _db.Exams.Where(e => e.ExamId == a.ExamId).Select(e => e.Title).FirstOrDefault(),
                 Mode = a.Mode, Scope = a.Scope, Status = a.Status, StartedAt = a.StartedAt, SubmittedAt = a.SubmittedAt,
                 DurationSeconds = a.DurationSeconds, TotalQuestions = a.TotalQuestions, CorrectCount = a.CorrectCount,
                 ListeningScaled = a.ListeningScaled, ReadingScaled = a.ReadingScaled, TotalScaled = a.TotalScaled
             }).ToListAsync();
-        // Lượt kiểm tra đầu vào không thuộc đề: lấy tên bài kiểm tra bằng truy vấn riêng, chỉ khi trang có lượt loại này.
-        var placement = items.Where(i => i.Scope == AttemptScope.Placement).Select(i => i.AttemptId).ToList();
-        if (placement.Count > 0)
-        {
-            var titles = await GetPlacementTitlesAsync(placement);
-            foreach (var item in items.Where(i => i.Scope == AttemptScope.Placement))
-                item.ExamTitle = titles.GetValueOrDefault(item.AttemptId) ?? "Kiểm tra đầu vào";
-        }
         return (items, total);
     }
 

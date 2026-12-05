@@ -5,16 +5,27 @@
    Quy ước: PK_/FK_/UQ_/CK_/DF_/UX_ (unique có điều kiện)/IX_ + tên bảng
    Thời gian lưu giờ UTC. Nội dung do Admin quản lý chỉ xóa mềm (IsDeleted).
    Database có sẵn: cập nhật tại chỗ; không DROP/CREATE database hoặc bảng có sẵn
-   (ngoại lệ duy nhất: phần H bỏ 5 bảng không dùng, chỉ khi các bảng/cột đó không có dữ liệu).
+   (ngoại lệ: phần H bỏ 5 bảng không dùng, chỉ khi các bảng/cột đó không có dữ liệu;
+   phần I bỏ 3 bảng quan hệ 1–1 sau khi đã chuyển hết dữ liệu sang bảng chính;
+   phần J bỏ 12 cột không dùng, chỉ khi các cột đó trống hoặc chỉ có giá trị mặc định).
    Có thể chạy lại: giữ dữ liệu/ID; chỉ thêm đối tượng còn thiếu và ALTER phần cần đổi.
    Phần A: bảng | Phần B: khóa ngoại | Phần C: index | Phần D: VIP/VNPay | Phần E: cá nhân hóa | Phần F: lịch sử VIP
-   Phần G: bỏ dòng trắng trong bản dịch | Phần H: bỏ 5 bảng không dùng
+   Phần G: bỏ dòng trắng trong bản dịch | Phần H: bỏ 5 bảng không dùng | Phần I: gộp 3 bảng quan hệ 1–1
+   Phần J: bỏ 12 cột không dùng
    Đã gộp: CHG-005 (UserVocabProgress, StudyDay.VocabReviewCount) và CHG-003 (index tải đề/API học tập).
    CHG-006: cột quyền FREE/VIP, VipPlan, PaymentOrder và gói VIP mặc định khi bảng còn trống.
-   CHG-007: LearnerProfile, PlacementTest, PlacementTestGroup, PlacementAttempt; Attempt nhận Scope = PLACEMENT.
+   CHG-007: LearnerProfile, PlacementTest, PlacementTestGroup, PlacementAttempt; Attempt nhận Scope = PLACEMENT
+            (LearnerProfile và PlacementAttempt gộp vào Users/Attempt ở CHG-012).
    CHG-008: VipHistory (mua gói / quản trị viên tặng / thu hồi VIP), bổ sung lịch sử cho các đơn đã thanh toán.
    CHG-011: bỏ PartOfSpeech, VocabTopic, VocabularyRelation, VocabularyGroup, VocabularyGroupItem (code không dùng),
             cột Vocabulary.VocabTopicId, UserVocabulary.SourceVocabGroupId; loại từ kiểm tra bằng CK_Vocabulary_Pos. Còn 38 bảng.
+   CHG-012: gộp 3 bảng quan hệ 1–1 vào bảng chính: PlacementAttempt → Attempt.PlacementTestId;
+            LearnerProfile → Users.TargetScore/ExamDate/DailyMinutes/ProfileUpdatedAt;
+            GrammarTopic → QuestionCategory.GrammarSortOrder, GrammarArticle.CategoryId thay GrammarTopicId. Còn 35 bảng.
+   CHG-013: bỏ 12 cột code không dùng: PartSetting.AudioPlayLimit, Exam.IsPublic, Media.MimeType/FileSizeBytes,
+            Question.QuestionTextVi, QuestionOption.OptionNoteVi, GrammarArticle.SortOrder, ListeningItem.ExternalKey/SourceKind,
+            ListeningClip.ExternalId, AttemptAnswer.DisplayedAt, UserVocabulary.SourceClipId. Vẫn 35 bảng.
+            Bổ sung CK_UserVocabProgress_Checks cho database đã thêm cột PendingChecks bằng lệnh ADD (trước đây thiếu).
    ===================================================================== */
 USE ToeicDb;
 GO
@@ -50,6 +61,11 @@ CREATE TABLE dbo.Users (
     GoogleId      NVARCHAR(100) NULL,
     [Role]        VARCHAR(10)   NOT NULL CONSTRAINT DF_Users_Role DEFAULT ('LEARNER'),
     [Status]      VARCHAR(10)   NOT NULL CONSTRAINT DF_Users_Status DEFAULT ('ACTIVE'),
+    -- Mục tiêu học (CHG-012, trước ở bảng LearnerProfile); ràng buộc ở phần I. ProfileUpdatedAt NULL = chưa đặt mục tiêu.
+    TargetScore      SMALLINT  NULL,
+    ExamDate         DATE      NULL,
+    DailyMinutes     SMALLINT  NULL,
+    ProfileUpdatedAt DATETIME2 NULL,
     CreatedAt     DATETIME2 NOT NULL CONSTRAINT DF_Users_CreatedAt DEFAULT (SYSUTCDATETIME()),
     UpdatedAt     DATETIME2 NOT NULL CONSTRAINT DF_Users_UpdatedAt DEFAULT (SYSUTCDATETIME()),
     CONSTRAINT PK_Users PRIMARY KEY (UserId),
@@ -114,14 +130,12 @@ CREATE TABLE dbo.PartSetting (
     StandardQuestionCount     SMALLINT      NOT NULL,
     OptionCount               TINYINT       NOT NULL,
     DefaultSecondsPerQuestion SMALLINT      NULL,
-    AudioPlayLimit            TINYINT       NULL,
     CONSTRAINT PK_PartSetting PRIMARY KEY (PartNo),
     CONSTRAINT CK_PartSetting_PartNo CHECK (PartNo BETWEEN 1 AND 7),
     CONSTRAINT CK_PartSetting_Skill CHECK ((PartNo <= 4 AND Skill = 'LISTENING') OR (PartNo >= 5 AND Skill = 'READING')),
     CONSTRAINT CK_PartSetting_Count CHECK (StandardQuestionCount > 0),
     CONSTRAINT CK_PartSetting_Options CHECK (OptionCount IN (3, 4)),
-    CONSTRAINT CK_PartSetting_Seconds CHECK (DefaultSecondsPerQuestion IS NULL OR DefaultSecondsPerQuestion > 0),
-    CONSTRAINT CK_PartSetting_AudioLimit CHECK (AudioPlayLimit IS NULL OR AudioPlayLimit > 0)
+    CONSTRAINT CK_PartSetting_Seconds CHECK (DefaultSecondsPerQuestion IS NULL OR DefaultSecondsPerQuestion > 0)
 );
 GO
 
@@ -156,6 +170,7 @@ CREATE TABLE dbo.QuestionCategory (
     NameVi           NVARCHAR(100) NOT NULL,
     NameEn           NVARCHAR(200) NULL,
     SortOrder        SMALLINT      NOT NULL,
+    GrammarSortOrder TINYINT       NULL,         -- CHG-012: thứ tự trong tab Ngữ pháp; NULL = không phải chủ điểm ngữ pháp
     IsActive         BIT           NOT NULL CONSTRAINT DF_QuestionCategory_IsActive DEFAULT (1),
     CONSTRAINT PK_QuestionCategory PRIMARY KEY (CategoryId),
     CONSTRAINT UQ_QuestionCategory_PartCode UNIQUE (PartNo, Code),
@@ -197,7 +212,6 @@ CREATE TABLE dbo.Exam (
     Title        NVARCHAR(200)  NOT NULL,
     [Description] NVARCHAR(1000) NULL,
     [Status]     VARCHAR(10)    NOT NULL CONSTRAINT DF_Exam_Status DEFAULT ('DRAFT'),
-    IsPublic     BIT            NOT NULL CONSTRAINT DF_Exam_IsPublic DEFAULT (0),
     IsDeleted     BIT NOT NULL CONSTRAINT DF_Exam_IsDeleted DEFAULT (0),
     DeletedAt     DATETIME2 NULL,
     CreatedBy    INT            NOT NULL,
@@ -277,8 +291,6 @@ CREATE TABLE dbo.Media (
     DirectionId     INT           NULL,
     MediaType       VARCHAR(10)   NOT NULL,
     StorageKey      NVARCHAR(500) NOT NULL,    -- khóa lưu trữ tương đối, ví dụ audio/job-xxx.mp3
-    MimeType        VARCHAR(100)  NULL, -- legacy, API v1.3 chỉ lưu StorageKey
-    FileSizeBytes   BIGINT        NULL, -- legacy, giữ dữ liệu cũ
     DurationSeconds DECIMAL(7,2)  NULL,
     AltText         NVARCHAR(300) NULL,
     SortOrder       TINYINT       NOT NULL CONSTRAINT DF_Media_SortOrder DEFAULT (1),
@@ -288,7 +300,6 @@ CREATE TABLE dbo.Media (
     CONSTRAINT PK_Media PRIMARY KEY (MediaId),
     CONSTRAINT UQ_Media_StorageKey UNIQUE (StorageKey),
     CONSTRAINT CK_Media_Type CHECK (MediaType IN ('AUDIO','IMAGE')),
-    CONSTRAINT CK_Media_Size CHECK (FileSizeBytes >= 0),
     CONSTRAINT CK_Media_OneOwner CHECK (
         (CASE WHEN GroupId IS NULL THEN 0 ELSE 1 END
        + CASE WHEN ClipId IS NULL THEN 0 ELSE 1 END
@@ -308,7 +319,6 @@ CREATE TABLE dbo.Question (
     QuestionNo     SMALLINT      NOT NULL,
     LevelNo        TINYINT       NULL,
     QuestionText   NVARCHAR(MAX) NULL,
-    QuestionTextVi NVARCHAR(MAX) NULL,
     Explanation    NVARCHAR(MAX) NULL,
     OptionExplanations NVARCHAR(MAX) NULL,         -- bắt buộc khi xuất bản (sp_PublishExam)
     IsDeleted     BIT NOT NULL CONSTRAINT DF_Question_IsDeleted DEFAULT (0),
@@ -327,7 +337,6 @@ CREATE TABLE dbo.QuestionOption (
     QuestionId    INT            NOT NULL,
     OptionLabel   CHAR(1)        NOT NULL,
     OptionText    NVARCHAR(1000) NOT NULL,
-    OptionNoteVi  NVARCHAR(500)  NULL,
     IsCorrect     BIT            NOT NULL CONSTRAINT DF_QuestionOption_IsCorrect DEFAULT (0),
     CONSTRAINT PK_QuestionOption PRIMARY KEY (OptionId),
     CONSTRAINT UQ_QuestionOption_QuestionLabel UNIQUE (QuestionId, OptionLabel),
@@ -336,27 +345,14 @@ CREATE TABLE dbo.QuestionOption (
 );
 GO
 
--- A4. Ngữ pháp
-IF OBJECT_ID(N'dbo.GrammarTopic',N'U') IS NULL
-CREATE TABLE dbo.GrammarTopic (
-    GrammarTopicId INT IDENTITY(1,1) NOT NULL,
-    CategoryId     INT           NOT NULL,
-    PartNo         TINYINT       NOT NULL CONSTRAINT DF_GrammarTopic_PartNo DEFAULT (5),
-    SortOrder      TINYINT       NOT NULL,
-    Summary        NVARCHAR(500) NULL,
-    CONSTRAINT PK_GrammarTopic PRIMARY KEY (GrammarTopicId),
-    CONSTRAINT UQ_GrammarTopic_Category UNIQUE (CategoryId),
-    CONSTRAINT CK_GrammarTopic_Part5 CHECK (PartNo = 5)
-);
-GO
-
+-- A4. Ngữ pháp. Chủ điểm ngữ pháp là phân loại Part 5 có QuestionCategory.GrammarSortOrder (CHG-012 bỏ bảng GrammarTopic).
+-- Mỗi chủ điểm một bài chưa xóa; FK và unique theo CategoryId ở phần I.
 IF OBJECT_ID(N'dbo.GrammarArticle',N'U') IS NULL
 CREATE TABLE dbo.GrammarArticle (
     ArticleId      INT IDENTITY(1,1) NOT NULL,
-    GrammarTopicId INT           NOT NULL,
+    CategoryId     INT           NOT NULL,
     Title          NVARCHAR(200) NOT NULL,
     Content        NVARCHAR(MAX) NOT NULL,
-    SortOrder      SMALLINT      NOT NULL CONSTRAINT DF_GrammarArticle_SortOrder DEFAULT (1),
     IsDeleted     BIT NOT NULL CONSTRAINT DF_GrammarArticle_IsDeleted DEFAULT (0),
     DeletedAt     DATETIME2 NULL,
     CreatedAt     DATETIME2 NOT NULL CONSTRAINT DF_GrammarArticle_CreatedAt DEFAULT (SYSUTCDATETIME()),
@@ -375,13 +371,11 @@ CREATE TABLE dbo.ListeningItem (
     CategoryId   INT           NULL,           -- chỉ TH2
     LevelNo      TINYINT       NULL,           -- chỉ TH2
     SourceNote   NVARCHAR(200) NULL,
-    ExternalKey  NVARCHAR(100) NULL,
     IsPublished  BIT           NOT NULL CONSTRAINT DF_ListeningItem_IsPublished DEFAULT (0),
     IsDeleted     BIT NOT NULL CONSTRAINT DF_ListeningItem_IsDeleted DEFAULT (0),
     DeletedAt     DATETIME2 NULL,
     CreatedAt     DATETIME2 NOT NULL CONSTRAINT DF_ListeningItem_CreatedAt DEFAULT (SYSUTCDATETIME()),
     UpdatedAt     DATETIME2 NOT NULL CONSTRAINT DF_ListeningItem_UpdatedAt DEFAULT (SYSUTCDATETIME()),
-    SourceKind   AS (CASE WHEN GroupId IS NULL THEN 'STANDALONE' ELSE 'EXAM' END),
     CONSTRAINT PK_ListeningItem PRIMARY KEY (ItemId),
     CONSTRAINT UQ_ListeningItem_IdPart UNIQUE (ItemId, PartNo),
     CONSTRAINT CK_ListeningItem_Part CHECK (PartNo BETWEEN 1 AND 4),
@@ -399,7 +393,6 @@ CREATE TABLE dbo.ListeningClip (
     ClipRole      VARCHAR(10)      NOT NULL,
     TranscriptEn  NVARCHAR(1000)   NOT NULL,
     TranslationVi NVARCHAR(1000)   NULL,
-    ExternalId    UNIQUEIDENTIFIER NULL,
     IsDeleted     BIT NOT NULL CONSTRAINT DF_ListeningClip_IsDeleted DEFAULT (0),
     DeletedAt     DATETIME2 NULL,
     CreatedAt     DATETIME2        NOT NULL CONSTRAINT DF_ListeningClip_CreatedAt DEFAULT (SYSUTCDATETIME()),
@@ -436,7 +429,8 @@ CREATE TABLE dbo.Attempt (
     UserId           INT         NOT NULL,
     ExamId           INT         NULL,         -- NULL khi Scope = BANK
     Mode             VARCHAR(10) NOT NULL,     -- EXAM (Luyện thi) | PRACTICE (Luyện tập)
-    Scope            VARCHAR(10) NOT NULL,     -- FULL | LISTENING | READING | PART | BANK
+    Scope            VARCHAR(10) NOT NULL,     -- FULL | LISTENING | READING | PART | BANK | PLACEMENT (phần E)
+    PlacementTestId  INT         NULL,         -- CHG-012: bài kiểm tra đầu vào, chỉ có khi Scope = PLACEMENT (ràng buộc ở phần I)
     [Status]         VARCHAR(12) NOT NULL CONSTRAINT DF_Attempt_Status DEFAULT ('IN_PROGRESS'),
     TimeLimitSeconds INT         NULL,
     StartedAt        DATETIME2   NOT NULL CONSTRAINT DF_Attempt_StartedAt DEFAULT (SYSUTCDATETIME()),
@@ -478,7 +472,6 @@ CREATE TABLE dbo.AttemptAnswer (
     QuestionId       INT       NOT NULL,
     SelectedOptionId INT       NULL,           -- NULL = chưa trả lời
     IsCorrect        BIT       NULL,
-    DisplayedAt      DATETIME2 NULL,
     AnsweredAt       DATETIME2 NULL,
     CONSTRAINT PK_AttemptAnswer PRIMARY KEY (AttemptAnswerId),
     CONSTRAINT UQ_AttemptAnswer_AttemptQuestion UNIQUE (AttemptId, QuestionId),
@@ -548,14 +541,12 @@ CREATE TABLE dbo.UserVocabulary (
     CustomMeaning      NVARCHAR(500)  NULL,
     CustomExample      NVARCHAR(1000) NULL,
     SourceQuestionId   INT            NULL,
-    SourceClipId       INT            NULL,
     UserVocabSetId     INT            NULL,    -- bộ từ riêng (CHG-010); null = lưu trước khi có bộ
     CreatedAt          DATETIME2      NOT NULL CONSTRAINT DF_UserVocabulary_CreatedAt DEFAULT (SYSUTCDATETIME()),
     CONSTRAINT PK_UserVocabulary PRIMARY KEY (UserVocabId),
     CONSTRAINT CK_UserVocabulary_WordOrCustom CHECK (
         (VocabId IS NOT NULL AND CustomWord IS NULL AND CustomMeaning IS NULL AND CustomExample IS NULL)
-     OR (VocabId IS NULL AND CustomWord IS NOT NULL AND CustomMeaning IS NOT NULL)),
-    CONSTRAINT CK_UserVocabulary_OneSource CHECK (SourceQuestionId IS NULL OR SourceClipId IS NULL)
+     OR (VocabId IS NULL AND CustomWord IS NOT NULL AND CustomMeaning IS NOT NULL))
 );
 GO
 
@@ -639,7 +630,7 @@ CREATE TABLE dbo.StudyDay (
 GO
 
 /* ---------- CẬP NHẬT TẠI CHỖ TỪ BASELINE ĐÃ CHẠY ----------
-   Không xóa cột legacy hoặc chuyển dữ liệu ngầm. */
+   Không chuyển dữ liệu ngầm. Cột cũ không dùng chỉ bỏ ở phần J (CHG-013), sau khi kiểm tra cột trống. */
 IF COL_LENGTH(N'dbo.Users',N'GoogleId') IS NULL ALTER TABLE dbo.Users ADD GoogleId NVARCHAR(100) NULL;
 IF EXISTS(SELECT 1 FROM sys.columns WHERE object_id=OBJECT_ID(N'dbo.Users') AND name=N'PasswordHash' AND is_nullable=0)
     ALTER TABLE dbo.Users ALTER COLUMN PasswordHash NVARCHAR(255) NULL;
@@ -651,16 +642,23 @@ IF COL_LENGTH(N'dbo.StudyDay',N'VocabReviewCount') IS NULL ALTER TABLE dbo.Study
 IF COL_LENGTH(N'dbo.UserVocabulary',N'UserVocabSetId') IS NULL ALTER TABLE dbo.UserVocabulary ADD UserVocabSetId INT NULL;
 -- CHG-009: từ xếp Dễ ở bước phân loại chờ 2 lượt kiểm tra lại.
 IF COL_LENGTH(N'dbo.UserVocabProgress',N'PendingChecks') IS NULL ALTER TABLE dbo.UserVocabProgress ADD PendingChecks TINYINT NOT NULL CONSTRAINT DF_UserVocabProgress_Checks DEFAULT (0);
+-- CHECK của cột trên: database thêm cột bằng lệnh ADD ở trên trước đây chưa có ràng buộc này (bổ sung ở CHG-013).
+IF NOT EXISTS(SELECT 1 FROM sys.check_constraints WHERE parent_object_id=OBJECT_ID(N'dbo.UserVocabProgress') AND name=N'CK_UserVocabProgress_Checks')
+    ALTER TABLE dbo.UserVocabProgress WITH CHECK ADD CONSTRAINT CK_UserVocabProgress_Checks CHECK (PendingChecks BETWEEN 0 AND 2);
 IF COL_LENGTH(N'dbo.VocabularyContext',N'ContextMeaningVi') IS NULL ALTER TABLE dbo.VocabularyContext ADD ContextMeaningVi NVARCHAR(500) NULL;
-IF EXISTS(SELECT 1 FROM sys.columns WHERE object_id=OBJECT_ID(N'dbo.Media') AND name=N'MimeType' AND is_nullable=0)
-    ALTER TABLE dbo.Media ALTER COLUMN MimeType VARCHAR(100) NULL;
-IF EXISTS(SELECT 1 FROM sys.columns WHERE object_id=OBJECT_ID(N'dbo.Media') AND name=N'FileSizeBytes' AND is_nullable=0)
-    ALTER TABLE dbo.Media ALTER COLUMN FileSizeBytes BIGINT NULL;
 IF EXISTS(SELECT 1 FROM sys.check_constraints WHERE parent_object_id=OBJECT_ID(N'dbo.QuestionGroup') AND name=N'CK_QuestionGroup_Transcript')
     ALTER TABLE dbo.QuestionGroup DROP CONSTRAINT CK_QuestionGroup_Transcript;
 ALTER TABLE dbo.QuestionGroup WITH CHECK ADD CONSTRAINT CK_QuestionGroup_Transcript CHECK(TranscriptEn IS NULL OR PartNo BETWEEN 1 AND 4);
 IF EXISTS(SELECT 1 FROM sys.check_constraints WHERE parent_object_id=OBJECT_ID(N'dbo.QuestionGroup') AND name=N'CK_QuestionGroup_Translation')
     ALTER TABLE dbo.QuestionGroup DROP CONSTRAINT CK_QuestionGroup_Translation;
+-- CHG-012: cột nhận dữ liệu của 3 bảng quan hệ 1–1 (chuyển dữ liệu, NOT NULL và ràng buộc ở phần I).
+IF COL_LENGTH(N'dbo.Users',N'TargetScore') IS NULL ALTER TABLE dbo.Users ADD TargetScore SMALLINT NULL;
+IF COL_LENGTH(N'dbo.Users',N'ExamDate') IS NULL ALTER TABLE dbo.Users ADD ExamDate DATE NULL;
+IF COL_LENGTH(N'dbo.Users',N'DailyMinutes') IS NULL ALTER TABLE dbo.Users ADD DailyMinutes SMALLINT NULL;
+IF COL_LENGTH(N'dbo.Users',N'ProfileUpdatedAt') IS NULL ALTER TABLE dbo.Users ADD ProfileUpdatedAt DATETIME2 NULL;
+IF COL_LENGTH(N'dbo.QuestionCategory',N'GrammarSortOrder') IS NULL ALTER TABLE dbo.QuestionCategory ADD GrammarSortOrder TINYINT NULL;
+IF COL_LENGTH(N'dbo.GrammarArticle',N'CategoryId') IS NULL ALTER TABLE dbo.GrammarArticle ADD CategoryId INT NULL;
+IF COL_LENGTH(N'dbo.Attempt',N'PlacementTestId') IS NULL ALTER TABLE dbo.Attempt ADD PlacementTestId INT NULL;
 GO
 
 /* ===================== PHẦN B. KHÓA NGOẠI ===================== */
@@ -717,10 +715,7 @@ ALTER TABLE dbo.Question ADD CONSTRAINT FK_Question_Level FOREIGN KEY (LevelNo) 
 IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.QuestionOption') AND name=N'FK_QuestionOption_Question')
 ALTER TABLE dbo.QuestionOption ADD CONSTRAINT FK_QuestionOption_Question FOREIGN KEY (QuestionId) REFERENCES dbo.Question (QuestionId);
 
-IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.GrammarTopic') AND name=N'FK_GrammarTopic_Category')
-ALTER TABLE dbo.GrammarTopic ADD CONSTRAINT FK_GrammarTopic_Category FOREIGN KEY (CategoryId, PartNo) REFERENCES dbo.QuestionCategory (CategoryId, PartNo);
-IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.GrammarArticle') AND name=N'FK_GrammarArticle_Topic')
-ALTER TABLE dbo.GrammarArticle ADD CONSTRAINT FK_GrammarArticle_Topic FOREIGN KEY (GrammarTopicId) REFERENCES dbo.GrammarTopic (GrammarTopicId);
+-- FK_GrammarArticle_Category và FK_Attempt_PlacementTest (CHG-012) ở phần I, sau khi chuyển dữ liệu.
 
 IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.ListeningItem') AND name=N'FK_ListeningItem_Part')
 ALTER TABLE dbo.ListeningItem ADD CONSTRAINT FK_ListeningItem_Part FOREIGN KEY (PartNo) REFERENCES dbo.PartSetting (PartNo);
@@ -766,8 +761,6 @@ IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'
 ALTER TABLE dbo.UserVocabulary ADD CONSTRAINT FK_UserVocabulary_Vocab FOREIGN KEY (VocabId) REFERENCES dbo.Vocabulary (VocabId);
 IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.UserVocabulary') AND name=N'FK_UserVocabulary_SrcQuestion')
 ALTER TABLE dbo.UserVocabulary ADD CONSTRAINT FK_UserVocabulary_SrcQuestion FOREIGN KEY (SourceQuestionId) REFERENCES dbo.Question (QuestionId);
-IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.UserVocabulary') AND name=N'FK_UserVocabulary_SrcClip')
-ALTER TABLE dbo.UserVocabulary ADD CONSTRAINT FK_UserVocabulary_SrcClip FOREIGN KEY (SourceClipId) REFERENCES dbo.ListeningClip (ClipId);
 -- CHG-010: bộ từ riêng. Từ → bộ không cascade (Users đã cascade tới cả hai bảng); API xóa từ trong bộ trước khi xóa bộ.
 IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.UserVocabSet') AND name=N'FK_UserVocabSet_User')
 ALTER TABLE dbo.UserVocabSet ADD CONSTRAINT FK_UserVocabSet_User FOREIGN KEY (UserId) REFERENCES dbo.Users (UserId) ON DELETE CASCADE;
@@ -831,14 +824,10 @@ IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Media') 
 CREATE UNIQUE INDEX UX_Media_Direction ON dbo.Media (DirectionId, MediaType) WHERE DirectionId IS NOT NULL AND IsDeleted = 0;
 IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.ListeningItem') AND name=N'UX_ListeningItem_Group')
 CREATE UNIQUE INDEX UX_ListeningItem_Group ON dbo.ListeningItem (GroupId) WHERE GroupId IS NOT NULL AND IsDeleted = 0;
-IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.ListeningItem') AND name=N'UX_ListeningItem_ExternalKey')
-CREATE UNIQUE INDEX UX_ListeningItem_ExternalKey ON dbo.ListeningItem (ExternalKey) WHERE ExternalKey IS NOT NULL;
 IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.ListeningClip') AND name=N'UX_ListeningClip_Seq')
 CREATE UNIQUE INDEX UX_ListeningClip_Seq ON dbo.ListeningClip (ItemId, SeqNo) WHERE IsDeleted = 0;
 IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.ListeningClip') AND name=N'UX_ListeningClip_Role')
 CREATE UNIQUE INDEX UX_ListeningClip_Role ON dbo.ListeningClip (ItemId, ClipRole) WHERE ClipRole <> 'SENTENCE' AND IsDeleted = 0;
-IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.ListeningClip') AND name=N'UX_ListeningClip_ExternalId')
-CREATE UNIQUE INDEX UX_ListeningClip_ExternalId ON dbo.ListeningClip (ExternalId) WHERE ExternalId IS NOT NULL;
 IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.VocabularyContext') AND name=N'UX_VocabularyContext_Question')
 CREATE UNIQUE INDEX UX_VocabularyContext_Question ON dbo.VocabularyContext (QuestionId, VocabId, SurfaceForm) WHERE QuestionId IS NOT NULL AND IsDeleted = 0;
 IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.VocabularyContext') AND name=N'UX_VocabularyContext_Clip')
@@ -857,8 +846,7 @@ CREATE UNIQUE INDEX UX_UserVocabSet_User_Name ON dbo.UserVocabSet (UserId, [Name
 IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Report') AND name=N'UX_Report_Open')
 CREATE UNIQUE INDEX UX_Report_Open ON dbo.Report (ReporterId, QuestionId, VocabId, ArticleId, ListeningItemId) WHERE [Status] <> 'RESOLVED' AND [Status] <> 'REJECTED';
 -- CHG-009 (18/11/2026): mỗi chủ điểm ngữ pháp chỉ có một bài chưa xóa (ISSUE-012 chốt: một bài/chủ điểm).
-IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.GrammarArticle') AND name=N'UX_GrammarArticle_Topic')
-CREATE UNIQUE INDEX UX_GrammarArticle_Topic ON dbo.GrammarArticle (GrammarTopicId) WHERE IsDeleted = 0;
+-- Từ CHG-012 là UX_GrammarArticle_Category theo CategoryId, tạo ở phần I.
 GO
 
 -- C2. Index phục vụ truy vấn
@@ -1042,23 +1030,9 @@ GO
 
 /* ===================== PHẦN E. CÁ NHÂN HÓA VÀ KIỂM TRA ĐẦU VÀO (CHG-007) ===================== */
 -- Phải áp dụng trước backend CHG-007. Chỉ thêm bảng mới và nới CHECK của Attempt; không đổi dữ liệu đã có.
--- E1. Hồ sơ mục tiêu của người học (một dòng mỗi người, tạo khi người học lưu mục tiêu lần đầu).
-IF OBJECT_ID(N'dbo.LearnerProfile',N'U') IS NULL
-CREATE TABLE dbo.LearnerProfile (
-    UserId       INT       NOT NULL,
-    TargetScore  SMALLINT  NULL,
-    ExamDate     DATE      NULL,
-    DailyMinutes SMALLINT  NULL,
-    CreatedAt    DATETIME2 NOT NULL CONSTRAINT DF_LearnerProfile_CreatedAt DEFAULT SYSUTCDATETIME(),
-    UpdatedAt    DATETIME2 NOT NULL CONSTRAINT DF_LearnerProfile_UpdatedAt DEFAULT SYSUTCDATETIME(),
-    CONSTRAINT PK_LearnerProfile PRIMARY KEY (UserId),
-    CONSTRAINT FK_LearnerProfile_User FOREIGN KEY (UserId) REFERENCES dbo.Users (UserId) ON DELETE CASCADE,
-    CONSTRAINT CK_LearnerProfile_Target CHECK (TargetScore IS NULL OR (TargetScore BETWEEN 10 AND 990 AND TargetScore % 5 = 0)),
-    CONSTRAINT CK_LearnerProfile_Daily CHECK (DailyMinutes IS NULL OR DailyMinutes BETWEEN 5 AND 600)
-);
-GO
-
--- E2. Bài kiểm tra đầu vào: Admin ghép từ các nhóm câu của đề đã có (đề thường phải đủ 200 câu mới xuất bản được).
+-- Mục tiêu người học (bảng LearnerProfile cũ) và liên kết lượt ↔ bài kiểm tra (bảng PlacementAttempt cũ)
+-- được gộp vào Users và Attempt ở CHG-012 (phần I).
+-- E1. Bài kiểm tra đầu vào: Admin ghép từ các nhóm câu của đề đã có (đề thường phải đủ 200 câu mới xuất bản được).
 -- Tối đa một bài đang dùng (UX_PlacementTest_Active); xóa mềm thì phải tắt trước.
 IF OBJECT_ID(N'dbo.PlacementTest',N'U') IS NULL
 CREATE TABLE dbo.PlacementTest (
@@ -1082,6 +1056,7 @@ IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Placemen
 CREATE UNIQUE INDEX UX_PlacementTest_Active ON dbo.PlacementTest (IsActive) WHERE IsActive = 1;
 GO
 
+-- E2. Nhóm câu của bài kiểm tra (quan hệ nhiều–nhiều PlacementTest ↔ QuestionGroup, có thứ tự).
 IF OBJECT_ID(N'dbo.PlacementTestGroup',N'U') IS NULL
 CREATE TABLE dbo.PlacementTestGroup (
     PlacementTestId INT      NOT NULL,
@@ -1097,19 +1072,8 @@ IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Placemen
 CREATE INDEX IX_PlacementTestGroup_Group ON dbo.PlacementTestGroup (GroupId);
 GO
 
--- E3. Lượt làm bài kiểm tra đầu vào: Attempt (Scope = PLACEMENT) gắn với bài đã dùng. Điểm ước tính lưu ở cột *Scaled của Attempt.
-IF OBJECT_ID(N'dbo.PlacementAttempt',N'U') IS NULL
-CREATE TABLE dbo.PlacementAttempt (
-    AttemptId       INT NOT NULL,
-    PlacementTestId INT NOT NULL,
-    CONSTRAINT PK_PlacementAttempt PRIMARY KEY (AttemptId),
-    CONSTRAINT FK_PlacementAttempt_Attempt FOREIGN KEY (AttemptId) REFERENCES dbo.Attempt (AttemptId) ON DELETE CASCADE,
-    CONSTRAINT FK_PlacementAttempt_Test FOREIGN KEY (PlacementTestId) REFERENCES dbo.PlacementTest (PlacementTestId)
-);
-GO
-IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.PlacementAttempt') AND name=N'IX_PlacementAttempt_Test')
-CREATE INDEX IX_PlacementAttempt_Test ON dbo.PlacementAttempt (PlacementTestId);
-GO
+-- E3. Lượt làm bài kiểm tra đầu vào: Attempt (Scope = PLACEMENT) ghi bài đã dùng ở cột Attempt.PlacementTestId (CHG-012).
+-- Điểm ước tính lưu ở cột *Scaled của Attempt.
 
 -- E4. Attempt nhận phạm vi PLACEMENT: Luyện thi có giờ, không thuộc một đề (giống BANK về ExamId).
 -- Chỉ thay ràng buộc khi định nghĩa cũ chưa có PLACEMENT; dữ liệu cũ vẫn thỏa ràng buộc mới.
@@ -1251,13 +1215,11 @@ IF EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Vocabulary')
 IF EXISTS(SELECT 1 FROM sys.check_constraints WHERE parent_object_id=OBJECT_ID(N'dbo.UserVocabulary') AND name=N'CK_UserVocabulary_OneSource' AND definition LIKE N'%SourceVocabGroupId%')
     ALTER TABLE dbo.UserVocabulary DROP CONSTRAINT CK_UserVocabulary_OneSource;
 
--- H4. Cột, rồi thêm lại CHECK theo định nghĩa mới (giống phần A).
+-- H4. Cột, rồi thêm CHECK loại từ. CK_UserVocabulary_OneSource không thêm lại: CHG-013 bỏ cột SourceClipId nên từ chỉ còn một nguồn.
 IF COL_LENGTH(N'dbo.Vocabulary',N'VocabTopicId') IS NOT NULL
     ALTER TABLE dbo.Vocabulary DROP COLUMN VocabTopicId;
 IF COL_LENGTH(N'dbo.UserVocabulary',N'SourceVocabGroupId') IS NOT NULL
     ALTER TABLE dbo.UserVocabulary DROP COLUMN SourceVocabGroupId;
-IF NOT EXISTS(SELECT 1 FROM sys.check_constraints WHERE parent_object_id=OBJECT_ID(N'dbo.UserVocabulary') AND name=N'CK_UserVocabulary_OneSource')
-    ALTER TABLE dbo.UserVocabulary WITH CHECK ADD CONSTRAINT CK_UserVocabulary_OneSource CHECK (SourceQuestionId IS NULL OR SourceClipId IS NULL);
 IF NOT EXISTS(SELECT 1 FROM sys.check_constraints WHERE parent_object_id=OBJECT_ID(N'dbo.Vocabulary') AND name=N'CK_Vocabulary_Pos')
     ALTER TABLE dbo.Vocabulary WITH CHECK ADD CONSTRAINT CK_Vocabulary_Pos CHECK (PosCode IN ('n','v','adj','adv','prep','phr','phr.v'));
 
@@ -1269,7 +1231,194 @@ IF OBJECT_ID(N'dbo.VocabTopic',N'U') IS NOT NULL DROP TABLE dbo.VocabTopic;
 IF OBJECT_ID(N'dbo.PartOfSpeech',N'U') IS NOT NULL DROP TABLE dbo.PartOfSpeech;
 GO
 
+/* ===================== PHẦN I. GỘP 3 BẢNG QUAN HỆ 1–1 (CHG-012, 05/12/2026) ===================== */
+-- Ba bảng có khóa chính trùng khóa của một bảng khác (quan hệ 1–1) được gộp vào bảng đó:
+--   PlacementAttempt (AttemptId → bài kiểm tra)  → cột Attempt.PlacementTestId
+--   LearnerProfile   (UserId → mục tiêu học)     → cột Users.TargetScore, ExamDate, DailyMinutes, ProfileUpdatedAt
+--   GrammarTopic     (CategoryId → thứ tự)       → cột QuestionCategory.GrammarSortOrder; GrammarArticle.CategoryId thay GrammarTopicId
+-- Cột mới đã thêm ở phần A. Phần này chuyển dữ liệu, bỏ 3 bảng cũ rồi thêm ràng buộc cho cột mới;
+-- database tạo mới không có bảng cũ nên chỉ thêm ràng buộc.
+-- LearnerProfile.CreatedAt không chuyển (không chức năng nào dùng); UpdatedAt chuyển sang ProfileUpdatedAt.
+-- Dữ liệu không chuyển được (GrammarTopic.Summary có nội dung, lượt PLACEMENT không rõ bài, bài ngữ pháp không rõ chủ điểm)
+-- thì dừng với 51005 và rollback toàn bộ script, không bỏ gì. Cả phần I là một batch để lỗi chặn luôn các lệnh DROP phía sau.
+
+-- I1. Transaction của script phải còn: phần trước lỗi thì đã rollback, không chạy DROP ngoài transaction.
+IF @@TRANCOUNT = 0
+    THROW 51005, N'CHG-012: transaction của 01_schema.sql đã bị hủy do lỗi ở phần trước; phần I không chạy.', 1;
+
+-- I2. Chuyển dữ liệu (SQL động vì bảng/cột cũ có thể đã bỏ ở lần chạy trước).
+IF OBJECT_ID(N'dbo.PlacementAttempt',N'U') IS NOT NULL
+    EXEC(N'UPDATE a SET PlacementTestId = p.PlacementTestId
+           FROM dbo.Attempt a JOIN dbo.PlacementAttempt p ON p.AttemptId = a.AttemptId WHERE a.PlacementTestId IS NULL;');
+IF OBJECT_ID(N'dbo.LearnerProfile',N'U') IS NOT NULL
+    EXEC(N'UPDATE u SET TargetScore = p.TargetScore, ExamDate = p.ExamDate, DailyMinutes = p.DailyMinutes, ProfileUpdatedAt = p.UpdatedAt
+           FROM dbo.Users u JOIN dbo.LearnerProfile p ON p.UserId = u.UserId WHERE u.ProfileUpdatedAt IS NULL;');
+IF OBJECT_ID(N'dbo.GrammarTopic',N'U') IS NOT NULL
+BEGIN
+    EXEC(N'UPDATE c SET GrammarSortOrder = t.SortOrder
+           FROM dbo.QuestionCategory c JOIN dbo.GrammarTopic t ON t.CategoryId = c.CategoryId WHERE c.GrammarSortOrder IS NULL;');
+    IF COL_LENGTH(N'dbo.GrammarArticle',N'GrammarTopicId') IS NOT NULL
+        EXEC(N'UPDATE a SET CategoryId = t.CategoryId
+               FROM dbo.GrammarArticle a JOIN dbo.GrammarTopic t ON t.GrammarTopicId = a.GrammarTopicId WHERE a.CategoryId IS NULL;');
+END
+
+-- I3. Kiểm tra trước khi bỏ.
+DECLARE @n INT, @conLai NVARCHAR(1000) = N'';
+IF OBJECT_ID(N'dbo.GrammarTopic',N'U') IS NOT NULL
+BEGIN
+    EXEC sp_executesql N'SELECT @n = COUNT(*) FROM dbo.GrammarTopic WHERE Summary IS NOT NULL', N'@n INT OUTPUT', @n = @n OUTPUT;
+    IF @n > 0 SET @conLai += N'; GrammarTopic.Summary có nội dung (không có cột nhận): ' + CAST(@n AS NVARCHAR(10)) + N' dòng';
+END
+SELECT @n = COUNT(*) FROM dbo.Attempt WHERE Scope = 'PLACEMENT' AND PlacementTestId IS NULL;
+IF @n > 0 SET @conLai += N'; lượt PLACEMENT không rõ bài kiểm tra: ' + CAST(@n AS NVARCHAR(10)) + N' dòng';
+SELECT @n = COUNT(*) FROM dbo.GrammarArticle WHERE CategoryId IS NULL;
+IF @n > 0 SET @conLai += N'; bài ngữ pháp không rõ chủ điểm: ' + CAST(@n AS NVARCHAR(10)) + N' dòng';
+IF @conLai <> N''
+BEGIN
+    DECLARE @loi NVARCHAR(2048) = N'CHG-012: chưa gộp được 3 bảng (' + STUFF(@conLai, 1, 2, N'') + N'). Xử lý dữ liệu này trước rồi chạy lại.';
+    THROW 51005, @loi, 1;
+END
+
+-- I4. Bỏ khóa ngoại, index, cột trỏ sang bảng cũ; rồi bỏ 3 bảng (index, FK, CHECK của bảng mất theo bảng).
+IF EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.GrammarArticle') AND name=N'FK_GrammarArticle_Topic')
+    ALTER TABLE dbo.GrammarArticle DROP CONSTRAINT FK_GrammarArticle_Topic;
+IF EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.GrammarArticle') AND name=N'UX_GrammarArticle_Topic')
+    DROP INDEX UX_GrammarArticle_Topic ON dbo.GrammarArticle;
+IF COL_LENGTH(N'dbo.GrammarArticle',N'GrammarTopicId') IS NOT NULL
+    ALTER TABLE dbo.GrammarArticle DROP COLUMN GrammarTopicId;
+IF EXISTS(SELECT 1 FROM sys.columns WHERE object_id=OBJECT_ID(N'dbo.GrammarArticle') AND name=N'CategoryId' AND is_nullable=1)
+    ALTER TABLE dbo.GrammarArticle ALTER COLUMN CategoryId INT NOT NULL;
+IF OBJECT_ID(N'dbo.PlacementAttempt',N'U') IS NOT NULL DROP TABLE dbo.PlacementAttempt;
+IF OBJECT_ID(N'dbo.LearnerProfile',N'U') IS NOT NULL DROP TABLE dbo.LearnerProfile;
+IF OBJECT_ID(N'dbo.GrammarTopic',N'U') IS NOT NULL DROP TABLE dbo.GrammarTopic;
+
+-- I5. Ràng buộc của cột mới (giữ đúng quy tắc của bảng cũ; chạy lại không thêm trùng).
+IF NOT EXISTS(SELECT 1 FROM sys.check_constraints WHERE parent_object_id=OBJECT_ID(N'dbo.Users') AND name=N'CK_Users_TargetScore')
+    ALTER TABLE dbo.Users WITH CHECK ADD CONSTRAINT CK_Users_TargetScore
+        CHECK (TargetScore IS NULL OR (TargetScore BETWEEN 10 AND 990 AND TargetScore % 5 = 0));
+IF NOT EXISTS(SELECT 1 FROM sys.check_constraints WHERE parent_object_id=OBJECT_ID(N'dbo.Users') AND name=N'CK_Users_DailyMinutes')
+    ALTER TABLE dbo.Users WITH CHECK ADD CONSTRAINT CK_Users_DailyMinutes CHECK (DailyMinutes IS NULL OR DailyMinutes BETWEEN 5 AND 600);
+-- Chưa đặt mục tiêu (ProfileUpdatedAt NULL) thì ba cột mục tiêu cũng phải trống.
+IF NOT EXISTS(SELECT 1 FROM sys.check_constraints WHERE parent_object_id=OBJECT_ID(N'dbo.Users') AND name=N'CK_Users_Profile')
+    ALTER TABLE dbo.Users WITH CHECK ADD CONSTRAINT CK_Users_Profile
+        CHECK (ProfileUpdatedAt IS NOT NULL OR (TargetScore IS NULL AND ExamDate IS NULL AND DailyMinutes IS NULL));
+-- Chủ điểm ngữ pháp chỉ là phân loại của Part 5.
+IF NOT EXISTS(SELECT 1 FROM sys.check_constraints WHERE parent_object_id=OBJECT_ID(N'dbo.QuestionCategory') AND name=N'CK_QuestionCategory_Grammar')
+    ALTER TABLE dbo.QuestionCategory WITH CHECK ADD CONSTRAINT CK_QuestionCategory_Grammar
+        CHECK (GrammarSortOrder IS NULL OR (PartNo = 5 AND GrammarSortOrder > 0));
+IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.GrammarArticle') AND name=N'FK_GrammarArticle_Category')
+    ALTER TABLE dbo.GrammarArticle WITH CHECK ADD CONSTRAINT FK_GrammarArticle_Category FOREIGN KEY (CategoryId) REFERENCES dbo.QuestionCategory (CategoryId);
+-- Mỗi chủ điểm chỉ một bài chưa xóa (thay UX_GrammarArticle_Topic).
+IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.GrammarArticle') AND name=N'UX_GrammarArticle_Category')
+    CREATE UNIQUE INDEX UX_GrammarArticle_Category ON dbo.GrammarArticle (CategoryId) WHERE IsDeleted = 0;
+IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.Attempt') AND name=N'FK_Attempt_PlacementTest')
+    ALTER TABLE dbo.Attempt WITH CHECK ADD CONSTRAINT FK_Attempt_PlacementTest FOREIGN KEY (PlacementTestId) REFERENCES dbo.PlacementTest (PlacementTestId);
+-- Lượt PLACEMENT bắt buộc có bài kiểm tra; lượt khác không có.
+IF NOT EXISTS(SELECT 1 FROM sys.check_constraints WHERE parent_object_id=OBJECT_ID(N'dbo.Attempt') AND name=N'CK_Attempt_PlacementTest')
+    ALTER TABLE dbo.Attempt WITH CHECK ADD CONSTRAINT CK_Attempt_PlacementTest
+        CHECK ((Scope = 'PLACEMENT' AND PlacementTestId IS NOT NULL) OR (Scope <> 'PLACEMENT' AND PlacementTestId IS NULL));
+IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Attempt') AND name=N'IX_Attempt_PlacementTest')
+    CREATE INDEX IX_Attempt_PlacementTest ON dbo.Attempt (PlacementTestId) WHERE PlacementTestId IS NOT NULL;
+GO
+
+/* ===================== PHẦN J. BỎ 12 CỘT KHÔNG DÙNG (CHG-013, 05/12/2026) ===================== */
+-- Backend, trang người học và trang quản trị không đọc/ghi các cột dưới đây; dữ liệu trong cột trống (NULL) hoặc chỉ là giá trị mặc định:
+--   PartSetting.AudioPlayLimit  số lần được nghe; chưa chức năng nào giới hạn (seed cũ ghi 1 cho Part 1–4, không kiểm tra, bỏ luôn)
+--   Exam.IsPublic               luôn 0; đề hiện cho người học theo Status = PUBLISHED và quyền FREE/VIP
+--   Media.MimeType, FileSizeBytes  cột legacy; API chỉ lưu StorageKey (loại tệp kiểm tra lúc tải lên, lưu kèm tệp trên R2)
+--   Question.QuestionTextVi, QuestionOption.OptionNoteVi  bản dịch câu hỏi/đáp án chưa từng nhập; lời giải nằm ở Explanation/OptionExplanations
+--   GrammarArticle.SortOrder    luôn 1; mỗi chủ điểm một bài, thứ tự theo QuestionCategory.GrammarSortOrder
+--   ListeningItem.ExternalKey, ListeningClip.ExternalId  khóa của nguồn nhập ngoài, chưa dùng
+--   ListeningItem.SourceKind    cột tính từ GroupId; code tự suy ra (DictationService)
+--   AttemptAnswer.DisplayedAt   thời điểm hiện câu; chưa ghi, chỉ dùng AnsweredAt
+--   UserVocabulary.SourceClipId từ lưu từ câu nghe chép; chưa ghi, chỉ dùng SourceQuestionId
+-- Bỏ kèm ràng buộc trên các cột đó (CK_PartSetting_AudioLimit, DF_Exam_IsPublic, CK_Media_Size, DF_GrammarArticle_SortOrder,
+-- UX_ListeningItem_ExternalKey, UX_ListeningClip_ExternalId, FK_UserVocabulary_SrcClip, CK_UserVocabulary_OneSource).
+-- Database tạo mới từ file này không có các cột trên nên phần J không làm gì.
+-- Cột còn dữ liệu thật thì dừng với 51006 và rollback toàn bộ script, không bỏ gì. Cả phần J là một batch.
+
+-- J1. Transaction của script phải còn: phần trước lỗi thì đã rollback, không chạy DROP ngoài transaction.
+IF @@TRANCOUNT = 0
+    THROW 51006, N'CHG-013: transaction của 01_schema.sql đã bị hủy do lỗi ở phần trước; phần J không chạy.', 1;
+
+-- J2. Danh sách cột cần bỏ; Kiem = điều kiện "còn dữ liệu thật" (NULL = không kiểm tra).
+DECLARE @cot TABLE (Bang SYSNAME NOT NULL, Cot SYSNAME NOT NULL, Kiem NVARCHAR(200) NULL);
+INSERT @cot (Bang, Cot, Kiem) VALUES
+    (N'PartSetting',    N'AudioPlayLimit', NULL),
+    (N'Exam',           N'IsPublic',       N'IsPublic <> 0'),
+    (N'Media',          N'MimeType',       N'MimeType IS NOT NULL'),
+    (N'Media',          N'FileSizeBytes',  N'FileSizeBytes IS NOT NULL'),
+    (N'Question',       N'QuestionTextVi', N'QuestionTextVi IS NOT NULL'),
+    (N'QuestionOption', N'OptionNoteVi',   N'OptionNoteVi IS NOT NULL'),
+    (N'GrammarArticle', N'SortOrder',      N'SortOrder <> 1'),
+    (N'ListeningItem',  N'ExternalKey',    N'ExternalKey IS NOT NULL'),
+    (N'ListeningItem',  N'SourceKind',     NULL),
+    (N'ListeningClip',  N'ExternalId',     N'ExternalId IS NOT NULL'),
+    (N'AttemptAnswer',  N'DisplayedAt',    N'DisplayedAt IS NOT NULL'),
+    (N'UserVocabulary', N'SourceClipId',   N'SourceClipId IS NOT NULL');
+DELETE @cot WHERE COL_LENGTH(N'dbo.' + Bang, Cot) IS NULL;   -- cột đã bỏ ở lần chạy trước
+
+-- J3. Kiểm tra dữ liệu trước khi bỏ (SQL động vì cột có thể đã bỏ).
+DECLARE @bang SYSNAME, @tenCot SYSNAME, @kiem NVARCHAR(200), @sql NVARCHAR(MAX), @n INT, @conDuLieu NVARCHAR(1000) = N'';
+DECLARE cKiem CURSOR LOCAL FAST_FORWARD FOR SELECT Bang, Cot, Kiem FROM @cot WHERE Kiem IS NOT NULL;
+OPEN cKiem;
+FETCH NEXT FROM cKiem INTO @bang, @tenCot, @kiem;
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    SET @sql = N'SELECT @n = COUNT(*) FROM dbo.' + QUOTENAME(@bang) + N' WHERE ' + @kiem;
+    EXEC sp_executesql @sql, N'@n INT OUTPUT', @n = @n OUTPUT;
+    IF @n > 0 SET @conDuLieu += N'; ' + @bang + N'.' + @tenCot + N': ' + CAST(@n AS NVARCHAR(10)) + N' dòng';
+    FETCH NEXT FROM cKiem INTO @bang, @tenCot, @kiem;
+END
+CLOSE cKiem;
+DEALLOCATE cKiem;
+
+IF @conDuLieu <> N''
+BEGIN
+    DECLARE @loi NVARCHAR(2048) = N'CHG-013: còn dữ liệu nên không bỏ cột (' + STUFF(@conDuLieu, 1, 2, N'')
+        + N'). Xử lý dữ liệu này trước rồi chạy lại.';
+    THROW 51006, @loi, 1;
+END
+
+-- J4. Mỗi cột: bỏ khóa ngoại, CHECK, DEFAULT, index, thống kê tự tạo có dùng cột, rồi bỏ cột.
+DECLARE @bangId INT, @cotId INT, @mau NVARCHAR(300);
+DECLARE cBo CURSOR LOCAL FAST_FORWARD FOR SELECT Bang, Cot FROM @cot;
+OPEN cBo;
+FETCH NEXT FROM cBo INTO @bang, @tenCot;
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    SET @bangId = OBJECT_ID(N'dbo.' + @bang);
+    SET @cotId = COLUMNPROPERTY(@bangId, @tenCot, 'ColumnId');
+    SET @mau = N'%[[]' + @tenCot + N']%';    -- tên cột trong định nghĩa CHECK/bộ lọc index, ví dụ [SourceClipId]
+    SET @sql = N'';
+    SELECT @sql += N'ALTER TABLE dbo.' + QUOTENAME(@bang) + N' DROP CONSTRAINT ' + QUOTENAME(fk.name) + N';'
+    FROM sys.foreign_keys fk
+    WHERE fk.parent_object_id = @bangId
+      AND EXISTS(SELECT 1 FROM sys.foreign_key_columns fc WHERE fc.constraint_object_id = fk.object_id AND fc.parent_column_id = @cotId);
+    SELECT @sql += N'ALTER TABLE dbo.' + QUOTENAME(@bang) + N' DROP CONSTRAINT ' + QUOTENAME(ck.name) + N';'
+    FROM sys.check_constraints ck
+    WHERE ck.parent_object_id = @bangId AND (ck.parent_column_id = @cotId OR ck.definition LIKE @mau);
+    SELECT @sql += N'ALTER TABLE dbo.' + QUOTENAME(@bang) + N' DROP CONSTRAINT ' + QUOTENAME(df.name) + N';'
+    FROM sys.default_constraints df
+    WHERE df.parent_object_id = @bangId AND df.parent_column_id = @cotId;
+    SELECT @sql += N'DROP INDEX ' + QUOTENAME(ix.name) + N' ON dbo.' + QUOTENAME(@bang) + N';'
+    FROM sys.indexes ix
+    WHERE ix.object_id = @bangId AND ix.is_primary_key = 0 AND ix.is_unique_constraint = 0
+      AND (ix.filter_definition LIKE @mau
+           OR EXISTS(SELECT 1 FROM sys.index_columns ic WHERE ic.object_id = @bangId AND ic.index_id = ix.index_id AND ic.column_id = @cotId));
+    SELECT @sql += N'DROP STATISTICS dbo.' + QUOTENAME(@bang) + N'.' + QUOTENAME(st.name) + N';'
+    FROM sys.stats st
+    WHERE st.object_id = @bangId AND st.user_created = 1
+      AND EXISTS(SELECT 1 FROM sys.stats_columns sc WHERE sc.object_id = @bangId AND sc.stats_id = st.stats_id AND sc.column_id = @cotId);
+    SET @sql += N'ALTER TABLE dbo.' + QUOTENAME(@bang) + N' DROP COLUMN ' + QUOTENAME(@tenCot) + N';';
+    EXEC sp_executesql @sql;
+    FETCH NEXT FROM cBo INTO @bang, @tenCot;
+END
+CLOSE cBo;
+DEALLOCATE cBo;
+GO
+
 COMMIT;
 GO
-PRINT N'01_schema.sql: 38 bảng, gồm CHG-006 VIP/VNPay, CHG-007 (4 bảng cá nhân hóa/kiểm tra đầu vào), CHG-008 (VipHistory) và CHG-011 (bỏ 5 bảng không dùng); cập nhật tại chỗ, giữ nguyên dữ liệu/ID đã có.';
+PRINT N'01_schema.sql: 35 bảng, gồm CHG-006 VIP/VNPay, CHG-007 (cá nhân hóa/kiểm tra đầu vào), CHG-008 (VipHistory), CHG-011 (bỏ 5 bảng không dùng), CHG-012 (gộp 3 bảng quan hệ 1–1) và CHG-013 (bỏ 12 cột không dùng); cập nhật tại chỗ, giữ nguyên dữ liệu/ID đã có.';
 GO

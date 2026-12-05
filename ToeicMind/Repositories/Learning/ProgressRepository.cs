@@ -53,8 +53,9 @@ public class ProgressRepository : IProgressRepository
                     (q.Group.PartNo <= 4 ? q.Group.Exam.ExamSet.ListeningAccess : q.Group.Exam.ExamSet.ReadingAccess) == Access.Vip)).ToListAsync();
     }
 
-    public Task<List<GrammarTopic>> GetGrammarTopicsAsync() =>
-        _db.GrammarTopics.AsNoTracking().OrderBy(t => t.SortOrder).ThenBy(t => t.GrammarTopicId).ToListAsync();
+    public Task<List<QuestionCategory>> GetGrammarTopicsAsync() =>
+        _db.QuestionCategories.AsNoTracking().Where(c => c.GrammarSortOrder != null)
+            .OrderBy(c => c.GrammarSortOrder).ThenBy(c => c.CategoryId).ToListAsync();
 
     public async Task<(int TotalInScope, List<int> GroupIds, int VipBlocked)> PickBankGroupsAsync(int userId, BankScope scope, string pick, int batchQuestions, bool includeVip)
     {
@@ -114,18 +115,13 @@ public class ProgressRepository : IProgressRepository
             .OrderByDescending(a => a.SubmittedAt).Take(limit)
             .Select(a => new ScorePointDto
             {
-                AttemptId = a.AttemptId, ExamTitle = _db.Exams.Where(e => e.ExamId == a.ExamId).Select(e => e.Title).FirstOrDefault(), Scope = a.Scope,
+                AttemptId = a.AttemptId, Scope = a.Scope,
+                // Lượt kiểm tra đầu vào: tên bài kiểm tra thay cho tên đề.
+                ExamTitle = a.PlacementTestId != null
+                    ? _db.PlacementTests.Where(t => t.PlacementTestId == a.PlacementTestId).Select(t => t.Title).FirstOrDefault() ?? "Kiểm tra đầu vào"
+                    : _db.Exams.Where(e => e.ExamId == a.ExamId).Select(e => e.Title).FirstOrDefault(),
                 SubmittedAt = a.SubmittedAt!.Value, ListeningScaled = a.ListeningScaled, ReadingScaled = a.ReadingScaled, TotalScaled = a.TotalScaled
             }).ToListAsync();
-        var placement = points.Where(p => p.Scope == AttemptScope.Placement).Select(p => p.AttemptId).ToList();
-        if (placement.Count > 0)
-        {
-            var titles = await _db.PlacementAttempts.AsNoTracking().Where(p => placement.Contains(p.AttemptId))
-                .Join(_db.PlacementTests, p => p.PlacementTestId, t => t.PlacementTestId, (p, t) => new { p.AttemptId, t.Title })
-                .ToDictionaryAsync(x => x.AttemptId, x => x.Title);
-            foreach (var point in points.Where(p => p.Scope == AttemptScope.Placement))
-                point.ExamTitle = titles.GetValueOrDefault(point.AttemptId) ?? "Kiểm tra đầu vào";
-        }
         return points;
     }
 

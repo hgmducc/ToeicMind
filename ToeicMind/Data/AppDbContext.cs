@@ -37,7 +37,6 @@ public class AppDbContext : DbContext
     public DbSet<ScoreConversion> ScoreConversions { get; set; }
     public DbSet<UserListeningProgress> UserListeningProgress { get; set; }
     public DbSet<UserVocabProgress> UserVocabProgress { get; set; }
-    public DbSet<GrammarTopic> GrammarTopics { get; set; }
     public DbSet<GrammarArticle> GrammarArticles { get; set; }
     public DbSet<UserVocabulary> UserVocabularies { get; set; }
     public DbSet<UserVocabSet> UserVocabSets { get; set; }
@@ -45,8 +44,6 @@ public class AppDbContext : DbContext
     public DbSet<VipPlan> VipPlans { get; set; }
     public DbSet<PaymentOrder> PaymentOrders { get; set; }
     public DbSet<VipHistory> VipHistories { get; set; }
-    public DbSet<LearnerProfile> LearnerProfiles { get; set; }
     public DbSet<PlacementTest> PlacementTests { get; set; }
     public DbSet<PlacementTestGroup> PlacementTestGroups { get; set; }
-    public DbSet<PlacementAttempt> PlacementAttempts { get; set; }
 }

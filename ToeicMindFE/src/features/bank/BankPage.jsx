@@ -117,8 +117,8 @@ function GrammarPanel() {
           <p className="section-sub">{group.topicCount} chủ điểm · {group.totalQuestions} câu</p>
           <div className="grid-cards">
             {group.topics.map((topic) => (
-              <LearnCard key={topic.cardKey} card={{ ...topic, shortLabel: topic.summary, children: [] }} onStart={(card, pick) => startBank(5, card.cardKey, pick)} onReset={(card) => reset(5, card)}>
-                <Link className="text-link grammar-topic-link" to={`/read/grammar/topics/${topic.grammarTopicId}`}>
+              <LearnCard key={topic.cardKey} card={{ ...topic, children: [] }} onStart={(card, pick) => startBank(5, card.cardKey, pick)} onReset={(card) => reset(5, card)}>
+                <Link className="text-link grammar-topic-link" to={`/read/grammar/topics/${topic.categoryId}`}>
                   <Icon name="book" size={14} />{topic.hasArticle ? 'Đọc bài học' : 'Bài học: đang cập nhật'}
                 </Link>
               </LearnCard>

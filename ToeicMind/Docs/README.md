@@ -40,8 +40,11 @@ Mọi thay đổi đã được hợp nhất vào [DATABASE/01_schema.sql](DATAB
 - CHG-003: index tải đề/API học tập (C2/C3), giữ đủ cột INCLUDE và thứ tự khóa của các index còn cần thiết.
 - CHG-006: VIP/VNPay (phần D), gồm cả ba gói mặc định.
 - CHG-007: cá nhân hóa và kiểm tra đầu vào (phần E): `LearnerProfile`, `PlacementTest`, `PlacementTestGroup`, `PlacementAttempt`, `Attempt.Scope = PLACEMENT`.
+- CHG-011: bỏ 5 bảng không dùng (phần H), còn 38 bảng.
+- CHG-012: gộp 3 bảng quan hệ 1–1 (phần I): `PlacementAttempt` → `Attempt.PlacementTestId`, `LearnerProfile` → 4 cột mục tiêu trong `Users`, `GrammarTopic` → `QuestionCategory.GrammarSortOrder` + `GrammarArticle.CategoryId`. Còn 35 bảng. Chi tiết: [TOEIC_Database_Scripts.md](TOEIC_Database_Scripts.md).
+- CHG-013: bỏ 12 cột không dùng (phần J), vẫn 35 bảng, còn 332 cột: `PartSetting.AudioPlayLimit`, `Exam.IsPublic`, `Media.MimeType/FileSizeBytes`, `Question.QuestionTextVi`, `QuestionOption.OptionNoteVi`, `GrammarArticle.SortOrder`, `ListeningItem.ExternalKey/SourceKind`, `ListeningClip.ExternalId`, `AttemptAnswer.DisplayedAt`, `UserVocabulary.SourceClipId`. Chi tiết: [TOEIC_Database_Scripts.md](TOEIC_Database_Scripts.md).
 
-Ba file migration/index rời đã được xóa sau kiểm chứng SQL Server; bản sao phục hồi nằm trong `artifacts/chg006-sql-merge/` và `artifacts/chg003-chg005-sql-merge/`. Khi triển khai dùng đủ bộ bốn file trong `DATABASE`, database đã có chạy `01 → 02 → 03` và bỏ `00`.
+Ba file migration/index rời đã được xóa sau kiểm chứng SQL Server; bản sao phục hồi từng nằm trong `artifacts/chg006-sql-merge/` và `artifacts/chg003-chg005-sql-merge/` (đã xóa ngày 04/12/2026 khi dọn dự án, không còn bản khác). Khi triển khai dùng đủ bộ bốn file trong `DATABASE`, database đã có chạy `01 → 02 → 03` và bỏ `00`.
 
 ## Quy tắc bảo trì
 

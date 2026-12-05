@@ -8,8 +8,8 @@ public interface IAttemptRepository
     Task<List<ScopeQuestion>> GetScopeQuestionsAsync(int examId, IReadOnlyCollection<byte> partNos);
     Task<List<ScopeQuestion>> GetQuestionsByGroupsAsync(IReadOnlyCollection<int> groupIds);
     Task<List<PartSetting>> GetPartSettingsAsync();
-    // placementTestId: lượt kiểm tra đầu vào, ghi kèm dòng PlacementAttempt trong cùng giao dịch.
-    Task<Attempt> CreateAsync(Attempt attempt, IReadOnlyCollection<int> questionIds, int? placementTestId = null);
+    // Lượt kiểm tra đầu vào mang sẵn Attempt.PlacementTestId.
+    Task<Attempt> CreateAsync(Attempt attempt, IReadOnlyCollection<int> questionIds);
 
     // Lượt làm của đúng người dùng (không thuộc người khác, chưa xóa). Trả bản chỉ đọc.
     Task<Attempt?> GetOwnAsync(int attemptId, int userId);
@@ -19,8 +19,8 @@ public interface IAttemptRepository
     // Nhãn (A/B/C/D) của các phương án; dùng cho bảng đáp án ở trang kết quả.
     Task<Dictionary<int, string>> GetOptionLabelsAsync(IReadOnlyCollection<int> optionIds);
     Task<string?> GetExamTitleAsync(int? examId);
-    // Tên bài kiểm tra đầu vào của các lượt PLACEMENT (AttemptId → Title). Chỉ gọi khi có lượt PLACEMENT để chức năng cũ không phụ thuộc bảng CHG-007.
-    Task<Dictionary<int, string>> GetPlacementTitlesAsync(IReadOnlyCollection<int> attemptIds);
+    // Tên bài kiểm tra đầu vào của một lượt PLACEMENT (theo Attempt.PlacementTestId).
+    Task<string?> GetPlacementTitleAsync(int? placementTestId);
 
     Task<AnswerTarget?> GetAnswerTargetAsync(int attemptId, int questionId, int? optionId);
     Task SaveAnswerAsync(long attemptAnswerId, int? optionId, bool? isCorrect, DateTime at);

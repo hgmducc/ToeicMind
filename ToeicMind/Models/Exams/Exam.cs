@@ -24,8 +24,6 @@ public class Exam
     [MaxLength(10), Column(TypeName = "varchar(10)")]
     public string Status { get; set; } = "DRAFT";
 
-    public bool IsPublic { get; set; }
-
     /// <summary>Ghi đè quyền làm đề của bộ đề: FREE hoặc VIP; NULL = theo ExamSet.ExamAccess.</summary>
     [MaxLength(10), Column(TypeName = "varchar(10)")]
     public string? AccessLevel { get; set; }

@@ -10,7 +10,7 @@ Phạm vi: backend `G:\ToeicMind\ToeicMind`, Admin `../ToeicMindAdmin`, Người
 | UC-04 Luyện thi | P08-03 | Bài hết giờ chỉ chốt ở lần truy cập kế tiếp | Có thêm tác vụ nền tự nộp |
 | UC-28 Quản lý clip (TH2) | V2 | Chỉ có TH1 (clip cắt từ đề) | Bộ clip sưu tầm: tạo, phân loại, clip, audio, xuất bản/ẩn, xóa mềm |
 
-Database: không thêm bảng hay cột; chỉ **thêm một index** `UX_GrammarArticle_Topic` (unique có điều kiện, xem mục 1). Mọi bảng và cột khác đã có trong `Docs/DATABASE/01_schema.sql`. Đã đối chiếu trên `ToeicDb_test_v1`: có bảng `GrammarArticle`, các cột `ListeningItem.CategoryId/LevelNo/SourceNote/ExternalKey` và `Report.ArticleId/ListeningItemId`.
+Database: không thêm bảng hay cột; chỉ **thêm một index** `UX_GrammarArticle_Topic` (unique có điều kiện, xem mục 1). Mọi bảng và cột khác đã có trong `Docs/DATABASE/01_schema.sql`. Đã đối chiếu trên `ToeicDb_test_v1`: có bảng `GrammarArticle`, các cột `ListeningItem.CategoryId/LevelNo/SourceNote/ExternalKey` (`ExternalKey` chưa dùng, đã bỏ ở CHG-013) và `Report.ArticleId/ListeningItemId`.
 
 ## 1. Quyết định trong đợt
 
@@ -22,7 +22,7 @@ Các quyết định dưới đây là lựa chọn kỹ thuật trong phạm vi
 - **Admin mở lại báo cáo đã đóng** khi người học đã có báo cáo khác đang mở cho cùng nội dung: trả `REPORT_REOPEN_CONFLICT` (409) thay vì 500.
 - **Mỗi chủ điểm đúng một bài** (người dùng chốt ngày 18/11/2026, đóng ISSUE-012). Bài giảng đủ các phần: lý thuyết, cấu trúc, ví dụ mẫu, bài tập mẫu, mẹo làm bài TOEIC.
   - Ràng buộc ở service (tạo bài thứ hai, đổi bài sang chủ điểm đã có bài, khôi phục khi chủ điểm đã có bài khác đều trả `GRAMMAR_ARTICLE_EXISTS` 409).
-  - Ràng buộc ở database: `UX_GrammarArticle_Topic ON GrammarArticle(GrammarTopicId) WHERE IsDeleted = 0`, chặn cả hai request đồng thời.
+  - Ràng buộc ở database: `UX_GrammarArticle_Topic ON GrammarArticle(GrammarTopicId) WHERE IsDeleted = 0`, chặn cả hai request đồng thời. Từ CHG-012 (05/12/2026) là `UX_GrammarArticle_Category ON GrammarArticle(CategoryId)`, vì bảng `GrammarTopic` đã gộp vào `QuestionCategory`.
   - Bài trong thùng rác vẫn sửa được.
   - Cột `SortOrder` giữ mặc định 1, không còn trong API.
 - **Bài học tương tác, "học đến đâu, luyện đến đó"** (người dùng yêu cầu 18/11/2026). Vẫn lưu trong một nội dung HTML, không tách cột:
@@ -49,8 +49,8 @@ Các quyết định dưới đây là lựa chọn kỹ thuật trong phạm vi
 
 | Method | Route | Quyền | Mục đích |
 |---|---|---|---|
-| GET | `/api/grammar/topics` | Công khai | Thêm `grammarTopicId`, `hasArticle` cho mỗi chủ điểm |
-| GET | `/api/grammar/topics/{grammarTopicId}/article` | Đăng nhập | `{ topic, article }`: bài học duy nhất kèm nội dung (HTML đã lọc); `article = null` là "Đang cập nhật" |
+| GET | `/api/grammar/topics` | Công khai | Thêm `hasArticle` cho mỗi chủ điểm (CHG-012: bỏ `grammarTopicId`, mã chủ điểm là `categoryId`) |
+| GET | `/api/grammar/topics/{categoryId}/article` | Đăng nhập | `{ topic, article }`: bài học duy nhất kèm nội dung (HTML đã lọc); `article = null` là "Đang cập nhật" |
 | POST | `/api/reports` | Đăng nhập | `targetType`: `QUESTION`, `VOCABULARY`, `GRAMMAR_ARTICLE`, `LISTENING_ITEM`; kèm đúng một trong `questionId`, `vocabId`, `articleId`, `listeningItemId` |
 | GET | `/api/reports` | Đăng nhập | Thêm `articleId`, `listeningItemId`, `targetTitle`, `examId`, `targetDeleted` |
 | GET | `/api/dictation/items?source=EXAM\|STANDALONE` | Công khai | Lọc nguồn bộ clip; bỏ trống = cả hai |
@@ -65,9 +65,9 @@ Lọc theo `examSetId`, `examId` hoặc `specialTagId` chỉ trả bộ cắt t�
 | Method | Route | Mục đích |
 |---|---|---|
 | GET | `/api/admin/grammar-articles/topics` | 15 chủ điểm cố định kèm bài hiện hành (`articleId`, `articleTitle`, `articleUpdatedAt`; null = chưa có bài) |
-| GET | `/api/admin/grammar-articles?grammarTopicId&search&isDeleted&page&pageSize` | Danh sách bài không kèm nội dung (màn Admin dùng cho thùng rác) |
+| GET | `/api/admin/grammar-articles?categoryId&search&isDeleted&page&pageSize` | Danh sách bài không kèm nội dung (màn Admin dùng cho thùng rác) |
 | GET | `/api/admin/grammar-articles/{id}` | Chi tiết (kể cả bài đã xóa) |
-| POST / PUT | `/api/admin/grammar-articles[/{id}]` | `{ grammarTopicId, title, content }`; chủ điểm đã có bài → 409 `GRAMMAR_ARTICLE_EXISTS` |
+| POST / PUT | `/api/admin/grammar-articles[/{id}]` | `{ categoryId, title, content }` (trước CHG-012 là `grammarTopicId`); chủ điểm đã có bài → 409 `GRAMMAR_ARTICLE_EXISTS` |
 | DELETE | `/api/admin/grammar-articles/{id}` | Xóa mềm |
 | POST | `/api/admin/grammar-articles/{id}/restore` | Khôi phục; chủ điểm đã có bài khác → 409 |
 | GET | `/api/admin/listening-items?partNo&isPublished&isDeleted&search&page&pageSize` | Bộ clip sưu tầm |

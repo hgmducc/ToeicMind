@@ -4,7 +4,6 @@ namespace ToeicMind.DTOs.Grammar.Response;
 public class GrammarArticleDto
 {
     public int ArticleId { get; set; }
-    public int GrammarTopicId { get; set; }
     public int CategoryId { get; set; }
     public string TopicName { get; set; } = string.Empty;
     public string Title { get; set; } = string.Empty;

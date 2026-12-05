@@ -3,14 +3,12 @@ namespace ToeicMind.DTOs.Learning.Response;
 /// <summary>Một chủ điểm ngữ pháp (Part 5) kèm tiến độ; học bằng POST /api/bank/attempts với CardKey và PartNo = 5.</summary>
 public class GrammarTopicDto
 {
+    /// <summary>Mã chủ điểm, cũng dùng để đọc bài: GET /api/grammar/topics/{CategoryId}/article.</summary>
     public int CategoryId { get; set; }
-    /// <summary>Mã chủ điểm để đọc bài: GET /api/grammar/topics/{GrammarTopicId}/article.</summary>
-    public int GrammarTopicId { get; set; }
     /// <summary>Chủ điểm đã có bài học (UC-18); false = "Đang cập nhật".</summary>
     public bool HasArticle { get; set; }
     public string CardKey { get; set; } = string.Empty;
     public string Name { get; set; } = string.Empty;
-    public string? Summary { get; set; }
     public int TotalQuestions { get; set; }
     public int PracticedCount { get; set; }
     public int CorrectCount { get; set; }

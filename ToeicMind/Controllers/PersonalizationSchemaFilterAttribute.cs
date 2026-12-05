@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 namespace ToeicMind.Controllers;
 
 /// <summary>
-/// Database chưa áp dụng phần E (CHG-007) của 01_schema.sql: thiếu bảng/cột (SQL 208/207) hoặc CHECK cũ của Attempt chặn Scope = PLACEMENT (SQL 547).
+/// Database chưa áp dụng phần E (CHG-007) hoặc phần I (CHG-012) của 01_schema.sql: thiếu bảng/cột (SQL 208/207) hoặc CHECK cũ của Attempt chặn Scope = PLACEMENT (SQL 547).
 /// Báo PERSONALIZATION_SCHEMA_MISSING (503) thay vì lỗi hệ thống chung. Chỉ gắn cho API cá nhân hóa/kiểm tra đầu vào.
 /// </summary>
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]

@@ -17,5 +17,7 @@ public class QuestionCategory
     [MaxLength(200)]
     public string? NameEn { get; set; }
     public short SortOrder { get; set; }
+    /// <summary>Thứ tự trong tab Ngữ pháp (CHG-012, trước ở bảng GrammarTopic). Khác NULL = phân loại Part 5 là chủ điểm ngữ pháp.</summary>
+    public byte? GrammarSortOrder { get; set; }
     public bool IsActive { get; set; } = true;
 }

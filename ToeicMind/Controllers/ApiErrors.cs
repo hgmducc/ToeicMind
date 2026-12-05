@@ -81,7 +81,7 @@ internal static class ApiErrors
         ["MEDIA_TOO_LARGE"] = (StatusCodes.Status413PayloadTooLarge, "Tệp vượt quá dung lượng media được cấu hình"),
         ["STORAGE_UNAVAILABLE"] = (StatusCodes.Status503ServiceUnavailable, "Kho media chưa sẵn sàng. Vui lòng thử lại sau."),
         ["VOCAB_SCHEMA_MISSING"] = (StatusCodes.Status503ServiceUnavailable, "Cơ sở dữ liệu chưa có bảng UserVocabProgress hoặc cột StudyDay.VocabReviewCount. Hãy chạy Docs/DATABASE/01_schema.sql trên đúng database rồi thử lại"),
-        ["PERSONALIZATION_SCHEMA_MISSING"] = (StatusCodes.Status503ServiceUnavailable, "Cơ sở dữ liệu chưa có phần cá nhân hóa và kiểm tra đầu vào (CHG-007). Hãy chạy Docs/DATABASE/01_schema.sql trên đúng database rồi thử lại"),
+        ["PERSONALIZATION_SCHEMA_MISSING"] = (StatusCodes.Status503ServiceUnavailable, "Cơ sở dữ liệu chưa có phần cá nhân hóa và kiểm tra đầu vào (CHG-007, CHG-012). Hãy chạy Docs/DATABASE/01_schema.sql trên đúng database rồi thử lại"),
         ["PLACEMENT_NOT_AVAILABLE"] = (StatusCodes.Status409Conflict, "Hiện chưa có bài kiểm tra đầu vào. Vui lòng quay lại sau."),
 
         // Xung đột trạng thái (409)

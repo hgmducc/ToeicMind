@@ -1,5 +1,7 @@
 # ToeicMind — API Người học và Thống kê Admin
 
+> Cập nhật 05/12/2026 (CHG-012): mã chủ điểm ngữ pháp là `categoryId` (bỏ `grammarTopicId`, `summary`); Admin gửi/lọc bài ngữ pháp bằng `categoryId`.
+>
 > Cập nhật 18/11/2026 (CHG-009): bài ngữ pháp, mỗi chủ điểm một bài (`/api/grammar/topics/{id}/article`; Admin `/api/admin/grammar-articles`), báo lỗi 4 loại đối tượng (`GRAMMAR_ARTICLE`, `LISTENING_ITEM`), Nghe chép thêm bộ clip sưu tầm (`source=STANDALONE`; Admin `/api/admin/listening-items`) và tác vụ nền tự nộp bài hết giờ. Xem [CONTENT_FEATURES_2026-11-18.md](CONTENT_FEATURES_2026-11-18.md).
 
 > Cập nhật 17/11/2026 (CHG-007): kiểm tra đầu vào (`/api/placement`, Admin `/api/admin/placement-tests`), mục tiêu (`/api/me/profile`) và lộ trình gợi ý bài học (`/api/me/learning-plan`); `Attempt.Scope` thêm `PLACEMENT`. Xem [PERSONALIZATION_2026-11-17.md](PERSONALIZATION_2026-11-17.md).
@@ -187,7 +189,7 @@ Các tab Part dùng **câu chuẩn của đề đã xuất bản** (không dùng
 
 Trạng thái thẻ: `NEW` (chưa luyện), `IN_PROGRESS`, `DONE` (đã luyện hết).
 
-`GET /api/grammar/topics` (tab Ngữ pháp, Part 5): trả `totalQuestions, practicedCount, correctCount, wrongCount, groups[]`; mỗi nhóm (loại cha) có `topics[]` là các chủ điểm ngữ pháp (bảng `GrammarTopic`) với `categoryId`, `cardKey` (dùng cho `POST /api/bank/attempts`), `name`, `summary`, số câu và tiến độ. Tham số `parentCategoryId` chỉ lấy một nhóm; `cardKey = grammar` luyện ngẫu nhiên toàn bộ.
+`GET /api/grammar/topics` (tab Ngữ pháp, Part 5): trả `totalQuestions, practicedCount, correctCount, wrongCount, groups[]`; mỗi nhóm (loại cha) có `topics[]` là các chủ điểm ngữ pháp (phân loại Part 5 có `QuestionCategory.GrammarSortOrder`, CHG-012) với `categoryId` (cũng là mã đọc bài `GET /api/grammar/topics/{categoryId}/article`), `hasArticle`, `cardKey` (dùng cho `POST /api/bank/attempts`), `name`, số câu và tiến độ. Tham số `parentCategoryId` chỉ lấy một nhóm; `cardKey = grammar` luyện ngẫu nhiên toàn bộ.
 
 ## 4b. Nghe chép (clip cắt)
 

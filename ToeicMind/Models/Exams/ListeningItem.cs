@@ -17,7 +17,6 @@ public class ListeningItem
     public int? CategoryId { get; set; }
     public byte? LevelNo { get; set; }
     [MaxLength(200)] public string? SourceNote { get; set; }
-    [MaxLength(100)] public string? ExternalKey { get; set; }
     public bool IsPublished { get; set; }
     public bool IsDeleted { get; set; }
     public DateTime? DeletedAt { get; set; }

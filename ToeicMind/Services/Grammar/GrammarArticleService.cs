@@ -50,7 +50,7 @@ public class GrammarArticleService : IGrammarArticleService
         // E1: tiêu đề hoặc nội dung rỗng (kể cả nội dung chỉ còn rỗng sau khi lọc HTML).
         if (title.Length == 0 || content.Length == 0) return (null, "GRAMMAR_ARTICLE_EMPTY");
         // E2: chủ điểm phải thuộc danh sách 15 chủ điểm cố định.
-        var topicId = dto.GrammarTopicId!.Value;
+        var topicId = dto.CategoryId!.Value;
         if (await _repo.GetTopicAsync(topicId) is null) return (null, "GRAMMAR_TOPIC_INVALID");
         var existing = articleId is null ? null : await _repo.GetAsync(articleId.Value, true);
         if (articleId is not null && existing is null) return (null, "GRAMMAR_ARTICLE_NOT_FOUND");
@@ -61,7 +61,7 @@ public class GrammarArticleService : IGrammarArticleService
         if (articleId is null)
         {
             var now = DateTime.UtcNow;
-            var (created, error) = await _repo.AddAsync(new GrammarArticle { GrammarTopicId = topicId, Title = title, Content = content, CreatedAt = now, UpdatedAt = now });
+            var (created, error) = await _repo.AddAsync(new GrammarArticle { CategoryId = topicId, Title = title, Content = content, CreatedAt = now, UpdatedAt = now });
             if (error is not null) return (null, error);
             id = created!.Value;
         }
@@ -79,14 +79,14 @@ public class GrammarArticleService : IGrammarArticleService
         var article = await _repo.GetAsync(articleId, true);
         if (article is null) return "GRAMMAR_ARTICLE_NOT_FOUND";
         // Khôi phục khi chủ điểm đã có bài mới: giữ một bài duy nhất.
-        if (!deleted && await _repo.TopicHasOtherArticleAsync(article.GrammarTopicId, articleId)) return "GRAMMAR_ARTICLE_EXISTS";
+        if (!deleted && await _repo.TopicHasOtherArticleAsync(article.CategoryId, articleId)) return "GRAMMAR_ARTICLE_EXISTS";
         return await _repo.SetDeletedAsync(articleId, deleted);
     }
 
-    public async Task<(GrammarTopicArticleDto? Result, string? Error)> GetTopicArticleAsync(int grammarTopicId)
+    public async Task<(GrammarTopicArticleDto? Result, string? Error)> GetTopicArticleAsync(int categoryId)
     {
-        var topic = await _repo.GetTopicAsync(grammarTopicId);
+        var topic = await _repo.GetTopicAsync(categoryId);
         if (topic is null) return (null, "GRAMMAR_TOPIC_NOT_FOUND");
-        return (new GrammarTopicArticleDto { Topic = topic, Article = await _repo.GetByTopicAsync(grammarTopicId) }, null);
+        return (new GrammarTopicArticleDto { Topic = topic, Article = await _repo.GetByTopicAsync(categoryId) }, null);
     }
 }

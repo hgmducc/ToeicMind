@@ -15,5 +15,4 @@ public class PartSetting
     public short StandardQuestionCount { get; set; }
     public byte OptionCount { get; set; }
     public short? DefaultSecondsPerQuestion { get; set; }
-    public byte? AudioPlayLimit { get; set; }
 }

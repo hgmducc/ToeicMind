@@ -81,7 +81,7 @@ Tiếp tục tiền tố `/api` của auth hiện tại. Mọi API cần Bearer 
 
 - Request bộ: `{ "name": "ETS 2024", "description": "..." }`.
 - Request đề: `{ "examSetId": 1, "examCode": "ETSTest1", "title": "ETS Test 1", "description": "..." }`. Mã tùy chọn: tạo mới để trống thì sinh `EXAM-` + 20 ký tự GUID; khi sửa bỏ trống thì giữ mã hiện hành trong transaction. Mã dài tối đa 30 ký tự ASCII, bắt đầu bằng chữ/số, phần còn lại dùng chữ/số/`_`/`-`; tên tối đa 200, tên bộ 150, mô tả 1000. Name/title được trim, mô tả rỗng thành null.
-- Không nhận ID tự sinh, CreatedBy, IsDeleted, IsPublic hay Status trong body. Từ chối field không thuộc DTO bằng 400; CreatedBy lấy từ token. IsPublic thuộc V2.
+- Không nhận ID tự sinh, CreatedBy, IsDeleted, IsPublic hay Status trong body. Từ chối field không thuộc DTO bằng 400; CreatedBy lấy từ token. IsPublic thuộc V2 (cột `Exam.IsPublic` chưa dùng nên đã bỏ ở CHG-013).
 - Query chung: `page` mặc định 1 (1–1.000.000), `pageSize` mặc định 20 (1–100), `search` tối đa 200 ký tự. Đề thêm `examSetId`; Admin thêm `status=DRAFT|PUBLISHED`, `isDeleted=true` để xem riêng thùng rác. Bộ Admin cũng có `isDeleted`. Thứ tự cố định theo tên rồi ID; đề thêm bộ trước tên.
 - Response danh sách: `{ "items": [...], "totalCount": 0, "page": 1, "pageSize": 20 }`. Ngày giờ UTC có `Z`.
 - 400 cho validation; 401 thiếu/sai token; 403 sai role; 404 không tồn tại/không được nhìn thấy; 409 cho xung đột. Lỗi nghiệp vụ có `code`, `message`, `traceId`. Các mã: EXAM_SET_NAME_EXISTS, EXAM_CODE_EXISTS, EXAM_TITLE_EXISTS, EXAM_SET_NOT_EMPTY, EXAM_SET_DELETED, EXAM_DELETED, EXAM_MUST_BE_DRAFT, CONCURRENT_CHANGE.

@@ -11,8 +11,9 @@ namespace ToeicMind.DTOs.Grammar.Request;
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public class SaveGrammarArticleRequestDto
 {
+    /// <summary>Chủ điểm (CategoryId của phân loại Part 5 có GrammarSortOrder).</summary>
     [Required, Range(1, int.MaxValue)]
-    public int? GrammarTopicId { get; set; }
+    public int? CategoryId { get; set; }
     [Required(ErrorMessage = "Cần nhập tiêu đề"), MaxLength(200)]
     public string Title { get; set; } = string.Empty;
     [Required(ErrorMessage = "Cần nhập nội dung"), MaxLength(500_000)]

@@ -67,8 +67,8 @@ public partial class PlacementRepository : IPlacementRepository
     public async Task<Dictionary<int, int>> CountAttemptsAsync(IReadOnlyCollection<int> placementTestIds)
     {
         var ids = placementTestIds.Distinct().ToList();
-        return await _db.PlacementAttempts.AsNoTracking().Where(p => ids.Contains(p.PlacementTestId))
-            .GroupBy(p => p.PlacementTestId).Select(g => new { g.Key, Count = g.Count() })
+        return await _db.Attempts.AsNoTracking().Where(a => a.PlacementTestId != null && ids.Contains(a.PlacementTestId.Value))
+            .GroupBy(a => a.PlacementTestId!.Value).Select(g => new { g.Key, Count = g.Count() })
             .ToDictionaryAsync(x => x.Key, x => x.Count);
     }
 
@@ -174,10 +174,8 @@ public partial class PlacementRepository : IPlacementRepository
         _db.Attempts.AsNoTracking()
             .Where(a => a.UserId == userId && a.Scope == AttemptScope.Placement && a.Status == AttemptStatus.Submitted)
             .OrderByDescending(a => a.SubmittedAt).ThenByDescending(a => a.AttemptId)
-            .Select(a => new PlacementAttemptRow(a.AttemptId,
-                _db.PlacementAttempts.Where(p => p.AttemptId == a.AttemptId).Select(p => (int?)p.PlacementTestId).FirstOrDefault(),
-                _db.PlacementAttempts.Where(p => p.AttemptId == a.AttemptId)
-                    .Join(_db.PlacementTests, p => p.PlacementTestId, t => t.PlacementTestId, (p, t) => t.Title).FirstOrDefault(),
+            .Select(a => new PlacementAttemptRow(a.AttemptId, a.PlacementTestId,
+                _db.PlacementTests.Where(t => t.PlacementTestId == a.PlacementTestId).Select(t => t.Title).FirstOrDefault(),
                 a.SubmittedAt, a.TotalQuestions, a.CorrectCount, a.ListeningScaled, a.ReadingScaled, a.TotalScaled))
             .FirstOrDefaultAsync();
 
