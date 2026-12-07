@@ -235,6 +235,7 @@ public class AttemptService : IAttemptService
         return submitted;
     }
 
+/// <summary>
     private async Task<Attempt> GradeAsync(Attempt attempt, bool auto, DateTime submittedAt)
     {
         var rows = await _repo.GetAnswerRowsAsync(attempt.AttemptId);
@@ -284,11 +285,6 @@ public class AttemptService : IAttemptService
         return ExamTimeRules.Suggested(questions.GroupBy(q => q.PartNo).Select(g => (g.Key, g.Count())), settings);
     }
 
-    // ---------- Dựng DTO ----------
-
-    // Đáp án chỉ lộ sau khi nộp (kết quả/xem lại yêu cầu SUBMITTED); khi đang làm Luyện thi vẫn không trả đúng/sai.
-    // Từ 17/11/2026 Luyện thi mặc định được xem kết quả từng câu và đáp án chi tiết sau khi nộp (BR-09 sửa theo yêu cầu người dùng);
-    // đặt Learning:AllowExamReview = false để quay lại cách cũ. Kiểm tra đầu vào luôn được xem lại để học từ lỗi sai.
     private bool ShowsAnswers(Attempt attempt) =>
         attempt.Mode != AttemptMode.Exam || attempt.Scope == AttemptScope.Placement || _config.GetValue("Learning:AllowExamReview", true);
 
