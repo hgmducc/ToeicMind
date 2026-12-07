@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Tổng quan học tập của người học: bài đã làm, độ chính xác, chuỗi ngày học, điểm, tiến độ theo Part, ngày học, đường điểm, bài gần nhất.</summary>
 public class LearnerDashboardDto
 {
     public int TotalAttempts { get; set; }

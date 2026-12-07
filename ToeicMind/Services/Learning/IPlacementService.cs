@@ -1,6 +1,5 @@
 namespace ToeicMind.Services.Learning;
 
-/// <summary>Hợp đồng nghiệp vụ bài kiểm tra đầu vào (CHG-007): Admin thiết lập bài, người học làm bài và xem trình độ ước tính (xem PlacementService).</summary>
 public interface IPlacementService
 {
     // ----- Admin -----

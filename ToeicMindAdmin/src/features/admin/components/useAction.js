@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { errorNotice } from '../../exams/utils/apiErrors.js'
 
-/** Chạy một thao tác gọi API với khóa chống bấm đúp và thông báo thống nhất. */
+// Chạy một thao tác gọi API với khóa chống bấm đúp và thông báo thống nhất.
 export function useAction() {
   const lock = useRef(false)
   const [busy, setBusy] = useState(false),

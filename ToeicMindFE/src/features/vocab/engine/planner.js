@@ -36,17 +36,15 @@ function sharesWord(a, b) {
   return a.items.some((x) => b.items.some((y) => idOf(x.word) === idOf(y.word)))
 }
 
-/**
- * @param {object} options
- * @param {Array} options.items     [{ word, contexts, kind }]
- * @param {object} options.env      { words } — từ của phiên + từ gây nhiễu
- * @param {string[]} options.modeIds các dạng được phép dùng
- * @param {number[]} options.perWord [tối thiểu, tối đa] số dạng mỗi từ
- * @param {Function} options.levelOf độ khó khởi điểm của một từ (ảnh hưởng việc chọn dạng đủ mạnh)
- * @param {Function} [options.countOf] số dạng của một từ (mặc định ngẫu nhiên trong perWord)
- * @param {Function} [options.allowed] (item, mode) → dạng này có được dùng cho từ này không
- * @returns {{ slots: Array, plans: Array }}
- */
+// @param {object} options
+// @param {Array} options.items     [{ word, contexts, kind }]
+// @param {object} options.env      { words } — từ của phiên + từ gây nhiễu
+// @param {string[]} options.modeIds các dạng được phép dùng
+// @param {number[]} options.perWord [tối thiểu, tối đa] số dạng mỗi từ
+// @param {Function} options.levelOf độ khó khởi điểm của một từ (ảnh hưởng việc chọn dạng đủ mạnh)
+// @param {Function} [options.countOf] số dạng của một từ (mặc định ngẫu nhiên trong perWord)
+// @param {Function} [options.allowed] (item, mode) → dạng này có được dùng cho từ này không
+// @returns {{ slots: Array, plans: Array }}
 export function planSession({ items, env, modeIds = MODE_IDS, rng = Math.random, perWord = [2, 3], levelOf = () => 0, countOf, allowed = () => true }) {
   const modes = [...new Set(modeIds)].filter((id) => MODES[id])
   const [min, max] = perWord

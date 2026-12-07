@@ -2,7 +2,6 @@ using ToeicMind.DTOs.Auth.Response;
 
 namespace ToeicMind.Services.Auth;
 
-/// <summary>Hợp đồng nghiệp vụ xác thực (xem AuthService).</summary>
 public interface IAuthService
 {
     Task<(UserDto? User, string? Error)> RegisterAsync(RegisterRequestDto dto);

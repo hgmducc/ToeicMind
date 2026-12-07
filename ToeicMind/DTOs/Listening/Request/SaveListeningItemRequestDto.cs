@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace ToeicMind.DTOs.Listening.Request;
 
-/// <summary>Admin tạo/sửa bộ clip sưu tầm (TH2). Loại bài phải là phân loại lá của đúng Part; loại bài và Level bắt buộc trước khi xuất bản.</summary>
+// Phải có loại bài và Level mới xuất bản được
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public class SaveListeningItemRequestDto
 {

@@ -5,10 +5,7 @@ using ToeicMind.Services.Listening;
 
 namespace ToeicMind.Controllers;
 
-/// <summary>
-/// UC-28 TH2: Admin quản lý bộ clip sưu tầm (không thuộc đề) cho Nghe chép. Bộ clip cắt từ đề (TH1) đi theo nội dung đề và media của đề.
-/// Nghe thử/xóa audio của clip dùng /api/admin/media/{id}/url và DELETE /api/admin/media/{id}. Chỉ ADMIN.
-/// </summary>
+// Quản trị bộ clip nghe chép sưu tầm (không thuộc đề)
 [Route("api/admin/listening-items")]
 [Authorize(Roles = "ADMIN")]
 public class AdminListeningItemsController : ApiControllerBase
@@ -30,7 +27,7 @@ public class AdminListeningItemsController : ApiControllerBase
     [HttpPut("{id:int:min(1)}")]
     public async Task<IActionResult> Update(int id, SaveListeningItemRequestDto dto) => Respond(await _items.SaveAsync(id, dto));
 
-    /// <summary>Xuất bản (cần loại bài, Level và ít nhất một clip) hoặc ẩn bộ clip.</summary>
+    // Xuất bản cần loại bài, Level và ít nhất một clip
     [HttpPut("{id:int:min(1)}/status")]
     public async Task<IActionResult> Status(int id, ListeningItemStatusRequestDto dto) => Respond(await _items.SetPublishedAsync(id, dto.IsPublished!.Value));
 
@@ -54,7 +51,6 @@ public class AdminListeningItemsController : ApiControllerBase
     [HttpDelete("{id:int:min(1)}/clips/{clipId:int:min(1)}")]
     public async Task<IActionResult> DeleteClip(int id, int clipId) => Respond(await _items.DeleteClipAsync(id, clipId));
 
-    /// <summary>Tải audio cho một clip (thay audio cũ nếu có).</summary>
     [HttpPost("{id:int:min(1)}/clips/{clipId:int:min(1)}/media")]
     [Consumes("multipart/form-data"), RequestSizeLimit(MaxUploadBytes), RequestFormLimits(MultipartBodyLengthLimit = MaxUploadBytes)]
     public async Task<IActionResult> UploadClipAudio(int id, int clipId, IFormFile file, CancellationToken cancellationToken) =>

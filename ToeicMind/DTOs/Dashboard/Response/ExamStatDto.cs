@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Dashboard.Response;
 
-/// <summary>Thống kê một đề: số lượt làm và kết quả trung bình.</summary>
 public class ExamStatDto
 {
     public int ExamId { get; set; }

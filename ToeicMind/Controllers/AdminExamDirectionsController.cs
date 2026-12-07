@@ -6,7 +6,7 @@ using ToeicMind.Services.Exams;
 
 namespace ToeicMind.Controllers;
 
-/// <summary>API quản trị hướng dẫn dùng chung: xem, nạp mặc định, tạo, sửa. Chỉ ADMIN.</summary>
+// Quản trị hướng dẫn làm bài dùng chung
 [Route("api/admin/directions")]
 [Authorize(Roles = "ADMIN")]
 public class AdminExamDirectionsController : ApiControllerBase
@@ -18,10 +18,7 @@ public class AdminExamDirectionsController : ApiControllerBase
     public async Task<IActionResult> List([FromQuery, Range(1, int.MaxValue)] int? examId, [FromQuery] bool effective = false) =>
         Ok(await _content.GetDirectionsAsync(examId, effective));
 
-    /// <summary>
-    /// Seed 9 hướng dẫn mặc định (2 SECTION + 7 PART) vào database nếu chưa có.
-    /// Idempotent: gọi lại không ghi đè bản ghi đã tồn tại.
-    /// </summary>
+    // Nạp hướng dẫn mặc định, không ghi đè bản đã có
     [HttpPost("seed")]
     public async Task<IActionResult> SeedDefaults()
     {

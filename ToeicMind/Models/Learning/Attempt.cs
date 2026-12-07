@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ToeicMind.Models.Learning;
 
-/// <summary>Một lần làm bài của người học (Luyện thi, Luyện tập hoặc học theo ngân hàng). Các Part của lần làm suy ra từ AttemptAnswer.</summary>
+// Một lượt làm bài
 [Table("Attempt", Schema = "dbo")]
 public class Attempt
 {
@@ -11,7 +11,7 @@ public class Attempt
     public int AttemptId { get; set; }
     public int UserId { get; set; }
 
-    /// <summary>NULL khi Scope = BANK hoặc PLACEMENT.</summary>
+    // null khi Scope = BANK hoặc PLACEMENT
     public int? ExamId { get; set; }
 
     [Column(TypeName = "varchar(10)")]
@@ -20,19 +20,17 @@ public class Attempt
     [Column(TypeName = "varchar(10)")]
     public string Scope { get; set; } = AttemptScope.Full;
 
-    /// <summary>Bài kiểm tra đầu vào đã dùng; chỉ có khi Scope = PLACEMENT (CHG-012, trước ở bảng PlacementAttempt).</summary>
     public int? PlacementTestId { get; set; }
 
     [Column(TypeName = "varchar(12)")]
     public string Status { get; set; } = AttemptStatus.InProgress;
 
-    /// <summary>EXAM bắt buộc có; PRACTICE để NULL.</summary>
+    // null với PRACTICE
     public int? TimeLimitSeconds { get; set; }
     public DateTime StartedAt { get; set; }
     public DateTime? SubmittedAt { get; set; }
     public bool IsAutoSubmitted { get; set; }
 
-    /// <summary>Thời gian xem hướng dẫn, không tính vào đồng hồ thi (BR-27).</summary>
     public int DirectionSeconds { get; set; }
     public int? DurationSeconds { get; set; }
     public short TotalQuestions { get; set; }

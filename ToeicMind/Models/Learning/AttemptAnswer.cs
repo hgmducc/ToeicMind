@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ToeicMind.Models.Learning;
 
-/// <summary>Đáp án của một câu trong một lần làm bài. Dòng được tạo sẵn cho mọi câu khi bắt đầu; SelectedOptionId NULL nghĩa là chưa trả lời.</summary>
+// Tạo sẵn cho mọi câu; SelectedOptionId null = chưa trả lời
 [Table("AttemptAnswer", Schema = "dbo")]
 public class AttemptAnswer
 {
@@ -13,7 +13,7 @@ public class AttemptAnswer
     public int QuestionId { get; set; }
     public int? SelectedOptionId { get; set; }
 
-    /// <summary>PRACTICE: có ngay khi trả lời; EXAM: chốt khi nộp.</summary>
+    // PRACTICE chấm ngay, EXAM chấm khi nộp
     public bool? IsCorrect { get; set; }
     public DateTime? AnsweredAt { get; set; }
 }

@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Số từ vựng của một Part trong một đề và tiến độ học của người dùng.</summary>
 public class VocabPartDto
 {
     public byte PartNo { get; set; }

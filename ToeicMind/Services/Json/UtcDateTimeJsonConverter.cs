@@ -3,10 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace ToeicMind.Services.Json;
 
-/// <summary>
-/// Thời điểm lưu trong SQL là UTC nhưng đọc ra có Kind = Unspecified, nên JSON không có hậu tố "Z" và trình duyệt hiểu nhầm là giờ địa phương.
-/// Bộ chuyển này ghi mọi giá trị Unspecified như UTC ("2026-11-03T08:00:00Z"); giá trị đã có Kind giữ nguyên.
-/// </summary>
+// Gắn "Z" cho giờ UTC để trình duyệt không hiểu nhầm
 public class UtcDateTimeJsonConverter : JsonConverter<DateTime>
 {
     public override DateTime Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => reader.GetDateTime();

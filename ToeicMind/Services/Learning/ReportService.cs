@@ -2,10 +2,7 @@ using ToeicMind.Repositories.Learning;
 
 namespace ToeicMind.Services.Learning;
 
-/// <summary>
-/// Nghiệp vụ báo lỗi nội dung (UC-14, UC-26): báo lỗi đúng một đối tượng (câu hỏi, từ vựng, bài ngữ pháp, bộ clip Nghe chép),
-/// kiểm tra đối tượng tồn tại, chống gửi trùng khi người học còn báo cáo chờ xử lý cho cùng nội dung (BR-15), Admin đổi trạng thái.
-/// </summary>
+// Chặn gửi trùng khi còn báo cáo chờ xử lý
 public class ReportService : IReportService
 {
     private readonly IReportRepository _repo;

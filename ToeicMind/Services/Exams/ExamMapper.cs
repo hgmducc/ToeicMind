@@ -4,7 +4,6 @@ using ToeicMind.Repositories.Exams;
 
 namespace ToeicMind.Services.Exams;
 
-/// <summary>Chuyển entity bộ đề/đề thi sang DTO.</summary>
 public static class ExamMapper
 {
     public static ExamDto ToDto(Exam exam) => new()

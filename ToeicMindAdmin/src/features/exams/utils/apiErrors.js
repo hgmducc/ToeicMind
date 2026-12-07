@@ -1,3 +1,4 @@
+// Đổi lỗi API thành thông báo
 export function errorNotice(error) {
   const errors = error.raw?.issues || error.errors
   const details = Array.isArray(errors)

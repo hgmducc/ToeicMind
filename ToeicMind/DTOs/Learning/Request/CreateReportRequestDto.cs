@@ -3,10 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace ToeicMind.DTOs.Learning.Request;
 
-/// <summary>
-/// Báo lỗi nội dung (UC-14), gắn đúng một đối tượng: QuestionId khi TargetType = QUESTION, VocabId khi VOCABULARY,
-/// ArticleId khi GRAMMAR_ARTICLE, ListeningItemId khi LISTENING_ITEM (bộ clip Nghe chép). Description bắt buộc khi ErrorType = OTHER.
-/// </summary>
+// Mỗi báo lỗi gắn đúng một đối tượng theo TargetType
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public class CreateReportRequestDto
 {

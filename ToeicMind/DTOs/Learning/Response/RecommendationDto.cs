@@ -1,10 +1,6 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>
-/// Một bài học được gợi ý, trỏ tới nội dung đã chia sẵn trong database (thẻ ngân hàng theo chủ điểm/Level, chủ điểm ngữ pháp, bộ clip nghe chép,
-/// phiên ôn từ vựng, đề thi, bài kiểm tra đầu vào). Priority cao hơn đứng trước; IsToday = thuộc kế hoạch hôm nay (cộng dồn EstimatedMinutes tới DailyMinutes).
-/// Kind: PLACEMENT, PROFILE, VOCAB_REVIEW, VOCAB_NEW, WEAK_TOPIC, LEVEL_PRACTICE, NEW_PART, DICTATION, MOCK_TEST.
-/// </summary>
+// Bài học gợi ý; IsToday = thuộc kế hoạch hôm nay
 public class RecommendationDto
 {
     public string Key { get; set; } = string.Empty;
@@ -17,10 +13,7 @@ public class RecommendationDto
     public RecommendationActionDto Action { get; set; } = new();
 }
 
-/// <summary>
-/// Cách mở bài học. Type: PLACEMENT (mở /placement), PROFILE (mở hộp mục tiêu), BANK (POST /api/bank/attempts với PartNo, CardKey, Pick, LevelNo),
-/// VOCAB (phiên học GET /api/vocab/study với VocabMode, Count), DICTATION (danh sách GET /api/dictation/items với DictationStatus, LevelNo, PartNo), EXAM (danh sách đề).
-/// </summary>
+// Cách mở bài học theo Type
 public class RecommendationActionDto
 {
     public string Type { get; set; } = string.Empty;

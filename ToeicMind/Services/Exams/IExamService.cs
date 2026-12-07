@@ -3,7 +3,6 @@ using ToeicMind.DTOs.Exams.Response;
 
 namespace ToeicMind.Services.Exams;
 
-/// <summary>Hợp đồng nghiệp vụ bộ đề và đề thi (xem ExamService).</summary>
 public interface IExamService
 {
     Task<ExamPageDto<ExamSetDto>> ListSetsAsync(ExamPageRequestDto query, bool learner, bool deleted = false);

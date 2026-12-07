@@ -3,11 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace ToeicMind.DTOs.Auth.Request;
 
-/// <summary>
-/// Người dùng tự sửa hồ sơ của chính mình (PUT /api/auth/me). Chỉ nhận tên hiển thị:
-/// email là định danh đăng nhập (gắn với Google), còn vai trò/trạng thái/VIP không do người dùng tự đặt.
-/// Trường lạ (role, email, status, userId…) bị từ chối với 400.
-/// </summary>
+// Chỉ cho đổi tên hiển thị, trường lạ bị từ chối
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public class UpdateProfileRequestDto
 {

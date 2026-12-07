@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Tiến độ luyện của người học ở một Part (tính trên toàn bộ câu của các đề đã xuất bản).</summary>
 public class PartProgressDto
 {
     public byte PartNo { get; set; }

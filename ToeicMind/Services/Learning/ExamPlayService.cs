@@ -6,13 +6,7 @@ using ToeicMind.Services.Vip;
 
 namespace ToeicMind.Services.Learning;
 
-/// <summary>
-/// Đưa người học vào đề nhanh. Ba ý chính:
-/// 1) Tách nhỏ: cấu trúc đề kèm dàn ý (modes, rất nhẹ, công khai) → từng Part → media; người học thấy câu hỏi ngay khi Part đầu về.
-/// 2) Cache bộ nhớ theo (đề, thời điểm cập nhật đề): mọi thay đổi nội dung đều đổi UpdatedAt của đề nên cache tự hết hiệu lực,
-///    kể cả khi chạy nhiều máy chủ. Lần đầu mới chạm SQL, các lần sau trả từ RAM.
-/// 3) Link media chỉ ký khi trả lời (không cache link) nên luôn còn hạn; chữ có ETag để trình duyệt nhận 304.
-/// </summary>
+// Cache theo (đề, UpdatedAt); link media không cache
 public class ExamPlayService : IExamPlayService
 {
     private static readonly TimeSpan ContentTtl = TimeSpan.FromMinutes(30);
@@ -113,7 +107,6 @@ public class ExamPlayService : IExamPlayService
     {
         var rows = await _reader.ReadOutlineAsync(exam.ExamId);
         var settings = (await _content.GetCatalogAsync()).Parts.ToDictionary(p => p.PartNo);
-        var seconds = settings.ToDictionary(p => p.Key, p => p.Value.DefaultSecondsPerQuestion);
         var parts = rows.GroupBy(r => r.PartNo).OrderBy(g => g.Key).Select(byPart =>
         {
             settings.TryGetValue(byPart.Key, out var setting);
@@ -123,7 +116,7 @@ public class ExamPlayService : IExamPlayService
             {
                 PartNo = byPart.Key, PartName = setting?.PartName ?? $"Part {byPart.Key}",
                 Skill = setting?.Skill ?? (byPart.Key <= 4 ? "LISTENING" : "READING"), QuestionCount = questionCount,
-                SuggestedSeconds = ExamTimeRules.Suggested([(byPart.Key, questionCount)], seconds), Groups = groups
+                SuggestedSeconds = ExamTimeRules.ForParts([byPart.Key]), Groups = groups
             };
         }).ToList();
         var modes = new ExamModesDto

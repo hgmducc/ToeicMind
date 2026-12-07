@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Một clip (câu) để nghe chép: script, bản dịch và link audio đã ký. Client tự ẩn từ/script theo chế độ luyện và tự chấm độ chính xác.</summary>
 public class DictationClipDto
 {
     public int ClipId { get; set; }

@@ -951,7 +951,7 @@ Ví dụ khóa SECTION mặc định: `examId: null`, `directionKind: "SECTION"`
 
 **Thành công:** `201 Created`, `ExamDirectionDto`. Bộ seed đã có 9 mục mặc định; muốn sửa mục đó phải dùng PUT với ID lấy từ E24, không POST trùng khóa.
 
-**Lỗi:** `400 VALIDATION_ERROR`, `DIRECTION_KEY_INVALID`; `404 EXAM_NOT_FOUND`; `409 EXAM_MUST_BE_DRAFT`, `EXAM_CONTENT_LOCKED`, `DEFAULT_DIRECTIONS_LOCKED`, `EXAM_CONTENT_CONFLICT`, `CONCURRENT_CHANGE`; `401`, `403`.
+**Lỗi:** `400 VALIDATION_ERROR`, `DIRECTION_KEY_INVALID`; `404 EXAM_NOT_FOUND`; `409 EXAM_MUST_BE_DRAFT`, `EXAM_CONTENT_LOCKED`, `EXAM_CONTENT_CONFLICT`, `CONCURRENT_CHANGE`; `401`, `403`.
 
 ### E26. PUT /api/admin/directions/{id}
 
@@ -1011,9 +1011,9 @@ Tên field file phải là **`file`**. `altText`, `sortOrder` nằm trong query,
 
 **Quyền:** ADMIN. Body multipart chỉ có `file`; cùng định dạng/giới hạn với E28. Không có query `altText`/`sortOrder` trên endpoint này; bản ghi mới có `altText: null`, `sortOrder: 1`.
 
-**Thành công:** `201 Created`, `MediaFileDto`. Audio/image mới thay bản đang hoạt động cùng loại trên mục hướng dẫn. Hướng dẫn riêng phải thuộc đề Nháp chưa có lịch sử; hướng dẫn mặc định phải chưa bị khóa sử dụng.
+**Thành công:** `201 Created`, `MediaFileDto`. Audio/image mới thay bản đang hoạt động cùng loại trên mục hướng dẫn. Hướng dẫn riêng phải thuộc đề Nháp chưa có lịch sử; hướng dẫn mặc định luôn được sửa.
 
-**Lỗi:** như E28 tùy trường hợp, thay lỗi nhóm bằng `DIRECTION_NOT_FOUND` và có thêm `409 DEFAULT_DIRECTIONS_LOCKED`. Không áp dụng giới hạn audio Part 1–4 của **nhóm** cho audio của hướng dẫn.
+**Lỗi:** như E28 tùy trường hợp, thay lỗi nhóm bằng `DIRECTION_NOT_FOUND`. Không áp dụng giới hạn audio Part 1–4 của **nhóm** cho audio của hướng dẫn.
 
 ### E30. GET /api/admin/media/{id}/url
 
@@ -1029,9 +1029,9 @@ Client GET trực tiếp `url` trước `expiresAt`; không gắn Bearer ToeicMi
 
 **Quyền:** ADMIN. Không body.
 
-**Thành công:** `204 No Content`, xóa mềm media. Đề chứa media phải Nháp, chưa có lịch sử; hướng dẫn mặc định phải chưa bị khóa. Gọi lại media đã xóa trả 404.
+**Thành công:** `204 No Content`, xóa mềm media. Đề chứa media phải Nháp, chưa có lịch sử; hướng dẫn mặc định luôn được sửa. Gọi lại media đã xóa trả 404.
 
-**Lỗi:** `404 MEDIA_NOT_FOUND`, `EXAM_NOT_FOUND`; `409 EXAM_CONTENT_LOCKED`, `EXAM_MUST_BE_DRAFT`, `DEFAULT_DIRECTIONS_LOCKED`, `CONCURRENT_CHANGE`; `401`, `403`.
+**Lỗi:** `404 MEDIA_NOT_FOUND`, `EXAM_NOT_FOUND`; `409 EXAM_CONTENT_LOCKED`, `EXAM_MUST_BE_DRAFT`, `CONCURRENT_CHANGE`; `401`, `403`.
 
 <a id="publication"></a>
 
@@ -1208,7 +1208,6 @@ Response `403` của middleware hiện có thể không có JSON. `404` không k
 | 409 | `EXAM_SET_DELETED`, `EXAM_DELETED` | Khôi phục bộ/đề trước khi ghi |
 | 409 | `EXAM_MUST_BE_DRAFT` | Unpublish trước khi đổi nội dung/mã/bộ; vẫn phải thỏa khóa lịch sử |
 | 409 | `EXAM_CONTENT_LOCKED` | Đã có lịch sử, giữ nội dung cũ; tạo đề mới cho thay đổi lớn |
-| 409 | `DEFAULT_DIRECTIONS_LOCKED` | Có đề với lịch sử dùng mặc định này; không sửa nội dung/media mặc định |
 | 409 | `DEFAULT_DIRECTION_DELETE_NOT_ALLOWED` | Không được xóa mục mặc định; sửa tại chỗ khi chưa bị khóa |
 | 409 | `EXAM_CONTENT_CONFLICT` | Trùng thứ tự nhóm, số câu, phương án hoặc khóa hướng dẫn; tải lại và kiểm tra trùng |
 | 409 | `GROUP_PART_IMMUTABLE` | Không đổi Part của nhóm có sẵn |

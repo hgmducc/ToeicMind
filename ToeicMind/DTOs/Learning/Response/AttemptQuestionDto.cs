@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Một câu trong lần làm bài và trạng thái trả lời hiện tại.</summary>
 public class AttemptQuestionDto
 {
     public int QuestionId { get; set; }

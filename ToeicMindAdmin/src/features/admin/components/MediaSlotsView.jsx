@@ -1,3 +1,4 @@
+// Tải audio/ảnh vào các vị trí của đề
 import { useRef, useState } from 'react'
 import { ApiNotice } from '../../exams/components/ApiNotice.jsx'
 import { getMediaSlots, uploadToSlot } from '../services/adminApi.js'

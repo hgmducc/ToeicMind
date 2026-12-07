@@ -3,7 +3,6 @@ using System.Text.Json.Serialization;
 
 namespace ToeicMind.DTOs.Users.Request;
 
-/// <summary>Admin tạo tài khoản và chọn vai trò (khác đăng ký công khai luôn là LEARNER).</summary>
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public class CreateUserRequestDto
 {

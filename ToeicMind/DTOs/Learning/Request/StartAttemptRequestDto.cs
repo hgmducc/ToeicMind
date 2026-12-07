@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace ToeicMind.DTOs.Learning.Request;
 
-/// <summary>Bắt đầu một lần làm bài trong một đề. PartNos chỉ dùng khi Scope = PART (chọn một hoặc nhiều Part); TimeLimitSeconds (giây, 60–14400) chỉ dùng khi Mode = EXAM để tự đặt thời gian, bỏ trống thì dùng thời gian mặc định của phạm vi.</summary>
+// PartNos chỉ khi Scope = PART; TimeLimitSeconds chỉ khi EXAM
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public class StartAttemptRequestDto
 {

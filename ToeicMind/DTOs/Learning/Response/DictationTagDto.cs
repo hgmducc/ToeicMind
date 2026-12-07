@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Một dạng đặc biệt (Part 3, 4) trong bộ lọc Nghe chép.</summary>
 public class DictationTagDto
 {
     public int SpecialTagId { get; set; }

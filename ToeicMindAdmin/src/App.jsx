@@ -1,3 +1,4 @@
+// Gốc ứng dụng Admin: phiên đăng nhập và điều hướng
 import { useCallback, useEffect, useState } from 'react'
 import { Navigate, Route, Routes, useBlocker, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { AuthLayout } from './components/auth/AuthLayout.jsx'

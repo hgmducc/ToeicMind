@@ -1,3 +1,4 @@
+// Hộp thoại xác nhận dùng chung
 import { useCallback, useRef, useState } from 'react'
 import { Dialog } from '../components/ui/Dialog.jsx'
 import { ConfirmContext } from './confirmContext.js'

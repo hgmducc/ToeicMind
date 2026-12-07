@@ -4,7 +4,6 @@ using ToeicMind.Models.Catalogs;
 
 namespace ToeicMind.Repositories.Grammar;
 
-/// <summary>Hợp đồng truy cập bài ngữ pháp, mỗi chủ điểm một bài chưa xóa (xem GrammarArticleRepository). Mã chủ điểm là CategoryId.</summary>
 public interface IGrammarArticleRepository
 {
     Task<List<GrammarArticleTopicDto>> GetTopicsAsync();

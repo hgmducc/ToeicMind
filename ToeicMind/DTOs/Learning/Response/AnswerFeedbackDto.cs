@@ -2,7 +2,6 @@ using ToeicMind.DTOs.Exams.Response;
 
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Đáp án đúng và giải thích, chỉ trả về khi Luyện tập hoặc học theo ngân hàng (chấm ngay).</summary>
 public class AnswerFeedbackDto
 {
     public bool IsCorrect { get; set; }

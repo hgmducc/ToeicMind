@@ -2,10 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ToeicMind.Controllers;
 
-/// <summary>
-/// Bảng mã lỗi nghiệp vụ dùng chung (đề thi, làm bài, từ vựng, báo lỗi, người dùng) → HTTP status và thông báo.
-/// Phản hồi luôn có dạng { code, message, traceId }. Mã không có trong bảng: *_NOT_FOUND → 404, còn lại → 409.
-/// </summary>
+// Bảng mã lỗi → HTTP status; mã lạ: *_NOT_FOUND = 404, còn lại 409
 internal static class ApiErrors
 {
     private const int BadRequest = StatusCodes.Status400BadRequest;
@@ -93,7 +90,6 @@ internal static class ApiErrors
         ["EXAM_DELETED"] = (StatusCodes.Status409Conflict, "Cần khôi phục đề trước khi chỉnh sửa"),
         ["EXAM_MUST_BE_DRAFT"] = (StatusCodes.Status409Conflict, "Cần chuyển đề về Nháp trước khi chỉnh sửa nội dung, mã hoặc bộ đề"),
         ["EXAM_CONTENT_LOCKED"] = (StatusCodes.Status409Conflict, "Đề đã có lượt làm. Nội dung, đáp án và cấu trúc được khóa; chỉnh sửa lớn cần tạo đề mới."),
-        ["DEFAULT_DIRECTIONS_LOCKED"] = (StatusCodes.Status409Conflict, "Đã có lượt làm sử dụng kho đề; cần giữ nguyên hướng dẫn mặc định để bảo toàn nội dung."),
         ["EXAM_CONTENT_CONFLICT"] = (StatusCodes.Status409Conflict, "Trùng thứ tự nhóm, số câu, phương án hoặc mục hướng dẫn đang tồn tại"),
         ["GROUP_PART_IMMUTABLE"] = (StatusCodes.Status409Conflict, "Không đổi Part của nhóm đã có; hãy tạo nhóm mới"),
         ["DIRECTION_KEY_IMMUTABLE"] = (StatusCodes.Status409Conflict, "Không đổi khóa mục hướng dẫn đã có; hãy tạo bản riêng phù hợp"),
@@ -127,7 +123,6 @@ internal static class ApiErrors
         return new ObjectResult(Body(context, code, message)) { StatusCode = status };
     }
 
-    /// <summary>Thân phản hồi lỗi chuẩn của API: mã lỗi để client xử lý, thông báo cho người dùng, traceId để tra log.</summary>
     public static object Body(HttpContext context, string? code, string message) =>
         new { code, message, traceId = context.TraceIdentifier };
 }

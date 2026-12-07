@@ -2,7 +2,6 @@ using ToeicMind.Repositories.Learning;
 
 namespace ToeicMind.Services.Learning;
 
-/// <summary>Nghiệp vụ bộ từ cá nhân: các bộ từ riêng (tạo, đổi tên, xóa) và từ trong bộ (từ hệ thống hoặc tự thêm, chống trùng trong bộ, xóa).</summary>
 public class UserVocabularyService : IUserVocabularyService
 {
     private readonly IUserVocabularyRepository _repo;

@@ -1,6 +1,5 @@
 namespace ToeicMind.Services.Auth;
 
-/// <summary>Chuyển entity người dùng sang UserDto (không lộ mật khẩu).</summary>
 public static class UserMapper
 {
     public static UserDto ToDto(Users user) => new()

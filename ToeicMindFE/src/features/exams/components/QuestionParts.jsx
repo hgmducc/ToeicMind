@@ -57,8 +57,9 @@ export function DirectionsDialog({ examId, partNos, onClose }) {
           {list.map((d) => (
             <section key={`${d.directionKind}-${d.skill}-${d.partNo}`} className="card">
               <h3 className="card-title">{d.directionKind === 'PART' ? `Part ${d.partNo}` : d.skill === 'LISTENING' ? 'Listening Test' : 'Reading Test'}</h3>
-              <GroupMedia media={d.media} />
+              <GroupMedia media={(d.media || []).filter((m) => m.mediaType === 'AUDIO')} />
               <p className="preserve-lines">{d.directionsEn}</p>
+              <GroupMedia media={(d.media || []).filter((m) => m.mediaType !== 'AUDIO')} />
               {d.exampleEn && <p className="small preserve-lines"><b>Example</b><br />{d.exampleEn}</p>}
             </section>
           ))}

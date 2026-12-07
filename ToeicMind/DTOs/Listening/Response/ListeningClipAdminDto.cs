@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Listening.Response;
 
-/// <summary>Một clip của bộ sưu tầm; MediaId là audio hiện hành (nghe thử qua /api/admin/media/{id}/url).</summary>
 public class ListeningClipAdminDto
 {
     public int ClipId { get; set; }

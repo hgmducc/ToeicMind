@@ -1,3 +1,4 @@
+// Trang quên mật khẩu
 import { Icon } from '../../components/ui/Icon.jsx'
 import AuthField from './components/AuthField.jsx'
 import useForgotPassword from './hooks/useForgotPassword.js'

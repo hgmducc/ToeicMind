@@ -3,10 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace ToeicMind.DTOs.Learning.Request;
 
-/// <summary>
-/// Tạo/sửa bài kiểm tra đầu vào (Admin). GroupIds là các nhóm câu hỏi theo đúng thứ tự làm bài (trọn nhóm, lấy từ đề đã xuất bản).
-/// IsActive = true: dùng bài này cho người học và tự tắt bài đang dùng trước đó.
-/// </summary>
+// GroupIds theo thứ tự làm bài; chỉ một bài được active
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public class SavePlacementTestRequestDto : IValidatableObject
 {

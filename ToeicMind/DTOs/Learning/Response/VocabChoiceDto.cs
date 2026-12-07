@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Từ dùng làm đáp án gây nhiễu trong trắc nghiệm và trò chơi (không kèm tiến độ).</summary>
 public class VocabChoiceDto
 {
     public int VocabId { get; set; }

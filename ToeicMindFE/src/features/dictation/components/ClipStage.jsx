@@ -50,13 +50,13 @@ export function ClipStage({ clip, tab, percentHidden, last, onDone, onNext }) {
   if (tab === 'CHECK') {
     return (
       <div>
-        <p className="muted small">Nghe rồi nhớ lại các từ bị ẩn. Bấm vào ô để lật xem; số từ phải lật càng ít, độ chính xác càng cao.</p>
+        <p className="muted small">Số từ phải lật càng ít, độ chính xác càng cao.</p>
         <p className="dict-sentence" lang="en">
           {words.map((word, i) => (hidden.has(i) && !flipped.has(i)
             ? <button key={i} type="button" className="dict-word dict-word--hidden" aria-label="Từ bị ẩn, bấm để lật" onClick={() => flip(i)}>{word}</button>
             : <span key={i} className="dict-word">{word}</span>))}
         </p>
-        <div className="row">
+        <div className="dict-actions">
           <div className="chip-row" role="group" aria-label="Lật từ">
             {[[1, '1 từ'], [2, '2 từ'], [3, '3 từ'], [1e9, 'Tất cả']].map(([count, label]) => <button key={label} type="button" className="chip" data-active="false" onClick={() => revealNext(count)}>Lật {label}</button>)}
           </div>
@@ -74,7 +74,7 @@ export function ClipStage({ clip, tab, percentHidden, last, onDone, onNext }) {
           <>
             <label className="form-label" htmlFor="dict-answer">Nghe và gõ lại cả câu</label>
             <textarea id="dict-answer" className="textarea" rows={3} value={sentence} spellCheck={false} autoCapitalize="none" placeholder="Gõ vào đây…" autoFocus onChange={(event) => setSentence(event.target.value)} />
-            <div className="row">
+            <div className="dict-actions">
               <button type="button" className="btn btn-primary" onClick={() => finishSentence(false)}>Kiểm tra</button>
               <button type="button" className="btn btn-outline" onClick={() => finishSentence(true)}>Xem đáp án</button>
             </div>
@@ -84,7 +84,7 @@ export function ClipStage({ clip, tab, percentHidden, last, onDone, onNext }) {
             <p className="dict-sentence" lang="en">{words.map((word, i) => <span key={i} className={`dict-word dict-word--${outcome.hit[i] ? 'ok' : 'bad'}`}>{word}</span>)}</p>
             <p className="muted small">Bạn gõ: {outcome.text || '(để trống)'}</p>
             {report}
-            <div className="row"><span className="spacer" /><button type="button" className="btn btn-primary" onClick={() => onNext()}>{nextLabel}</button></div>
+            <div className="dict-actions"><span className="spacer" /><button type="button" className="btn btn-primary" onClick={() => onNext()}>{nextLabel}</button></div>
           </>
         )}
       </div>
@@ -114,7 +114,7 @@ export function ClipStage({ clip, tab, percentHidden, last, onDone, onNext }) {
         })}
       </p>
       {report}
-      <div className="row">
+      <div className="dict-actions">
         {!outcome ? (
           <><button type="button" className="btn btn-primary" onClick={finishWords}>Kiểm tra</button><button type="button" className="btn btn-outline" onClick={finishWords}>Xem đáp án</button></>
         ) : <><span className="spacer" /><button type="button" className="btn btn-primary" onClick={() => onNext()}>{nextLabel}</button></>}

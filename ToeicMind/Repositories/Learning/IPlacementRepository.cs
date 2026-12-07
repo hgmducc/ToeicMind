@@ -1,6 +1,5 @@
 namespace ToeicMind.Repositories.Learning;
 
-/// <summary>Hợp đồng truy cập dữ liệu bài kiểm tra đầu vào (CHG-007): Admin ghép/sửa/bật bài; người học lấy bài đang dùng, lượt đang làm và kết quả (xem PlacementRepository).</summary>
 public interface IPlacementRepository
 {
     // ----- Admin -----

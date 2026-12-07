@@ -1,6 +1,6 @@
 namespace ToeicMind.Services.Media;
 
-/// <summary>Kiểm tra nội dung tệp media thật sự khớp định dạng khai báo (MP3, WAV, PNG, JPEG, WebP).</summary>
+// Kiểm tra nội dung file khớp định dạng khai báo
 public static class MediaFileValidator
 {
     public static (string? Type, string? ContentType) Detect(ReadOnlySpan<byte> bytes, string extension)

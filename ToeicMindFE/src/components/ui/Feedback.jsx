@@ -1,3 +1,4 @@
+// Trạng thái đang tải, lỗi, rỗng và thông báo
 import { Link } from 'react-router-dom'
 
 export function Loading({ label = 'Đang tải…' }) {

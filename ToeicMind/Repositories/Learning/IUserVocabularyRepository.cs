@@ -1,6 +1,5 @@
 namespace ToeicMind.Repositories.Learning;
 
-/// <summary>Hợp đồng truy cập bộ từ cá nhân của người học (xem UserVocabularyRepository).</summary>
 public interface IUserVocabularyRepository
 {
     Task<(List<UserVocabularyDto> Items, int TotalCount)> ListAsync(int userId, UserVocabularyListRequestDto query);

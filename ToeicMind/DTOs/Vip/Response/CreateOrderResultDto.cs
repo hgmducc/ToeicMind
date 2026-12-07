@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Vip.Response;
 
-/// <summary>Đơn vừa tạo: chuyển trình duyệt tới PaymentUrl (VNPay) để thanh toán.</summary>
 public class CreateOrderResultDto
 {
     public int OrderId { get; set; }

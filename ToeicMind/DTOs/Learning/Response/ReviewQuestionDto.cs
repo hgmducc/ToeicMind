@@ -2,7 +2,6 @@ using ToeicMind.DTOs.Exams.Response;
 
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Một câu khi xem lại: đáp án đã chọn, đáp án đúng, giải thích, từ vựng.</summary>
 public class ReviewQuestionDto
 {
     public int QuestionId { get; set; }

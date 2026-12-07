@@ -1,9 +1,6 @@
 namespace ToeicMind.Services.Learning;
 
-/// <summary>
-/// Quy tắc thời gian của Luyện thi. Trọn đề 120 phút, phần Nghe 45 phút, phần Đọc 75 phút; thi theo Part thì đề xuất
-/// bằng tổng (số câu × giây mỗi câu của Part). Người học được tự đặt thời gian khác trong khoảng cho phép.
-/// </summary>
+// Quy tắc thời gian Luyện thi
 public static class ExamTimeRules
 {
     public const int FullSeconds = 7200;
@@ -15,7 +12,7 @@ public static class ExamTimeRules
     // Giây mặc định mỗi câu khi bảng PartSetting chưa có giá trị: Nghe 27 giây, Đọc 45 giây.
     public static int DefaultSecondsPerQuestion(byte partNo) => partNo <= 4 ? 27 : 45;
 
-    /// <summary>Thời gian mặc định của phạm vi cố định (FULL, LISTENING, READING); null nếu phạm vi là PART (phải tính theo các Part chọn).</summary>
+    // null nếu Scope = PART
     public static int? DefaultFor(string scope) => scope switch
     {
         AttemptScope.Full => FullSeconds,
@@ -24,7 +21,13 @@ public static class ExamTimeRules
         _ => null
     };
 
-    /// <summary>Thời gian đề xuất cho một nhóm câu theo từng Part.</summary>
+    private static readonly Dictionary<byte, int> PartMinutes = new() { [1] = 5, [2] = 10, [3] = 20, [4] = 15, [5] = 10, [6] = 10, [7] = 55 };
+
+    // Part 1–7: 5, 10, 20, 15, 10, 10, 55 phút
+    public static int ForParts(IEnumerable<byte> partNos) =>
+        Math.Clamp(partNos.Distinct().Sum(p => PartMinutes.GetValueOrDefault(p) * 60), MinSeconds, MaxSeconds);
+
+    // Dùng cho bài kiểm tra đầu vào
     public static int Suggested(IEnumerable<(byte PartNo, int QuestionCount)> parts, IReadOnlyDictionary<byte, short?> secondsPerQuestion)
     {
         var seconds = parts.Sum(p => p.QuestionCount * (secondsPerQuestion.GetValueOrDefault(p.PartNo) is { } v ? v : DefaultSecondsPerQuestion(p.PartNo)));

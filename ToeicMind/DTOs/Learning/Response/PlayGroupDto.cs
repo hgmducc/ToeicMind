@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Một nhóm câu hỏi để làm bài.</summary>
 public class PlayGroupDto
 {
     public int GroupId { get; set; }

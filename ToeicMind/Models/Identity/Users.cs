@@ -31,14 +31,13 @@ public class Users
     [MaxLength(100)]
     public string? GoogleId { get; set; }
 
-    /// <summary>Hết hạn VIP (UTC). NULL hoặc đã qua = chưa có VIP. ADMIN luôn có toàn quyền nên không cần giá trị này.</summary>
+    // Giờ UTC; null hoặc đã qua = không có VIP
     public DateTime? VipExpiresAt { get; set; }
 
     // Mục tiêu học (CHG-012, trước ở bảng LearnerProfile). ProfileUpdatedAt NULL = chưa đặt mục tiêu.
-    /// <summary>10–990, bội số của 5.</summary>
+    // 10–990, bội số của 5
     public short? TargetScore { get; set; }
     public DateOnly? ExamDate { get; set; }
-    /// <summary>5–600 phút.</summary>
     public short? DailyMinutes { get; set; }
     public DateTime? ProfileUpdatedAt { get; set; }
 

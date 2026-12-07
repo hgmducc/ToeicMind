@@ -1,3 +1,4 @@
+// Thông báo nổi dùng chung
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ToastContext } from './toastContext.js'
 

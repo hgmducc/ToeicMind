@@ -15,44 +15,75 @@ import { VocabModeNav } from './components/VocabModeNav.jsx'
 import { familiarityOfProgress } from './engine/scoring.js'
 import { exampleOf, shuffle } from './engine/text.js'
 import { SpeakButton } from './modes/SpeakButton.jsx'
-import { getVocabWords, saveMyVocab } from './services/vocabApi.js'
+import { getVocabWords, markVocabKnown, reviewVocab, saveMyVocab } from './services/vocabApi.js'
 import { useSetPicker } from './useSetPicker.jsx'
 
 const STATUSES = [['', 'Tất cả'], ['NEW', 'Chưa học'], ['DUE', 'Đến hạn'], ['LEARNING', 'Đang học'], ['MASTERED', 'Đã thuộc']]
 const PAGE_SIZE = 100
 const SCOPE_KEYS = ['examSetId', 'examId', 'partNo', 'mine', 'userSetId']
 
-// Thẻ lật xem tự do (không chấm điểm, không đổi lịch ôn): ←/→ chuyển từ, Space lật thẻ, có trộn thứ tự.
-function CardViewer({ words }) {
+// Thẻ lật học từng từ: lần lượt theo danh sách hoặc đảo trộn; đánh dấu đã thuộc được lưu vào tiến độ.
+function CardViewer({ words, onMark }) {
+  const toast = useToast()
   const [order, setOrder] = useState(null)
   const [at, setAt] = useState(0)
   const [flipped, setFlipped] = useState(false)
-  const deck = useMemo(() => (order ? order.map((i) => words[i]).filter(Boolean) : words), [order, words])
-  const index = Math.min(at, deck.length - 1)
+  const [hideKnown, setHideKnown] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const ordered = useMemo(() => (order ? order.map((i) => words[i]).filter(Boolean) : words), [order, words])
+  const deck = hideKnown ? ordered.filter((item) => item.status !== 'MASTERED') : ordered
+  const index = Math.max(0, Math.min(at, deck.length - 1))
   const word = deck[index]
+  const known = word?.status === 'MASTERED'
+  const knownCount = words.filter((item) => item.status === 'MASTERED').length
   const go = (step) => { setFlipped(false); setAt(Math.max(0, Math.min(deck.length - 1, index + step))) }
+  const restart = (next) => { setOrder(next); setAt(0); setFlipped(false) }
+
+  async function toggleKnown() {
+    if (!word || saving) return
+    setSaving(true)
+    try {
+      await onMark(word, !known)
+      setFlipped(false)
+      // Khi đang ẩn từ đã thuộc, từ vừa đánh dấu rời bộ thẻ nên vị trí hiện tại đã là từ kế tiếp.
+      if (!known && !hideKnown) setAt(Math.min(deck.length - 1, index + 1))
+    } catch (error) { toast(error.message, 'error') }
+    finally { setSaving(false) }
+  }
+
   useHotkeys((event) => {
     if (event.code === 'Space') { event.preventDefault(); setFlipped((value) => !value) }
     else if (event.key === 'ArrowLeft') go(-1)
     else if (event.key === 'ArrowRight') go(1)
+    else if (event.key.toLowerCase() === 'k') toggleKnown()
   })
-  if (!word) return null
+
   return (
     <section className="wv" aria-label="Thẻ từ vựng">
       <div className="wv-tools">
-        <span className="muted small">Thẻ lật để xem, không tính điểm</span>
-        <button type="button" className="icon-btn" aria-pressed={!!order} aria-label={order ? 'Bỏ trộn thẻ' : 'Trộn thẻ'} title={order ? 'Bỏ trộn thẻ' : 'Trộn thẻ'}
-          onClick={() => { setOrder(order ? null : shuffle(words.map((_, i) => i))); setAt(0); setFlipped(false) }}>
-          <Icon name="shuffle" size={17} />
-        </button>
+        <div className="seg-tabs" role="group" aria-label="Thứ tự học">
+          <button type="button" className="seg-tab" aria-pressed={!order} data-active={!order} onClick={() => restart(null)}>Lần lượt</button>
+          <button type="button" className="seg-tab" aria-pressed={!!order} data-active={!!order} onClick={() => restart(shuffle(words.map((_, i) => i)))}><Icon name="shuffle" size={15} />Đảo trộn</button>
+        </div>
+        <label className="check-row small"><input type="checkbox" checked={hideKnown} onChange={(event) => { setHideKnown(event.target.checked); setAt(0); setFlipped(false) }} />Ẩn từ đã thuộc</label>
       </div>
-      <FlipCard key={word.vocabId} word={word} example={exampleOf({ word })} flipped={flipped} onFlip={() => setFlipped((value) => !value)} />
-      <div className="wv-nav">
-        <button type="button" className="wv-step" onClick={() => go(-1)} disabled={index === 0} aria-label="Từ trước"><Icon name="chevron-left" size={18} /></button>
-        <b aria-live="polite">{index + 1} / {deck.length}</b>
-        <button type="button" className="wv-step" onClick={() => go(1)} disabled={index >= deck.length - 1} aria-label="Từ sau"><Icon name="chevron-right" size={18} /></button>
-      </div>
-      <p className="muted small wv-hint">← → chuyển từ · Space lật thẻ</p>
+      <p className="muted small">Đã thuộc {knownCount}/{words.length} từ trong trang này.</p>
+      {word ? (
+        <>
+          <FlipCard key={word.vocabId} word={word} example={exampleOf({ word })} flipped={flipped} onFlip={() => setFlipped((value) => !value)} />
+          <div className="wv-nav">
+            <button type="button" className="wv-step" onClick={() => go(-1)} disabled={index === 0} aria-label="Từ trước"><Icon name="chevron-left" size={18} /></button>
+            <b aria-live="polite">{index + 1} / {deck.length}</b>
+            <button type="button" className="wv-step" onClick={() => go(1)} disabled={index >= deck.length - 1} aria-label="Từ sau"><Icon name="chevron-right" size={18} /></button>
+          </div>
+          <div className="wv-nav">
+            <button type="button" className={`btn ${known ? 'btn-outline' : 'btn-primary'}`} onClick={toggleKnown} disabled={saving}>
+              <Icon name={known ? 'rotate-ccw' : 'check'} size={15} />{known ? 'Bỏ đánh dấu đã thuộc' : 'Đã thuộc'}
+            </button>
+          </div>
+          <p className="muted small wv-hint">← → chuyển từ · Space lật thẻ · K đánh dấu đã thuộc</p>
+        </>
+      ) : <div className="card"><EmptyState>Bạn đã thuộc hết từ trong trang này. Bỏ chọn “Ẩn từ đã thuộc” để xem lại.</EmptyState></div>}
     </section>
   )
 }
@@ -109,6 +140,14 @@ export default function VocabWordsPage() {
   const key = params.toString()
   const { data, error, loading, reload } = useAsync(() => getVocabWords({ ...scope, status, search, page, pageSize: PAGE_SIZE }), [key])
   const [pickSet, setDialog] = useSetPicker()
+  // Trạng thái vừa đổi trên thẻ, đè lên dữ liệu đã tải để thẻ và danh sách khớp nhau mà không tải lại.
+  const [marks, setMarks] = useState({})
+  const words = useMemo(() => (data?.items || []).map((word) => ({ ...word, ...marks[word.vocabId] })), [data, marks])
+
+  async function mark(word, known) {
+    const { status, nextReviewAt, pendingChecks } = await (known ? markVocabKnown(word.vocabId) : reviewVocab(word.vocabId, 0))
+    setMarks((current) => ({ ...current, [word.vocabId]: { status, nextReviewAt, pendingChecks, isDue: false } }))
+  }
 
   const link = (extra) => {
     const next = new URLSearchParams({ ...scope, ...(status && { status }), ...(search && { search }) })
@@ -126,7 +165,7 @@ export default function VocabWordsPage() {
       </div>
       {loading ? <Loading /> : error ? <ErrorState error={error} onRetry={reload} /> : (
         <>
-          {data.items.length > 0 && <CardViewer key={key} words={data.items} />}
+          {data.items.length > 0 && <CardViewer key={key} words={words} onMark={mark} />}
           <div className="term-head">
             <h1 className="term-title">Thuật ngữ trong phần này <span className="muted">({data.total})</span>{scope.partNo ? <span className="muted small"> · Part {scope.partNo}</span> : null}</h1>
             <form className="term-search" role="search" onSubmit={(event) => { event.preventDefault(); navigate(link({ search: new FormData(event.currentTarget).get('search').trim(), page: '' })) }}>
@@ -137,7 +176,7 @@ export default function VocabWordsPage() {
           <nav className="chip-row" aria-label="Lọc theo trạng thái">
             {STATUSES.map(([value, label]) => <ChipLink key={value || 'all'} to={link({ status: value, page: '' })} active={status === value}>{label}</ChipLink>)}
           </nav>
-          {data.items.length ? <ul className="term-list">{data.items.map((word) => <TermRow key={word.vocabId} word={word} pickSet={pickSet} />)}</ul> : <div className="card"><EmptyState>Không có từ nào phù hợp.</EmptyState></div>}
+          {data.items.length ? <ul className="term-list">{words.map((word) => <TermRow key={word.vocabId} word={word} pickSet={pickSet} />)}</ul> : <div className="card"><EmptyState>Không có từ nào phù hợp.</EmptyState></div>}
           <Pagination page={page} pageSize={PAGE_SIZE} total={data.total} unit="từ" linkFor={(target) => link({ page: String(target) })} />
         </>
       )}

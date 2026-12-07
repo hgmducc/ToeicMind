@@ -5,7 +5,7 @@ using ToeicMind.Models.Identity;
 
 namespace ToeicMind.Repositories.Dashboard;
 
-/// <summary>Truy vấn thống kê toàn hệ thống: số liệu tổng quan, hoạt động theo ngày, đề được làm nhiều, câu hỏi khó. Chỉ đọc; ngày tính theo UTC.</summary>
+// Thống kê toàn hệ thống, chỉ đọc
 public class StatsRepository : IStatsRepository
 {
     private readonly AppDbContext _db;

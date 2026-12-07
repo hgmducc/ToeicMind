@@ -3,20 +3,15 @@ using ToeicMind.Repositories.Vip;
 
 namespace ToeicMind.Services.Vip;
 
-/// <summary>Hợp đồng kiểm tra quyền VIP khi truy cập nội dung (đề, từ vựng, Nghe, Đọc).</summary>
 public interface IAccessService
 {
-    /// <summary>Người dùng có toàn quyền: ADMIN, hoặc VIP còn hạn. Khách (null) không có.</summary>
+    // ADMIN hoặc VIP còn hạn
     Task<bool> HasVipAsync(int? userId);
 
-    /// <summary>Nội dung ở mức <paramref name="access"/> (FREE/VIP) có dùng được không: FREE ai cũng dùng được, VIP cần <see cref="HasVipAsync"/>.</summary>
     Task<bool> CanUseAsync(int? userId, string access);
 }
 
-/// <summary>
-/// Quy tắc: nội dung FREE dùng được với mọi tài khoản đã đăng nhập (khách chỉ xem danh sách); nội dung VIP cần gói VIP còn hạn hoặc ADMIN.
-/// Kết quả được nhớ trong phạm vi một request (service scoped) để không truy vấn lặp lại.
-/// </summary>
+// Nhớ kết quả trong phạm vi một request
 public class AccessService : IAccessService
 {
     private readonly IVipRepository _repo;

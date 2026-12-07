@@ -16,10 +16,8 @@ export function Pronunciations({ word }) {
   )
 }
 
-/**
- * Thẻ lật: mặt trước là từ + phát âm, mặt sau là nghĩa + câu ví dụ. Không có ảnh.
- * Nút lật phủ cả thẻ; nút phát âm nằm trên nút lật (không lồng phần tử tương tác).
- */
+// Thẻ lật: mặt trước là từ + phát âm, mặt sau là nghĩa + câu ví dụ. Không có ảnh.
+// Nút lật phủ cả thẻ; nút phát âm nằm trên nút lật (không lồng phần tử tương tác).
 export function FlipCard({ word, example, flipped, onFlip, label = 'Lật thẻ' }) {
   return (
     <div className="fc" data-flipped={flipped ? 'true' : 'false'}>

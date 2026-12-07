@@ -3,7 +3,6 @@ using ToeicMind.DTOs.Grammar.Response;
 
 namespace ToeicMind.Services.Grammar;
 
-/// <summary>Hợp đồng nghiệp vụ bài ngữ pháp (mỗi chủ điểm một bài): Admin soạn (UC-25), người học đọc (UC-18).</summary>
 public interface IGrammarArticleService
 {
     Task<List<GrammarArticleTopicDto>> GetTopicsAsync();

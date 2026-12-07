@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Một đề trong bộ đề gốc: số từ vựng, tiến độ và các Part có từ vựng.</summary>
 public class VocabExamDto
 {
     public int ExamId { get; set; }

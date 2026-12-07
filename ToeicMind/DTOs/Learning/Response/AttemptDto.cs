@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Một lần làm bài đang diễn ra hoặc vừa tạo. RemainingSeconds tính theo đồng hồ máy chủ (chỉ Luyện thi).</summary>
 public class AttemptDto
 {
     public int AttemptId { get; set; }

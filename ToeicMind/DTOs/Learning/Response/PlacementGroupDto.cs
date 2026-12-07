@@ -1,9 +1,6 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>
-/// Một nhóm câu hỏi (ứng viên hoặc đã chọn) của bài kiểm tra đầu vào, đủ để Admin nhận diện: đề gốc, Part, số câu, Level, phân loại, đoạn trích câu hỏi.
-/// IsAvailable = false khi nhóm/câu/đề đã bị xóa sau khi chọn (người học sẽ không gặp nhóm này).
-/// </summary>
+// IsAvailable = false khi nội dung đã bị xóa
 public class PlacementGroupDto
 {
     public int GroupId { get; set; }

@@ -1,3 +1,4 @@
+// Hình minh họa trang đăng nhập
 import { Icon } from '../ui/Icon.jsx'
 
 function LearningArtwork() {

@@ -6,7 +6,7 @@ using ToeicMind.Models.Vip;
 
 namespace ToeicMind.Data;
 
-/// <summary>Kết nối EF Core với SQL Server: mỗi DbSet tương ứng một bảng. Cấu trúc bảng do script SQL tạo, không tạo bảng khi khởi động.</summary>
+// Cấu trúc bảng do script SQL tạo, EF không tự tạo
 public class AppDbContext : DbContext
 {
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }

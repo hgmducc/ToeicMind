@@ -3,15 +3,11 @@ using System.Text.Json.Serialization;
 
 namespace ToeicMind.DTOs.Grammar.Request;
 
-/// <summary>
-/// Admin tạo/sửa bài ngữ pháp (UC-25). Mỗi chủ điểm chỉ có một bài học tương tác: từng phần lý thuyết kèm cấu trúc, ví dụ và bài tập,
-/// cuối bài có mẹo TOEIC. Content là HTML, được lọc trước khi lưu (giữ các class khung: grammar-structure, grammar-example, grammar-tip,
-/// bài tập grammar-exercise / grammar-options / grammar-correct / grammar-explain).
-/// </summary>
+// Content là HTML, được lọc trước khi lưu
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public class SaveGrammarArticleRequestDto
 {
-    /// <summary>Chủ điểm (CategoryId của phân loại Part 5 có GrammarSortOrder).</summary>
+    // Là CategoryId của phân loại Part 5
     [Required, Range(1, int.MaxValue)]
     public int? CategoryId { get; set; }
     [Required(ErrorMessage = "Cần nhập tiêu đề"), MaxLength(200)]

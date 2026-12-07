@@ -1,3 +1,4 @@
+// Chặn màn hình nhỏ, Admin chỉ dùng trên máy tính
 import { useSyncExternalStore } from 'react'
 
 const desktopQuery = window.matchMedia('(min-width: 1024px)')

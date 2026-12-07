@@ -3,7 +3,6 @@ using ToeicMind.DTOs.Listening.Response;
 
 namespace ToeicMind.Services.Listening;
 
-/// <summary>Hợp đồng nghiệp vụ bộ clip sưu tầm (UC-28 TH2), xem ListeningItemService.</summary>
 public interface IListeningItemService
 {
     Task<ListeningItemPageDto> ListAsync(ListeningItemListRequestDto query);

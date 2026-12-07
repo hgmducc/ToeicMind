@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Trạng thái của từ sau một lượt ôn.</summary>
 public class VocabReviewResultDto
 {
     public int VocabId { get; set; }

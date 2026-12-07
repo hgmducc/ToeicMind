@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Grammar.Response;
 
-/// <summary>Trang danh sách bài ngữ pháp (Admin).</summary>
 public class GrammarArticlePageDto
 {
     public List<GrammarArticleDto> Items { get; set; } = [];

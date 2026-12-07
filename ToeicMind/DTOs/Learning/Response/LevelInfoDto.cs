@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Một Level của bảng LevelBand (thang điểm từng kỹ năng 5–495).</summary>
 public class LevelInfoDto
 {
     public byte LevelNo { get; set; }

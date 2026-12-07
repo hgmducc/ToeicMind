@@ -3,10 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ToeicMind.Models.Learning;
 
-/// <summary>
-/// Bài kiểm tra đầu vào (CHG-007) do Admin ghép từ các nhóm câu hỏi của đề đã có. Tối đa một bài đang dùng (IsActive);
-/// xóa mềm phải tắt trước. Thời gian làm bài cố định theo TimeLimitSeconds.
-/// </summary>
+// Tối đa một bài được active
 [Table("PlacementTest", Schema = "dbo")]
 public class PlacementTest
 {

@@ -18,7 +18,7 @@ public class SaveVipPlanRequestDto
     [Range(1, 3660)]
     public int DurationDays { get; set; }
 
-    /// <summary>Giá VND; VNPay yêu cầu tối thiểu 5.000đ.</summary>
+    // VNPay yêu cầu tối thiểu 5.000đ
     [Range(5000, 100000000)]
     public int PriceVnd { get; set; }
 

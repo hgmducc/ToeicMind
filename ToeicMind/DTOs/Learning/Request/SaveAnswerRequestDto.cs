@@ -3,11 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace ToeicMind.DTOs.Learning.Request;
 
-/// <summary>
-/// Đáp án chọn cho một câu. OptionId null nghĩa là bỏ chọn (Luyện thi, hoặc Luyện tập khi Reveal = false).
-/// Reveal (chỉ Luyện tập/ngân hàng, mặc định true): true = chấm ngay, trả đáp án + giải thích và khóa câu;
-/// false = chỉ lưu lựa chọn (đổi/bỏ được), chưa chấm; câu được chấm khi gửi lại với Reveal = true hoặc khi nộp bài.
-/// </summary>
+// OptionId null = bỏ chọn; Reveal = true thì chấm và khóa câu
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public class SaveAnswerRequestDto
 {

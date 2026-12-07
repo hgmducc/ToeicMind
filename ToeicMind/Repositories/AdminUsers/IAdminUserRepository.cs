@@ -1,6 +1,6 @@
 namespace ToeicMind.Repositories.AdminUsers;
 
-/// <summary>Truy vấn và cập nhật người dùng cho trang quản trị. Các thao tác có điều kiện "không phải ADMIN cuối cùng" nằm trong một câu lệnh để an toàn khi chạy đồng thời.</summary>
+// Điều kiện "không phải ADMIN cuối cùng" gộp trong một câu lệnh để an toàn đồng thời
 public interface IAdminUserRepository
 {
     // Danh sách có lọc, mới nhất trước; trả kèm tổng số bản ghi khớp bộ lọc.

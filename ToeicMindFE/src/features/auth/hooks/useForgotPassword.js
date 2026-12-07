@@ -1,3 +1,4 @@
+// Logic các bước quên mật khẩu bằng OTP
 import { useEffect, useRef, useState } from 'react'
 import { forgotPassword, resetPassword } from '../services/authApi.js'
 import { mapApiFieldErrors, validateForgotPassword, validateResetPassword } from '../validation.js'

@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ToeicMind.Models.Vip;
 
-/// <summary>Gói VIP bán cho người học (thời hạn và giá bằng VND).</summary>
 [Table("VipPlan", Schema = "dbo")]
 [Index(nameof(Code), IsUnique = true, Name = "UQ_VipPlan_Code")]
 public class VipPlan

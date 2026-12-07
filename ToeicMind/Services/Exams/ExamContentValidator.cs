@@ -4,7 +4,7 @@ using ToeicMind.DTOs.Exams.Response;
 
 namespace ToeicMind.Services.Exams;
 
-/// <summary>Kiểm tra dữ liệu nhóm câu hỏi theo quy tắc của từng Part trước khi lưu.</summary>
+// Kiểm tra theo quy tắc từng Part
 public static class ExamContentValidator
 {
     public static List<ExamIssueDto> Validate(SaveGroupRequestDto group)

@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Trang lịch sử làm bài.</summary>
 public class AttemptPageDto
 {
     public List<AttemptSummaryDto> Items { get; set; } = [];

@@ -10,7 +10,7 @@ public class PaymentOrderDto
     public int DurationDays { get; set; }
     public int Amount { get; set; }
     public string TxnRef { get; set; } = string.Empty;
-    /// <summary>PENDING (chờ thanh toán), PAID (đã cộng VIP), FAILED (thất bại/hủy).</summary>
+    // PENDING, PAID, FAILED
     public string Status { get; set; } = string.Empty;
     public string? ResponseCode { get; set; }
     public string? TransactionNo { get; set; }

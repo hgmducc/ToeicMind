@@ -2,10 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ToeicMind.DTOs.Learning.Request;
 
-/// <summary>
-/// Bộ lọc danh sách bộ clip Nghe chép. Lọc theo bộ đề gốc, đề, Part (1–4), loại bài (gồm cả loại con), Level, dạng đặc biệt
-/// và trạng thái (NEW chưa luyện, PRACTICED đã luyện, NEEDS_PRACTICE câu cần luyện, DONE đã đạt).
-/// </summary>
+// Status: NEW, PRACTICED, NEEDS_PRACTICE, DONE
 public class DictationItemListRequestDto
 {
     [Range(1, 1000000)]
@@ -26,7 +23,7 @@ public class DictationItemListRequestDto
     public int? SpecialTagId { get; set; }
     [RegularExpression("^(NEW|PRACTICED|NEEDS_PRACTICE|DONE)$", ErrorMessage = "Status chỉ nhận NEW, PRACTICED, NEEDS_PRACTICE hoặc DONE")]
     public string? Status { get; set; }
-    /// <summary>EXAM: chỉ bộ clip cắt từ đề; STANDALONE: chỉ bộ clip sưu tầm (UC-28 TH2); bỏ trống: cả hai.</summary>
+    // EXAM, STANDALONE hoặc null (cả hai)
     [RegularExpression("^(EXAM|STANDALONE)$", ErrorMessage = "Source chỉ nhận EXAM hoặc STANDALONE")]
     public string? Source { get; set; }
 }

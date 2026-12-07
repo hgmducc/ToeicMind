@@ -22,7 +22,6 @@ public partial class ExamContentRepository
     public Task<(ExamDirection? Result, string? Error)> SaveDirectionAsync(ExamDirection requested, int? directionId) =>
         ChangeAsync<ExamDirection>(requested.ExamId, async () =>
         {
-            if (!requested.ExamId.HasValue && await DefaultDirectionUsedAsync(requested)) return (null, "DEFAULT_DIRECTIONS_LOCKED");
             if (!directionId.HasValue) { _db.ExamDirections.Add(requested); return (requested, null); }
             var direction = await _db.ExamDirections.Include(d => d.Media).FirstOrDefaultAsync(d => d.DirectionId == directionId && !d.IsDeleted);
             if (direction is null) return (null, "DIRECTION_NOT_FOUND");

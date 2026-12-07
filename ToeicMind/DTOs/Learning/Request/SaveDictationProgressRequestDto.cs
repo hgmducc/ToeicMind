@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace ToeicMind.DTOs.Learning.Request;
 
-/// <summary>Ghi nhận một lượt Nghe chép xong một bộ clip. Mode: HIDE_SOME (ẩn một số từ), HIDE_ALL (ẩn toàn bộ), FLIP (lật từ), SHADOW (nghe và đọc theo). AccuracyPercent do client tính (0–100), bỏ trống với SHADOW.</summary>
+// Mode: HIDE_SOME, HIDE_ALL, FLIP, SHADOW (không có độ chính xác)
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public class SaveDictationProgressRequestDto
 {

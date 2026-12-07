@@ -3,7 +3,6 @@ using ToeicMind.Models.Exams;
 
 namespace ToeicMind.Repositories.Exams;
 
-/// <summary>Hợp đồng truy cập dữ liệu nội dung đề: nhóm, câu hỏi, hướng dẫn, media, xuất bản (xem ExamContentRepository).</summary>
 public interface IExamContentRepository
 {
     Task<ExamCatalogDto> GetCatalogAsync();

@@ -3,7 +3,6 @@ using System.Text.Json.Serialization;
 
 namespace ToeicMind.DTOs.Learning.Request;
 
-/// <summary>Tạo hoặc đổi tên một bộ từ riêng.</summary>
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public class SaveUserVocabSetRequestDto
 {

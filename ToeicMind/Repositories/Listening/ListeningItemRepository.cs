@@ -7,10 +7,7 @@ using ToeicMind.Models.Exams;
 
 namespace ToeicMind.Repositories.Listening;
 
-/// <summary>
-/// Truy cập bộ clip sưu tầm (TH2): chỉ ListeningItem có GroupId NULL; bộ clip TH1 (cắt từ đề) quản lý qua nội dung đề.
-/// Trùng SeqNo/vai trò (UX_ListeningClip_Seq, UX_ListeningClip_Role) trả LISTENING_CLIP_CONFLICT.
-/// </summary>
+// Chỉ clip sưu tầm (GroupId null)
 public class ListeningItemRepository : IListeningItemRepository
 {
     private readonly AppDbContext _db;

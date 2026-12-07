@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Một nhóm khi xem lại: đoạn văn, transcript, bản dịch, media và các câu.</summary>
 public class ReviewGroupDto
 {
     public int GroupId { get; set; }

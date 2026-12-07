@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Một loại bài (phân loại câu hỏi) trong bộ lọc "Theo chủ đề"; số liệu đã cộng dồn các loại con.</summary>
 public class DictationCategoryDto
 {
     public int CategoryId { get; set; }

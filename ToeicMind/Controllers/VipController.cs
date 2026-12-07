@@ -6,10 +6,7 @@ using ToeicMind.Services.Vip;
 
 namespace ToeicMind.Controllers;
 
-/// <summary>
-/// API nâng cấp VIP qua VNPay. Công khai: danh sách gói, return URL và IPN của VNPay (xác thực bằng chữ ký HMAC, không bằng token).
-/// Cần đăng nhập: trạng thái VIP, mua gói, lịch sử đơn của mình.
-/// </summary>
+// VNPay IPN/return xác thực bằng chữ ký HMAC, không dùng token
 [Route("api/vip")]
 [Authorize]
 public class VipController : ApiControllerBase
@@ -17,16 +14,13 @@ public class VipController : ApiControllerBase
     private readonly IVipService _vip;
     public VipController(IVipService vip) => _vip = vip;
 
-    /// <summary>Các gói VIP đang bán (giá VND, thời hạn).</summary>
     [AllowAnonymous, HttpGet("plans")]
     public async Task<IActionResult> Plans() => Ok(await _vip.ListPlansAsync(true));
 
-    /// <summary>Trạng thái VIP của tôi: còn hạn không, hết hạn khi nào, số ngày còn lại. ADMIN luôn có toàn quyền.</summary>
     [HttpGet("me")]
     public async Task<IActionResult> Me() => Ok(await _vip.GetStatusAsync(UserId));
 
-    /// <summary>Tạo đơn mua gói VIP và nhận paymentUrl; chuyển trình duyệt tới đó để thanh toán trên VNPay.</summary>
-    /// <summary>Lịch sử VIP của chính mình: mua gói, được quản trị viên tặng hoặc thu hồi (không kèm lý do nội bộ).</summary>
+    // Lịch sử VIP của mình, không kèm lý do nội bộ
     [HttpGet("history"), VipHistorySchemaFilter]
     public async Task<IActionResult> History() => Ok(await _vip.ListHistoryAsync(UserId));
 
@@ -34,14 +28,10 @@ public class VipController : ApiControllerBase
     public async Task<IActionResult> CreateOrder([FromBody] CreateOrderRequestDto dto) =>
         Respond(await _vip.CreateOrderAsync(UserId, dto, ClientIp()), StatusCodes.Status201Created);
 
-    /// <summary>Lịch sử đơn thanh toán của tôi (mới nhất trước).</summary>
     [HttpGet("orders")]
     public async Task<IActionResult> MyOrders([FromQuery] OrderListRequestDto query) => Ok(await _vip.ListOrdersAsync(query, UserId));
 
-    /// <summary>
-    /// VNPay đưa trình duyệt về đây sau khi thanh toán (vnp_ReturnUrl). Xác thực chữ ký, chốt đơn (idempotent) rồi chuyển hướng
-    /// về trang kết quả của frontend kèm ?txnRef=&amp;status=PAID|FAILED|INVALID|NOT_FOUND. Không có FrontendResultUrl thì trả JSON.
-    /// </summary>
+    // VNPay trả trình duyệt về đây; chốt đơn rồi chuyển về frontend
     [AllowAnonymous, HttpGet("vnpay-return")]
     public async Task<IActionResult> VnPayReturn()
     {
@@ -58,7 +48,7 @@ public class VipController : ApiControllerBase
         return Redirect($"{target}{separator}status={status}" + (order is null ? "" : $"&txnRef={Uri.EscapeDataString(order.TxnRef)}"));
     }
 
-    /// <summary>VNPay gọi máy chủ (IPN) để báo kết quả. Phản hồi đúng định dạng của VNPay: { RspCode, Message }. Cần URL công khai khai báo trong Merchant Admin.</summary>
+    // VNPay gọi server-to-server, phản hồi { RspCode, Message }
     [AllowAnonymous, HttpGet("vnpay-ipn")]
     public async Task<IActionResult> VnPayIpn()
     {

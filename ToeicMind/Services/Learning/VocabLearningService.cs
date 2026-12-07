@@ -9,12 +9,7 @@ using ToeicMind.Services.Vip;
 
 namespace ToeicMind.Services.Learning;
 
-/// <summary>
-/// Nghiệp vụ học từ vựng. Danh mục từ + liên kết từ–đề–Part được cache 10 phút trong bộ nhớ; tiến độ của từng người đọc một lần mỗi request
-/// rồi lọc/đếm trong bộ nhớ (không N+1). Lịch ôn tính bằng <see cref="VocabScheduler"/> (SM-2 cải biên).
-/// Từ "mới" là từ chưa có dòng tiến độ; thứ tự học mới theo VocabId (thứ tự nhập đề).
-/// Tổng quan và danh sách đề công khai: userId null là khách, chưa có tiến độ. Danh sách từ, phiên học và ôn tập cần đăng nhập.
-/// </summary>
+// Cache danh mục 10 phút; tiến độ đọc một lần để tránh N+1
 public class VocabLearningService : IVocabLearningService
 {
     private static readonly TimeSpan CatalogTtl = TimeSpan.FromMinutes(10);
@@ -248,6 +243,7 @@ public class VocabLearningService : IVocabLearningService
             if (existing is not null) return (null, "VOCAB_ALREADY_STARTED");
             next = VocabScheduler.Easy(userId, vocabId, now);
         }
+        else if (dto.Kind == "KNOWN") next = VocabScheduler.Known(existing, userId, vocabId, now);
         else next = existing is { PendingChecks: > 0 }
             ? VocabScheduler.Check(existing, dto.Grade, now)
             : VocabScheduler.Next(existing, userId, vocabId, dto.Grade, now);

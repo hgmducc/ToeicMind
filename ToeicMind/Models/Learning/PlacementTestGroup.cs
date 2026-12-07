@@ -4,7 +4,6 @@ using ToeicMind.Models.Exams;
 
 namespace ToeicMind.Models.Learning;
 
-/// <summary>Một nhóm câu hỏi (trọn nhóm, giữ nguyên đoạn văn/audio) thuộc bài kiểm tra đầu vào, theo thứ tự SortOrder.</summary>
 [Table("PlacementTestGroup", Schema = "dbo")]
 [PrimaryKey(nameof(PlacementTestId), nameof(GroupId))]
 public class PlacementTestGroup

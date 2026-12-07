@@ -6,7 +6,6 @@ using ToeicMind.Models.Catalogs;
 
 namespace ToeicMind.Repositories.Learning;
 
-/// <summary>Truy cập dữ liệu lượt làm bài: tạo lượt, lưu đáp án, chấm/chốt, lịch sử, tiến độ câu hỏi và ngày học.</summary>
 public class AttemptRepository : IAttemptRepository
 {
     private readonly AppDbContext _db;
@@ -29,8 +28,6 @@ public class AttemptRepository : IAttemptRepository
             .OrderBy(q => q.GroupId).ThenBy(q => q.QuestionNo)
             .Select(q => new ScopeQuestion(q.QuestionId, q.GroupId, q.Group.PartNo, q.QuestionNo)).ToListAsync();
     }
-
-    public Task<List<PartSetting>> GetPartSettingsAsync() => _db.PartSettings.AsNoTracking().OrderBy(p => p.PartNo).ToListAsync();
 
     public async Task<Attempt> CreateAsync(Attempt attempt, IReadOnlyCollection<int> questionIds)
     {

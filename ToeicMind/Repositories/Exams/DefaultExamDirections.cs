@@ -1,9 +1,6 @@
 namespace ToeicMind.Repositories.Exams;
 
-/// <summary>
-/// Hướng dẫn làm bài mặc định của đề TOEIC (dùng khi một đề chưa có hướng dẫn riêng).
-/// Nguồn: toeic_directions.xlsx. Mỗi dòng: (loại, kỹ năng, số Part, tiếng Anh, tiếng Việt, ví dụ EN, ví dụ VI).
-/// </summary>
+// Hướng dẫn mặc định khi đề chưa có hướng dẫn riêng
 public static class DefaultExamDirections
 {
     public static readonly List<(string Kind, string? Skill, byte? PartNo, string En, string Vi, string? ExampleEn, string? ExampleVi)> All = new()

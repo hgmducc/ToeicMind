@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace ToeicMind.DTOs.Learning.Request;
 
-/// <summary>Lưu một từ vào một bộ từ riêng (UserVocabSetId, bắt buộc): hoặc VocabId (từ hệ thống), hoặc CustomWord + CustomMeaning (từ tự thêm).</summary>
+// Hoặc VocabId, hoặc CustomWord + CustomMeaning
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public class SaveUserVocabularyRequestDto
 {

@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Trang báo cáo lỗi.</summary>
 public class ReportPageDto
 {
     public List<ReportDto> Items { get; set; } = [];

@@ -1,3 +1,4 @@
+// Logo và tên ứng dụng
 export function Brand({ admin = false }) {
   return (
     <div className="brand" aria-label={`ToeicMind${admin ? ' Admin' : ''}`}>

@@ -6,10 +6,7 @@ using ToeicMind.Models.Exams;
 
 namespace ToeicMind.Repositories.Learning;
 
-/// <summary>
-/// Truy cập dữ liệu bài kiểm tra đầu vào (CHG-007). "Nhóm ứng viên" = nhóm câu chưa xóa, còn câu, thuộc đề đã xuất bản và bộ đề chưa xóa.
-/// Nhóm đã chọn mà sau này bị xóa vẫn giữ trong cấu hình (Admin thấy cảnh báo), người học không gặp nhóm đó.
-/// </summary>
+// Nhóm ứng viên: thuộc đề đã xuất bản và chưa bị xóa
 public partial class PlacementRepository : IPlacementRepository
 {
     private const int PreviewLength = 160;

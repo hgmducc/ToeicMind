@@ -1,9 +1,8 @@
 namespace ToeicMind.DTOs.Grammar.Response;
 
-/// <summary>Một chủ điểm ngữ pháp kèm bài (chưa xóa) của nó; ArticleId null = chủ điểm chưa có bài ("Đang cập nhật").</summary>
+// ArticleId null = chưa có bài
 public class GrammarArticleTopicDto
 {
-    /// <summary>Mã chủ điểm = CategoryId của phân loại Part 5.</summary>
     public int CategoryId { get; set; }
     public string Name { get; set; } = string.Empty;
     public string? GroupName { get; set; }

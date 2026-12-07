@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Dashboard.Response;
 
-/// <summary>Hoạt động trong một ngày.</summary>
 public class ActivityPointDto
 {
     public DateOnly Date { get; set; }

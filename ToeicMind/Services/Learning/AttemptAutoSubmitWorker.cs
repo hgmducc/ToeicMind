@@ -1,10 +1,6 @@
 namespace ToeicMind.Services.Learning;
 
-/// <summary>
-/// UC-04 / P08-03: tự nộp các lượt Luyện thi (và kiểm tra đầu vào) đã hết giờ mà người học không quay lại, để kết quả, lịch sử,
-/// tiến độ câu và ngày học được chốt đúng hạn thay vì chờ lần truy cập kế tiếp.
-/// Chu kỳ quét: Learning:AutoSubmitIntervalSeconds (mặc định 60, đặt 0 để tắt); số lượt mỗi lần: Learning:AutoSubmitBatchSize (mặc định 50).
-/// </summary>
+// Tự nộp lượt thi đã hết giờ
 public class AttemptAutoSubmitWorker : BackgroundService
 {
     private readonly IServiceScopeFactory _scopes;

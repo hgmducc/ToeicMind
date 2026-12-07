@@ -18,7 +18,7 @@ public class SaveExamRequestDto
     [MaxLength(1000)]
     public string? Description { get; set; }
 
-    /// <summary>Quyền làm đề: FREE hoặc VIP; bỏ trống = theo quyền ExamAccess của bộ đề.</summary>
+    // FREE/VIP; null = theo bộ đề
     [RegularExpression("^(FREE|VIP)$", ErrorMessage = "AccessLevel chỉ nhận FREE hoặc VIP")]
     public string? AccessLevel { get; set; }
 }

@@ -2,7 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ToeicMind.DTOs.Listening.Request;
 
-/// <summary>Lọc bộ clip sưu tầm theo Part, trạng thái xuất bản, đã xóa, ghi chú nguồn.</summary>
 public class ListeningItemListRequestDto
 {
     [Range(1, 1000000)]

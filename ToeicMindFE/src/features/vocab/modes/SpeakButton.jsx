@@ -1,3 +1,4 @@
+// Nút phát âm từ
 import { Icon } from '../../../components/ui/Icon.jsx'
 import { speak } from '../../../lib/speech.js'
 

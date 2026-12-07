@@ -48,10 +48,8 @@ function SortCard({ item, autoSpeak, onDecide }) {
   )
 }
 
-/**
- * Bước phân loại bắt buộc với từ mới (thẻ lật kiểu Quizlet). Xong thì gọi onDone({ [id]: { known, ms, sort } }).
- * "Quay lại" bỏ lựa chọn của thẻ trước để chọn lại.
- */
+// Bước phân loại bắt buộc với từ mới (thẻ lật kiểu Quizlet). Xong thì gọi onDone({ [id]: { known, ms, sort } }).
+// "Quay lại" bỏ lựa chọn của thẻ trước để chọn lại.
 export function SortDeck({ items, autoSpeak, onDone }) {
   const [decisions, setDecisions] = useState([])
   const index = decisions.length

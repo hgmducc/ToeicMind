@@ -1,6 +1,5 @@
 namespace ToeicMind.Services.Learning;
 
-/// <summary>Hợp đồng nghiệp vụ tiến độ học của người học: tổng quan, ngân hàng câu hỏi, ngữ pháp. userId null = khách (danh sách công khai, chưa có tiến độ).</summary>
 public interface ILearnerService
 {
     Task<LearnerDashboardDto> GetDashboardAsync(int userId, LearnerDashboardRequestDto query);

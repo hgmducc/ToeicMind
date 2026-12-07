@@ -6,7 +6,7 @@ using ToeicMind.Models.Learning;
 
 namespace ToeicMind.Repositories.Learning;
 
-/// <summary>Truy cập dữ liệu học từ vựng. Danh mục (từ, đề, liên kết từ–đề–Part) đọc phẳng một lần rồi do service cache; tiến độ ghi bằng UPDATE/INSERT một dòng.</summary>
+// Danh mục từ được service cache
 public class VocabLearningRepository : IVocabLearningRepository
 {
     private readonly AppDbContext _db;

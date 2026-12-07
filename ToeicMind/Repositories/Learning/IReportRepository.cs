@@ -1,6 +1,5 @@
 namespace ToeicMind.Repositories.Learning;
 
-/// <summary>Hợp đồng truy cập báo cáo lỗi nội dung (xem ReportRepository).</summary>
 public interface IReportRepository
 {
     Task<bool> TargetExistsAsync(string targetType, int targetId);

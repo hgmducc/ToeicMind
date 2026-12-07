@@ -8,11 +8,7 @@ using ToeicMind.Models.Exams;
 
 namespace ToeicMind.Repositories.Exams;
 
-/// <summary>
-/// Truy cập dữ liệu nội dung đề thi. Lớp được chia thành nhiều file theo chức năng:
-/// Package (nhập cả đề), Groups (nhóm/câu hỏi), Directions (hướng dẫn), Media, Publishing (xuất bản).
-/// File này giữ phần dùng chung: danh mục, kiểm tra khóa nội dung và hàm bọc giao dịch.
-/// </summary>
+// Chia nhiều file partial: Package, Groups, Directions, Media, Publishing
 public partial class ExamContentRepository : IExamContentRepository
 {
     private static readonly TimeSpan CatalogTtl = TimeSpan.FromMinutes(10);
@@ -75,15 +71,6 @@ public partial class ExamContentRepository : IExamContentRepository
         if (await HasAttemptsAsync(examId.Value)) return "EXAM_CONTENT_LOCKED";
         return requireDraft && exam.Status != "DRAFT" ? "EXAM_MUST_BE_DRAFT" : null;
     }
-
-    private async Task<bool> DefaultDirectionUsedAsync(ExamDirection direction) =>
-        await _db.Database.SqlQuery<int>($"""
-            SELECT CASE WHEN EXISTS(SELECT 1 FROM dbo.Exam exam WHERE dbo.fn_ExamHasHistory(exam.ExamId)=1
-                AND NOT EXISTS(SELECT 1 FROM dbo.ExamDirection own WHERE own.ExamId=exam.ExamId AND own.IsDeleted=0
-                    AND own.DirectionKind={direction.DirectionKind}
-                    AND (own.Skill={direction.Skill} OR (own.Skill IS NULL AND {direction.Skill} IS NULL))
-                    AND ISNULL(own.PartNo,0)=ISNULL({direction.PartNo},0))) THEN 1 ELSE 0 END AS Value
-            """).SingleAsync() == 1;
 
     private async Task<(T? Result, string? Error)> ChangeAsync<T>(int? examId, Func<Task<(T? Result, string? Error)>> change, bool requireDraft = true) where T : class
     {

@@ -16,7 +16,6 @@ public class ExamSet
     [MaxLength(1000)]
     public string? Description { get; set; }
 
-    /// <summary>Quyền theo từng tính năng của bộ đề (FREE hoặc VIP): làm đề, từ vựng, Nghe (Nghe chép, ngân hàng Part 1–4), Đọc (ngân hàng Part 5–7, Ngữ pháp).</summary>
     [MaxLength(10), Column(TypeName = "varchar(10)")]
     public string ExamAccess { get; set; } = Access.Free;
 

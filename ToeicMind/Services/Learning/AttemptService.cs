@@ -5,12 +5,7 @@ using ToeicMind.Services.Vip;
 
 namespace ToeicMind.Services.Learning;
 
-/// <summary>
-/// Nghiệp vụ làm bài: tạo lượt, lưu đáp án, chấm điểm, kết quả, xem lại, lịch sử.
-/// Luyện thi (EXAM): có đồng hồ (mặc định theo phạm vi hoặc người học tự đặt), không báo đúng/sai khi đang làm, chấm khi nộp hoặc hết giờ.
-/// Luyện tập (PRACTICE) và ngân hàng (BANK): không đồng hồ, chấm và giải thích ngay từng câu, mỗi câu chọn một lần.
-/// Làm đề chỉ dùng audio/hình của nhóm câu hỏi, không dùng clip cắt (clip dành cho Nghe chép).
-/// </summary>
+// EXAM có giờ, chấm khi nộp; PRACTICE/BANK chấm từng câu
 public class AttemptService : IAttemptService
 {
     private const int GraceSeconds = 5;       // dung sai mạng khi đáp án đến sát giờ
@@ -62,7 +57,7 @@ public class AttemptService : IAttemptService
 
         int? limit = null;
         if (dto.Mode == AttemptMode.Exam)
-            limit = dto.TimeLimitSeconds ?? ExamTimeRules.DefaultFor(dto.Scope) ?? await SuggestedSecondsAsync(questions);
+            limit = dto.TimeLimitSeconds ?? ExamTimeRules.DefaultFor(dto.Scope) ?? ExamTimeRules.ForParts(questions.Select(q => q.PartNo));
 
         var attempt = await _repo.CreateAsync(new Attempt
         {
@@ -235,7 +230,6 @@ public class AttemptService : IAttemptService
         return submitted;
     }
 
-/// <summary>
     private async Task<Attempt> GradeAsync(Attempt attempt, bool auto, DateTime submittedAt)
     {
         var rows = await _repo.GetAnswerRowsAsync(attempt.AttemptId);
@@ -277,12 +271,6 @@ public class AttemptService : IAttemptService
             await _repo.TouchStudyDayAsync(attempt.UserId, _config.StudyDate(submittedAt));
         }
         return await _repo.GetAsync(attempt.AttemptId) ?? attempt;
-    }
-
-    private async Task<int> SuggestedSecondsAsync(IReadOnlyList<ScopeQuestion> questions)
-    {
-        var settings = (await _repo.GetPartSettingsAsync()).ToDictionary(p => p.PartNo, p => p.DefaultSecondsPerQuestion);
-        return ExamTimeRules.Suggested(questions.GroupBy(q => q.PartNo).Select(g => (g.Key, g.Count())), settings);
     }
 
     private bool ShowsAnswers(Attempt attempt) =>

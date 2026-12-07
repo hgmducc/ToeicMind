@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ToeicMind.Models.Learning;
 
-/// <summary>Bộ từ vựng riêng do người học tạo (CHG-010). Mỗi từ trong <see cref="UserVocabulary"/> thuộc một bộ; tên bộ không trùng trong cùng người học.</summary>
 [Table("UserVocabSet", Schema = "dbo")]
 [Index(nameof(UserId), nameof(Name), IsUnique = true, Name = "UX_UserVocabSet_User_Name")]
 public class UserVocabSet

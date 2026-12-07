@@ -8,7 +8,7 @@ import { PART_NAMES, formatClock } from '../../lib/format.js'
 import { useConfirm } from '../../providers/confirmContext.js'
 import { useToast } from '../../providers/toastContext.js'
 import { paths } from '../../routes/learnerRoutes.js'
-import { readExamOptions, readPosition, writePosition } from './examOptions.js'
+import { attemptSkipsDirections, readExamOptions,readPosition, writePosition } from './examOptions.js'
 import { addDirectionTime, getAttempt, getExamDirections, getExamPart, getExamPartMedia, saveAnswer, submitAttempt } from './services/examApi.js'
 import { AudioBar } from './workspace/AudioBar.jsx'
 import { ContextPane } from './workspace/ContextPane.jsx'
@@ -43,13 +43,10 @@ function ExamStep({ attemptId, step, index, steps, total, numbering, selected, a
     engine.save(index)
     document.querySelectorAll('.study-pane, .study-solo').forEach((pane) => { pane.scrollTop = 0 })
     let cancelled = false
-    let directionStart = null
     const advanceLater = () => { timer.current = setTimeout(onNext, 700) }
     const progress = (pct, label, current, duration) => setAudio((value) => ({ ...value, phase: 'playing', current, duration }))
 
     if (step.t === 'dir') {
-      engine.freezeClock()
-      directionStart = Date.now()
       const urls = audioUrls(step.d.media)
       const run = () => engine.play(urls, {
         onProgress: progress,
@@ -93,7 +90,6 @@ function ExamStep({ attemptId, step, index, steps, total, numbering, selected, a
       cancelled = true
       clearTimeout(timer.current)
       engine.stop()
-      if (directionStart) engine.thawClock(Math.round((Date.now() - directionStart) / 1000))
     }
     // Một bước = một lần mount (đã có key); hàm trong engine/onNext ổn định.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -126,8 +122,8 @@ function ExamStep({ attemptId, step, index, steps, total, numbering, selected, a
           <StudySolo>
             <h2 className="study-solo-title">{step.label}</h2>
             {hasAudio && <ExamAudio seed={`dir-${index}`} audio={audio} />}
-            {(step.d.media || []).filter((m) => m.mediaType !== 'AUDIO').map((m, i) => <img key={`${m.url}-${i}`} className="study-image" alt={m.altText || 'Hình minh họa'} src={m.url} />)}
             <p className="preserve-lines study-direction">{step.d.directionsEn}</p>
+            {(step.d.media || []).filter((m) => m.mediaType !== 'AUDIO').map((m, i) => <img key={`${m.url}-${i}`} className="study-image" alt={m.altText || 'Hình minh họa'} src={m.url} />)}
             {/* Hướng dẫn chỉ hiện tiếng Anh như đề thi thật; không hiện bản dịch tiếng Việt (directionsVi, exampleVi). */}
             {step.d.exampleEn && <p className="passage small preserve-lines"><b>Example</b><br />{step.d.exampleEn}</p>}
           </StudySolo>
@@ -212,6 +208,8 @@ export default function ExamRunner({ attempt: initial, title }) {
   const token = useRef(0)
   const deadline = useRef(0)
   const frozen = useRef(null)
+  const pausedAt = useRef(null)
+  const reporting = useRef(Promise.resolve())
   const pending = useRef(new Set())
   const mediaRef = useRef({})
   const mediaLoaded = useRef(new Set())
@@ -234,7 +232,7 @@ export default function ExamRunner({ attempt: initial, title }) {
     ;(async () => {
       try {
         const [directions, ...loaded] = await Promise.all([
-          getExamDirections(initial.examId).catch(() => []),
+          attemptSkipsDirections(id, options.skipDirections) ? [] : getExamDirections(initial.examId).catch(() => []),
           ...partNos.map((p) => getExamPart(initial.examId, p)),
         ])
         if (cancelled) return
@@ -263,27 +261,67 @@ export default function ExamRunner({ attempt: initial, title }) {
       } catch (error) { if (!cancelled) setLoadError(error) }
     })()
     return () => { cancelled = true }
-  }, [id, initial, partNos])
+  }, [id, initial, partNos, options])
 
-  // ---------- Đồng hồ: hướng dẫn không tính giờ (đồng hồ đứng, rồi cộng bù từ máy chủ) ----------
+  // ---------- Đồng hồ: chỉ chạy khi đang hiện đề. Lúc chuẩn bị đề và xem hướng dẫn thì đứng, rồi cộng bù trên máy chủ ----------
+  // Gửi số giây đã dừng (chưa gửi) lên máy chủ; các lần gửi nối tiếp nhau.
+  const reportPause = useCallback(() => {
+    if (pausedAt.current === null) return reporting.current
+    const seconds = Math.floor((Date.now() - pausedAt.current) / 1000)
+    if (seconds < 1) return reporting.current
+    pausedAt.current += seconds * 1000
+    reporting.current = reporting.current
+      .then(() => addDirectionTime(id, Math.min(3600, seconds)))
+      .catch((error) => { if (error.code === 'ATTEMPT_EXPIRED') expired() })
+    return reporting.current
+  }, [id, expired])
+
   useEffect(() => {
     if (initial.remainingSeconds == null) return undefined
     deadline.current = Date.now() + initial.remainingSeconds * 1000
+    // Lượt vừa tạo: thời gian từ lúc bấm Bắt đầu đến khi hiện đề cũng không tính.
+    const used = initial.timeLimitSeconds - initial.remainingSeconds
+    if (!initial.answeredCount && !readPosition(id) && used >= 0 && used < 60) {
+      frozen.current = initial.timeLimitSeconds
+      pausedAt.current = Date.now() - used * 1000
+      setClock(frozen.current)
+    }
     let ticks = 0
     const timer = setInterval(async () => {
       const left = frozen.current ?? Math.max(0, Math.round((deadline.current - Date.now()) / 1000))
       setClock(left)
-      if (frozen.current !== null) return
-      if (++ticks % 30 === 0 || left === 0) {
+      ticks++
+      // Đang dừng: vẫn gửi định kỳ để máy chủ không tự nộp và tải lại trang không mất giờ.
+      if (frozen.current !== null) { if (ticks % 15 === 0) reportPause(); return }
+      if (ticks % 30 === 0 || left === 0) {
         try {
           const fresh = await getAttempt(id)
           if (fresh.status !== 'IN_PROGRESS') { expired(); return }
-          deadline.current = Date.now() + fresh.remainingSeconds * 1000
+          if (frozen.current === null) deadline.current = Date.now() + fresh.remainingSeconds * 1000
         } catch { /* Thử lại ở nhịp sau. */ }
       }
     }, 1000)
-    return () => clearInterval(timer)
-  }, [id, initial.remainingSeconds, expired])
+    return () => { clearInterval(timer); reportPause() }
+  }, [id, initial, expired, reportPause])
+
+  useEffect(() => {
+    if (!steps || initial.remainingSeconds == null) return
+    if (steps[index].t === 'dir') {
+      if (frozen.current !== null) return
+      frozen.current = Math.max(0, Math.round((deadline.current - Date.now()) / 1000))
+      pausedAt.current = Date.now()
+      setClock(frozen.current)
+    } else if (frozen.current !== null) {
+      const sent = reportPause()
+      deadline.current = Date.now() + frozen.current * 1000
+      frozen.current = null
+      pausedAt.current = null
+      // Đồng bộ lại với máy chủ sau khi đã cộng bù.
+      sent.then(() => getAttempt(id))
+        .then((fresh) => { if (frozen.current === null && fresh.remainingSeconds != null) deadline.current = Date.now() + fresh.remainingSeconds * 1000 })
+        .catch(() => { /* Nhịp đồng hồ sẽ đồng bộ lại. */ })
+    }
+  }, [steps, index, id, initial.remainingSeconds, reportPause])
 
   useEffect(() => {
     const guard = (event) => { event.preventDefault(); event.returnValue = '' }
@@ -333,20 +371,8 @@ export default function ExamRunner({ attempt: initial, title }) {
         }
         go()
       },
-      freezeClock() {
-        frozen.current = Math.max(0, Math.round((deadline.current - Date.now()) / 1000))
-        setClock(frozen.current)
-      },
-      // Rời màn hướng dẫn: cộng bù thời gian xem để đồng hồ thi không bị trừ.
-      thawClock(seconds) {
-        if (seconds < 1) { frozen.current = null; return }
-        addDirectionTime(id, Math.min(3600, seconds))
-          .then((result) => { if (result?.remainingSeconds != null) deadline.current = Date.now() + result.remainingSeconds * 1000 })
-          .catch((error) => { if (error.code === 'ATTEMPT_EXPIRED') expired() })
-          .finally(() => { frozen.current = null })
-      },
     }
-  }, [id, initial.examId, expired])
+  }, [id, initial.examId])
 
   useEffect(() => {
     alive.current = true
@@ -379,6 +405,7 @@ export default function ExamRunner({ attempt: initial, title }) {
     setBusy(true)
     engine.stop()
     try {
+      await reportPause()
       await submitAttempt(id)
       alive.current = false
       writePosition(id, null)

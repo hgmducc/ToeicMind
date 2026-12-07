@@ -3,11 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace ToeicMind.DTOs.Learning.Request;
 
-/// <summary>
-/// Bắt đầu lượt học theo ngân hàng câu hỏi từ một thẻ. CardKey: level-N (Level), cat-N (chủ điểm, gồm cả loại con),
-/// all (cả Part, luyện ngẫu nhiên) hoặc grammar (mọi chủ điểm ngữ pháp, chỉ Part 5). Pick: NEW (câu chưa luyện), WRONG (câu sai gần nhất), ALL (làm lại cả thẻ).
-/// CategoryId/LevelNo (tùy chọn) thu hẹp thêm trong thẻ, ví dụ thẻ Level 3 chỉ trong một chủ điểm.
-/// </summary>
+// CardKey: level-N, cat-N, all, grammar; Pick: NEW, WRONG, ALL
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public class StartBankAttemptRequestDto
 {

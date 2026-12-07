@@ -3,7 +3,6 @@ using ToeicMind.DTOs.Learning.Response;
 
 namespace ToeicMind.Services.Learning;
 
-/// <summary>Hợp đồng nghiệp vụ học từ vựng: tổng quan, chia theo bộ đề → đề → Part, danh sách, phiên học và ôn tập lặp lại ngắt quãng. userId null = khách (tổng quan, đề công khai, chưa có tiến độ).</summary>
 public interface IVocabLearningService
 {
     Task<VocabOverviewDto> GetOverviewAsync(int? userId);

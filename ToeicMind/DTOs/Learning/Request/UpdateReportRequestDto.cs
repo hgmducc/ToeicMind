@@ -3,7 +3,6 @@ using System.Text.Json.Serialization;
 
 namespace ToeicMind.DTOs.Learning.Request;
 
-/// <summary>Admin xử lý báo cáo: đổi trạng thái và ghi chú.</summary>
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public class UpdateReportRequestDto
 {

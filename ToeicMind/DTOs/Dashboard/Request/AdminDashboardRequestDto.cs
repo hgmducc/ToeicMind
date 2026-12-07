@@ -2,7 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ToeicMind.DTOs.Dashboard.Request;
 
-/// <summary>Tham số của trang tổng quan Admin: số ngày của biểu đồ hoạt động, độ dài hai danh sách xếp hạng và số lượt trả lời tối thiểu để một câu được xét.</summary>
 public class AdminDashboardRequestDto
 {
     [Range(1, 90)]

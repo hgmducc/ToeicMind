@@ -6,7 +6,7 @@ using ToeicMind.Repositories.Exams;
 
 namespace ToeicMind.Services.Exams;
 
-/// <summary>Nghiệp vụ nội dung đề: kiểm tra dữ liệu, làm sạch HTML, chuyển DTO sang entity rồi giao Repository lưu; nhập cả đề; xuất bản.</summary>
+// Kiểm tra, làm sạch HTML rồi lưu nội dung đề
 public class ExamContentService : IExamContentService
 {
     private readonly IExamContentRepository _repo;
@@ -211,8 +211,7 @@ public class ExamContentService : IExamContentService
 
     private static string? Optional(string? text) => string.IsNullOrWhiteSpace(text) ? null : text.Trim();
 
-    /// <summary>Văn bản nhiều dòng (bản dịch): bỏ dòng trắng và khoảng trắng đầu/cuối mỗi dòng, xuống dòng chuẩn hóa thành \n.
-    /// File Excel thường có dòng trống giữa các đáp án (A), (B)… làm bản dịch hiển thị thừa khoảng trống.</summary>
+    // Bỏ dòng trống và khoảng trắng thừa (hay gặp từ Excel)
     private static string? Lines(string? text) =>
         Optional(text is null ? null : string.Join('\n', text.ReplaceLineEndings("\n").Split('\n').Select(line => line.Trim()).Where(line => line.Length > 0)));
 }

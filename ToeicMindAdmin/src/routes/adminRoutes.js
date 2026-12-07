@@ -1,3 +1,4 @@
+// Ánh xạ đường dẫn URL và màn hình Admin
 export const ADMIN_ROUTES = Object.freeze({
   dashboard: '/dashboard', exams: '/exams', upload: '/exams/new', directions: '/directions',
   media: '/media', catalog: '/catalog', placement: '/placement-tests', grammar: '/grammar', listening: '/listening',

@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
-/**
- * Hộp thoại dùng chung (dialog native, cùng kiểu PublishCheckModal).
- * fields: [{ key, label, type: text|email|password|textarea|select, options: [[value,label]], required, maxLength }]
- * Không truyền fields => chỉ hiển thị nội dung (children) và nút Đóng.
- */
+// Hộp thoại dùng chung (dialog native, cùng kiểu PublishCheckModal).
+// fields: [{ key, label, type: text|email|password|textarea|select, options: [[value,label]], required, maxLength }]
+// Không truyền fields => chỉ hiển thị nội dung (children) và nút Đóng.
 export function FormDialog({ title, fields = [], initial = {}, submitLabel = 'Lưu', busy, error, onSubmit, onClose, wide, children }) {
   const ref = useRef(null)
   const [values, setValues] = useState(() => Object.fromEntries(fields.map((f) => [f.key, initial[f.key] ?? ''])))

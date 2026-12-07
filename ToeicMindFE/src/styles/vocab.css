@@ -98,8 +98,7 @@
 /* Xem từ */
 .wv-page { max-width: 880px; margin: 0 auto; }
 .wv { display: grid; gap: var(--space-3); width: 100%; max-width: 720px; margin: 0 auto; }
-.wv-tools { display: flex; align-items: center; justify-content: space-between; }
-.wv-tools .icon-btn[aria-pressed='true'] { background: var(--color-primary-soft); color: var(--color-primary); }
+.wv-tools { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; }
 .wv-nav { display: flex; align-items: center; justify-content: center; gap: var(--space-5); }
 .wv-step { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--color-border); border-radius: 50%; background: var(--color-surface); color: var(--color-ink); }
 .wv-step:hover:not(:disabled) { border-color: var(--color-border-hover); }

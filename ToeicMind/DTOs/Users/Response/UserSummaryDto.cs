@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Users.Response;
 
-/// <summary>Số liệu tổng quan người dùng cho đầu trang quản trị.</summary>
 public class UserSummaryDto
 {
     public int Total { get; set; }

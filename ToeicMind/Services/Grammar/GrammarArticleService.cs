@@ -6,12 +6,7 @@ using ToeicMind.Repositories.Grammar;
 
 namespace ToeicMind.Services.Grammar;
 
-/// <summary>
-/// Nghiệp vụ bài ngữ pháp. Mỗi chủ điểm (15 chủ điểm Part 5 cố định) có đúng một bài học tương tác: mỗi phần (&lt;h2&gt;) đi theo nhịp
-/// lý thuyết → cấu trúc → ví dụ → bài tập "Thử ngay", cuối bài có mẹo làm bài TOEIC. Bài có hiệu lực ngay khi lưu (UC-25); xóa mềm, khôi phục được.
-/// Nội dung được lọc HTML (chặn script/thuộc tính nguy hiểm), chỉ giữ các class khung bài để giao diện người học định dạng và dựng bài tập tương tác.
-/// Người học mở chủ điểm để học (UC-18).
-/// </summary>
+// HTML bài học được lọc để chặn script
 public class GrammarArticleService : IGrammarArticleService
 {
     // Class khung bài do trình soạn Admin chèn; class khác bị bỏ khi lọc. Bài tập tương tác:

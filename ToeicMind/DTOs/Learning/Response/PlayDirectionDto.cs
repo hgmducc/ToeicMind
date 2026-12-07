@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Hướng dẫn hiệu lực của đề cho một phần thi hoặc một Part (kèm audio nếu có).</summary>
 public class PlayDirectionDto
 {
     public string DirectionKind { get; set; } = string.Empty;

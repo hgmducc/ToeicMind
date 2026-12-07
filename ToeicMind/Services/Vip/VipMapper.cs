@@ -3,7 +3,6 @@ using ToeicMind.Models.Vip;
 
 namespace ToeicMind.Services.Vip;
 
-/// <summary>Chuyển entity gói VIP và đơn thanh toán sang DTO (thời điểm UTC ghi dấu Kind = Utc).</summary>
 public static class VipMapper
 {
     public static VipPlanDto ToDto(VipPlan plan) => new()

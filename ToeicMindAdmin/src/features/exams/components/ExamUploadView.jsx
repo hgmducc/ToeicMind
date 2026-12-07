@@ -37,7 +37,6 @@ import { errorNotice } from '../utils/apiErrors.js'
 import { ExamQuestionEditor } from './ExamQuestionEditor.jsx'
 import { ExamPreviewView } from './ExamPreviewView.jsx'
 import { PublishCheckModal } from './PublishCheckModal.jsx'
-import { SheetPreview } from './SheetPreview.jsx'
 import { DirectionsEditor } from './DirectionsEditor.jsx'
 
 
@@ -62,15 +61,25 @@ function mergeLocalMedia(serverGroups, localGroups) {
   )
 }
 
+// Tên media theo quy tắc của backend (MediaFileNaming): sai tên sẽ bị từ chối
+function groupMediaName(examCode, group) {
+  const numbers = group.questions.map((q) => Number(q.questionNo))
+  const pad = (n) => String(n).padStart(3, '0')
+  const first = Math.min(...numbers),
+    last = Math.max(...numbers)
+  return `${examCode}_Part${group.partNo}_${first === last ? pad(first) : `${pad(first)}-${pad(last)}`}`
+}
+
 // Danh sách tác vụ upload media cho các nhóm đã có groupId trên máy chủ
-function buildMediaJobs(token, examId, groups) {
+function buildMediaJobs(token, { examId, examCode }, groups) {
   const jobs = []
   for (const g of groups) {
     const label = `nhóm câu ${g.groupOrder}`
+    const fileName = groupMediaName(examCode, g)
     if (g.audioFile)
       jobs.push({
         label: `Audio ${label}`,
-        run: () => uploadGroupMedia(token, examId, g.groupId, g.audioFile),
+        run: () => uploadGroupMedia(token, examId, g.groupId, g.audioFile, { fileName }),
         done: () => {
           g.audioFile = null
         },
@@ -79,7 +88,8 @@ function buildMediaJobs(token, examId, groups) {
       if (s.audioFile)
         jobs.push({
           label: `Clip ${s.clip_id} (${label})`,
-          run: () => uploadSegmentMedia(token, examId, g.groupId, s.clipId, s.audioFile),
+          run: () =>
+            uploadSegmentMedia(token, examId, g.groupId, s.clipId, s.audioFile, `${fileName}_s${String(s.seq).padStart(2, '0')}`),
           done: () => {
             s.audioFile = null
           },
@@ -87,7 +97,7 @@ function buildMediaJobs(token, examId, groups) {
     for (const [i, file] of (g.imageFiles || []).entries())
       jobs.push({
         label: `Ảnh ${file.name} (${label})`,
-        run: () => uploadGroupMedia(token, examId, g.groupId, file, { sortOrder: Math.min(i + 1, 255) }),
+        run: () => uploadGroupMedia(token, examId, g.groupId, file, { fileName, sortOrder: Math.min(i + 1, 255) }),
         done: () => {
           const index = g.imageFiles.indexOf(file)
           if (index >= 0) {
@@ -377,7 +387,7 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
       const storedKeys = new Set(stored.map(questionKey))
       const unmatched = groups.filter((l) => hasPendingMedia(l) && !storedKeys.has(questionKey(l)))
 
-      const jobs = buildMediaJobs(token, exam.examId, stored)
+      const jobs = buildMediaJobs(token, exam, stored)
       const failures = []
       for (const [index, job] of jobs.entries()) {
         setProgress(`Đang tải media ${index + 1}/${jobs.length}: ${job.label}`)
@@ -531,7 +541,7 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
             {savedExam ? `ĐỀ #${savedExam.examId} · ${savedExam.status}` : 'NHẬP ĐỀ MỚI'}
           </p>
           <h2>Biên soạn đề thi</h2>
-          <p className="muted">Xem trước dữ liệu, sửa lỗi và đối soát trước khi xuất bản.</p>
+          <p className="muted">Xem trước dữ liệu, sửa lỗi trước khi xuất bản.</p>
         </div>
         <div className="admin-actions">
           <button
@@ -743,7 +753,6 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
           </div>
         </section>
       </fieldset>
-      <SheetPreview sheets={sourceSheets} />
       {!!inputIssues.length && (
         <section className="admin-card">
           <button type="button" className="text-button" onClick={() => setIssuesVisible(!issuesVisible)}>

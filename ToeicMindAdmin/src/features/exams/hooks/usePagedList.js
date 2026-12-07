@@ -1,3 +1,4 @@
+// Hook tải danh sách có phân trang
 import { useEffect, useState } from 'react'
 
 export function usePagedList(loader, token, query, reload) {

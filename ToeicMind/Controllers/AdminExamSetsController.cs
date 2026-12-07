@@ -5,7 +5,7 @@ using ToeicMind.Services.Exams;
 
 namespace ToeicMind.Controllers;
 
-/// <summary>API quản trị bộ đề (ExamSet): danh sách, tạo, sửa, xóa mềm, khôi phục. Chỉ ADMIN.</summary>
+// Quản trị bộ đề
 [Route("api/admin/exam-sets")]
 [Authorize(Roles = "ADMIN")]
 public class AdminExamSetsController : ApiControllerBase

@@ -1,3 +1,4 @@
+// Đoạn văn cho phép tô sáng
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useStoredState } from '../../../hooks/useStoredState.js'
 import { sanitizeHtml } from '../../../lib/sanitize.js'

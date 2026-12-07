@@ -3,7 +3,6 @@ using ToeicMind.Data;
 
 namespace ToeicMind.Repositories.Learning;
 
-/// <summary>Truy cập bộ từ cá nhân: từ lấy từ hệ thống (VocabId) hoặc từ tự thêm (CustomWord).</summary>
 public class UserVocabularyRepository : IUserVocabularyRepository
 {
     private readonly AppDbContext _db;

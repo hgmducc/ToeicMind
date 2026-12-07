@@ -3,19 +3,17 @@ using ToeicMind.DTOs.Vip.Response;
 
 namespace ToeicMind.Services.Vip;
 
-/// <summary>Kết quả xử lý phản hồi VNPay (return URL hoặc IPN).</summary>
 public enum VnPayOutcome
 {
     InvalidSignature,
     OrderNotFound,
     AmountMismatch,
-    /// <summary>Đơn đã được chốt trước đó (idempotent): trả lại trạng thái hiện tại, không cộng VIP lần nữa.</summary>
+    // Đơn đã chốt: không cộng VIP lần nữa
     AlreadyConfirmed,
     Paid,
     Failed
 }
 
-/// <summary>Hợp đồng nghiệp vụ VIP: gói, trạng thái, mua qua VNPay, xác nhận thanh toán, quản trị.</summary>
 public interface IVipService
 {
     Task<List<VipPlanDto>> ListPlansAsync(bool activeOnly);

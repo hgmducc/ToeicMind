@@ -1,3 +1,4 @@
+// Lưu và kiểm tra phiên đăng nhập
 import { APP_AUDIENCE } from '../../../config/app.js'
 
 const STORAGE_KEY = APP_AUDIENCE === 'admin' ? 'toeicmind_admin_session' : 'toeicmind_fe_session'

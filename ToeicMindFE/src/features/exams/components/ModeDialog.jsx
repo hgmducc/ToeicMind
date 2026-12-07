@@ -52,13 +52,14 @@ function ModeBody({ dto, vip, onClose }) {
     return [scope, option ? Math.round((option.timeLimitSeconds || 0) / 60) || suggested(parts.filter((part) => option.partNos.includes(part.partNo))) : 0]
   })))
   const [customMin, setCustomMin] = useState(null)
+  const [manualTime, setManualTime] = useState(false)
   const [options, setOptions] = useState(readExamOptions)
   const [practice, setPractice] = useState(readPracticeOptions)
   const [busy, setBusy] = useState(false)
 
   const selected = chosen[tab]
   const customSuggested = chosen.EXAM.size ? suggested(parts.filter((part) => chosen.EXAM.has(part.partNo))) : 0
-  const customValue = customMin ?? customSuggested
+  const customValue = manualTime ? customMin ?? customSuggested : customSuggested
 
   function toggle(partNo) {
     setChosen((current) => {
@@ -141,20 +142,27 @@ function ModeBody({ dto, vip, onClose }) {
           <div className="mode-card">
             <div className="row">
               <span className="mode-icon"><Icon name="target" size={20} /></span>
-              <div className="spacer"><h3>Thi theo Part</h3><p className="muted small">Chọn một hoặc nhiều Part, tự đặt thời gian</p></div>
+              <div className="spacer"><h3>Thi theo Part</h3><p className="muted small">Chọn một hoặc nhiều Part. {manualTime ? 'Thời gian do bạn tự đặt.' : 'Thời gian do hệ thống đề xuất.'}</p></div>
               <label className="small row">Thời gian
-                <input className="input time-input" type="number" min={minMin} max={maxMin} value={selected.size ? customValue : ''} disabled={!selected.size} aria-label="Số phút thi theo Part" onChange={(event) => setCustomMin(Number(event.target.value))} /> phút
+                <input className="input time-input" type="number" min={minMin} max={maxMin} value={selected.size ? customValue : ''} disabled={!selected.size || !manualTime} aria-label="Số phút thi theo Part" onChange={(event) => setCustomMin(Number(event.target.value))} /> phút
               </label>
+              <span className="row small">
+                <button type="button" className="study-switch" role="switch" aria-checked={manualTime} aria-label="Tự đặt thời gian" onClick={() => { setManualTime(!manualTime); setCustomMin(null) }}>
+                  <span className="study-switch-track" aria-hidden="true"><i /></span>
+                </button>
+                Tự đặt
+              </span>
               <button type="button" className="btn btn-primary" disabled={!selected.size || busy} onClick={startCustom}><Icon name="play" size={14} />Bắt đầu</button>
             </div>
             <PartPicks parts={parts} selected={selected} onToggle={toggle} />
           </div>
           <div className="mode-card">
             <strong>Tùy chọn khi thi</strong>
-            <label className="check-row"><input type="checkbox" checked={options.autoDirections} onChange={(event) => setOption('autoDirections', event.target.checked)} />Tự phát âm thanh hướng dẫn khi vào bài</label>
+            <label className="check-row"><input type="checkbox" checked={options.skipDirections} onChange={(event) => setOption('skipDirections', event.target.checked)} />Tắt hướng dẫn, vào thẳng đề</label>
+            <label className="check-row"><input type="checkbox" checked={options.autoDirections} disabled={options.skipDirections} onChange={(event) => setOption('autoDirections', event.target.checked)} />Tự phát âm thanh hướng dẫn khi vào bài</label>
             <label className="check-row"><input type="checkbox" checked={options.autoNext} onChange={(event) => setOption('autoNext', event.target.checked)} />Tự chuyển câu khi hết audio (phần Nghe)</label>
           </div>
-          <p className="muted small">Luyện thi chạy liền mạch như thi thật: hướng dẫn (có nút bỏ qua, không tính giờ) → từng câu, không quay lại. Part 1–2 chỉ hiện A/B/C/D. Sau khi nộp bài hoặc hết giờ: xem điểm, bảng đáp án và đáp án chi tiết kèm giải thích.</p>
+          <p className="muted small">Luyện thi chạy liền mạch như thi thật: hướng dẫn (có nút bỏ qua hoặc tắt hẳn, không tính giờ) → từng câu, không quay lại. Part 1–2 chỉ hiện A/B/C/D. Sau khi nộp bài hoặc hết giờ: xem điểm, bảng đáp án và đáp án chi tiết kèm giải thích.</p>
         </>
       ) : (
         <>

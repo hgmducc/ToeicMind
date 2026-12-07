@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getAdminExams } from '../../exams/services/examService.js'
 
-/** Ô chọn đề (tối đa 100 đề chưa xóa, mới nhất trước) dùng chung cho Media, Hướng dẫn, Nhập JSON. */
+// Ô chọn đề (tối đa 100 đề chưa xóa, mới nhất trước) dùng chung cho Media, Hướng dẫn, Nhập JSON.
 export function ExamPicker({ token, value, onChange, label = 'Đề thi', allowEmpty, emptyLabel = 'Chọn đề…' }) {
   const [items, setItems] = useState([]),
     [error, setError] = useState('')

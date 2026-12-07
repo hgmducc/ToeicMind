@@ -2,14 +2,7 @@ using ToeicMind.Models.Learning;
 
 namespace ToeicMind.Services.Learning;
 
-/// <summary>
-/// Thuật toán lặp lại ngắt quãng cho từ vựng (SM-2 cải biên, thuần tính toán, không truy cập dữ liệu).
-/// Mức đánh giá: 0 Quên, 1 Khó, 2 Nhớ, 3 Dễ. Quên đưa từ về đầu chu kỳ và hẹn ôn lại sau 10 phút (trong cùng phiên học).
-/// Khoảng cách ôn: lần đầu 1 ngày (Dễ: 4 ngày), lần hai 3 ngày (Dễ: 7 ngày), sau đó nhân hệ số dễ EaseFactor (1,3–3,0).
-/// Khoảng cách từ 21 ngày trở lên coi là đã thuộc (MASTERED).
-/// Từ mới được hệ thống xếp Dễ ở bước phân loại (thẻ lật) không học đầy đủ mà chờ <see cref="EasyChecks"/> lượt kiểm tra lại:
-/// lượt 1 ngay lần học tới, lượt 2 sau 1 ngày. Đúng cả hai mới tính lịch ôn SM-2; sai một lượt thì từ về đầu chu kỳ để hệ thống đánh giá lại.
-/// </summary>
+// SM-2 cải biên: 0 Quên, 1 Khó, 2 Nhớ, 3 Dễ
 public static class VocabScheduler
 {
     public const decimal DefaultEase = 2.5m;
@@ -21,7 +14,7 @@ public static class VocabScheduler
     public const byte EasyChecks = 2;
     public const int CheckGapDays = 1;
 
-    /// <summary>Từ mới được xếp Dễ: chưa tính lịch SM-2, đến hạn ngay để kiểm tra lại ở lần học tới.</summary>
+    // Từ xếp Dễ: chờ kiểm tra lại, chưa tính lịch SM-2
     public static UserVocabProgress Easy(int userId, int vocabId, DateTime now) => new()
     {
         UserId = userId, VocabId = vocabId, Status = "LEARNING", Repetitions = 0, IntervalDays = 0, EaseFactor = DefaultEase,
@@ -29,10 +22,20 @@ public static class VocabScheduler
         FirstSeenAt = now, LastReviewedAt = now, NextReviewAt = now
     };
 
-    /// <summary>
-    /// Một lượt kiểm tra lại từ đang chờ (PendingChecks &gt; 0). Sai (0): bỏ trạng thái chờ, về đầu chu kỳ, đến hạn ngay để học/đánh giá lại.
-    /// Đúng (1–3): giảm lượt chờ; hết lượt thì tính lịch như một lần học đầu với mức vừa đạt.
-    /// </summary>
+    // Người học tự đánh dấu đã thuộc
+    public static UserVocabProgress Known(UserVocabProgress? existing, int userId, int vocabId, DateTime now)
+    {
+        var interval = Math.Max(existing?.IntervalDays ?? 0, MasteredIntervalDays);
+        return new()
+        {
+            UserId = userId, VocabId = vocabId, Status = "MASTERED", Repetitions = (short)Math.Max((int)(existing?.Repetitions ?? 0), 2),
+            IntervalDays = interval, EaseFactor = existing?.EaseFactor ?? DefaultEase, Lapses = existing?.Lapses ?? 0,
+            TotalReviews = existing?.TotalReviews ?? 0, CorrectReviews = existing?.CorrectReviews ?? 0, LastGrade = 3, PendingChecks = 0,
+            FirstSeenAt = existing?.FirstSeenAt ?? now, LastReviewedAt = now, NextReviewAt = now.AddDays(interval)
+        };
+    }
+
+    // Sai thì học lại từ đầu; đúng đủ lượt thì tính lịch
     public static UserVocabProgress Check(UserVocabProgress existing, byte grade, DateTime now)
     {
         if (grade >= 1 && existing.PendingChecks <= 1)
@@ -69,7 +72,7 @@ public static class VocabScheduler
         FirstSeenAt = p.FirstSeenAt, LastReviewedAt = p.LastReviewedAt, NextReviewAt = p.NextReviewAt
     };
 
-    /// <summary>Tính trạng thái mới của từ sau một lượt đánh giá. existing = null nghĩa là từ chưa từng học.</summary>
+    // existing null = từ chưa học
     public static UserVocabProgress Next(UserVocabProgress? existing, int userId, int vocabId, byte grade, DateTime now)
     {
         var reps = existing?.Repetitions ?? 0;
@@ -117,7 +120,7 @@ public static class VocabScheduler
         };
     }
 
-    /// <summary>Thời gian (phút) đến lần ôn kế tiếp ứng với 4 mức đánh giá, để hiện trên nút bấm.</summary>
+    // Số phút tới lần ôn sau cho 4 mức, hiện trên nút
     public static int[] PreviewMinutes(UserVocabProgress? existing, DateTime now)
     {
         var result = new int[4];

@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Bài kiểm tra đầu vào trong danh sách Admin: cấu trúc theo Part, trạng thái dùng, số lượt đã làm. Groups chỉ có ở API chi tiết.</summary>
 public class PlacementTestSummaryDto
 {
     public int PlacementTestId { get; set; }

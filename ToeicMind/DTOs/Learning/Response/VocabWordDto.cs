@@ -1,6 +1,6 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Một từ vựng kèm tiến độ học. Status: NEW (chưa học), LEARNING, MASTERED. PendingChecks: số lượt kiểm tra lại còn lại của từ xếp Dễ. ExampleEn/ExampleVi: câu ví dụ đầu tiên (chỉ có ở danh sách từ).</summary>
+// Status: NEW, LEARNING, MASTERED
 public class VocabWordDto
 {
     public int VocabId { get; set; }

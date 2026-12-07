@@ -6,18 +6,7 @@ using ToeicMind.Services.Vip;
 
 namespace ToeicMind.Services.Learning;
 
-/// <summary>
-/// Cá nhân hóa (CHG-007): tính thông tin người học rồi gợi ý bài học trong nội dung đã chia sẵn của database.
-/// <list type="number">
-/// <item>Điểm hiện tại từng kỹ năng: lần đo gần nhất (kiểm tra đầu vào, bài làm đủ 100 câu của kỹ năng); chưa có thì ước tính từ tỷ lệ đúng khi luyện (≥ 20 câu).</item>
-/// <item>Điểm mạnh/yếu: theo lần trả lời gần nhất của từng câu (UserQuestionProgress), gom theo Part, Level và chủ điểm (lá của QuestionCategory, gộp lên nhóm cha khi lá còn ít dữ liệu).</item>
-/// <item>Level nên luyện: Level của điểm hiện tại (LevelBand); lên một Level khi đã đúng ≥ 75% trên ≥ 10 câu của Level đó.</item>
-/// <item>Gợi ý: kiểm tra đầu vào, mục tiêu, ôn từ đến hạn, chủ điểm yếu, Part/Level của kỹ năng cần ưu tiên, nghe chép, Part chưa luyện, từ mới, thi thử.
-/// Mỗi gợi ý có lý do và hành động mở đúng bài (thẻ ngân hàng, phiên từ vựng, bộ clip, đề thi).</item>
-/// <item>Kế hoạch hôm nay: lấy gợi ý theo độ ưu tiên tới khi đủ số phút học mỗi ngày.</item>
-/// </list>
-/// Chỉ đọc dữ liệu; không lưu gợi ý (tính lại mỗi lần để phản ánh ngay kết quả học mới nhất).
-/// </summary>
+// Ước tính trình độ rồi gợi ý bài học; không lưu, tính lại mỗi lần
 public class PersonalizationService : IPersonalizationService
 {
     private const int DefaultDailyMinutes = 30;

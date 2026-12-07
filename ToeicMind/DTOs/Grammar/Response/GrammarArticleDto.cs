@@ -1,6 +1,6 @@
 namespace ToeicMind.DTOs.Grammar.Response;
 
-/// <summary>Bài ngữ pháp duy nhất của một chủ điểm. Content chỉ có khi xem chi tiết; danh sách để null.</summary>
+// Content chỉ có khi xem chi tiết
 public class GrammarArticleDto
 {
     public int ArticleId { get; set; }

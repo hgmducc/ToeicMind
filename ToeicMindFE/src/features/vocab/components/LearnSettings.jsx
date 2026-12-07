@@ -13,10 +13,8 @@ function Switch({ checked, onChange, label, disabled }) {
   )
 }
 
-/**
- * Tùy chọn học: các dạng câu hỏi hệ thống được dùng (tối thiểu 2), số từ mỗi lượt, tự phát âm.
- * Bước phân loại bằng thẻ lật luôn chạy trước với từ mới nên không tắt được.
- */
+// Tùy chọn học: các dạng câu hỏi hệ thống được dùng (tối thiểu 2), số từ mỗi lượt, tự phát âm.
+// Bước phân loại bằng thẻ lật luôn chạy trước với từ mới nên không tắt được.
 export function LearnSettings({ modeIds, count, autoSpeak, onClose, onApply }) {
   const [modes, setModes] = useState(modeIds)
   const [words, setWords] = useState(count)

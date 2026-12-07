@@ -40,7 +40,6 @@ public partial class ExamContentRepository
             {
                 var direction = await _db.ExamDirections.AsNoTracking().FirstOrDefaultAsync(d => d.DirectionId == requested.DirectionId && d.ExamId == examId && !d.IsDeleted);
                 if (direction is null) return (null, "DIRECTION_NOT_FOUND");
-                if (!direction.ExamId.HasValue && await DefaultDirectionUsedAsync(direction)) return (null, "DEFAULT_DIRECTIONS_LOCKED");
             }
             if (requested.MediaType == "AUDIO" || requested.DirectionId.HasValue)
             {
@@ -61,8 +60,6 @@ public partial class ExamContentRepository
         var examId = current.Group?.ExamId ?? current.Direction?.ExamId ?? current.Clip?.Item.Group?.ExamId;
         var (_, error) = await ChangeAsync<MediaFile>(examId, async () =>
         {
-            if (current.Direction is { ExamId: null } direction && await DefaultDirectionUsedAsync(direction))
-                return (null, "DEFAULT_DIRECTIONS_LOCKED");
             var media = await _db.Media.FirstAsync(m => m.MediaId == id);
             media.IsDeleted = true;
             media.DeletedAt = DateTime.UtcNow;

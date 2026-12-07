@@ -3,7 +3,7 @@ using ToeicMind.DTOs.Users.Response;
 
 namespace ToeicMind.Services.AdminUsers;
 
-/// <summary>Nghiệp vụ quản lý người dùng của ADMIN. Lỗi trả về dưới dạng mã (USER_NOT_FOUND, EMAIL_EXISTS, CANNOT_MODIFY_SELF, LAST_ADMIN, PASSWORD_TOO_LONG).</summary>
+// Lỗi trả về dạng mã
 public interface IAdminUserService
 {
     Task<UserPageDto> ListAsync(AdminUserListRequestDto query);

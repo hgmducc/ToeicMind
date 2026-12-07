@@ -1,3 +1,4 @@
+// Đặt tiêu đề tab trình duyệt
 import { useEffect } from 'react'
 
 export function useDocumentTitle(title) {

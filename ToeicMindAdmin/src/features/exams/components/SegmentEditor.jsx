@@ -1,3 +1,4 @@
+// Soạn các clip nghe
 import { MediaPreview } from './MediaPreview.jsx'
 
 export function SegmentEditor({ segments, onChange, accessToken, readOnly }) {

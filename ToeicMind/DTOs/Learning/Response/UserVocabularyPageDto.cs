@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Trang bộ từ cá nhân.</summary>
 public class UserVocabularyPageDto
 {
     public List<UserVocabularyDto> Items { get; set; } = [];

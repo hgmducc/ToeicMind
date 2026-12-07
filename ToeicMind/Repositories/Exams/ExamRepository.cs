@@ -7,7 +7,6 @@ using ToeicMind.Models.Exams;
 
 namespace ToeicMind.Repositories.Exams;
 
-/// <summary>Truy vấn bộ đề và đề thi: danh sách, chi tiết, lưu, xóa mềm, khôi phục.</summary>
 public class ExamRepository : IExamRepository
 {
     private readonly AppDbContext _db;

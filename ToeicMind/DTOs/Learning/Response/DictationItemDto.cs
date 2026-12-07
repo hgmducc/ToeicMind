@@ -1,9 +1,6 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>
-/// Một bộ clip Nghe chép kèm tiến độ của người học. SourceKind EXAM: các câu cắt từ một nhóm câu hỏi Nghe của đề gốc;
-/// STANDALONE: bộ clip sưu tầm (UC-28 TH2), không có nhóm/đề/bộ đề (các trường đó null), SourceNote là ghi chú nguồn.
-/// </summary>
+// SourceKind: EXAM (cắt từ đề) hoặc STANDALONE (sưu tầm)
 public class DictationItemDto
 {
     public int ItemId { get; set; }
@@ -30,8 +27,8 @@ public class DictationItemDto
     public decimal? BestAccuracy { get; set; }
     public string? LastMode { get; set; }
     public DateTime? LastPracticedAt { get; set; }
-    /// <summary>NEW (chưa luyện), NEEDS_PRACTICE (độ chính xác lần gần nhất thấp hơn ngưỡng), DONE.</summary>
+    // NEW, NEEDS_PRACTICE, DONE
     public string Status { get; set; } = string.Empty;
-    /// <summary>Bộ đề đặt quyền Nghe là VIP mà người dùng hiện tại chưa có VIP: xem được trong danh sách nhưng mở nội dung nhận 402 VIP_REQUIRED.</summary>
+    // true: mở nội dung sẽ nhận 402 VIP_REQUIRED
     public bool IsLocked { get; set; }
 }

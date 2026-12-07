@@ -5,7 +5,7 @@ using Microsoft.Extensions.Options;
 
 namespace ToeicMind.Services.Vip;
 
-/// <summary>Tạo URL thanh toán VNPay (v2.1.0) và kiểm tra chữ ký HMAC-SHA512 của phản hồi (return URL và IPN).</summary>
+// Tạo URL và kiểm tra chữ ký HMAC-SHA512
 public class VnPayClient
 {
     private const string SecureHash = "vnp_SecureHash";
@@ -16,7 +16,7 @@ public class VnPayClient
 
     public bool IsConfigured => _options.IsConfigured;
 
-    /// <summary>URL chuyển người dùng sang cổng VNPay. amountVnd là số tiền VND (VNPay yêu cầu nhân 100).</summary>
+    // VNPay yêu cầu số tiền nhân 100
     public string BuildPaymentUrl(string txnRef, int amountVnd, string orderInfo, string ipAddress, DateTime createdUtc, DateTime expiresUtc)
     {
         var data = new Dictionary<string, string>
@@ -39,7 +39,6 @@ public class VnPayClient
         return $"{_options.PaymentUrl}?{query}&{SecureHash}={Sign(query)}";
     }
 
-    /// <summary>Chữ ký hợp lệ khi HMAC-SHA512 của các tham số vnp_* (đã sắp xếp, trừ vnp_SecureHash) khớp vnp_SecureHash.</summary>
     public bool VerifySignature(IReadOnlyDictionary<string, string> query)
     {
         if (!_options.IsConfigured || !query.TryGetValue(SecureHash, out var received) || string.IsNullOrWhiteSpace(received)) return false;

@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Dashboard.Response;
 
-/// <summary>Số liệu kho đề.</summary>
 public class ExamCountsDto
 {
     public int Sets { get; set; }

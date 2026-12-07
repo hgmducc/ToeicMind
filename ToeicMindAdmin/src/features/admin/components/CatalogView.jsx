@@ -1,3 +1,4 @@
+// Xem danh mục dùng chung của đề
 import { useEffect, useState } from 'react'
 import { ApiNotice } from '../../exams/components/ApiNotice.jsx'
 import { getExamCatalog } from '../../exams/services/examService.js'

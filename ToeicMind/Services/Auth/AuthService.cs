@@ -5,7 +5,7 @@ using ToeicMind.Services.Email;
 
 namespace ToeicMind.Services.Auth;
 
-/// <summary>Nghiệp vụ xác thực. Trả về cặp (kết quả, mã lỗi); controller đổi mã lỗi thành thông báo và HTTP status.</summary>
+// Trả (kết quả, mã lỗi)
 public class AuthService : IAuthService
 {
     // BCrypt chỉ băm tối đa 72 byte đầu của mật khẩu nên phải chặn mật khẩu dài hơn.

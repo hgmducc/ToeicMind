@@ -3,7 +3,6 @@ using ToeicMind.DTOs.Exams.Response;
 
 namespace ToeicMind.Services.Exams;
 
-/// <summary>Hợp đồng nghiệp vụ nội dung đề (xem ExamContentService).</summary>
 public interface IExamContentService
 {
     Task<ExamCatalogDto> GetCatalogAsync();

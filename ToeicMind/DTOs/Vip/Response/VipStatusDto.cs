@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Vip.Response;
 
-/// <summary>Trạng thái VIP của người dùng hiện tại. ADMIN luôn có toàn quyền (IsAdmin, IsVip = true).</summary>
 public class VipStatusDto
 {
     public bool IsVip { get; set; }

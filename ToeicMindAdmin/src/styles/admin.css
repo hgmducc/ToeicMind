@@ -1452,9 +1452,6 @@
 .vocab-detail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
 .vocab-detail dt { font-weight: 700; font-size: var(--text-xs); color: var(--color-muted); }
 .vocab-detail dd { margin: 4px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-.sheet-preview > p { margin: 12px 0; }
-.sheet-cell { min-width: 130px; max-width: 360px; max-height: 180px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--text-xs); }
-.sheet-table th { white-space: nowrap; }
 .import-issues { max-height: 360px; overflow: auto; margin-top: 12px; }
 .import-issues .issue-item { align-items: flex-start; justify-content: space-between; }
 .import-issues .btn { flex-shrink: 0; }

@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Một dòng trong lịch sử làm bài.</summary>
 public class AttemptSummaryDto
 {
     public int AttemptId { get; set; }

@@ -1,3 +1,4 @@
+// Hộp thoại đặt mật khẩu
 import { useEffect, useRef, useState } from 'react'
 import AuthField from './AuthField.jsx'
 import { getMe, setPassword } from '../services/authApi.js'

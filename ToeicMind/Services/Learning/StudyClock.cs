@@ -1,6 +1,6 @@
 namespace ToeicMind.Services.Learning;
 
-/// <summary>Ngày học theo múi giờ cấu hình (Learning:UtcOffsetHours, mặc định UTC+7) để chuỗi ngày học khớp ngày của người dùng.</summary>
+// Ngày học theo múi giờ cấu hình (mặc định UTC+7)
 public static class StudyClock
 {
     public static double OffsetHours(this IConfiguration config) => config.GetValue<double?>("Learning:UtcOffsetHours") ?? 7;

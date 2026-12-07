@@ -3,7 +3,6 @@ using ToeicMind.Models.Exams;
 
 namespace ToeicMind.Services.Exams;
 
-/// <summary>Chuyển entity nội dung đề (nhóm, câu hỏi, hướng dẫn, media) sang DTO trả về cho FE.</summary>
 public static class ExamContentMapper
 {
 

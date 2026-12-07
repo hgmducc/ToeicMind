@@ -1,3 +1,4 @@
+// Khung chung của các trang đăng nhập
 import { Brand } from '../ui/Brand.jsx'
 import { Icon } from '../ui/Icon.jsx'
 import { AuthArtwork } from './AuthArtwork.jsx'

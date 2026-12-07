@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Một từ trong bộ từ cá nhân.</summary>
 public class UserVocabularyDto
 {
     public int UserVocabId { get; set; }

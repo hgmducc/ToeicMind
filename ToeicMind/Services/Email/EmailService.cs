@@ -4,7 +4,7 @@ using MimeKit;
 
 namespace ToeicMind.Services.Email;
 
-/// <summary>Gửi email OTP đặt lại mật khẩu qua SMTP. Chưa cấu hình SMTP hoặc môi trường Testing thì ghi OTP ra log.</summary>
+// Chưa cấu hình SMTP thì ghi OTP ra log
 public class EmailService : IEmailService
 {
     private readonly IConfiguration _config;

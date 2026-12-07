@@ -1,10 +1,6 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>
-/// Kết quả một lần làm bài: số câu đúng, điểm quy đổi (nếu đủ điều kiện, BR-07) và thống kê theo Part.
-/// Questions (đúng/sai, nhãn đáp án chọn và đáp án đúng) có ở mọi lượt đã nộp. Groups (xem lại chi tiết từng câu kèm giải thích)
-/// chỉ có khi gọi với includeReview=true. Luyện thi được xem cả hai sau khi nộp trừ khi đặt Learning:AllowExamReview = false (BR-09 sửa 17/11/2026).
-/// </summary>
+// Groups chỉ có khi includeReview = true
 public class AttemptResultDto
 {
     public int AttemptId { get; set; }
@@ -23,7 +19,7 @@ public class AttemptResultDto
     public int? ListeningScaled { get; set; }
     public int? ReadingScaled { get; set; }
     public int? TotalScaled { get; set; }
-    /// <summary>Chỉ có ở bài kiểm tra đầu vào (Scope = PLACEMENT): Level ước tính của từng kỹ năng theo LevelBand. Điểm *Scaled khi đó là điểm ước tính.</summary>
+    // Chỉ có ở bài kiểm tra đầu vào
     public LevelInfoDto? ListeningLevel { get; set; }
     public LevelInfoDto? ReadingLevel { get; set; }
     public List<PartResultDto> Parts { get; set; } = [];

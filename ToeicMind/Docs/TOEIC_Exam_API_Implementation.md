@@ -35,7 +35,7 @@ P03-02/03/04 đã có API quản trị và kiểm thử, xem [hợp đồng nộ
 | Mã | Quyết định người dùng | Trạng thái |
 |---|---|---|
 | EXAM-Q01 | Mã đề nhập hoặc tự sinh; chuẩn hóa metadata trên bản sao, Test_3 làm chuẩn; nghĩa gốc lấy riêng từ meaning_base | Đã chốt; không dùng nghĩa Test_1 để lấp nghĩa gốc |
-| Q05 | Chỉ sửa metadata sau khi có lượt làm; khóa cấu trúc/câu/đáp án/media/hướng dẫn đã dùng; sửa lớn tạo đề mới | Đã triển khai, bao gồm lịch sử BANK và hướng dẫn mặc định hiệu lực |
+| Q05 | Chỉ sửa metadata sau khi có lượt làm; khóa cấu trúc/câu/đáp án/media/hướng dẫn riêng đã dùng; sửa lớn tạo đề mới. Hướng dẫn mặc định luôn được sửa | Đã triển khai, bao gồm lịch sử BANK |
 | EXAM-Q02 | R2 riêng tư, kiểm tra quyền rồi cấp URL ký có hạn | Đã triển khai URL xem trước cho ADMIN; quyền phát theo Attempt thuộc P06/P08 |
 | EXAM-Q03 | Người dùng tự sửa file Test_3 trước khi nhập | Chờ file; không tự sửa 19 câu đã báo |
 | EXAM-Q04 / ISSUE-019 | v.phr → phr.v; n.phr và adv.phr → phr, báo cáo từng dòng | Đã chốt; report ghi 14 dòng cần chuyển |

@@ -2,7 +2,6 @@ using ToeicMind.DTOs.Learning.Response;
 
 namespace ToeicMind.DTOs.Dashboard.Response;
 
-/// <summary>Thống kê học tập của một học viên (cho Admin).</summary>
 public class LearnerStatsDto
 {
     public int UserId { get; set; }

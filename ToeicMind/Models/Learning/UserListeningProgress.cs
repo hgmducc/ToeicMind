@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ToeicMind.Models.Learning;
 
-/// <summary>Tiến độ Nghe chép của người học theo từng bộ clip (ListeningItem): số lần luyện, chế độ và độ chính xác gần nhất/tốt nhất.</summary>
 [Table("UserListeningProgress", Schema = "dbo")]
 [PrimaryKey(nameof(UserId), nameof(ItemId))]
 public class UserListeningProgress

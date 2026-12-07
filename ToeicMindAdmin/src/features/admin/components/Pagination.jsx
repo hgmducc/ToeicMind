@@ -1,3 +1,4 @@
+// Thanh phân trang
 export function Pagination({ page, total, pageSize = 10, onChange, loading }) {
   const pages = Math.max(1, Math.ceil(total / pageSize))
   return (

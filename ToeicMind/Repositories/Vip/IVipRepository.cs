@@ -3,13 +3,10 @@ using ToeicMind.Models.Vip;
 
 namespace ToeicMind.Repositories.Vip;
 
-/// <summary>Một đơn thanh toán kèm email người mua (cho Admin).</summary>
 public record OrderRow(PaymentOrder Order, string UserEmail);
 
-/// <summary>Một dòng lịch sử VIP kèm thông tin đơn (PURCHASE) và tên quản trị viên (ADMIN_*).</summary>
 public record VipHistoryRow(VipHistory Entry, string? PlanName, int? Amount, string? TxnRef, string? ActorName);
 
-/// <summary>Hợp đồng truy cập dữ liệu VIP: thời hạn VIP của người dùng, gói, đơn thanh toán (xem VipRepository).</summary>
 public interface IVipRepository
 {
     // Vai trò và thời hạn VIP hiện tại; null nếu không có người dùng.

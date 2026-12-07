@@ -6,10 +6,8 @@ import { useAsync } from '../../../hooks/useAsync.js'
 import { useStoredState } from '../../../hooks/useStoredState.js'
 import { createMySet, getMySets } from '../services/vocabApi.js'
 
-/**
- * Chọn bộ từ riêng để lưu từ vào (hoặc tạo bộ mới ngay tại đây). Nhớ bộ vừa chọn để lần sau chọn sẵn.
- * onPick({ userVocabSetId, name }) khi bấm Lưu; onClose khi hủy.
- */
+// Chọn bộ từ riêng để lưu từ vào (hoặc tạo bộ mới ngay tại đây). Nhớ bộ vừa chọn để lần sau chọn sẵn.
+// onPick({ userVocabSetId, name }) khi bấm Lưu; onClose khi hủy.
 export function SaveToSetDialog({ subtitle, onPick, onClose }) {
   const { data, error, loading, reload } = useAsync(getMySets, [])
   const [lastSet, setLastSet] = useStoredState('toeicmind_fe_vocab_last_set', 0)

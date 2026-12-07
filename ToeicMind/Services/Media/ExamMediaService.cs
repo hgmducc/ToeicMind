@@ -7,7 +7,7 @@ using ToeicMind.Services.Exams;
 
 namespace ToeicMind.Services.Media;
 
-/// <summary>Nghiệp vụ media của đề: kiểm tra tên/định dạng/dung lượng, upload lên R2, ghi database, tạo link ký, danh sách vị trí cần file.</summary>
+// Kiểm tra file, upload R2, ký link
 public class ExamMediaService : IExamMediaService
 {
     private readonly IExamContentRepository _repo;

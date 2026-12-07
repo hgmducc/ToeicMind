@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Dashboard.Response;
 
-/// <summary>Thống kê một câu khó: tỷ lệ trả lời sai.</summary>
 public class QuestionStatDto
 {
     public int QuestionId { get; set; }

@@ -7,10 +7,7 @@ using ToeicMind.Services.Exams;
 
 namespace ToeicMind.Controllers;
 
-/// <summary>
-/// API quản trị đề thi (Exam), chỉ ADMIN: danh sách, chi tiết, tạo, sửa, xóa mềm, khôi phục; đọc nhóm câu hỏi cho trình biên soạn;
-/// lưu cả đề từ trình biên soạn/Excel và xem lại dữ liệu nguồn; kiểm tra điều kiện, xuất bản và gỡ xuất bản.
-/// </summary>
+// Quản trị đề thi: soạn, nhập Excel, xuất bản
 [Route("api/admin/exams")]
 [Authorize(Roles = "ADMIN")]
 public class AdminExamsController : ApiControllerBase
@@ -59,20 +56,18 @@ public class AdminExamsController : ApiControllerBase
 
     // ---------- Nội dung đề ----------
 
-    /// <summary>Các nhóm câu hỏi của đề (kèm câu hỏi, đáp án, media) cho trình biên soạn; partNo giới hạn một Part.</summary>
     [HttpGet("{id:int:min(1)}/groups")]
     public async Task<IActionResult> Groups(int id, [FromQuery, Range(1, 7)] byte? partNo) =>
         Respond(await _content.GetGroupsAsync(id, partNo));
 
-    /// <summary>Tạo đề mới từ nội dung Excel/trình biên soạn (một giao dịch, lỗi thì chưa ghi dòng nào).</summary>
+    // Tạo đề mới trong một giao dịch, lỗi thì không ghi gì
     [HttpPost("import"), RequestSizeLimit(MaxContentBytes)]
     public async Task<IActionResult> Import(SaveExamContentRequestDto dto) => SaveContent(null, await _content.SavePackageAsync(null, dto, UserId));
 
-    /// <summary>Lưu lại toàn bộ nội dung của đề đã có.</summary>
     [HttpPut("{id:int:min(1)}/content"), RequestSizeLimit(MaxContentBytes)]
     public async Task<IActionResult> UpdateContent(int id, SaveExamContentRequestDto dto) => SaveContent(id, await _content.SavePackageAsync(id, dto, UserId));
 
-    /// <summary>Dữ liệu nguồn (các sheet Excel) đã nhập của đề; 204 nếu chưa có.</summary>
+    // Dữ liệu Excel đã nhập; 204 nếu chưa có
     [HttpGet("{id:int:min(1)}/import-source")]
     public async Task<IActionResult> ImportSource(int id)
     {
@@ -91,7 +86,7 @@ public class AdminExamsController : ApiControllerBase
 
     // ---------- Xuất bản ----------
 
-    /// <summary>Kiểm tra đề có đủ điều kiện xuất bản không (chưa ghi gì).</summary>
+    // Chỉ kiểm tra điều kiện xuất bản, không ghi
     [HttpGet("{id:int:min(1)}/publish-check")]
     public async Task<IActionResult> PublishCheck(int id)
     {
@@ -99,7 +94,6 @@ public class AdminExamsController : ApiControllerBase
         return issues.Any(i => i.Code == "EXAM_NOT_FOUND") ? Fail("EXAM_NOT_FOUND") : Ok(new { isValid = issues.Count == 0, issues });
     }
 
-    /// <summary>Đổi trạng thái đề: PUBLISHED (xuất bản, phải đủ điều kiện) hoặc DRAFT (gỡ về bản nháp).</summary>
     [HttpPut("{id:int:min(1)}/status")]
     public async Task<IActionResult> ChangeStatus(int id, ChangeExamStatusRequestDto dto) =>
         dto.Status == "DRAFT" ? await UnpublishAsync(id) : await PublishAsync(id);

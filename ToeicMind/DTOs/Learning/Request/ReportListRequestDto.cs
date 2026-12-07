@@ -2,7 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ToeicMind.DTOs.Learning.Request;
 
-/// <summary>Phân trang và lọc báo lỗi.</summary>
 public class ReportListRequestDto
 {
     [Range(1, 1000000)]

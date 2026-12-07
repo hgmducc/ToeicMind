@@ -1,8 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>
-/// Một chủ điểm (thẻ chủ điểm của ngân hàng câu hỏi, gồm cả loại con) và kết quả của người học. CardKey dùng trực tiếp cho POST /api/bank/attempts.
-/// </summary>
 public class TopicInsightDto
 {
     public byte PartNo { get; set; }

@@ -2,7 +2,6 @@ using ToeicMind.Models.Catalogs;
 
 namespace ToeicMind.Repositories.Learning;
 
-/// <summary>Hợp đồng truy cập dữ liệu tiến độ học: tiến độ theo Part, ngân hàng câu hỏi, ngày học, điểm, tổng hợp người học (xem ProgressRepository).</summary>
 public interface IProgressRepository
 {
     Task<List<PartProgressDto>> GetPartProgressAsync(int userId);

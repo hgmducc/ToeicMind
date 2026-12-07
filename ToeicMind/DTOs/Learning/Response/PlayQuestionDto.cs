@@ -1,6 +1,6 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Một câu hỏi để làm bài (không lộ đáp án đúng).</summary>
+// Không chứa đáp án đúng
 public class PlayQuestionDto
 {
     public int QuestionId { get; set; }

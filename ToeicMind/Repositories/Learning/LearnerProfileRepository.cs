@@ -3,7 +3,6 @@ using ToeicMind.Data;
 
 namespace ToeicMind.Repositories.Learning;
 
-/// <summary>Truy cập dữ liệu cá nhân hóa: mục tiêu học (các cột mục tiêu của Users, CHG-012) và các lượt làm bài có điểm của người học.</summary>
 public class LearnerProfileRepository : ILearnerProfileRepository
 {
     private readonly AppDbContext _db;

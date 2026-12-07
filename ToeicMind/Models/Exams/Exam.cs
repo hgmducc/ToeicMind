@@ -24,11 +24,11 @@ public class Exam
     [MaxLength(10), Column(TypeName = "varchar(10)")]
     public string Status { get; set; } = "DRAFT";
 
-    /// <summary>Ghi đè quyền làm đề của bộ đề: FREE hoặc VIP; NULL = theo ExamSet.ExamAccess.</summary>
+    // null = theo ExamSet.ExamAccess
     [MaxLength(10), Column(TypeName = "varchar(10)")]
     public string? AccessLevel { get; set; }
 
-    /// <summary>Quyền làm đề thực tế (AccessLevel ?? ExamSet.ExamAccess). Không lưu; chỉ có khi truy vấn danh sách/chi tiết dựng sẵn giá trị này.</summary>
+    // Không lưu database
     [NotMapped]
     public string EffectiveAccess { get; set; } = Access.Free;
 

@@ -2,7 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ToeicMind.DTOs.Vip.Request;
 
-/// <summary>Phân trang và lọc đơn thanh toán (Admin có thể lọc theo UserId).</summary>
 public class OrderListRequestDto
 {
     [Range(1, 1000000)]

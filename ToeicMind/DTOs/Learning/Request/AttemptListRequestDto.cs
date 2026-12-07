@@ -2,7 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ToeicMind.DTOs.Learning.Request;
 
-/// <summary>Bộ lọc lịch sử làm bài.</summary>
 public class AttemptListRequestDto
 {
     [Range(1, 1000000)]

@@ -3,7 +3,6 @@ using ToeicMind.Models.Exams;
 
 namespace ToeicMind.Repositories.Exams;
 
-/// <summary>Hợp đồng truy cập dữ liệu bộ đề và đề thi (xem ExamRepository).</summary>
 public interface IExamRepository
 {
     Task<(IReadOnlyList<ExamSetSummary> Items, int TotalCount)> ListSetsAsync(ExamPageRequestDto query, bool learner, bool deleted = false);

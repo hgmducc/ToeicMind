@@ -1,3 +1,4 @@
+// Thông báo kết quả/lỗi từ API
 export function ApiNotice({ notice }) {
   if (!notice) return null
   return (

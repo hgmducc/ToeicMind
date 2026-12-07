@@ -2,12 +2,10 @@ using ToeicMind.Models.Catalogs;
 
 namespace ToeicMind.Repositories.Learning;
 
-/// <summary>Hợp đồng truy cập dữ liệu lượt làm bài (xem AttemptRepository).</summary>
 public interface IAttemptRepository
 {
     Task<List<ScopeQuestion>> GetScopeQuestionsAsync(int examId, IReadOnlyCollection<byte> partNos);
     Task<List<ScopeQuestion>> GetQuestionsByGroupsAsync(IReadOnlyCollection<int> groupIds);
-    Task<List<PartSetting>> GetPartSettingsAsync();
     // Lượt kiểm tra đầu vào mang sẵn Attempt.PlacementTestId.
     Task<Attempt> CreateAsync(Attempt attempt, IReadOnlyCollection<int> questionIds);
 

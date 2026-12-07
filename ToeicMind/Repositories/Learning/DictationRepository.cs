@@ -6,13 +6,7 @@ using ToeicMind.Repositories.Exams;
 
 namespace ToeicMind.Repositories.Learning;
 
-/// <summary>
-/// Truy cập dữ liệu Nghe chép. "Bộ clip luyện được" = ListeningItem chưa xóa, gắn với nhóm câu chưa xóa của một đề (và bộ đề) chưa xóa, có ít nhất một clip chưa xóa.
-/// Không dùng cờ ListeningItem.IsPublished cho bộ clip cắt từ đề vì nhập/sửa nhóm câu từ Admin không bao giờ bật cờ này.
-/// Bộ clip sưu tầm (UC-28 TH2, GroupId NULL) thì ngược lại: chỉ hiện khi Admin đã xuất bản.
-/// Đề phải ở trạng thái PUBLISHED chỉ khi bật cấu hình Learning:StudyContentOnlyPublished (mặc định tắt, vì đề chỉ có phần Nghe không xuất bản được: sp_PublishExam đòi đủ 7 Part).
-/// Clip chưa có audio vẫn hiện (người học nghe chép được khi Admin tải audio clip lên; chưa có thì trình luyện báo "chưa có âm thanh").
-/// </summary>
+// Clip cắt từ đề không xét IsPublished; clip sưu tầm phải xuất bản
 public class DictationRepository : IDictationRepository
 {
     private readonly AppDbContext _db;

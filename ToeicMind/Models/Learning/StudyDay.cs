@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ToeicMind.Models.Learning;
 
-/// <summary>Ngày người học có hoạt động (để tính chuỗi ngày học). StudyDate theo múi giờ người học.</summary>
+// StudyDate theo múi giờ người học
 [Table("StudyDay", Schema = "dbo")]
 [PrimaryKey(nameof(UserId), nameof(StudyDate))]
 public class StudyDay

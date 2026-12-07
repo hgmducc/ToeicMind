@@ -38,13 +38,11 @@ export function modeCountFor(item, sort, rng = Math.random) {
   return 2 + Math.floor(rng() * 2)
 }
 
-/**
- * Lập bước luyện tập sau khi phân loại. Từ Dễ không vào bước này.
- * @param {object} options
- * @param {Array} options.items  thẻ của lượt [{ word, contexts, kind: NEW|REVIEW|CHECK }]
- * @param {object} options.sorts kết quả phân loại theo id từ: { [id]: { sort } }
- * @param {object} options.config { modeIds, diff }
- */
+// Lập bước luyện tập sau khi phân loại. Từ Dễ không vào bước này.
+// @param {object} options
+// @param {Array} options.items  thẻ của lượt [{ word, contexts, kind: NEW|REVIEW|CHECK }]
+// @param {object} options.sorts kết quả phân loại theo id từ: { [id]: { sort } }
+// @param {object} options.config { modeIds, diff }
 export function planLearning({ items, env, sorts = {}, config, rng = Math.random }) {
   const learn = items.filter((item) => item.kind !== 'NEW' || sorts[idOf(item.word)]?.sort !== 'easy')
   const levelOf = (item) => {

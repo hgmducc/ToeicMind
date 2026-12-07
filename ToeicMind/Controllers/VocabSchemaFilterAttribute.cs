@@ -4,10 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ToeicMind.Controllers;
 
-/// <summary>
-/// Thiếu bảng/cột của CHG-005 (SQL 208 = tên đối tượng sai, 207 = tên cột sai): báo rõ cần chạy migration
-/// (VOCAB_SCHEMA_MISSING, 503) thay vì lỗi hệ thống chung.
-/// </summary>
+// Database thiếu bảng từ vựng → trả 503
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
 public sealed class VocabSchemaFilterAttribute : ExceptionFilterAttribute
 {

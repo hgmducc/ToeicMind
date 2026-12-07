@@ -3,10 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace ToeicMind.DTOs.Learning.Request;
 
-/// <summary>
-/// Lưu mục tiêu học của người học (CHG-007). Gửi đủ ba trường mỗi lần; null = bỏ trống trường đó.
-/// TargetScore là điểm TOEIC tổng (10–990, bội số của 5); ExamDate là ngày thi dự kiến (yyyy-MM-dd, từ hôm nay trở đi); DailyMinutes là số phút học mỗi ngày (5–600).
-/// </summary>
+// Gửi đủ 3 trường; null = bỏ trống
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public class SaveLearnerProfileRequestDto : IValidatableObject
 {

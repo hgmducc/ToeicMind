@@ -7,11 +7,7 @@ using ToeicMind.Models.Catalogs;
 
 namespace ToeicMind.Repositories.Grammar;
 
-/// <summary>
-/// Truy cập bài ngữ pháp (GrammarArticle) và chủ điểm (phân loại Part 5 có QuestionCategory.GrammarSortOrder, CHG-012).
-/// Mã chủ điểm là CategoryId. Mỗi chủ điểm chỉ có một bài chưa xóa; UX_GrammarArticle_Category từ chối bản thứ hai
-/// (kể cả hai request đồng thời) → GRAMMAR_ARTICLE_EXISTS.
-/// </summary>
+// Unique index đảm bảo mỗi chủ điểm một bài
 public class GrammarArticleRepository : IGrammarArticleRepository
 {
     private readonly AppDbContext _db;

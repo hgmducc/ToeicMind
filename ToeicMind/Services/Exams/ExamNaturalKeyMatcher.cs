@@ -2,7 +2,7 @@ using ToeicMind.Models.Exams;
 
 namespace ToeicMind.Services.Exams;
 
-/// <summary>Khớp nội dung gửi lên (không có ID) với dữ liệu đã lưu theo khóa tự nhiên để cập nhật tại chỗ thay vì tạo lại.</summary>
+// Khớp theo khóa tự nhiên để cập nhật tại chỗ
 public static class ExamNaturalKeyMatcher
 {
     // Gán lại ID đã lưu cho nội dung gửi lên không kèm ID (file Excel/JSON không chứa ID database)

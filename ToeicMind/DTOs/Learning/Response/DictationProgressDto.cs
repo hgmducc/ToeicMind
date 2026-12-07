@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Tiến độ Nghe chép của một bộ clip sau khi ghi nhận một lượt luyện.</summary>
 public class DictationProgressDto
 {
     public int ItemId { get; set; }

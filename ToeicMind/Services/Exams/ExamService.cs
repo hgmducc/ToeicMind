@@ -7,7 +7,6 @@ using ToeicMind.Services.Vip;
 
 namespace ToeicMind.Services.Exams;
 
-/// <summary>Nghiệp vụ bộ đề và đề thi: danh sách, tạo, sửa, xóa mềm, khôi phục.</summary>
 public class ExamService : IExamService
 {
     private readonly IExamRepository _repo;

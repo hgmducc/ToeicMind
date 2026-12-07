@@ -7,10 +7,7 @@ using ToeicMind.Repositories.Vip;
 
 namespace ToeicMind.Services.Vip;
 
-/// <summary>
-/// Nghiệp vụ VIP. Luồng mua: tạo đơn PENDING → chuyển sang VNPay → VNPay gọi IPN (server) và đưa trình duyệt về return URL;
-/// cả hai cùng gọi <see cref="ConfirmPaymentAsync"/>, đơn chỉ được chốt đúng một lần nên VIP không bị cộng hai lần.
-/// </summary>
+// IPN và return URL cùng xác nhận nhưng đơn chỉ chốt một lần
 public class VipService : IVipService
 {
     private readonly IVipRepository _repo;

@@ -4,10 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ToeicMind.Models.Exams;
 
-/// <summary>
-/// Bộ clip nghe. TH1: cắt từ nhóm câu của đề gốc (GroupId, phân loại/Level lấy theo nhóm). TH2 (UC-28): clip sưu tầm riêng, GroupId NULL,
-/// Admin gán CategoryId/LevelNo (bắt buộc trước khi xuất bản) và bật IsPublished. CK_ListeningItem_NoDuplicateClassification cấm TH1 có phân loại riêng.
-/// </summary>
+// GroupId null = clip sưu tầm, ngược lại là cắt từ đề
 [Table("ListeningItem", Schema = "dbo")]
 public class ListeningItem
 {

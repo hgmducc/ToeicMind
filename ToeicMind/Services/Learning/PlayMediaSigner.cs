@@ -4,7 +4,7 @@ using ToeicMind.Services.Media;
 
 namespace ToeicMind.Services.Learning;
 
-/// <summary>Ký link đọc media (R2) cho người học. Ký xong mới trả về nên link luôn còn hạn; lỗi kho media không làm hỏng cả đề, link lỗi để rỗng.</summary>
+// Ký link R2; link lỗi để rỗng, không làm hỏng cả đề
 public class PlayMediaSigner
 {
     private readonly IMediaStorage _storage;

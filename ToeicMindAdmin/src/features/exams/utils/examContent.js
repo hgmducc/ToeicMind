@@ -1,3 +1,4 @@
+// Cấu trúc 7 Part và chuyển đổi dữ liệu nội dung đề
 export const PART_COUNTS = [6, 25, 39, 30, 30, 16, 54]
 export const PART_STARTS = [1, 7, 32, 71, 101, 131, 147]
 export const PART_GROUP_LIMITS = [1, 1, 3, 3, 1, 4, 5]

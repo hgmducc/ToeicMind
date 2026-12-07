@@ -1,3 +1,4 @@
+// Hook đóng/mở các khung hỗ trợ khi làm bài
 import { useStoredState } from '../../../hooks/useStoredState.js'
 
 export function useStudyPanels() {

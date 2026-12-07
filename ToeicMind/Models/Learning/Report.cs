@@ -3,7 +3,6 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ToeicMind.Models.Learning;
 
-/// <summary>Báo cáo lỗi nội dung của người học, gắn với đúng một đối tượng (câu hỏi hoặc từ vựng).</summary>
 [Table("Report", Schema = "dbo")]
 public class Report
 {
@@ -29,7 +28,6 @@ public class Report
     public DateTime? HandledAt { get; set; }
 }
 
-/// <summary>Giá trị của cột Report.Status.</summary>
 public static class ReportStatus
 {
     public const string New = "NEW";

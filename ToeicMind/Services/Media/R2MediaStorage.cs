@@ -5,7 +5,7 @@ using Amazon.S3.Model;
 
 namespace ToeicMind.Services.Media;
 
-/// <summary>Lưu và đọc tệp media trên Cloudflare R2 qua giao thức S3 (bucket riêng tư, đọc bằng link ký có hạn).</summary>
+// Cloudflare R2 qua giao thức S3, bucket riêng tư
 public class R2MediaStorage : IMediaStorage, IDisposable
 {
     private readonly IConfiguration _config;

@@ -7,7 +7,7 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace ToeicMind.Services.Auth;
 
-/// <summary>Tạo access token JWT, refresh token ngẫu nhiên và băm token (SHA-256) để lưu vào database.</summary>
+// Tạo JWT, refresh token và băm SHA-256
 public class JwtService : IJwtService
 {
     private readonly IConfiguration _config;

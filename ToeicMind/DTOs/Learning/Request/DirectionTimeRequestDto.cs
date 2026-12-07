@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace ToeicMind.DTOs.Learning.Request;
 
-/// <summary>Số giây vừa xem hướng dẫn, cộng vào DirectionSeconds (không tính vào đồng hồ thi, BR-27).</summary>
+// Không tính vào giờ thi
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public class DirectionTimeRequestDto
 {

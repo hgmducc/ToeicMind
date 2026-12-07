@@ -3,11 +3,7 @@ using ToeicMind.Repositories.Learning;
 
 namespace ToeicMind.Services.Learning;
 
-/// <summary>
-/// Nghiệp vụ bài kiểm tra đầu vào (CHG-007). Admin ghép bài từ các nhóm câu của đề đã xuất bản (chọn tay hoặc gợi ý tự động trải đều Level),
-/// đặt thời gian và bật một bài cho người học. Người học làm bài như Luyện thi (có giờ, chấm khi nộp); điểm ước tính và Level từng kỹ năng
-/// được dùng làm điểm xuất phát cho lộ trình cá nhân.
-/// </summary>
+// Admin ghép bài, người học làm như Luyện thi
 public class PlacementService : IPlacementService
 {
     private readonly IPlacementRepository _repo;

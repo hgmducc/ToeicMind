@@ -6,7 +6,7 @@ using ToeicMind.Data;
 
 namespace ToeicMind.Repositories.Learning;
 
-/// <summary>Truy cập dữ liệu tiến độ học. "Câu hợp lệ" = câu chưa xóa, thuộc đề đã xuất bản, chưa xóa, bộ đề chưa xóa.</summary>
+// Câu hợp lệ: chưa xóa và thuộc đề đã xuất bản
 public class ProgressRepository : IProgressRepository
 {
     private readonly AppDbContext _db;

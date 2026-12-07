@@ -4,7 +4,7 @@ using ToeicMind.Services.Auth;
 
 namespace ToeicMind.Controllers;
 
-/// <summary>API xác thực: đăng ký, đăng nhập (mật khẩu/Google), làm mới token, đăng xuất, đổi/đặt/quên/đặt lại mật khẩu.</summary>
+// Đăng ký, đăng nhập, token, mật khẩu
 [Route("api/[controller]")]
 [Authorize]
 public class AuthController : ApiControllerBase
@@ -75,10 +75,7 @@ public class AuthController : ApiControllerBase
         return user is null ? Unauthorized() : Ok(user);
     }
 
-    /// <summary>
-    /// Người dùng tự sửa hồ sơ của chính mình (tên hiển thị). Mã người dùng lấy từ token, không nhận từ request;
-    /// quản trị viên không có API sửa hồ sơ của người khác (chỉ đổi vai trò/trạng thái, thu hồi phiên).
-    /// </summary>
+    // UserId lấy từ token nên chỉ sửa được hồ sơ của mình
     [HttpPut("me")]
     public async Task<IActionResult> UpdateMe(UpdateProfileRequestDto dto)
     {

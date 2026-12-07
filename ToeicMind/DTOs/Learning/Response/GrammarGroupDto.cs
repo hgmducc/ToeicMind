@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Một nhóm chủ điểm ngữ pháp (ví dụ Từ loại, Động từ, Ngữ pháp khác) gồm các chủ điểm con.</summary>
 public class GrammarGroupDto
 {
     public int CategoryId { get; set; }

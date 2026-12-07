@@ -6,7 +6,7 @@ using ToeicMind.Services.Learning;
 
 namespace ToeicMind.Services.Dashboard;
 
-/// <summary>Nghiệp vụ thống kê cho Admin. Số liệu từng học viên dùng chung cách tính với trang của học viên để hai bên luôn khớp.</summary>
+// Dùng chung cách tính với trang học viên để số khớp nhau
 public class DashboardService : IDashboardService
 {
     private readonly IStatsRepository _stats;

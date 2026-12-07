@@ -1,6 +1,5 @@
 namespace ToeicMind.Services.Learning;
 
-/// <summary>Hợp đồng nghiệp vụ làm bài của người học (xem AttemptService). Mọi thao tác chỉ trên lượt làm của chính người dùng.</summary>
 public interface IAttemptService
 {
     Task<(AttemptDto? Result, string? Error)> StartAsync(int userId, StartAttemptRequestDto dto);

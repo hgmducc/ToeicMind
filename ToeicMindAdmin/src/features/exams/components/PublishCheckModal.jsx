@@ -1,3 +1,4 @@
+// Hộp thoại kiểm tra điều kiện xuất bản
 import { useEffect, useRef } from 'react'
 
 export function PublishCheckModal({

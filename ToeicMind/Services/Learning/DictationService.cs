@@ -6,14 +6,7 @@ using ToeicMind.Services.Vip;
 
 namespace ToeicMind.Services.Learning;
 
-/// <summary>
-/// Nghiệp vụ Nghe chép: người học nghe từng clip (câu cắt từ nhóm câu Nghe của đề gốc) rồi chép lại.
-/// Chia theo bộ đề gốc → đề → Part 1–4, hoặc lọc "Theo chủ đề" (loại bài, Level, dạng đặc biệt) và "Câu cần luyện".
-/// Luyện theo Part 1–4 bằng câu hỏi chuẩn của đề thì dùng ngân hàng câu hỏi (/api/bank), không dùng clip cắt.
-/// Server chỉ lưu tiến độ; việc ẩn từ và chấm độ chính xác do client thực hiện từ script trả về.
-/// Các danh sách (tổng quan, đề, chủ đề, bộ clip) công khai: userId null là khách, mọi bộ clip đều "chưa luyện".
-/// Nội dung clip (script, bản dịch, audio) và lưu tiến độ cần đăng nhập.
-/// </summary>
+// Server chỉ lưu tiến độ, client tự chấm
 public class DictationService : IDictationService
 {
     private readonly IDictationRepository _repo;

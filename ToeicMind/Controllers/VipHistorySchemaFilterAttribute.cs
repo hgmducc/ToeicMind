@@ -4,10 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ToeicMind.Controllers;
 
-/// <summary>
-/// Database chưa áp dụng phần F (lịch sử VIP) của 01_schema.sql: thiếu bảng/cột (SQL 208/207).
-/// Báo VIP_HISTORY_SCHEMA_MISSING (503) thay vì lỗi hệ thống chung. Chỉ gắn cho API lịch sử/cấp VIP.
-/// </summary>
+// Database thiếu bảng lịch sử VIP → trả 503
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
 public sealed class VipHistorySchemaFilterAttribute : ExceptionFilterAttribute
 {

@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ToeicMind.Models.Vip;
 
-/// <summary>Trạng thái đơn thanh toán (khớp CHECK trong database).</summary>
 public static class OrderStatus
 {
     public const string Pending = "PENDING";
@@ -12,7 +11,7 @@ public static class OrderStatus
     public const string Failed = "FAILED";
 }
 
-/// <summary>Một đơn mua gói VIP qua VNPay. Gói, giá và thời hạn được chụp lại lúc mua.</summary>
+// Giá và thời hạn lưu lại tại lúc mua
 [Table("PaymentOrder", Schema = "dbo")]
 [Index(nameof(TxnRef), IsUnique = true, Name = "UQ_PaymentOrder_TxnRef")]
 public class PaymentOrder
@@ -30,13 +29,12 @@ public class PaymentOrder
 
     public int DurationDays { get; set; }
 
-    /// <summary>Số tiền VND.</summary>
     public int Amount { get; set; }
 
     [MaxLength(10), Column(TypeName = "varchar(10)")]
     public string Provider { get; set; } = "VNPAY";
 
-    /// <summary>Mã tham chiếu gửi sang VNPay (vnp_TxnRef), duy nhất.</summary>
+    // vnp_TxnRef, duy nhất
     [MaxLength(40), Column(TypeName = "varchar(40)")]
     public string TxnRef { get; set; } = string.Empty;
 

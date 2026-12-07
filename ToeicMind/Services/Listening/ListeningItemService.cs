@@ -9,11 +9,7 @@ using ToeicMind.Services.Media;
 
 namespace ToeicMind.Services.Listening;
 
-/// <summary>
-/// UC-28 TH2: Admin quản lý bộ clip sưu tầm (không thuộc đề). Tạo bộ clip theo Part 1–4, gán loại bài và Level (bắt buộc trước khi xuất bản, A2),
-/// thêm/sửa/xóa clip với vai trò đúng Part (E1), tải audio từng clip, xuất bản/ẩn, xóa mềm/khôi phục (A3).
-/// Bộ clip đã xuất bản hiện trong Nghe chép của người học (DictationRepository) cùng bộ lọc loại bài/Level.
-/// </summary>
+// Quản lý bộ clip sưu tầm
 public class ListeningItemService : IListeningItemService
 {
     private static readonly Dictionary<byte, string[]> RolesByPart = new()

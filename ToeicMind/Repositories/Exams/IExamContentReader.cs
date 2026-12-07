@@ -2,10 +2,7 @@ using ToeicMind.DTOs.Exams.Response;
 
 namespace ToeicMind.Repositories.Exams;
 
-/// <summary>
-/// Đọc nội dung đề để hiển thị (chỉ đọc, nhanh). Khác với ExamContentRepository (nạp cả đồ thị entity để sửa),
-/// lớp này chạy vài truy vấn phẳng, chỉ lấy cột cần dùng và ghép sẵn thành DTO.
-/// </summary>
+// Chỉ đọc, truy vấn phẳng cho nhanh
 public interface IExamContentReader
 {
     // Các nhóm của một đề (có thể giới hạn một Part), sắp theo GroupOrder; bỏ qua dữ liệu đã xóa mềm.
@@ -27,11 +24,9 @@ public interface IExamContentReader
     Task<List<ExamDirectionDto>> ReadDirectionsAsync(int examId);
 }
 
-/// <summary>Một dòng dàn ý: nhóm câu hỏi và Part chứa nó.</summary>
 public record OutlineRow(byte PartNo, GroupOutlineDto Group);
 
-/// <summary>Nhóm câu hỏi để làm bài cùng các khóa media chưa ký (ký URL làm ở Service khi trả lời).</summary>
+// Media chưa ký URL, Service sẽ ký
 public record PlayGroupSource(PlayGroupDto Group, List<PlayMediaSource> Media);
 
-/// <summary>Một tệp media của nhóm (ClipId = null, dùng khi làm đề) hoặc của clip cắt (Nghe chép; ClipSeq dùng để sắp thứ tự).</summary>
 public record PlayMediaSource(int MediaId, int? ClipId, short ClipSeq, string MediaType, string? AltText, byte SortOrder, string StorageKey);

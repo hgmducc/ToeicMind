@@ -3,10 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace ToeicMind.DTOs.Listening.Request;
 
-/// <summary>
-/// Một clip của bộ sưu tầm. Vai trò theo Part (E1): Part 1 OPTION_A–D; Part 2 QUESTION, OPTION_A–C; Part 3, 4 SENTENCE.
-/// SeqNo bỏ trống khi thêm = nối vào cuối.
-/// </summary>
+// SeqNo bỏ trống = thêm cuối
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public class SaveListeningClipRequestDto
 {

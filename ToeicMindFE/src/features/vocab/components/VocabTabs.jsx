@@ -1,3 +1,4 @@
+// Thanh tab của mục từ vựng
 import { SegTabs } from '../../../components/ui/Controls.jsx'
 
 export function VocabTabs({ current }) {

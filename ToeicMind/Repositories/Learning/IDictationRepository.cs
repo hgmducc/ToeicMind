@@ -2,7 +2,6 @@ using ToeicMind.Models.Learning;
 
 namespace ToeicMind.Repositories.Learning;
 
-/// <summary>Hợp đồng truy cập dữ liệu Nghe chép: bộ clip của đề gốc, clip, và tiến độ nghe chép của người học.</summary>
 public interface IDictationRepository
 {
     // Các bộ clip luyện được (chưa xóa, thuộc đề chưa xóa, có ít nhất một clip; chỉ đề PUBLISHED nếu bật Learning:StudyContentOnlyPublished) khớp bộ lọc, kèm tiến độ của người dùng.

@@ -51,10 +51,8 @@ function Stepper({ stage }) {
   )
 }
 
-/**
- * Một lượt học: (1) phân loại từ mới bằng thẻ lật → (2) luyện tập bằng các dạng câu hỏi hệ thống chọn → (3) kết quả.
- * Từ ôn lại và từ đến lượt kiểm tra lại bỏ qua bước 1. Độ quen thuộc gửi lịch ôn luôn do hệ thống chấm từ câu trả lời.
- */
+// Một lượt học: (1) phân loại từ mới bằng thẻ lật → (2) luyện tập bằng các dạng câu hỏi hệ thống chọn → (3) kết quả.
+// Từ ôn lại và từ đến lượt kiểm tra lại bỏ qua bước 1. Độ quen thuộc gửi lịch ôn luôn do hệ thống chấm từ câu trả lời.
 export default function VocabSession({ prepared, config, autoSpeak, onRestart, header, homeLink, wordsLink }) {
   const { items, env } = prepared
   const navigate = useNavigate()

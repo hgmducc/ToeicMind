@@ -2,7 +2,7 @@ using Google.Apis.Auth;
 
 namespace ToeicMind.Services.Auth;
 
-/// <summary>Xác minh Google ID token bằng Client ID cấu hình (không cần client secret).</summary>
+// Xác minh Google ID token, không cần client secret
 public class GoogleAuthService : IGoogleAuthService
 {
     private readonly IConfiguration _config;

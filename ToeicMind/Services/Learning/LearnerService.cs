@@ -7,7 +7,7 @@ using ToeicMind.Services.Vip;
 
 namespace ToeicMind.Services.Learning;
 
-/// <summary>Nghiệp vụ tiến độ học: tổng quan học tập (chuỗi ngày học, độ chính xác, điểm, ngày học), ngân hàng câu hỏi (Part 1–7) theo thẻ Level/chủ điểm, tab Ngữ pháp. Danh sách thẻ công khai: khách xem được, chưa có tiến độ.</summary>
+// Tổng quan học tập, ngân hàng câu hỏi, ngữ pháp
 public partial class LearnerService : ILearnerService
 {
     private readonly IProgressRepository _progress;

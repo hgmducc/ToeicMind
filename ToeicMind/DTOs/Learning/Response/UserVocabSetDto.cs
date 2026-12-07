@@ -1,9 +1,6 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>
-/// Một bộ từ riêng của người học. LearnableCount: số từ hệ thống (có VocabId) học được bằng lịch ôn; từ tự thêm chỉ xem được.
-/// IsUnsorted = true: nhóm "Từ đã lưu trước đây" gồm các từ lưu trước khi có bộ riêng (UserVocabSetId = 0, không đổi tên/xóa được).
-/// </summary>
+// IsUnsorted: nhóm từ chưa thuộc bộ nào (Id 0)
 public class UserVocabSetDto
 {
     public int UserVocabSetId { get; set; }

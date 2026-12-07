@@ -4,7 +4,6 @@ using ToeicMind.Data;
 
 namespace ToeicMind.Repositories.Learning;
 
-/// <summary>Truy cập báo cáo lỗi nội dung của người học; Admin xử lý.</summary>
 public class ReportRepository : IReportRepository
 {
     private readonly AppDbContext _db;
@@ -26,7 +25,7 @@ public class ReportRepository : IReportRepository
             r.ArticleId == report.ArticleId && r.ListeningItemId == report.ListeningItemId &&
             (r.Status == ReportStatus.New || r.Status == ReportStatus.InProgress));
 
-    /// <summary>Trả null khi UX_Report_Open từ chối (hai request gửi đồng thời).</summary>
+    // null khi bị trùng do gửi đồng thời
     public async Task<Report?> AddAsync(Report report)
     {
         _db.Reports.Add(report);
@@ -67,7 +66,7 @@ public class ReportRepository : IReportRepository
         return report;
     }
 
-    /// <summary>Mở lại báo cáo đã đóng (về IN_PROGRESS) bị UX_Report_Open từ chối khi người học đã có báo cáo khác đang mở cho cùng nội dung.</summary>
+    // Không mở lại được nếu đã có báo cáo khác đang mở
     public async Task<(ReportDto? Result, string? Error)> UpdateAsync(int reportId, string status, string? adminNote, int adminId)
     {
         int changed;

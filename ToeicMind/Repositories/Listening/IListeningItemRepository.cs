@@ -4,7 +4,6 @@ using ToeicMind.Models.Exams;
 
 namespace ToeicMind.Repositories.Listening;
 
-/// <summary>Hợp đồng truy cập bộ clip sưu tầm (TH2, ListeningItem.GroupId NULL) và clip, audio của nó.</summary>
 public interface IListeningItemRepository
 {
     Task<(List<ListeningItemSummaryDto> Items, int TotalCount)> ListAsync(ListeningItemListRequestDto query);

@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Dashboard.Response;
 
-/// <summary>Tổng quan cho trang thống kê của Admin.</summary>
 public class DashboardSummaryDto
 {
     public UserCountsDto Users { get; set; } = new();

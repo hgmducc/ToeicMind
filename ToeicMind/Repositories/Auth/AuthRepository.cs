@@ -4,7 +4,7 @@ using ToeicMind.Data;
 
 namespace ToeicMind.Repositories.Auth;
 
-/// <summary>Truy vấn dữ liệu xác thực: người dùng, refresh token, mã OTP đặt lại mật khẩu.</summary>
+// Dữ liệu người dùng, refresh token, OTP
 public class AuthRepository : IAuthRepository
 {
     private readonly AppDbContext _db;

@@ -3,7 +3,7 @@ using ToeicMind.Repositories.AdminUsers;
 
 namespace ToeicMind.Services.AdminUsers;
 
-/// <summary>Chuyển người dùng (kèm số phiên) sang AdminUserDto; không lộ mật khẩu băm.</summary>
+// Không trả mật khẩu băm
 public static class AdminUserMapper
 {
     public static AdminUserDto ToDto(UserWithSessions row) => new()

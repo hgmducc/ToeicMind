@@ -1,6 +1,6 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Một tệp media kèm link đọc có hạn (ký tại thời điểm trả lời). ClipId chỉ có ở Nghe chép (clip cắt); làm đề luôn để trống.</summary>
+// URL đã ký, có thời hạn
 public class PlayMediaDto
 {
     public int MediaId { get; set; }

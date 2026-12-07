@@ -5,7 +5,7 @@ using ToeicMind.Services.Media;
 
 namespace ToeicMind.Controllers;
 
-/// <summary>API media của đề (audio/ảnh): upload, danh sách vị trí cần file, lấy link ký để nghe/xem, xóa. Chỉ ADMIN.</summary>
+// Quản trị audio/ảnh của đề
 [Authorize(Roles = "ADMIN")]
 public class AdminExamMediaController : ApiControllerBase
 {

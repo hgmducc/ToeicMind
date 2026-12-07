@@ -1,6 +1,5 @@
 namespace ToeicMind.DTOs.Learning.Response;
 
-/// <summary>Một đề (Test) trong bộ đề kèm thẻ Part 1–4 để nghe chép.</summary>
 public class DictationExamDto
 {
     public int ExamId { get; set; }

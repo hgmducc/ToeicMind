@@ -12,7 +12,7 @@ public class SaveExamSetRequestDto
     [MaxLength(1000)]
     public string? Description { get; set; }
 
-    /// <summary>Quyền theo từng tính năng của bộ đề (FREE hoặc VIP, mặc định FREE): làm đề, từ vựng, Nghe (Nghe chép + ngân hàng Part 1–4), Đọc (ngân hàng Part 5–7 + Ngữ pháp).</summary>
+    // Quyền FREE/VIP theo từng tính năng
     [RegularExpression("^(FREE|VIP)$", ErrorMessage = "Chỉ nhận FREE hoặc VIP")]
     public string ExamAccess { get; set; } = "FREE";
 

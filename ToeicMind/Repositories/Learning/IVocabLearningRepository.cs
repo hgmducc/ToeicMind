@@ -2,7 +2,6 @@ using ToeicMind.Models.Learning;
 
 namespace ToeicMind.Repositories.Learning;
 
-/// <summary>Hợp đồng truy cập dữ liệu học từ vựng: danh mục từ theo đề/Part (dùng cho cache), ngữ cảnh và tiến độ lặp lại ngắt quãng của người học.</summary>
 public interface IVocabLearningRepository
 {
     Task<List<VocabWordRow>> GetWordsAsync();

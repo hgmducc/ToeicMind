@@ -1,8 +1,5 @@
 namespace ToeicMind.Repositories.Auth;
 
-/// <summary>
-/// Interface định nghĩa các phương thức thao tác dữ liệu xác thực và người dùng.
-/// </summary>
 public interface IAuthRepository
 {
     // Tìm kiếm thông tin người dùng dựa theo địa chỉ Email.

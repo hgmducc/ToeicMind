@@ -6,6 +6,6 @@ public class PartCatalogDto
     public string Skill { get; set; } = string.Empty;
     public short StandardQuestionCount { get; set; }
     public byte OptionCount { get; set; }
-    /// <summary>Giây mỗi câu dùng để đề xuất thời gian thi theo Part (Nghe 27, Đọc 45).</summary>
+    // Dùng để đề xuất thời gian thi (Nghe 27s, Đọc 45s)
     public short? DefaultSecondsPerQuestion { get; set; }
 }
