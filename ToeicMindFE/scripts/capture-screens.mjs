@@ -37,7 +37,8 @@ try {
   for (const [label, viewport] of [['d', DESKTOP], ['m', MOBILE]]) {
     await page.setViewportSize(viewport)
     await page.goto(`${WEB}/vocab/play?src=PRACTICE&n=20`)
-    await page.locator('.vq-card').waitFor()
+    await page.locator('.sort-actions, .lc-card').first().waitFor()
+    if (await page.locator('.sort-actions').count()) await shot(`${label}-vocab-sort`)
     const seen = new Set()
     await playSession(page, {
       wrongEvery: 3,

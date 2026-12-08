@@ -1,0 +1,155 @@
+/*
+ * 08-account-vip.css — Trang Tài khoản Admin và hộp thoại VIP của người dùng.
+ * Nạp theo thứ tự trong src/index.css; file sau ghi đè file trước.
+ */
+
+/* Trang Tài khoản (18/11/2026): tự sửa tên hiển thị và đổi mật khẩu; không còn khối JSON UserDto. */
+.account-subtitle {
+  margin: 8px 0 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-base);
+}
+
+.account-form {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.account-form > .btn {
+  justify-self: start;
+}
+
+.account-form .admin-notice {
+  margin-bottom: 0;
+}
+
+.account-field {
+  display: grid;
+  gap: 6px;
+}
+
+.account-field label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.account-field input[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+
+.account-hint {
+  margin: 0;
+  font-size: var(--text-xs);
+}
+
+.account-error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.account-logout {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.account-logout .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 480px) {
+  .account-form > .btn, .account-logout .btn {
+    justify-self: stretch;
+  }
+}
+
+/* Hộp thoại VIP của người dùng (18/11/2026): cộng thêm ngày / thu hồi, bắt buộc lý do, lịch sử VIP. */
+.vip-grant-dialog form {
+  display: grid;
+  gap: 16px;
+}
+
+.vip-grant-actions {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+
+.vip-grant-actions legend {
+  padding: 0 6px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.vip-grant-actions label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  font-weight: 600;
+}
+
+.vip-grant-actions input:disabled + *, .vip-grant-actions label:has(input:disabled) {
+  color: var(--color-muted);
+}
+
+.vip-grant-dialog textarea {
+  width: 100%;
+}
+
+.vip-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vip-quick .btn[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.vip-history-title {
+  margin: 24px 0 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-base);
+}
+
+.vip-history-table {
+  max-height: 320px;
+  overflow: auto;
+}
+
+.vip-history-table table {
+  width: 100%;
+  font-size: var(--text-sm);
+}
+
+.vip-history-table td {
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.vip-history-table td:first-child {
+  white-space: nowrap;
+}
+
+.vip-grant-dialog .modal-actions {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-top: 0;
+}

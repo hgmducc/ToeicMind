@@ -7,7 +7,7 @@ const navItems = [
   ['dashboard', 'Tổng quan', 'sparkles'], ['exams', 'Bộ đề & Đề thi', 'layers'],
   ['upload', 'Tải lên & Biên soạn', 'book'], ['directions', 'Hướng dẫn', 'headphones'],
   ['media', 'Media', 'copy'], ['catalog', 'Danh mục', 'shield'], ['grammar', 'Bài ngữ pháp', 'text'],
-  ['listening', 'Clip nghe sưu tầm', 'volume'], ['placement', 'Kiểm tra đầu vào', 'target'],
+  ['placement', 'Kiểm tra đầu vào', 'target'],
   ['users', 'Người dùng', 'user'], ['vip', 'VIP & Thanh toán', 'sparkles'], ['reports', 'Báo lỗi', 'alert-circle'],
   ['user_info', 'Tài khoản Admin', 'user'],
 ]

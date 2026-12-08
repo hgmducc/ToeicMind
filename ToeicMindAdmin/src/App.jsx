@@ -12,7 +12,6 @@ import { isAuthSession, readSession, sessionData, writeSession } from './feature
 import { CatalogView } from './features/admin/components/CatalogView.jsx'
 import { DirectionsView } from './features/admin/components/DirectionsView.jsx'
 import { GrammarArticlesView } from './features/admin/components/GrammarArticlesView.jsx'
-import { ListeningItemsView } from './features/admin/components/ListeningItemsView.jsx'
 import { MediaSlotsView } from './features/admin/components/MediaSlotsView.jsx'
 import { PlacementView } from './features/admin/components/PlacementView.jsx'
 import { ReportsView } from './features/admin/components/ReportsView.jsx'
@@ -194,7 +193,6 @@ export default function App() {
           <Route path="/catalog" element={<CatalogView session={session} />} />
           <Route path="/placement-tests" element={<PlacementView session={session} />} />
           <Route path="/grammar" element={<GrammarArticlesView session={session} />} />
-          <Route path="/listening" element={<ListeningItemsView session={session} />} />
           <Route path="/users" element={<UsersView session={session} />} />
           <Route path="/vip" element={<VipView session={session} />} />
           <Route path="/stats" element={<Navigate to="/dashboard" replace />} />

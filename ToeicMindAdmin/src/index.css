@@ -1,5 +1,27 @@
-@import './styles/tokens.css';
-@import './styles/global.css';
-@import './styles/auth.css';
-@import './styles/admin.css';
-@import './styles/placement.css';
+/*
+ * ToeicMind — giao diện quản trị (Admin). Mục lục CSS (xem chi tiết ở src/styles/README.md).
+ * THỨ TỰ NẠP QUAN TRỌNG: file sau ghi đè file trước khi trùng độ ưu tiên selector.
+ *
+ * 1. shared/  — DÙNG CHUNG với ToeicMindFE, phải giữ giống hệt ở hai ứng dụng.
+ *    00-tokens.css    Biến thiết kế: màu, chữ, khoảng cách, bo góc, bóng. Đổi màu/cỡ chữ: SỬA Ở ĐÂY.
+ * 2. admin/   — Riêng Admin, đánh số theo thứ tự nạp (01 khung → 09 màn cụ thể).
+ * 3. exam-preview.css nạp riêng trong ExamPreviewView.jsx (chỉ khi mở xem trước đề).
+ */
+@import './styles/shared/00-tokens.css';
+@import './styles/shared/00-global.css';
+@import './styles/shared/01-shell-brand.css';
+@import './styles/shared/02-illustrations.css';
+@import './styles/shared/03-forms.css';
+@import './styles/shared/04-google-modal.css';
+@import './styles/shared/05-account-pages.css';
+
+@import './styles/admin/01-layout.css';            /* Khung trang, thanh bên, vùng nội dung */
+@import './styles/admin/02-dashboard-kpi.css';     /* Ô số liệu trang Tổng quan */
+@import './styles/admin/03-exam-editor.css';       /* Tải lên & biên soạn đề */
+@import './styles/admin/04-controls.css';          /* Nút, hộp thoại, bảng, thanh thao tác */
+@import './styles/admin/05-admin-components.css';  /* Thành phần nghiệp vụ dùng lại */
+@import './styles/admin/06-pages.css';             /* Người dùng, báo lỗi, Tổng quan, VIP */
+@import './styles/admin/07-design-overrides.css';  /* Ghi đè theo quy chuẩn thiết kế 2.0 */
+@import './styles/admin/08-account-vip.css';       /* Tài khoản Admin, hộp thoại VIP */
+@import './styles/admin/09-grammar-preview.css';   /* Bài ngữ pháp trong khung soạn */
+@import './styles/placement.css';                  /* Kiểm tra đầu vào */

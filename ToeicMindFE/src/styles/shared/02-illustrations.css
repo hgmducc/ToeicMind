@@ -1,0 +1,421 @@
+/*
+ * shared/02-illustrations.css — Hình minh họa bằng CSS ở trang đăng nhập (chỉ để trang trí).
+ * DÙNG CHUNG: giữ file này giống hệt nhau ở ToeicMindFE và ToeicMindAdmin.
+ */
+
+/* Native vector/CSS illustrations, decorative only */
+.artwork {
+  position: relative;
+  height: 338px;
+  width: 100%;
+  max-width: 490px;
+  margin: 32px auto 0;
+}
+
+.art-orbit {
+  position: absolute;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  width: 350px;
+  height: 350px;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+.art-orbit-two {
+  width: 260px;
+  height: 260px;
+  top: 45px;
+}
+
+.art-spark {
+  position: absolute;
+  color: var(--color-muted);
+}
+
+.art-spark-one {
+  top: 55px;
+  left: 3%;
+  transform: rotate(-12deg);
+}
+
+.art-spark-two {
+  right: 3%;
+  bottom: 18px;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--color-brand-300);
+}
+
+.art-book {
+  position: absolute;
+  border-radius: 13px 18px 18px 13px;
+  width: 260px;
+  height: 230px;
+  top: 44px;
+  left: 50%;
+  transform-origin: center 90%;
+}
+
+.art-book-back {
+  background: var(--color-brand-400);
+  transform: translateX(-50%) rotate(-15deg);
+  border: 1px solid var(--color-border-strong);
+}
+
+.art-book-front {
+  background: var(--color-primary);
+  color: var(--color-on-dark);
+  transform: translateX(-43%) rotate(12deg);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 17px;
+  box-shadow: 0 15px 24px color-mix(in srgb, var(--color-ink) 9%, transparent);
+}
+
+.art-book-front > span {
+  font-size: 7px;
+  letter-spacing: 1.4px;
+}
+
+.vocabulary-card {
+  position: absolute;
+  width: 262px;
+  left: 50%;
+  top: 8px;
+  padding: 23px 25px 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: 0 15px 36px color-mix(in srgb, var(--color-ink) 7%, transparent);
+  border-radius: 15px;
+  transform: translateX(-53%) rotate(-5deg);
+}
+
+.art-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--color-muted);
+}
+
+.mini-icon {
+  display: grid;
+  place-items: center;
+  height: 30px;
+  width: 30px;
+  border-radius: 9px;
+  background: var(--color-panel);
+  color: var(--color-muted);
+}
+
+.vocabulary-card h3 {
+  font-size: 58px;
+  letter-spacing: -3px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-top: 5px;
+}
+
+.vocabulary-card h3 > span {
+  color: var(--color-muted);
+}
+
+.word-pronunciation {
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+.word-pronunciation > span {
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--color-hover);
+  font-size: 9px;
+}
+
+.word-meaning {
+  margin-top: 18px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.word-example {
+  font-size: 10px;
+  color: var(--color-muted);
+  margin-top: 3px;
+}
+
+.word-card-bottom {
+  margin-top: 20px;
+  padding-top: 11px;
+  border-top: 1px solid var(--color-border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.word-card-bottom > span > span {
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+.word-card-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.word-card-dots i {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-brand-200);
+}
+
+.word-card-dots i:first-child {
+  width: 12px;
+  border-radius: 3px;
+  background: var(--color-brand-500);
+}
+
+.listening-card {
+  display: flex;
+  position: absolute;
+  left: 48%;
+  top: 221px;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 17px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: 13px;
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--color-ink) 7%, transparent);
+  transform: translateX(-29%) rotate(5deg);
+}
+
+.listening-icon {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 10px;
+  background: var(--color-panel);
+  color: var(--color-muted);
+}
+
+.listening-card strong {
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.waveform {
+  height: 25px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 5px;
+}
+
+.waveform i {
+  width: 2px;
+  border-radius: 2px;
+  background: var(--color-brand-400);
+  max-height: 23px;
+}
+
+.waveform i:nth-child(n+16) {
+  background: var(--color-brand-200);
+}
+
+.audio-time {
+  font-size: 8px;
+  color: var(--color-muted);
+  margin-top: 25px;
+}
+
+.art-tag {
+  position: absolute;
+  bottom: 0;
+  left: 8%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-muted);
+  font-size: 9px;
+  transform: rotate(-5deg);
+}
+
+.art-tag > span {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  background: var(--color-brand-200);
+  border-radius: 50%;
+}
+
+.admin-art {
+  margin-top: 30px;
+  height: 338px;
+}
+
+.admin-board-back {
+  width: 326px;
+  height: 270px;
+  border-radius: 18px;
+  background: var(--color-brand-300);
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  transform: translateX(-50%) rotate(-8deg);
+}
+
+.admin-board {
+  position: absolute;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 17px;
+  width: 326px;
+  left: 50%;
+  top: 6px;
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  transform: translateX(-50%) rotate(3deg);
+}
+
+.admin-board-header {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.admin-board-header strong {
+  font-size: 12px;
+  display: block;
+}
+
+.admin-board-header div > span {
+  display: block;
+  color: var(--color-muted);
+  font-size: 8px;
+}
+
+.board-dots {
+  margin-left: auto;
+  color: var(--color-muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.board-section-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--color-muted);
+  margin: 15px 0 8px;
+}
+
+.board-section-label > span {
+  color: var(--color-muted);
+}
+
+.board-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+}
+
+.board-row-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--color-hover);
+  display: grid;
+  place-items: center;
+  color: var(--color-muted);
+}
+
+.board-row strong {
+  font-size: 10px;
+  display: block;
+}
+
+.board-row div > span {
+  font-size: 8px;
+  display: block;
+  color: var(--color-muted);
+}
+
+.board-row-check {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  color: var(--color-muted);
+  background: var(--color-panel);
+}
+
+.board-footer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 7px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 12px;
+  margin-top: 7px;
+  color: var(--color-muted);
+}
+
+.board-status-dot {
+  width: 4px;
+  height: 4px;
+  background: var(--color-brand-500);
+  border-radius: 50%;
+}
+
+.admin-art-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 15px 19px;
+  background: var(--color-brand-200);
+  transform: rotate(-5deg);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-ink) 6%, transparent);
+}
+
+.admin-art-badge > span {
+  display: grid;
+  place-items: center;
+  color: var(--color-muted);
+}
+
+.admin-art-badge strong {
+  display: block;
+  font-size: 11px;
+}
+
+.admin-art-badge small {
+  display: block;
+  font-size: 8px;
+  color: var(--color-muted);
+}

@@ -455,7 +455,7 @@ try {
 
   // ---------- UC-18: bài học tương tác — học đến đâu có ví dụ và "Thử ngay" đến đó; mục lục ✓ và tiến độ; lọc HTML; báo lỗi bài ----------
   await page.locator('.study-card', { hasText: 'Thì hiện tại' }).getByRole('link', { name: 'Đọc bài học' }).click()
-  await page.waitForURL(/\/read\/grammar\/topics\/3$/)
+  await page.waitForURL(/\/read\/grammar\/topics\/90$/)
   await page.getByRole('heading', { name: 'Thì hiện tại đơn' }).waitFor()
   assert.deepEqual(await page.locator('.grammar-toc button').allTextContents(), ['1. Cách dùng', '2. Dấu hiệu', 'Mẹo TOEIC'])
   assert.equal(await page.locator('.grammar-quiz').count(), 2, 'chỉ khối có danh sách lựa chọn mới thành bài tập tương tác')
@@ -515,7 +515,7 @@ try {
   // Nghe full không chấm điểm.
   await page.getByRole('button', { name: /Luyện lại/ }).click()
   await page.getByRole('tab', { name: 'Nghe full' }).click()
-  await page.getByRole('button', { name: 'Nghe toàn bộ' }).click()
+  await page.getByRole('button', { name: 'Phát toàn bộ' }).click()
   await page.getByRole('heading', { name: 'Hoàn thành bộ clip!' }).waitFor({ timeout: 10000 })
   const dict2 = (await (await fetch(`${API}/api/__mock/content`)).json()).dictProgress
   assert.equal(dict2.at(-1).mode, 'SHADOW')
@@ -691,7 +691,7 @@ try {
   await page.goto(`${WEB}/`)
   await page.getByRole('heading', { name: /Xin chào/ }).waitFor()
   await page.setViewportSize({ width: 320, height: 640 })
-  for (const path of ['/', '/plan', '/tests', '/listen/dictation', '/listen/2', '/read/grammar', '/read/grammar/topics/3', '/history', '/vocab', '/vocab/learn', '/vocab/mine', '/reports', '/vip', '/account', '/dictation/items', '/dictation/item/1']) {
+  for (const path of ['/', '/plan', '/tests', '/listen/dictation', '/listen/2', '/read/grammar', '/read/grammar/topics/90', '/history', '/vocab', '/vocab/learn', '/vocab/mine', '/reports', '/vip', '/account', '/dictation/items', '/dictation/item/1']) {
     await page.goto(`${WEB}${path}`)
     await page.locator('.learner-main').waitFor()
     await page.waitForTimeout(350)

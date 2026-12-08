@@ -24,7 +24,7 @@ function targetPath(r) {
   if (r.targetDeleted) return null
   if (r.targetType === 'QUESTION' && r.examId) return `/exams/${r.examId}/edit`
   if (r.targetType === 'GRAMMAR_ARTICLE') return `/grammar?article=${r.articleId}`
-  if (r.targetType === 'LISTENING_ITEM') return r.examId ? `/exams/${r.examId}/edit` : `/listening?item=${r.listeningItemId}`
+  if (r.targetType === 'LISTENING_ITEM' && r.examId) return `/exams/${r.examId}/edit`
   return null
 }
 function TargetCell({ report, onOpen }) {

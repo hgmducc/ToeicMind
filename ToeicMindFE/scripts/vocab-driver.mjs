@@ -89,7 +89,8 @@ export async function sortDeck(page, sort = () => 'unknown') {
 }
 
 // wrongWhen({ asked, kind, word, mode }) → true để cố ý trả lời sai câu này. Mặc định sai mỗi `wrongEvery` câu.
-export async function playSession(page, { wrongEvery = 4, wrongWhen, sort } = {}) {
+// onAsk(info): gọi trước khi trả lời mỗi câu (ví dụ để chụp ảnh từng dạng câu hỏi).
+export async function playSession(page, { wrongEvery = 4, wrongWhen, sort, onAsk } = {}) {
   let asked = 0
   const modes = []
   const kinds = []
@@ -103,6 +104,7 @@ export async function playSession(page, { wrongEvery = 4, wrongWhen, sort } = {}
     const card = page.locator('.lc-card[data-mode]')
     const info = { asked, kind: await card.getAttribute('data-kind'), word: Number(await card.getAttribute('data-word')), mode: await card.getAttribute('data-mode') }
     kinds.push(info)
+    if (onAsk) await onAsk(info.mode, info)
     modes.push(await answer(page, wrongWhen ? wrongWhen(info) : wrongEvery > 0 && asked % wrongEvery === wrongEvery - 1))
     asked++
     await page.waitForTimeout(60)

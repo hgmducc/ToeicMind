@@ -14,7 +14,7 @@ Không thêm chức năng ngoài yêu cầu để lấp chỗ trống. Khi bổ 
 
 ## 2. Token giao diện
 
-Khai báo tại `src/styles/tokens.css`. Component dùng biến CSS thay vì lặp lại mã màu hoặc tạo bảng màu riêng.
+Khai báo tại `src/styles/shared/00-tokens.css` (cấu trúc CSS: `src/styles/README.md`). Component dùng biến CSS thay vì lặp lại mã màu hoặc tạo bảng màu riêng.
 
 Bảng dưới là bộ token gốc. Từ 18/11/2026, token hiện hành là bộ ngữ nghĩa ở mục 14.2 và 14.8. Trong đó `--color-muted` và `--color-success` đã đậm hơn để đạt tương phản; radius vẫn giữ 12/16/24px.
 
@@ -96,10 +96,10 @@ src/
 ├── lib/
 │   └── apiClient.js    # postJson, ApiError, error message map
 ├── styles/
-│   ├── tokens.css      # Font cục bộ, màu, khoảng cách dùng chung
-│   ├── global.css      # Reset, focus, quy tắc toàn trang
-│   └── auth.css        # Bố cục và giao diện xác thực
-├── index.css           # Import tokens → global → auth
+│   ├── README.md       # Cấu trúc CSS, quy ước, cách sửa
+│   ├── shared/         # Giống hệt ở hai ứng dụng: 00-tokens, 00-global, 01..05 (đăng nhập, form, tài khoản)
+│   └── admin/          # Riêng Admin, 01-layout … 09-grammar-preview (FE: các file theo màn hình)
+├── index.css           # Mục lục: thứ tự @import
 └── App.jsx             # Phiên, onboarding và view login/forgot/user_info
 public/
 ├── favicon.svg
@@ -159,7 +159,7 @@ Bước 2 — Nhập OTP + mật khẩu mới:
 
 ## 6. CSS — Classes quan trọng
 
-### Classes form cơ bản (auth.css)
+### Classes form cơ bản (shared/03-forms.css)
 | Class | Mô tả |
 | --- | --- |
 | `.auth-shell` | Grid 2 cột, max-width 1800px |
@@ -261,7 +261,7 @@ Quyết định mới nhất 13/11/2026: Admin chỉ hỗ trợ cửa sổ từ 
 
 Cập nhật Admin 13/11/2026: Hướng dẫn chỉ quản lý bộ chung cho mọi đề; Part 1 có tải ảnh PNG/JPEG/WebP và audio MP3/WAV. Trình biên soạn chỉ xem hướng dẫn chung. Bỏ Nhập JSON và Xem như học viên; thống kê nằm trong Tổng quan. Trang tài khoản Admin dùng `AdminAccountPage` với hồ sơ, bảo mật, làm mới thông tin và UserDto trong mục mở rộng; thiết kế này riêng Admin, không đổi component/token dùng chung với Người học.
 
-- Dùng cùng token, font và focus; stylesheet nghiệp vụ riêng tại `styles/admin.css`, không đưa layout quản trị vào FE Người học.
+- Dùng cùng token, font và focus; stylesheet nghiệp vụ riêng trong `styles/admin/`, không đưa layout quản trị vào FE Người học.
 - Sidebar cố định trên desktop; dưới 1024px có nút mở, backdrop, quản lý focus/Tab và Escape. Bảng dữ liệu cuộn trong container, không làm tràn toàn trang.
 - Form có label, khóa khi gửi và giữ dữ liệu khi lỗi. Thông báo dùng role alert/status và có nội dung cụ thể. Không thay lỗi API bằng số liệu minh họa.
 - Trình câu hỏi phân trang 5 nhóm; bảng sheet 20 dòng, giữ tất cả cột. Phân biệt bản xem trước, sheet nguồn đối soát và dữ liệu đọc lại từ hệ thống.
@@ -417,7 +417,7 @@ Audit nền ngày 17/11/2026 của FE nằm tại [UI_AUDIT_2026-11-17.md](../..
 - **Vùng bấm:** nút 44px, nút nhỏ 36px, ô nhập 48px, CTA 50px, icon button FE 44px. Nút trong ô bảng desktop của Admin dùng mức 36px (`.admin-shell td .btn`).
 - **Số liệu:** điểm, thời gian, ô số câu và bảng số dùng `font-variant-numeric: tabular-nums`.
 - **Focus:** FE đưa focus tới `main` sau mỗi lần đổi route (bỏ qua lần tải đầu và khi có hộp thoại mở).
-- **Admin:** các thay đổi đặt trong khối ghi đè ở cuối `admin.css` ("Thiết kế 17/11/2026…"), không sửa rải rác các quy tắc cũ.
+- **Admin:** các thay đổi đặt trong `styles/admin/07-design-overrides.css` (nạp sau các file 01–06), không sửa rải rác các quy tắc cũ.
 - **Kiểm chứng (Chromium, backend/API giả):**
   - Quét WCAG 2.2 AA bằng script: 25 màn FE ở 1280px và 375px (gồm 4 màn của không gian học), 12 màn Admin. Kết quả 0 lỗi tương phản chữ (4.5:1), viền ô nhập (3:1) và vùng bấm (24px).
   - `check-learner-ui`, `check-vocab-ui`, `check-auth-ui` (FE) và `check-admin-navigation` (Admin) đều đạt.

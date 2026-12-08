@@ -1,0 +1,196 @@
+/*
+ * shared/04-google-modal.css — Nút Google, dòng phân cách và hộp thoại (modal) của luồng tài khoản.
+ * DÙNG CHUNG: giữ file này giống hệt nhau ở ToeicMindFE và ToeicMindAdmin.
+ */
+
+/* Google button and divider */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block: 20px 0;
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+}
+
+.auth-divider::before, .auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+/* Keep the official Google button mounted while requests are pending. */
+.google-btn-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 14px;
+}
+
+.google-btn-wrapper[data-highlighted] {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-control);
+}
+
+.google-btn-wrapper:focus-within {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.google-sdk-button {
+  min-width: 0;
+  overflow: hidden;
+  width: 100%;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.google-btn-wrapper .google-button {
+  position: absolute;
+  inset: 0;
+}
+
+.google-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.google-button:disabled {
+  opacity: .65;
+}
+
+.button-spinner--dark {
+  border-color: var(--color-border-hover);
+  border-top-color: var(--color-ink);
+}
+
+/* Modal Backdrop & Card */
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-card {
+  position: relative;
+  background: var(--color-surface);
+  border-radius: var(--radius-panel);
+  padding: 32px 28px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 20px 40px color-mix(in srgb, var(--color-ink) 18%, transparent);
+  animation: modal-slide-up .25s ease-out;
+}
+
+@keyframes modal-slide-up {
+  from {
+    transform: translateY(12px) scale(0.98);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: transparent;
+  border: 0;
+  color: var(--color-muted);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+
+.modal-close-btn:hover {
+  background: var(--color-hover);
+  color: var(--color-ink);
+}
+
+.modal-title {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: var(--color-ink);
+  text-align: center;
+  margin-bottom: 8px;
+  letter-spacing: -0.3px;
+}
+
+.modal-description {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-muted);
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.modal-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--color-muted);
+  background: var(--color-hover);
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  margin-bottom: 22px;
+  text-align: left;
+}
+
+.modal-note > svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--color-primary);
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.modal-skip-button {
+  background: transparent;
+  border: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-muted);
+  padding: 10px;
+  cursor: pointer;
+  border-radius: var(--radius-control);
+  transition: color .15s, background .15s;
+}
+
+.modal-skip-button:hover {
+  color: var(--color-ink);
+  background: var(--color-hover);
+}

@@ -84,20 +84,3 @@ export const saveGrammarArticle = (token, id, body) =>
 export const deleteGrammarArticle = (token, id) => deleteJson(`/admin/grammar-articles/${id}`, auth(token))
 export const restoreGrammarArticle = (token, id) => postJson(`/admin/grammar-articles/${id}/restore`, {}, auth(token))
 
-/* Bộ clip nghe sưu tầm (UC-28 TH2): không thuộc đề; xuất bản khi đã có loại bài, Level và ít nhất một clip */
-export const getListeningItems = (token, { page = 1, pageSize = 10, partNo, isPublished, isDeleted, search } = {}) =>
-  getJson(`/admin/listening-items${qs({ page, pageSize, partNo, isPublished, isDeleted: isDeleted || undefined, search: search?.trim() })}`, auth(token))
-export const getListeningItem = (token, id) => getJson(`/admin/listening-items/${id}`, auth(token))
-export const saveListeningItem = (token, id, body) =>
-  id ? putJson(`/admin/listening-items/${id}`, body, auth(token)) : postJson('/admin/listening-items', body, auth(token))
-export const setListeningItemPublished = (token, id, isPublished) => putJson(`/admin/listening-items/${id}/status`, { isPublished }, auth(token))
-export const deleteListeningItem = (token, id) => deleteJson(`/admin/listening-items/${id}`, auth(token))
-export const restoreListeningItem = (token, id) => postJson(`/admin/listening-items/${id}/restore`, {}, auth(token))
-export const saveListeningClip = (token, itemId, clipId, body) =>
-  clipId ? putJson(`/admin/listening-items/${itemId}/clips/${clipId}`, body, auth(token)) : postJson(`/admin/listening-items/${itemId}/clips`, body, auth(token))
-export const deleteListeningClip = (token, itemId, clipId) => deleteJson(`/admin/listening-items/${itemId}/clips/${clipId}`, auth(token))
-export function uploadListeningClipAudio(token, itemId, clipId, file) {
-  const data = new FormData()
-  data.append('file', file)
-  return uploadMultipart(`/admin/listening-items/${itemId}/clips/${clipId}/media`, data, auth(token))
-}

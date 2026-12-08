@@ -1,10 +1,25 @@
-@import './styles/tokens.css';
-@import './styles/global.css';
-@import './styles/auth.css';
-@import './styles/components.css';
-@import './styles/learner.css';
-@import './styles/vocab.css';
-@import './styles/exam.css';
-@import './styles/study.css';
-@import './styles/dictation.css';
-@import './styles/plan.css';
+/*
+ * ToeicMind — giao diện người học. Mục lục CSS (xem chi tiết ở src/styles/README.md).
+ * THỨ TỰ NẠP QUAN TRỌNG: file sau ghi đè file trước khi trùng độ ưu tiên selector.
+ *
+ * 1. shared/  — DÙNG CHUNG với ToeicMindAdmin, phải giữ giống hệt ở hai ứng dụng.
+ *    00-tokens.css    Biến thiết kế: màu, chữ, khoảng cách, bo góc, bóng. Đổi màu/cỡ chữ: SỬA Ở ĐÂY.
+ *    00-global.css    Reset và kiểu mặc định của thẻ HTML.
+ *    01..05-*.css     Trang đăng nhập, form, nút Google, hộp thoại, trang tài khoản.
+ * 2. Riêng khu vực người học (theo màn hình).
+ */
+@import './styles/shared/00-tokens.css';
+@import './styles/shared/00-global.css';
+@import './styles/shared/01-shell-brand.css';
+@import './styles/shared/02-illustrations.css';
+@import './styles/shared/03-forms.css';
+@import './styles/shared/04-google-modal.css';
+@import './styles/shared/05-account-pages.css';
+
+@import './styles/components.css'; /* Nút, thẻ, nhãn, hộp thoại, thông báo dùng lại nhiều màn */
+@import './styles/learner.css';    /* Khung trang: thanh trên, menu, đầu trang, lưới thẻ */
+@import './styles/vocab.css';      /* Từ vựng: trang chủ, học/chơi, từ của tôi */
+@import './styles/exam.css';       /* Đề thi: danh sách đề, câu hỏi, đáp án, kết quả */
+@import './styles/study.css';      /* Không gian làm bài 2 khung (Luyện tập/Luyện thi), bài ngữ pháp */
+@import './styles/dictation.css';  /* Nghe chép */
+@import './styles/plan.css';       /* Lộ trình và kiểm tra đầu vào */

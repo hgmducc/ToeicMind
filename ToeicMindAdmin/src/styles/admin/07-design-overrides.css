@@ -1,0 +1,140 @@
+/*
+ * 07-design-overrides.css — Ghi đè theo Quy chuẩn thiết kế 2.0 (Calm Focus Learning): vùng bấm 44px/36px, viền 3:1, breadcrumb. Đặt sau các file trên để thắng cascade.
+ * Nạp theo thứ tự trong src/index.css; file sau ghi đè file trước.
+ */
+
+/* ==========================================================================
+Quy chuẩn thiết kế 2.0 — Calm Focus Learning (DESIGN_SYSTEM.md mục 14, áp 18/11/2026): xanh lá + Manrope, chỉ dùng token.
+Khối ghi đè đặt cuối file để không sửa rải rác các quy tắc ở trên. Vùng bấm 44px (nhỏ 36px), viền ô nhập 3:1.
+========================================================================== */
+.admin-sidebar, .admin-sidebar-header, .admin-sidebar-footer {
+  border-color: var(--color-border-subtle);
+}
+
+.admin-nav-item {
+  min-height: 44px;
+}
+
+.admin-nav-item:hover {
+  background-color: var(--color-hover);
+}
+
+.admin-nav-item[data-active="true"] {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-active);
+}
+
+.admin-card {
+  border-color: var(--color-border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.admin-page-title {
+  font-family: var(--font-heading);
+  color: var(--color-heading);
+}
+
+.btn {
+  min-height: var(--control-height);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard), transform 100ms;
+}
+
+.btn-sm {
+  min-height: var(--control-height-sm);
+}
+
+.btn-primary, .btn-danger {
+  color: var(--color-on-primary);
+}
+
+.btn-primary {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  border-color: var(--color-primary-hover);
+}
+
+.btn-primary:active:not(:disabled) {
+  background-color: var(--color-primary-active);
+}
+
+.btn-secondary {
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-primary-soft);
+  color: var(--color-primary-active);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-brand-200);
+  border-color: var(--color-brand-200);
+}
+
+.btn-outline {
+  background-color: var(--color-surface);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-hover);
+  border-color: var(--color-border-hover);
+}
+
+.admin-shell input:not([type='checkbox']):not([type='radio']):not([type='file']),
+.admin-shell select {
+  min-height: var(--input-height);
+  border-color: var(--color-border-strong);
+  border-radius: var(--radius-control);
+}
+
+.admin-shell textarea {
+  border-color: var(--color-border-strong);
+  border-radius: var(--radius-control);
+}
+
+.admin-shell input:not([type='checkbox']):not([type='radio']):not([type='file']):hover,
+.admin-shell select:hover,
+.admin-shell textarea:hover {
+  border-color: var(--color-primary);
+}
+
+.admin-shell .option-text-input {
+  min-height: 36px;
+}
+
+.admin-shell input[type='checkbox'], .admin-shell input[type='radio'] {
+  width: 18px;
+  height: 18px;
+}
+
+.sidebar-collapse {
+  width: 36px;
+  height: 36px;
+}
+
+.admin-shell td {
+  font-variant-numeric: tabular-nums;
+}
+
+.status-badge {
+  white-space: nowrap;
+}
+
+/* Dấu ngăn breadcrumb đạt 4.5:1 (không làm mờ bằng opacity); nút chữ đủ vùng bấm 24px (WCAG 2.5.8). */
+.topbar-divider {
+  opacity: 1;
+  color: var(--color-muted);
+}
+
+.dashboard-text-link {
+  min-height: 32px;
+}
+
+/* Nút trong ô bảng desktop dùng mức gọn 36px (mục 14.4), vẫn ≥ 24px theo WCAG 2.5.8. */
+.admin-shell td .btn {
+  min-height: var(--control-height-sm);
+  padding: 6px 12px;
+  font-size: var(--text-xs);
+}

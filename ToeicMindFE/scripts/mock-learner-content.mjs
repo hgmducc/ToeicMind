@@ -217,12 +217,12 @@ export function contentHandler(state, method, url, body, auth) {
     return ok({ partNo: Number(cards[1]), totalQuestions: 12, levelCards: [card('level-1', 'Level 1', 6, 2), card('level-2', 'Level 2', 6, 0)], categoryCards: [card('cat-5', 'Chủ đề A', 4, 0)], categories: [{ categoryId: 5, name: 'Chủ đề A', depth: 0, questionCount: 4 }] })
   }
   if (path === '/grammar/topics') return ok({ totalQuestions: 20, practicedCount: 4, correctCount: 3, wrongCount: 1, groups: [{ categoryId: 9, name: 'Thì động từ', topicCount: 1, totalQuestions: 20, topics: [{ categoryId: 90, grammarTopicId: 3, hasArticle: true, cardKey: 'cat-90', name: 'Thì hiện tại', summary: 'Tóm tắt', totalQuestions: 20, practicedCount: 4, correctCount: 3, wrongCount: 1, status: 'IN_PROGRESS' }] }] })
-  // UC-18: mỗi chủ điểm một bài học tương tác; chủ điểm 3 có bài (kèm HTML độc hại để kiểm tra lọc), chủ điểm khác đang cập nhật.
+  // UC-18: mỗi chủ điểm một bài học tương tác; chủ điểm 90 có bài (đường dẫn theo categoryId như backend) (kèm HTML độc hại để kiểm tra lọc), chủ điểm khác đang cập nhật.
   // MOCK_GRAMMAR_FILE: nạp nội dung bài từ tệp (để xem thử bài mẫu thật).
   const topicArticle = path.match(/^\/grammar\/topics\/(\d+)\/article$/)
   if (topicArticle) {
-    const topic = { grammarTopicId: Number(topicArticle[1]), categoryId: 90, name: 'Thì hiện tại', groupName: 'Thì động từ', summary: 'Tóm tắt' }
-    if (topic.grammarTopicId !== 3) return ok({ topic, article: null })
+    const topic = { grammarTopicId: 3, categoryId: Number(topicArticle[1]), name: 'Thì hiện tại', groupName: 'Thì động từ', summary: 'Tóm tắt' }
+    if (topic.categoryId !== 90) return ok({ topic, article: null })
     const quiz = (q, options, correct, explain) => `<div class="grammar-exercise"><p>${q}</p><ol class="grammar-options">${options.map((o, i) => `<li${i === correct ? ' class="grammar-correct"' : ''}>${o}</li>`).join('')}</ol><div class="grammar-explain"><p>${explain}</p></div></div>`
     const content = process.env.MOCK_GRAMMAR_FILE ? readFileSync(process.env.MOCK_GRAMMAR_FILE, 'utf8')
       : '<h2>1. Cách dùng</h2><p>Dùng cho <b>thói quen</b>.</p><p class="grammar-structure">S + V(s/es)</p><blockquote class="grammar-example"><p>She works every day.</p></blockquote>'

@@ -59,13 +59,13 @@ test('dictation modes map to what the backend stores, and flip mode scores by wo
 
 test('exam options default to on, persist, and survive broken storage', () => {
   const storage = fakeStorage()
-  assert.deepEqual(readExamOptions(storage), { autoDirections: true, autoNext: true })
+  assert.deepEqual(readExamOptions(storage), { autoDirections: true, autoNext: true, skipDirections: false })
   writeExamOptions({ autoDirections: false, autoNext: true }, storage)
-  assert.deepEqual(readExamOptions(storage), { autoDirections: false, autoNext: true })
+  assert.deepEqual(readExamOptions(storage), { autoDirections: false, autoNext: true, skipDirections: false })
   storage.setItem('toeicmind_fe_exam_options', '{broken')
-  assert.deepEqual(readExamOptions(storage), { autoDirections: true, autoNext: true })
+  assert.deepEqual(readExamOptions(storage), { autoDirections: true, autoNext: true, skipDirections: false })
   const blocked = { getItem() { throw new Error('blocked') }, setItem() { throw new Error('blocked') }, removeItem() { throw new Error('blocked') } }
-  assert.deepEqual(readExamOptions(blocked), { autoDirections: true, autoNext: true })
+  assert.deepEqual(readExamOptions(blocked), { autoDirections: true, autoNext: true, skipDirections: false })
   assert.doesNotThrow(() => writeExamOptions({ autoDirections: true, autoNext: true }, blocked))
 })
 
