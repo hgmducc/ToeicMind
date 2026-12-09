@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>02. Backend nền tảng</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-lesson="l02">
+  <header id="top"></header>
+  <div class="layout">
+    <nav class="toc" id="toc"></nav>
+    <main class="content">
+      <header id="hero"></header>
+
+      <section class="sec" id="program-cs">
+        <h2>1. Program.cs có 2 nửa</h2>
+        <p><a class="src" data-src="ToeicMind/Program.cs"></a> là điểm khởi động của API. Nó chia làm 2 nửa, ngăn cách bởi dòng <code>var app = builder.Build();</code>:</p>
+        <div class="grid-2">
+          <div class="card"><h4>Nửa 1 — Đăng ký dịch vụ (DI)</h4><p class="small">Khai báo “khi ai cần <code>IAttemptService</code> thì tạo <code>AttemptService</code>”. Gồm DbContext, ~45 cặp Interface/Class, JWT, CORS, Controllers, Swagger.</p></div>
+          <div class="card"><h4>Nửa 2 — Dựng đường ống (pipeline)</h4><p class="small">Thứ tự các “trạm kiểm soát” mà mỗi request đi qua, rồi <code>MapControllers()</code> để tìm đúng action.</p></div>
+        </div>
+        <h3>DI là gì? (Dependency Injection — tiêm phụ thuộc)</h3>
+        <p>Controller <b>không tự <code>new</code></b> service. Nó khai báo cần gì trong constructor, ASP.NET Core tự tạo và đưa vào:</p>
+        <script type="text/x-code" data-lang="cs" data-src="ToeicMind/Program.cs:51">
+          builder.Services.AddDbContext<AppDbContext>(options =>
+              options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+          builder.Services.AddScoped<IAttemptRepository, AttemptRepository>();
+          builder.Services.AddScoped<IAttemptService, AttemptService>();
+          builder.Services.AddHostedService<AttemptAutoSubmitWorker>();   // tác vụ chạy nền
+        </script>
+        <div class="sim">
+          <div class="sim-title">Thử: vòng đời của dịch vụ (lifetime)</div>
+          <p class="small">Giả lập 2 request, mỗi request xin <code>AppDbContext</code> 2 lần. Chọn kiểu đăng ký để xem có bao nhiêu đối tượng được tạo.</p>
+          <div class="form-row">
+            <label>Kiểu đăng ký<select id="lt-kind"><option value="scoped">AddScoped (dự án dùng)</option><option value="transient">AddTransient</option><option value="singleton">AddSingleton</option></select></label>
+            <button class="btn btn-primary" id="lt-run" type="button">Chạy 2 request</button>
+          </div>
+          <div class="log" id="lt-log"></div>
+        </div>
+        <div class="callout tip"><b class="title">Vì sao dự án dùng AddScoped cho gần như mọi thứ?</b><code>AppDbContext</code> mặc định là Scoped (1 đối tượng / 1 request) và <b>không an toàn khi dùng chung giữa các luồng</b>. Service và Repository giữ DbContext nên cũng phải Scoped. Riêng <code>AddMemoryCache()</code> là Singleton (cache dùng chung cả ứng dụng).</div>
+        <div class="recall"><b>Tác vụ nền AttemptAutoSubmitWorker là Singleton, làm sao nó dùng được AttemptService (Scoped)?</b><div class="reveal">Nó nhận <code>IServiceScopeFactory</code>, mỗi vòng lặp tự tạo một scope mới (<code>_scopes.CreateScope()</code>) rồi lấy <code>IAttemptService</code> trong scope đó. Hết vòng thì scope bị hủy, DbContext được giải phóng.</div></div>
+      </section>
+
+      <section class="sec" id="pipeline">
+        <h2>2. Đường ống middleware</h2>
+        <p>Mỗi request đi từ trên xuống, response đi ngược lên. <b>Thứ tự rất quan trọng</b>: bắt lỗi phải nằm ngoài cùng, xác thực phải trước phân quyền. Bấm vào từng trạm:</p>
+        <div class="sim">
+          <div class="sim-title">Đường ống trong Program.cs (dòng 283–331)</div>
+          <div id="pipe" class="grid-4"></div>
+          <div class="sim-out" id="pipe-out">Bấm một trạm để xem nó làm gì.</div>
+        </div>
+        <div class="sim">
+          <div class="sim-title">Thử: request này dừng ở trạm nào?</div>
+          <div class="form-row">
+            <label>Kịch bản<select id="pp-case">
+              <option value="ok">Có token hợp lệ, gọi POST /api/attempts</option>
+              <option value="none">Không gửi token, gọi API có [Authorize]</option>
+              <option value="expired">Token đã quá 15 phút</option>
+              <option value="locked">Token còn hạn nhưng Admin vừa khóa tài khoản</option>
+              <option value="learner-admin">Tài khoản LEARNER gọi /api/admin/users</option>
+              <option value="invalid">Body sai: mode = "TEST"</option>
+              <option value="crash">Code ném exception không bắt</option>
+              <option value="public">Khách gọi GET /api/exams (công khai)</option>
+            </select></label>
+            <button class="btn btn-primary" id="pp-run" type="button">Gửi request</button>
+          </div>
+          <div class="log" id="pp-log"></div>
+        </div>
+        <div class="callout mem"><b class="title">Mẹo nhớ thứ tự</b>“<b>Bắt – Chuyển – Nén – Cửa – Đo – Ai – Được – Tới</b>”: <b>Bắt</b> lỗi (ExceptionHandler) → <b>Chuyển</b> HTTPS → <b>Nén</b> → <b>Cửa</b> CORS → <b>Đo</b> Server-Timing → <b>Ai</b> đây (Authentication) → <b>Được</b> phép không (Authorization) → <b>Tới</b> Controller.</div>
+      </section>
+
+      <section class="sec" id="phan-tang">
+        <h2>3. Bốn tầng — lần theo API nộp bài</h2>
+        <p>Mỗi tầng chỉ làm đúng việc của nó. Ví dụ <code>POST /api/attempts/{id}/submit</code>:</p>
+        <div class="tabs">
+          <div class="tab-list"><button>① Controller</button><button>② Service</button><button>③ Repository</button><button>④ DbContext/Model</button></div>
+          <div class="tab-panel">
+            <p><b>Việc:</b> nhận HTTP, đọc tham số route, lấy UserId từ token, gọi service, đổi kết quả thành status code. <b>Không</b> chứa nghiệp vụ.</p>
+            <script type="text/x-code" data-lang="cs" data-src="ToeicMind/Controllers/AttemptsController.cs:41">
+              [Authorize]                       // cả controller cần đăng nhập
+              public class AttemptsController : ApiControllerBase
+              {
+                  // Nộp lại thì trả kết quả cũ
+                  [HttpPost("{id:int:min(1)}/submit")]
+                  public async Task<IActionResult> Submit(int id) =>
+                      Respond(await _attempts.SubmitAsync(UserId, id));
+              }
+            </script>
+            <p class="small"><code>Respond(...)</code> ở lớp cha <a class="src" data-src="ToeicMind/Controllers/ApiControllerBase.cs:15"></a>: nếu không có lỗi trả 200 + dữ liệu, có lỗi thì gọi <code>ApiErrors.Result</code>.</p>
+          </div>
+          <div class="tab-panel" hidden>
+            <p><b>Việc:</b> luật nghiệp vụ. Trả về <b>tuple</b> <code>(Result, Error)</code> — không ném exception cho lỗi nghiệp vụ.</p>
+            <script type="text/x-code" data-lang="cs" data-src="ToeicMind/Services/Learning/AttemptService.cs:239">
+              public async Task<(AttemptResultDto? Result, string? Error)> SubmitAsync(int userId, int attemptId)
+              {
+                  var attempt = await _repo.GetOwnAsync(attemptId, userId);   // chỉ lấy lượt của chính mình
+                  if (attempt is null) return (null, "ATTEMPT_NOT_FOUND");
+                  if (attempt.Status == AttemptStatus.InProgress)
+                      attempt = IsExpired(attempt)
+                          ? await ExpireIfNeededAsync(attempt)               // hết giờ: chốt tại hạn chót
+                          : await GradeAsync(attempt, false, DateTime.UtcNow);
+                  // Nộp lại lượt đã nộp: trả lại kết quả cũ (idempotent)
+                  if (attempt.Status != AttemptStatus.Submitted) return (null, "ATTEMPT_NOT_IN_PROGRESS");
+                  return (await BuildResultAsync(attempt, false), null);
+              }
+            </script>
+          </div>
+          <div class="tab-panel" hidden>
+            <p><b>Việc:</b> nói chuyện với CSDL bằng EF Core (LINQ). Không biết gì về HTTP.</p>
+            <script type="text/x-code" data-lang="cs" data-src="ToeicMind/Repositories/Learning/AttemptRepository.cs:212">
+              await using var transaction = await _db.Database.BeginTransactionAsync();
+              // Điều kiện Status = IN_PROGRESS làm việc chốt là nguyên tử
+              var changed = await _db.Attempts
+                  .Where(a => a.AttemptId == attemptId && a.Status == AttemptStatus.InProgress)
+                  .ExecuteUpdateAsync(s => s.SetProperty(a => a.Status, graded.Status) /* ... điểm ... */);
+              if (changed == 0) return false;      // bên khác đã chốt trước
+              // ... đánh dấu IsCorrect cho từng câu ...
+              await transaction.CommitAsync();
+            </script>
+          </div>
+          <div class="tab-panel" hidden>
+            <p><b>AppDbContext</b> chỉ khai báo 35 <code>DbSet</code>, không cấu hình gì thêm — tên bảng, khóa, ràng buộc đều do script SQL tạo sẵn (<a class="src" data-src="ToeicMind/Data/AppDbContext.cs:10"></a>).</p>
+            <p><b>Model</b> là lớp C# ánh xạ 1 bảng, vd. <a class="src" data-src="ToeicMind/Models/Learning/Attempt.cs:8"></a>. Thuộc tính dạng enum (Mode, Scope, Status) được lưu thành chuỗi.</p>
+          </div>
+        </div>
+        <div class="callout mem"><b class="title">Câu trả lời mẫu khi hội đồng hỏi “sao chia nhiều tầng thế?”</b>Mỗi tầng một trách nhiệm: Controller lo HTTP, Service lo luật, Repository lo SQL. Đổi CSDL chỉ sửa Repository; viết test nghiệp vụ không cần dựng HTTP; luật nằm một chỗ nên web người học và Admin dùng chung được.</div>
+      </section>
+
+      <section class="sec" id="loi">
+        <h2>4. Mã lỗi → HTTP status</h2>
+        <p>Service trả <b>mã lỗi dạng chữ</b> (vd. <code>ATTEMPT_NOT_FOUND</code>). <a class="src" data-src="ToeicMind/Controllers/ApiErrors.cs:197">ApiErrors.Result</a> tra bảng ra status + câu tiếng Việt. Mọi lỗi có cùng một hình dạng:</p>
+        <script type="text/x-code" data-lang="js" data-cap="Thân phản hồi lỗi">
+          { "code": "ATTEMPT_NOT_FOUND", "message": "Không tìm thấy lượt làm bài", "traceId": "0HN8…:00000002" }
+        </script>
+        <div class="sim">
+          <div class="sim-title">Thử: tra mã lỗi (97 mã trong ApiErrors.cs)</div>
+          <div class="form-row">
+            <label>Gõ mã (có thể là mã không có trong bảng)<input type="text" id="er-code" value="ATTEMPT_NOT_FOUND" list="er-list" style="min-width:300px" /></label>
+            <datalist id="er-list"></datalist>
+          </div>
+          <div class="sim-out" id="er-out"></div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><h4>Luật dự phòng</h4><p class="small">Mã không có trong bảng: kết thúc bằng <code>_NOT_FOUND</code> → <b>404</b>, còn lại → <b>409</b>, message chung “Không thể thực hiện thao tác”.</p></div>
+          <div class="card"><h4>3 lỗi không đi qua bảng</h4><p class="small"><b>400 VALIDATION_ERROR</b> (DTO sai, có thêm <code>errors</code>), <b>401 UNAUTHORIZED</b> (OnChallenge của JWT), <b>500 INTERNAL_SERVER_ERROR</b> (UseExceptionHandler).</p></div>
+        </div>
+        <div id="er-stats" class="small muted"></div>
+      </section>
+
+      <section class="sec" id="dto-cau-hinh">
+        <h2>5. DTO, giờ UTC, cấu hình, Swagger</h2>
+        <h3>DTO — “hợp đồng” dữ liệu vào/ra</h3>
+        <p>Không trả thẳng Model ra ngoài (lộ cột nhạy cảm như PasswordHash). Request DTO còn mang luật kiểm tra:</p>
+        <script type="text/x-code" data-lang="cs" data-src="ToeicMind/DTOs/Learning/Request/StartAttemptRequestDto.cs">
+          [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]   // gửi thừa trường → 400
+          public class StartAttemptRequestDto
+          {
+              [Range(1, int.MaxValue)] public int ExamId { get; set; }
+              [Required, RegularExpression("^(EXAM|PRACTICE)$")] public string Mode { get; set; }
+              [Required, RegularExpression("^(FULL|LISTENING|READING|PART)$")] public string Scope { get; set; }
+              public List<byte>? PartNos { get; set; }
+              [Range(60, 14400)] public int? TimeLimitSeconds { get; set; }
+          }
+        </script>
+        <p class="small">Vì có <code>[ApiController]</code>, DTO sai thì ASP.NET Core trả 400 <b>trước khi</b> vào action — action không cần tự kiểm tra (<a class="src" data-src="ToeicMind/Program.cs:200">InvalidModelStateResponseFactory</a>).</p>
+        <div class="grid-2">
+          <div class="card"><h4>🕑 Giờ luôn là UTC</h4><p class="small">DB lưu UTC (<code>DateTime.UtcNow</code>). SQL Server trả về <code>DateTime</code> “không rõ múi giờ”, nên <a class="src" data-src="ToeicMind/Services/Json/UtcDateTimeJsonConverter.cs:12"></a> gắn thêm chữ <code>Z</code> khi xuất JSON. Trình duyệt tự đổi sang giờ Việt Nam khi hiển thị.</p></div>
+          <div class="card"><h4>⚙️ Cấu hình</h4><p class="small"><a class="src" data-src="ToeicMind/appsettings.json:12"></a> chứa giá trị không bí mật (JWT 15 phút / 7 ngày, URL VNPay sandbox…). Bí mật để trống, điền qua <code>.env</code> dạng <code>Jwt__Key=…</code> (2 dấu gạch dưới = 1 cấp). Khi khởi động, API <b>tự dừng</b> nếu khóa JWT &lt; 32 byte.</p></div>
+          <div class="card"><h4>📘 Swagger / OpenAPI</h4><p class="small">Chỉ bật ở Development: <code>/openapi/v1.json</code> + giao diện <code>/swagger</code>. Bấm “Authorize” để dán access token rồi thử API.</p></div>
+          <div class="card"><h4>🧪 File .http</h4><p class="small"><code>ToeicMind.http</code>, <code>ToeicMind.Learning.http</code>, <code>ToeicMind.Admin.http</code>: bấm “Send Request” ngay trong VS Code (cần extension REST Client).</p></div>
+        </div>
+        <div class="recall"><b>Nếu không có bộ chuyển đổi UTC, người học ở Việt Nam sẽ thấy giờ nộp bài sai bao nhiêu?</b><div class="reveal">Lệch 7 tiếng: chuỗi không có <code>Z</code> bị JavaScript hiểu là giờ địa phương, nên 03:00 UTC hiển thị là 03:00 thay vì 10:00.</div></div>
+      </section>
+
+      <section class="sec" id="chay-nen">
+        <h2>6. Tác vụ nền và đo thời gian</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h4>AttemptAutoSubmitWorker</h4>
+            <p class="small">Kế thừa <code>BackgroundService</code>. Cứ <b>60 giây</b> một lần (PeriodicTimer), lấy tối đa <b>50</b> lượt đã quá hạn chót + <b>120 giây</b> và tự nộp. Nếu lô đầy 50 thì lặp ngay để “xả hàng tồn” sau khi máy chủ tắt lâu. Lỗi CSDL không làm dừng tác vụ — vòng sau thử lại.</p>
+            <p class="small"><a class="src" data-src="ToeicMind/Services/Learning/AttemptAutoSubmitWorker.cs:21"></a> · <a class="src" data-src="ToeicMind/Services/Learning/AttemptService.cs:322">AutoSubmitOverdueAsync</a></p>
+          </div>
+          <div class="card">
+            <h4>Header Server-Timing</h4>
+            <p class="small"><code>RequestTimings</code> (Scoped) ghi thời gian từng bước. Ví dụ tải đề ghi <code>exam</code>, <code>cache-hit</code>/<code>cache-miss</code>, <code>sign</code>. Middleware gắn header khi response bắt đầu gửi. Xem trong DevTools → Network → Timing.</p>
+            <p class="small"><a class="src" data-src="ToeicMind/Services/Diagnostics/RequestTimings.cs:7"></a> · <a class="src" data-src="ToeicMind/Program.cs:314"></a></p>
+          </div>
+        </div>
+        <script type="text/x-code" data-lang="js" data-cap="Ví dụ header khi tải nội dung đề">
+          Server-Timing: cache-miss;dur=0.0, exam;dur=41.3, sign;dur=12.8
+        </script>
+        <div class="callout tip"><b class="title">Hai đường bảo đảm hết giờ là chốt bài</b>(1) <b>Lười</b>: mỗi khi ai đó đọc/lưu/nộp một lượt đã quá hạn, service chốt ngay (<code>ExpireIfNeededAsync</code>). (2) <b>Chủ động</b>: tác vụ nền quét định kỳ, để lượt bị bỏ quên (người học tắt trình duyệt) cũng có điểm.</div>
+      </section>
+
+      <section class="sec" id="kiem-tra">
+        <h2>Kiểm tra nhanh</h2>
+        <div data-quiz></div>
+      </section>
+      <nav id="footer-nav"></nav>
+    </main>
+    <aside class="aside" id="aside"></aside>
+  </div>
+
+  <script src="assets/data/errors.js"></script>
+  <script src="assets/course.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    TM.ready.push(() => {
+      // ---- Lifetime ----
+      document.getElementById('lt-run').onclick = () => {
+        const kind = document.getElementById('lt-kind').value
+        let seq = 0
+        const singleton = kind === 'singleton' ? ++seq : null
+        const lines = []
+        for (const r of [1, 2]) {
+          const scoped = kind === 'scoped' ? ++seq : null
+          lines.push(`<span class="dim">— Request #${r} bắt đầu (tạo scope mới)</span>`)
+          for (const who of ['AttemptService', 'AttemptRepository']) {
+            const id = singleton ?? scoped ?? ++seq
+            lines.push(`${who} xin AppDbContext → nhận <b>đối tượng #${id}</b>`)
+          }
+          lines.push(`<span class="dim">— Request #${r} kết thúc${kind === 'scoped' ? ': hủy đối tượng #' + scoped : ''}</span>`)
+        }
+        const verdict = {
+          scoped: '<span class="ok">✓ Trong 1 request dùng chung 1 DbContext (chung transaction, chung bộ nhớ theo dõi). Hai request tách biệt.</span>',
+          transient: '<span class="warn">⚠ Mỗi lần xin lại tạo mới: Service và Repository cầm 2 DbContext khác nhau → không chung transaction.</span>',
+          singleton: '<span class="bad">✗ Cả ứng dụng dùng 1 DbContext: nhiều request đồng thời chạm vào → lỗi "A second operation was started on this context".</span>',
+        }[kind]
+        document.getElementById('lt-log').innerHTML = lines.join('<br>') + '<br>' + verdict
+      }
+      document.getElementById('lt-run').click()
+
+      // ---- Pipeline ----
+      const P = [
+        ['UseExceptionHandler', 'Ngoài cùng. Bắt mọi exception chưa xử lý ở phía trong, trả 500 { code: "INTERNAL_SERVER_ERROR", traceId }. Không lộ stack trace ra ngoài.', 'ToeicMind/Program.cs:283'],
+        ['Swagger (chỉ Dev)', 'MapOpenApi + UseSwaggerUI tại /swagger để thử API.', 'ToeicMind/Program.cs:302'],
+        ['UseHttpsRedirection', 'Request http:// được chuyển hướng sang https://.', 'ToeicMind/Program.cs:309'],
+        ['UseResponseCompression', 'Nén JSON lớn (nội dung đề) bằng gzip/brotli, bật cả cho HTTPS.', 'ToeicMind/Program.cs:310'],
+        ['UseCors', 'Cho phép 2 web (origin trong Cors:AllowedOrigins) gọi API, và cho JS đọc header Server-Timing, ETag.', 'ToeicMind/Program.cs:311'],
+        ['Server-Timing', 'Middleware tự viết: khi response bắt đầu gửi thì gắn header thời gian các bước.', 'ToeicMind/Program.cs:314'],
+        ['UseAuthentication', '“Bạn là ai?” Đọc Bearer token, kiểm chữ ký HS256, hạn (ClockSkew = 0), issuer, audience; rồi OnTokenValidated đọc bảng Users kiểm Status + Role.', 'ToeicMind/Program.cs:328'],
+        ['UseAuthorization', '“Bạn được làm việc này không?” Kiểm [Authorize] / [Authorize(Roles = "ADMIN")] / [AllowAnonymous].', 'ToeicMind/Program.cs:329'],
+        ['MapControllers', 'Khớp URL + method với action trong controller (theo [Route], [HttpPost("{id:int:min(1)}/submit")]…). Kiểm DTO → chạy action.', 'ToeicMind/Program.cs:331'],
+      ]
+      const pipe = document.getElementById('pipe')
+      pipe.innerHTML = P.map((p, i) => `<button class="card" type="button" style="text-align:left;cursor:pointer;font:inherit" data-i="${i}"><span class="chip">${i + 1}</span> <b>${p[0]}</b></button>`).join('')
+      pipe.querySelectorAll('button').forEach((b) =>
+        b.addEventListener('click', () => {
+          pipe.querySelectorAll('button').forEach((x) => x.classList.toggle('hl', x === b))
+          const p = P[b.dataset.i]
+          document.getElementById('pipe-out').innerHTML = `<b>${p[0]}</b><br>${p[1]}<br>${TM.srcLink(p[2])}`
+        }),
+      )
+
+      const CASES = {
+        ok: [['ok', 'ExceptionHandler … CORS … Server-Timing: cho qua'], ['ok', 'Authentication: chữ ký + hạn OK; OnTokenValidated: Users.Status = ACTIVE, Role khớp'], ['ok', 'Authorization: [Authorize] OK'], ['ok', 'MapControllers → AttemptsController.Start; DTO hợp lệ'], ['ok', '← 201 Created + AttemptDto']],
+        none: [['ok', 'Qua các trạm đầu'], ['warn', 'Authentication: không có token → người dùng "ẩn danh"'], ['bad', 'Authorization: action cần [Authorize] → gọi OnChallenge'], ['bad', '← 401 { code: "UNAUTHORIZED", message: "Cần access token hợp lệ để truy cập" }'], ['dim', 'FE: apiClient thấy 401 → thử refresh token 1 lần (xem bài 4)']],
+        expired: [['ok', 'Qua các trạm đầu'], ['bad', 'Authentication: ValidateLifetime thất bại (ClockSkew = 0, không cho trễ giây nào)'], ['bad', '← 401 UNAUTHORIZED'], ['dim', 'FE tự gọi POST /api/auth/refresh rồi gửi lại request gốc']],
+        locked: [['ok', 'Qua các trạm đầu'], ['ok', 'Chữ ký và hạn token vẫn đúng…'], ['bad', '…nhưng OnTokenValidated đọc Users: Status = LOCKED → context.Fail()'], ['bad', '← 401. Refresh cũng thất bại vì tài khoản bị khóa → FE đăng xuất'], ['dim', 'Nhờ vậy khóa tài khoản có hiệu lực ngay, không phải chờ token hết 15 phút']],
+        'learner-admin': [['ok', 'Authentication OK: là LEARNER thật'], ['bad', 'Authorization: controller có [Authorize(Roles = "ADMIN")]'], ['bad', '← 403 Forbidden (đã biết là ai, nhưng không đủ quyền)']],
+        invalid: [['ok', 'Qua xác thực, phân quyền'], ['ok', 'MapControllers chọn AttemptsController.Start'], ['bad', '[ApiController] kiểm DTO: Mode không khớp ^(EXAM|PRACTICE)$'], ['bad', '← 400 { code: "VALIDATION_ERROR", errors: { "Mode": ["Mode chỉ nhận EXAM hoặc PRACTICE"] } }'], ['dim', 'Action không hề được chạy']],
+        crash: [['ok', 'Vào tới action, service ném NullReferenceException'], ['warn', 'Exception bay ngược lên qua các trạm…'], ['bad', 'UseExceptionHandler (ngoài cùng) bắt được'], ['bad', '← 500 { code: "INTERNAL_SERVER_ERROR", message: "Đã xảy ra lỗi hệ thống", traceId }'], ['dim', 'traceId giúp tìm dòng log tương ứng trên máy chủ']],
+        public: [['ok', 'Qua các trạm đầu'], ['ok', 'Authentication: không token → ẩn danh (không lỗi)'], ['ok', 'Authorization: ExamsController có [Authorize] ở cấp lớp, nhưng action có [AllowAnonymous] → cho qua'], ['ok', '← 200 danh sách đề đã xuất bản']],
+      }
+      document.getElementById('pp-run').onclick = () => {
+        const c = CASES[document.getElementById('pp-case').value]
+        document.getElementById('pp-log').innerHTML = c.map(([k, t], i) => `<span class="${k}">${k === 'bad' ? '✗' : k === 'warn' ? '⚠' : k === 'dim' ? '·' : '✓'} ${t}</span>`).join('<br>')
+      }
+      document.getElementById('pp-run').click()
+
+      // ---- Error lookup ----
+      const errs = window.API_ERRORS || []
+      document.getElementById('er-list').innerHTML = errs.map((e) => `<option value="${e[0]}">`).join('')
+      const byStatus = {}
+      errs.forEach((e) => (byStatus[e[1]] = (byStatus[e[1]] || 0) + 1))
+      document.getElementById('er-stats').innerHTML =
+        'Phân bố status trong bảng: ' + Object.entries(byStatus).map(([s, n]) => `<span class="chip">${s}: ${n} mã</span>`).join(' ')
+      const look = () => {
+        const code = document.getElementById('er-code').value.trim().toUpperCase()
+        const hit = errs.find((e) => e[0] === code)
+        let status, msg, why
+        if (hit) {
+          ;[, status, msg] = hit
+          why = 'Có trong bảng Catalog của ApiErrors.cs'
+        } else if (code) {
+          status = code.endsWith('_NOT_FOUND') ? 404 : 409
+          msg = 'Không thể thực hiện thao tác'
+          why = `Không có trong bảng → luật dự phòng: ${code.endsWith('_NOT_FOUND') ? 'đuôi _NOT_FOUND nên 404' : 'không có đuôi _NOT_FOUND nên 409'}`
+        }
+        document.getElementById('er-out').innerHTML = code
+          ? `<dl class="kv"><dt>HTTP status</dt><dd>${status}</dd><dt>Body</dt><dd><code>${TM.esc(JSON.stringify({ code, message: msg, traceId: '…' }))}</code></dd><dt>Vì sao</dt><dd style="font-weight:500">${why}</dd></dl>`
+          : 'Gõ một mã lỗi.'
+      }
+      document.getElementById('er-code').addEventListener('input', look)
+      look()
+    })
+  </script>
+</body>
+</html>

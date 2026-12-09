@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>14. Ôn tập tổng hợp</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .flash-inner { min-height: 320px; }
+    .flash-face .topic { align-self: center; }
+    .flash-face.back .ans { font-size: 15px; line-height: 1.6; }
+    .deck-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .deck-row button { padding: 8px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); font: inherit; cursor: pointer; text-align: left; }
+    .deck-row button[aria-pressed='true'] { border-color: var(--primary); background: var(--primary-soft); }
+    .deck-row small { display: block; color: var(--muted); }
+    .meter { height: 10px; border-radius: 6px; background: var(--border); overflow: hidden; }
+    .meter i { display: block; height: 100%; background: var(--ok); }
+    .flows-list { display: grid; gap: 10px; }
+    .flow-card { padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+    .flow-card[data-done='true'] { border-color: var(--ok); background: var(--ok-bg); }
+    .flow-card h4 { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin: 0 0 6px; }
+    .flow-card ol { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
+    .kbd { display: inline-block; padding: 0 6px; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 5px; font: 12px var(--mono); }
+  </style>
+</head>
+<body data-lesson="l14">
+  <header id="top"></header>
+  <div class="layout">
+    <nav class="toc" id="toc"></nav>
+    <main class="content">
+      <header id="hero"></header>
+
+      <section class="sec" id="the">
+        <h2>1. Thẻ ghi nhớ — lặp lại ngắt quãng bằng chính SM-2 của dự án</h2>
+        <p>Mỗi lần chấm, lịch ôn được tính bằng bản chép của <code>VocabScheduler</code> (bài 09): <b>Quên</b> → gặp lại sau 10 phút, <b>Nhớ</b> lần đầu → 1 ngày, rồi 3 ngày, rồi × hệ số dễ… Thẻ “đã nhớ” = lần chấm gần nhất là <b>Nhớ</b> hoặc <b>Dễ</b>.</p>
+        <div class="deck-row" id="decks"></div>
+        <div class="form-row" id="topic-row">
+          <label>Chủ đề<select id="topic"><option value="">Tất cả chủ đề</option></select></label>
+          <label>Thứ tự<select id="order"><option value="due">Đến hạn trước, rồi thẻ mới</option><option value="shuffle">Ngẫu nhiên (ôn dồn trước buổi bảo vệ)</option></select></label>
+        </div>
+        <div id="deck-meter"></div>
+        <div class="flash" id="card" data-flipped="false">
+          <div class="flash-inner" id="card-inner" tabindex="0" role="button" aria-label="Lật thẻ">
+            <div class="flash-face"><span class="chip topic" id="c-topic"></span><div class="flash-q" id="c-q"></div><div class="small muted" style="text-align:center">Tự trả lời thành tiếng rồi bấm thẻ (hoặc phím <span class="kbd">Space</span>) để lật</div></div>
+            <div class="flash-face back"><div class="small muted" id="c-q2"></div><div class="ans" id="c-a"></div><div class="small" id="c-code"></div></div>
+          </div>
+        </div>
+        <div class="grade-row" id="grades"></div>
+        <p class="small muted" style="text-align:center">Phím tắt sau khi lật: <span class="kbd">1</span> Quên · <span class="kbd">2</span> Khó · <span class="kbd">3</span> Nhớ · <span class="kbd">4</span> Dễ</p>
+      </section>
+
+      <section class="sec" id="thi-thu">
+        <h2>2. Thi thử 20 câu trộn từ 12 bài</h2>
+        <p>Rút ngẫu nhiên 20 câu từ phần “Kiểm tra nhanh” của các bài 01–12, đảo đáp án. Đạt ≥ 80% tự tích mục “Thi thử 20 câu”.</p>
+        <div class="btn-row"><button class="btn btn-primary" type="button" id="mock-new">Rút đề mới</button><span class="small muted" id="mock-info"></span></div>
+        <div id="mock"></div>
+      </section>
+
+      <section class="sec" id="ke-lai">
+        <h2>3. Kể lại 9 luồng chính — không nhìn</h2>
+        <p>Cách dùng: đọc tên luồng, <b>tự kể thành tiếng</b> (hoặc viết ra giấy) theo thứ tự <i>màn hình → API → service → bảng CSDL → kết quả</i>. Rồi mở “Các ý chính” để so. Kể đủ ý thì tích.</p>
+        <div class="flows-list" id="flows"></div>
+      </section>
+
+      <section class="sec" id="mau-tra-loi">
+        <h2>4. Mẫu trả lời khi hội đồng hỏi</h2>
+        <div class="callout qa"><b class="title">Khung 4 câu cho mọi câu hỏi “làm thế nào?”</b>
+          <ol class="small">
+            <li><b>Ở đâu:</b> “Phần này nằm ở <code>XService</code>, gọi qua API <code>…</code> từ màn hình <code>…</code>.”</li>
+            <li><b>Làm gì:</b> một câu mô tả kết quả (vd. “chấm điểm và quy đổi theo bảng TOEIC”).</li>
+            <li><b>Bằng cách nào:</b> 2–3 bước chính hoặc thuật toán (LCS, SM-2, HMAC…).</li>
+            <li><b>Vì sao an toàn / đúng:</b> ràng buộc, transaction, kiểm tra 2 lớp, test.</li>
+          </ol>
+        </div>
+        <div class="callout warn"><b class="title">Khi không chắc</b>Nói thật phần mình biết, chỉ ra file sẽ mở để kiểm tra (“em sẽ mở <code>AttemptService.FinalizeAsync</code> để xác nhận”), không đoán con số.</div>
+      </section>
+      <nav id="footer-nav"></nav>
+    </main>
+    <aside class="aside" id="aside"></aside>
+  </div>
+
+  <script src="assets/data/qa.js"></script>
+  <script src="assets/course.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    TM.ready.push(() => {
+      const $ = (id) => document.getElementById(id), esc = TM.esc
+      const QA = window.QA_DATA || { qa: [], glossary: [] }
+      const C = TM.C
+
+      // ---------- Bộ thẻ ----------
+      const DECKS = {
+        qa: { name: 'Hỏi đáp bảo vệ', cards: QA.qa.map((x) => ({ id: x.id, topic: x.topic, q: x.q, a: x.a, code: x.code })), goal: 30, item: 'l14-a' },
+        num: { name: 'Con số cần nhớ', cards: (C.numbers || []).map(([q, a], i) => ({ id: 'n' + (i + 1), topic: 'Con số', q, a })), goal: 20, item: 'l14-b' },
+        gl: { name: 'Thuật ngữ', cards: QA.glossary.map((x) => ({ id: x.id, topic: 'Thuật ngữ', q: x.term, a: x.def })), goal: null, item: null },
+      }
+      const store = () => TM.state.cards
+      const keyOf = (deck, c) => `${deck}:${c.id}`
+      const remembered = (deck) => DECKS[deck].cards.filter((c) => (store()[keyOf(deck, c)]?.lastGrade ?? -1) >= 2).length
+      let deck = 'qa', current = null, flipped = false
+
+      const drawDecks = () => {
+        $('decks').innerHTML = Object.entries(DECKS).map(([k, d]) => {
+          const now = Date.now()
+          const due = d.cards.filter((c) => { const s = store()[keyOf(k, c)]; return s && s.next <= now }).length
+          const fresh = d.cards.filter((c) => !store()[keyOf(k, c)]).length
+          return `<button type="button" data-k="${k}" aria-pressed="${k === deck}"><b>${d.name}</b><small>nhớ ${remembered(k)}/${d.cards.length}${d.goal ? ` · mục tiêu ${d.goal}` : ''} · đến hạn ${due} · mới ${fresh}</small></button>`
+        }).join('')
+        $('decks').querySelectorAll('button').forEach((b) => (b.onclick = () => { deck = b.dataset.k; $('topic').value = ''; drawTopics(); nextCard() }))
+        const d = DECKS[deck], r = remembered(deck), goal = d.goal || d.cards.length
+        $('deck-meter').innerHTML = `<div class="small" style="margin:4px 0">${d.name}: đã nhớ <b>${r}</b>/${d.cards.length}${d.goal ? ` — cần ${d.goal} để tự tích mục ${d.item}` : ''}${d.item && TM.isDone(d.item) ? ' ✅' : ''}</div><div class="meter"><i style="width:${Math.min(100, (r * 100) / goal)}%"></i></div>`
+      }
+      const drawTopics = () => {
+        const topics = [...new Set(DECKS[deck].cards.map((c) => c.topic))]
+        $('topic-row').querySelector('label').hidden = topics.length < 2
+        $('topic').innerHTML = '<option value="">Tất cả chủ đề</option>' + topics.map((t) => `<option>${esc(t)}</option>`).join('')
+      }
+      const pool = () => DECKS[deck].cards.filter((c) => !$('topic').value || c.topic === $('topic').value)
+      const nextCard = () => {
+        const now = Date.now(), list = pool()
+        let pickList
+        if ($('order').value === 'shuffle') pickList = TM.shuffle(list.filter((c) => c !== current))
+        else {
+          const due = list.filter((c) => { const s = store()[keyOf(deck, c)]; return s && s.next <= now }).sort((a, b) => store()[keyOf(deck, a)].next - store()[keyOf(deck, b)].next)
+          const fresh = list.filter((c) => !store()[keyOf(deck, c)])
+          const later = list.filter((c) => { const s = store()[keyOf(deck, c)]; return s && s.next > now }).sort((a, b) => store()[keyOf(deck, a)].next - store()[keyOf(deck, b)].next)
+          pickList = [...due, ...fresh, ...later]
+        }
+        current = pickList[0] || list[0] || null
+        flipped = false
+        drawCard()
+        drawDecks()
+      }
+      const codeLinks = (code) => (code || '').split(/,\s*/).filter(Boolean).map((p) => (/[\/.]/.test(p) && !/\s/.test(p.trim()) ? TM.srcLink(p.trim()) : `<code>${esc(p)}</code>`)).join(' ')
+      const drawCard = () => {
+        $('card').dataset.flipped = String(flipped)
+        if (!current) { $('c-q').textContent = 'Không có thẻ.'; $('grades').innerHTML = ''; return }
+        const s = store()[keyOf(deck, current)], now = Date.now()
+        $('c-topic').textContent = current.topic + (s ? ` · đã ôn ${s.total} lần${s.next > now ? ` · hạn sau ${TM.humanDelay(s.next - now)}` : ' · đến hạn'}` : ' · thẻ mới')
+        $('c-q').textContent = current.q
+        $('c-q2').textContent = current.q
+        $('c-a').textContent = current.a
+        $('c-code').innerHTML = current.code ? `Xem code: ${codeLinks(current.code)}` : ''
+        const names = ['Quên', 'Khó', 'Nhớ', 'Dễ']
+        $('grades').innerHTML = names.map((n, g) => {
+          const nx = TM.sm.review(s, g, now)
+          return `<button class="btn g${g}" type="button" data-g="${g}" ${flipped ? '' : 'disabled'}>${n}<small>${TM.humanDelay(nx.next - now)}</small></button>`
+        }).join('')
+        $('grades').querySelectorAll('button').forEach((b) => (b.onclick = () => grade(Number(b.dataset.g))))
+      }
+      const flip = () => { if (!current) return; flipped = !flipped; drawCard() }
+      const grade = (g) => {
+        if (!current || !flipped) return
+        const k = keyOf(deck, current)
+        store()[k] = TM.sm.review(store()[k], g, Date.now())
+        TM.touchDay()
+        TM.commit()
+        const d = DECKS[deck]
+        if (d.goal && d.item && remembered(deck) >= d.goal && !TM.isDone(d.item)) TM.setDone(d.item, true)
+        nextCard()
+      }
+      $('card-inner').onclick = (e) => { if (!e.target.closest('a')) flip() }
+      document.addEventListener('keydown', (e) => {
+        if (e.target.closest('input, textarea, select')) return
+        const r = $('the').getBoundingClientRect()
+        if (r.bottom < 0 || r.top > innerHeight) return
+        if (e.code === 'Space') { e.preventDefault(); flip() }
+        else if (flipped && ['1', '2', '3', '4'].includes(e.key)) grade(Number(e.key) - 1)
+      })
+      $('topic').onchange = nextCard
+      $('order').onchange = nextCard
+      drawTopics()
+      nextCard()
+
+      // ---------- Thi thử ----------
+      const all = C.lessons.filter((l) => l.quiz?.length).flatMap((l) => l.quiz.map((q) => ({ ...q, q: `[Bài ${l.n}] ${q.q}` })))
+      const newMock = () => {
+        const qs = TM.shuffle(all).slice(0, 20)
+        const best = TM.state.quiz.mock?.best
+        $('mock-info').textContent = `Kho ${all.length} câu${best != null ? ` · điểm cao nhất ${best}%` : ''}`
+        TM.quizRunner($('mock'), qs, { key: 'mock', itemId: 'l14-c', title: '20 câu. Đạt từ 80% sẽ tự tích mục “Thi thử 20 câu trộn”.' })
+      }
+      $('mock-new').onclick = newMock
+      newMock()
+
+      // ---------- Kể lại 9 luồng ----------
+      const FLOWS = [
+        ['l14-f1', 'Đăng nhập và tự làm mới token', '04-dang-nhap-bao-mat.html#refresh', [
+          '<code>POST /api/auth/login</code> → BCrypt so mật khẩu; khóa → 401 <code>ACCOUNT_LOCKED</code>; tài khoản Google chưa có mật khẩu → 400 <code>NO_PASSWORD_SET</code>.',
+          'Trả access token JWT HS256 sống 15 phút + refresh token 64 byte ngẫu nhiên sống 7 ngày; CSDL chỉ lưu SHA-256 của refresh token.',
+          'Mỗi request gửi <code>Authorization: Bearer</code>; middleware kiểm chữ ký, hạn (ClockSkew 0), <code>OnTokenValidated</code> đọc lại Role/Status trong CSDL.',
+          'Gặp 401: <code>apiClient</code> gọi <code>POST /api/auth/refresh</code> đúng 1 lần cho mọi request đang chờ (<code>activeRefresh</code> dùng chung), rồi gửi lại request cũ.',
+          'Refresh xoay vòng trong 1 transaction: <code>UPDATE … WHERE RevokedAt IS NULL</code> + INSERT token mới. Dùng lại token đã thu hồi → thu hồi tất cả token của người đó.',
+        ]],
+        ['l14-f2', 'Làm bài Luyện thi đến khi có điểm', '07-lam-bai-thi.html#luong-thi', [
+          'Chọn đề → <code>GET /api/exams/{id}/modes</code> → <code>POST /api/attempts</code> (Mode EXAM, Scope FULL/LISTENING/READING/PART): kiểm VIP (402), tạo Attempt, tính giờ (mặc định 120/45/75 phút).',
+          'Tải từng Part: <code>GET /api/exams/{id}/parts/{partNo}</code> (cache bộ nhớ 30 phút, ETag) + <code>/media</code> (link R2 ký sẵn 10 phút).',
+          'Xem hướng dẫn: <code>POST …/direction-time</code> (không tính vào giờ thi). Chọn đáp án: <code>PUT /api/attempts/{id}/answers/{questionId}</code>, giao diện cập nhật trước, lỗi thì hoàn lại.',
+          'Hạn nộp = StartedAt + TimeLimit + DirectionSeconds, dung sai 5 giây. Quên nộp: worker chạy mỗi 60 giây, quá hạn 120 giây thì tự nộp (lô 50).',
+          '<code>POST …/submit</code> → FinalizeAsync chấm một lần (nộp lại trả kết quả cũ); quy đổi điểm khi đủ 100 câu của kỹ năng → <code>GET …/result</code>.',
+        ]],
+        ['l14-f3', 'Luyện tập theo ngân hàng câu hỏi', '08-ngan-hang-dau-vao-lo-trinh.html#ngan-hang', [
+          '<code>GET /api/bank/parts/{partNo}/cards</code> (công khai): thẻ theo level, theo loại câu, “Tất cả”, “Ngữ pháp”, kèm tiến độ và số câu bị khóa VIP.',
+          '<code>POST /api/bank/attempts { partNo, cardKey, pick }</code>: cardKey đúng mẫu <code>level-N | cat-N | all | grammar</code> (sai → 400), pick NEW/WRONG/ALL, lô 20 câu.',
+          'Không còn câu → 409 <code>BANK_EMPTY</code>; chỉ còn câu VIP → 402. Lượt tạo ra là PRACTICE.',
+          'Mỗi câu: lưu lựa chọn (reveal:false) hoặc chấm ngay (reveal:true, sau đó khóa câu → <code>ANSWER_LOCKED</code>).',
+          'Kết quả cập nhật <code>UserQuestionProgress</code> → lộ trình dùng để tìm chủ điểm yếu.',
+        ]],
+        ['l14-f4', 'Học từ vựng (SM-2)', '09-tu-vung.html#sm2', [
+          '<code>GET /api/vocab/study</code>: lấy từ đến hạn trước, rồi từ mới (mặc định 10 từ mới/ngày), tối đa 20; kèm <code>pool</code> từ gây nhiễu.',
+          'Từ mới phải phân loại bằng thẻ lật: Dễ (EASY → kiểm lại ở 2 buổi sau), Đã biết (KNOWN → MASTERED, 21 ngày), hoặc học.',
+          'Luyện bằng 2–3 dạng/từ trong 7 dạng (quiz, ghép cặp, xếp chữ, đúng/sai, điền, thẻ lật, điền chữ thiếu); <code>evaluateWord</code> gộp kết quả + thời gian thành điểm 0–3.',
+          '<code>POST /api/vocab/{vocabId}/review</code> → SM-2 cải biên: Quên → 10 phút, giảm ease 0,2; Nhớ: 1 → 3 → interval × ease; ease trong 1,3–3,0; ≥ 21 ngày = MASTERED.',
+        ]],
+        ['l14-f5', 'Mua VIP qua VNPay', '11-vip-thanh-toan.html#luong-vnpay', [
+          '<code>POST /api/vip/orders { planCode }</code> → kiểm cấu hình (503), gói (404), ADMIN (409) → INSERT PaymentOrder PENDING, hạn 15 phút.',
+          'Tạo URL: tham số <code>vnp_*</code> sắp theo tên, mã hóa URL, ký HMAC-SHA512 bằng HashSecret; số tiền × 100.',
+          'Người dùng trả tiền ở VNPay. VNPay gọi IPN (máy chủ → máy chủ) và đưa trình duyệt về Return; cả hai gọi <code>ConfirmPaymentAsync</code>.',
+          'Kiểm chữ ký (97) → đơn (01) → số tiền (04) → còn PENDING (02) → <code>UPDATE … WHERE Status = PENDING</code> trong transaction Serializable: chỉ 1 request thắng.',
+          'Thành công: VipExpiresAt nối tiếp hạn cũ + số ngày gói, ghi VipHistory PURCHASE; Return chuyển về <code>/vip/result?status=PAID</code>.',
+        ]],
+        ['l14-f6', 'Admin nhập đề Excel đến xuất bản', '12-web-admin.html#nhap-de', [
+          'Chọn thư mục → trình duyệt đọc Excel bằng SheetJS, gộp câu thành nhóm, gắn media theo tên/đường dẫn.',
+          'Kiểm tra lớp 1 tại trình duyệt (báo sheet + dòng) → <code>POST /api/admin/exams/import</code> (hoặc <code>PUT …/content</code>) → kiểm tra lớp 2 <code>ExamContentValidator</code>; lỗi → 400, chưa ghi gì.',
+          'Lưu trong transaction Serializable; nhập lại thì <code>ExamNaturalKeyMatcher</code> giữ ID cũ để không mất media.',
+          'Tải từng file media: tên đúng quy tắc <code>{Mã đề}_Part{n}_{số câu}</code>, kiểm magic bytes, ghi R2 rồi ghi bảng MediaFile.',
+          '<code>GET …/publish-check</code> (sp_ValidateExam) → <code>PUT …/status PUBLISHED</code> (sp_PublishExam). Đề đã có lượt làm → nội dung bị khóa (<code>EXAM_CONTENT_LOCKED</code>).',
+        ]],
+        ['l14-f7', 'Kiểm tra đầu vào → lộ trình', '08-ngan-hang-dau-vao-lo-trinh.html#dau-vao', [
+          'Tài khoản chưa có mục tiêu bị đưa về <code>/welcome</code> (<code>GET /api/me/profile</code> → isSet = false); lưu bằng <code>PUT /api/me/profile</code> (điểm 10–990, bội số 5).',
+          '<code>POST /api/placement/attempts</code>: chọn câu xoay vòng theo mức độ, ưu tiên loại câu chưa dùng; giờ = 27 giây/câu Nghe, 45 giây/câu Đọc. Đang làm dở thì trả lại lượt cũ.',
+          'Làm bài như Luyện thi (EXAM); chấm xong quy đổi theo tỉ lệ đúng (Per100) → trình độ 1–4.',
+          '<code>GET /api/me/learning-plan</code>: ước lượng điểm, đánh giá từng chủ điểm (UNTESTED / WEAK / FAIR / STRONG), sinh gợi ý theo độ ưu tiên và chọn việc cho hôm nay.',
+        ]],
+        ['l14-f8', 'Nghe chép', '10-nghe-chep-ngu-phap.html#nghe-chep', [
+          '<code>GET /api/dictation/items</code> (công khai) → chọn bộ clip → <code>GET /api/dictation/items/{id}</code> (cần đăng nhập, kiểm VIP, ký link audio cả bộ).',
+          '3 tab: Nghe chép (ẩn một phần / ẩn 100%), Nghe check (lật thẻ), Nghe full. Từ bị ẩn chọn bằng số ngẫu nhiên có seed = id clip.',
+          'Chấm ngay trên trình duyệt: ẩn một phần so từng từ; ẩn 100% dùng LCS; lật thẻ = (ẩn − đã lật) / ẩn.',
+          '<code>POST …/progress { mode, accuracyPercent }</code> (trung bình các clip) → UPDATE hoặc INSERT <code>UserListeningProgress</code>; dưới 80% → NEEDS_PRACTICE.',
+        ]],
+        ['l14-f9', 'Báo lỗi nội dung và Admin xử lý', '12-web-admin.html#quan-ly', [
+          'Người học bấm “Báo lỗi” → <code>POST /api/reports</code>: đúng 1 đối tượng (câu hỏi / từ / bài ngữ pháp / bộ clip), loại lỗi; OTHER phải có mô tả.',
+          'Còn báo cáo NEW hoặc IN_PROGRESS cho cùng nội dung → 409 <code>REPORT_DUPLICATE</code>.',
+          'Admin xem số báo lỗi mới ở Tổng quan → màn Báo lỗi <code>GET /api/admin/reports</code> → <code>PUT /api/admin/reports/{id}</code> đổi IN_PROGRESS / RESOLVED / REJECTED kèm ghi chú.',
+          'Sửa nội dung: nếu đề đã có lượt làm thì bị khóa → tạo đề mới. Người học xem trạng thái ở <code>GET /api/reports</code>.',
+        ]],
+      ]
+      const drawFlows = () => {
+        $('flows').innerHTML = FLOWS.map(([id, title, link, pts], i) => {
+          const done = TM.isDone(id)
+          return `<div class="flow-card" data-done="${done}"><h4><span>${i + 1}. ${esc(title)}</span><label class="small" style="display:flex;gap:6px;align-items:center;font-weight:700"><input type="checkbox" data-id="${id}" ${done ? 'checked' : ''}> Đã kể lại được</label></h4>
+            <details><summary class="small">Các ý chính (${pts.length}) — mở sau khi đã tự kể</summary><ol>${pts.map((p) => `<li>${p}</li>`).join('')}</ol><div class="small" style="margin-top:6px"><a href="${link}">Xem lại sơ đồ từng bước →</a></div></details></div>`
+        }).join('')
+        $('flows').querySelectorAll('input[type=checkbox]').forEach((cb) => (cb.onchange = () => TM.setDone(cb.dataset.id, cb.checked)))
+      }
+      drawFlows()
+      TM.onChange(() => { drawFlows(); drawDecks() })
+    })
+  </script>
+</body>
+</html>

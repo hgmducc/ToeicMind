@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>12. Web Admin</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .scr-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .scr-list button { padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font: inherit; font-size: 13px; cursor: pointer; }
+    .scr-list button[aria-pressed='true'] { border-color: var(--primary); background: var(--primary-soft); font-weight: 700; }
+    .verb { display: inline-block; min-width: 54px; padding: 1px 6px; border-radius: 6px; font: 700 11px var(--mono); text-align: center; }
+    .verb[data-v='GET'] { background: var(--info-bg, var(--subtle)); color: var(--info); }
+    .verb[data-v='POST'] { background: var(--ok-bg); color: var(--ok); }
+    .verb[data-v='PUT'] { background: var(--warn-bg); color: var(--warn); }
+    .verb[data-v='DELETE'] { background: var(--bad-bg); color: var(--bad); }
+    .nk td[data-k='upd'] { background: var(--ok-bg); }
+    .nk td[data-k='new'] { background: var(--warn-bg); }
+    .nk td[data-k='del'] { background: var(--bad-bg); text-decoration: line-through; }
+    .part-bar { display: flex; height: 34px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+    .part-bar div { display: grid; place-items: center; font-size: 12px; font-weight: 700; border-right: 1px solid var(--border); background: var(--surface); }
+    .part-bar div[data-on='true'] { background: var(--primary); color: #fff; }
+  </style>
+</head>
+<body data-lesson="l12">
+  <header id="top"></header>
+  <div class="layout">
+    <nav class="toc" id="toc"></nav>
+    <main class="content">
+      <header id="hero"></header>
+
+      <section class="sec" id="ban-do-admin">
+        <h2>1. Bản đồ 11 màn hình Admin và API mỗi màn gọi</h2>
+        <p>Admin là ứng dụng React riêng (<code>ToeicMindAdmin</code>), chỉ cho màn hình rộng ≥ 1024px (<code>DesktopOnly</code>). Mọi API Admin nằm dưới <code>/api/admin/…</code> với <code>[Authorize(Roles = "ADMIN")]</code>. Đường dẫn ↔ màn hình nằm ở <a class="src" data-src="ToeicMindAdmin/src/routes/adminRoutes.js"></a>.</p>
+        <div class="sim">
+          <div class="sim-title">Chọn màn hình để xem các API nó gọi (sinh tự động từ code)</div>
+          <div class="scr-list" id="scr-list"></div>
+          <div class="sim-out" id="scr-out"></div>
+        </div>
+        <div class="callout warn"><b class="title">Phát hiện khi lập bản đồ</b>11 API <code>/api/admin/listening-items/…</code> (quản lý bộ clip nghe chép sưu tầm) <b>không còn màn hình nào gọi</b> kể từ commit <code>91b813b</code> (08/12/2026) — backend vẫn chạy được, gọi qua Swagger được. Ngoài ra <code>createAdminExam</code> (<code>POST /api/admin/exams</code>) có hàm trong <code>examService.js</code> nhưng không màn hình nào import: màn “Thêm đề” dùng <code>POST /api/admin/exams/import</code>. Nếu hội đồng hỏi “API này dùng ở đâu?”, trả lời thật như trên.</div>
+      </section>
+
+      <section class="sec" id="nhap-de">
+        <h2>2. Nhập đề từ thư mục Excel + media</h2>
+        <p>Admin chọn (hoặc kéo thả) <b>một thư mục</b> gồm 1 file Excel và các file audio/ảnh. Excel được đọc <b>ngay trên trình duyệt</b> bằng SheetJS (<code>import('xlsx')</code> chỉ tải khi cần), rồi gửi <b>JSON</b> lên API. Backend không đọc file .xlsx.</p>
+        <div data-flow="import"></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Sheet trong file mẫu</th><th>Một dòng là</th><th>Cột chính</th></tr></thead>
+          <tbody>
+            <tr><td><b>Questions</b> (bắt buộc)</td><td>1 câu hỏi</td><td><code>question_no, part, group_id, audio, image, passage_html, question, option_a…d, correct_answer, explanation, option_explanations, script_en, script_vi, level, group_level, cat_group, cat, special</code></td></tr>
+            <tr><td><b>Vocab</b></td><td>1 từ gắn với 1 câu</td><td><code>question_no, base, pos, meaning_base, term, term_meaning_vi, ipa, cefr, definition_en, example_en, example_vi</code></td></tr>
+            <tr><td><b>Audio_Segments</b></td><td>1 clip cắt (Part 1–4)</td><td><code>group_id, seq, clip_id, clip_audio, kind, label, speaker, text, start_sec, end_sec…</code></td></tr>
+            <tr><td>Media, Dict</td><td>tham khảo</td><td>danh sách file, từ điển mã phân loại</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small">Câu cùng <code>group_id</code> gộp thành một <b>nhóm</b> (<code>QuestionGroup</code>); không có <code>group_id</code> thì mỗi câu là một nhóm <code>p{part}-q{số câu}</code>. Mã phân loại <code>cat</code> (+ <code>cat_group</code>) được đổi thành <code>categoryId</code> lá theo danh mục tải từ máy chủ. File media khớp theo đường dẫn, hoặc theo tên file nếu tên đó là duy nhất trong thư mục. <a class="src" data-src="ToeicMindAdmin/src/features/exams/utils/folderParser.js:125"></a></p>
+        <div class="sim">
+          <div class="sim-title">Câu số mấy thuộc Part nào? (đề chuẩn 200 câu)</div>
+          <div class="form-row"><label>Số câu (1–200)<input type="number" id="pf-no" min="1" max="200" value="45" style="width:110px" /></label></div>
+          <div class="part-bar" id="pf-bar"></div>
+          <div class="sim-out" id="pf-out"></div>
+        </div>
+      </section>
+
+      <section class="sec" id="kiem-tra">
+        <h2>3. Kiểm tra 2 lớp và khớp khóa tự nhiên</h2>
+        <div class="grid-2">
+          <div class="card"><h4>Lớp 1 — trình duyệt (<code>contentIssues</code>, <code>sourceIssues</code>)</h4><p class="small">Chạy ngay khi chọn thư mục, chỉ ra <b>sheet + dòng Excel</b> bị lỗi để Admin sửa file: phân loại không phải lá, nhóm quá số câu của Part, số câu trùng/ngoài 1–200, level ngoài 1–4, vai trò clip sai Part, từ vựng thiếu nghĩa/CEFR sai, giải thích phương án không đúng mẫu “A: … — Sai”. Chưa sạch lỗi thì nút Lưu bị khóa.</p></div>
+          <div class="card"><h4>Lớp 2 — máy chủ (<code>ExamContentValidator</code>)</h4><p class="small">Không tin FE: kiểm lại theo từng Part (<code>GROUP_SIZE_INVALID</code>, <code>PASSAGE_NOT_ALLOWED</code>, <code>SEGMENT_INVALID</code>, <code>MULTIPLE_CORRECT_OPTIONS</code>…), trùng số câu, ID lạ khi nhập mới. Có lỗi → <b>400 <code>EXAM_CONTENT_INVALID</code></b> kèm danh sách <code>errors</code>, <b>“chưa ghi dòng nào”</b>.</p></div>
+        </div>
+        <p>Khi <b>nhập lại</b> Excel vào đề đã có, file không chứa ID của CSDL. Nếu xóa hết rồi thêm mới, mọi media đã tải lên (gắn theo <code>GroupId</code>/<code>ClipId</code>) sẽ mất. <code>ExamNaturalKeyMatcher</code> gán lại ID cũ theo <b>khóa tự nhiên</b>: nhóm theo (<code>PartNo</code>, <code>GroupOrder</code>), câu theo <code>QuestionNo</code>, clip theo <code>SeqNo</code>.</p>
+        <div class="sim">
+          <div class="sim-title">Mô phỏng ExamNaturalKeyMatcher.Match</div>
+          <div class="grid-2">
+            <div><b class="small">Đang lưu trong CSDL</b>
+              <div class="table-wrap"><table id="nk-stored"></table></div></div>
+            <div><label style="display:flex;width:100%">Excel mới (mỗi dòng: part, groupOrder, các số câu)<textarea id="nk-in" style="min-height:130px">1, 1, 1
+1, 2, 2
+3, 32, 32 33 34
+3, 41, 41 42 43
+5, 101, 101</textarea></label></div>
+          </div>
+          <div class="table-wrap"><table class="nk" id="nk-out"></table></div>
+          <p class="small muted">Xanh = cập nhật tại chỗ (giữ ID, giữ media) · Vàng = nhóm mới (INSERT) · Đỏ = nhóm cũ không còn trong file → xóa mềm.</p>
+        </div>
+        <script type="text/x-code" data-lang="csharp" data-src="ToeicMind/Services/Exams/ExamNaturalKeyMatcher.cs:10">
+          foreach (var group in groups.Where(g => g.GroupId == 0)) {            // nhóm gửi lên chưa có ID
+              var match = stored.FirstOrDefault(s => s.PartNo == group.PartNo && s.GroupOrder == group.GroupOrder
+                                                    && !usedGroups.Contains(s.GroupId));
+              if (match is null) continue;                                     // không khớp → nhóm mới
+              group.GroupId = match.GroupId; usedGroups.Add(match.GroupId);
+          }
+          // rồi trong mỗi nhóm đã có ID: câu khớp theo QuestionNo, clip khớp theo SeqNo
+        </script>
+      </section>
+
+      <section class="sec" id="media">
+        <h2>4. Media: tên file, kiểm tra nội dung, lưu R2</h2>
+        <p>Media gửi riêng từng file (multipart) <b>sau khi</b> nội dung đã lưu và có <code>groupId</code>/<code>clipId</code>. Tên file phải theo quy tắc, sai là bị từ chối trước khi ghi lên R2 (<code>MEDIA_FILE_NAME_INVALID</code> 400) — chống gắn nhầm audio sang nhóm khác.</p>
+        <div class="sim">
+          <div class="sim-title">Công cụ đặt tên như MediaFileNaming</div>
+          <div class="form-row">
+            <label>Mã đề<input type="text" id="mn-code" value="ETSTEST1" style="width:130px" /></label>
+            <label>Part<select id="mn-part"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+            <label>Các số câu của nhóm<input type="text" id="mn-nos" value="32 33 34" style="width:150px" /></label>
+            <label>Clip (seq, để trống nếu không)<input type="number" id="mn-seq" min="1" value="" style="width:90px" /></label>
+          </div>
+          <div class="sim-out" id="mn-out"></div>
+          <div class="form-row" style="margin-top:10px"><label>Admin gửi tên file<input type="text" id="mn-try" value="etstest1_part3_032-034.MP3" style="width:280px" /></label></div>
+          <div id="mn-check"></div>
+        </div>
+        <div class="sim">
+          <div class="sim-title">Thử MediaFileValidator: chọn 1 file trên máy (chỉ đọc tại trình duyệt, không tải lên đâu)</div>
+          <input type="file" id="mv-file" />
+          <div class="sim-out" id="mv-out">Đuôi file không quyết định gì: máy chủ đọc <b>các byte đầu</b> (magic bytes).</div>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Bước trong ExamMediaService.UploadAsync</th><th>Lỗi</th></tr></thead>
+          <tbody>
+            <tr><td>Kích thước 1 byte – 50 MB, sortOrder ≥ 1</td><td><code>MEDIA_INVALID</code></td></tr>
+            <tr><td>Magic bytes khớp đuôi: MP3 (<code>ID3</code> / <code>FF Ex</code>), WAV (<code>RIFF…WAVE</code>), PNG (<code>89 50 4E 47…</code>), JPEG (<code>FF D8 FF</code> + <code>FF D9</code> ở cuối), WebP (<code>RIFF…WEBP</code>)</td><td><code>MEDIA_TYPE_INVALID</code></td></tr>
+            <tr><td>Audio ≤ 25 MB, ảnh ≤ 10 MB (<code>Media:MaxAudioBytes</code>, <code>Media:MaxImageBytes</code>)</td><td><code>MEDIA_TOO_LARGE</code> 413</td></tr>
+            <tr><td>Audio chỉ cho Part 1–4; đề chưa có lượt làm; đề đang Nháp</td><td><code>AUDIO_NOT_ALLOWED</code>, <code>EXAM_CONTENT_LOCKED</code>, <code>EXAM_MUST_BE_DRAFT</code></td></tr>
+            <tr><td>Tên file đúng quy tắc</td><td><code>MEDIA_FILE_NAME_INVALID</code></td></tr>
+            <tr><td>Ghi R2 với khóa <code>exams/{examId}/p{part}/{groupOrder:D3}[/clips/{clipId}]/{tên}-{guid}{đuôi}</code>, rồi ghi bảng <code>MediaFile</code></td><td><code>STORAGE_UNAVAILABLE</code> 503</td></tr>
+            <tr><td>Ghi CSDL hỏng → xóa object vừa đưa lên R2 (trừ khi khóa đã có trong CSDL)</td><td>tránh file “mồ côi”</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small">Người học không bao giờ thấy khóa R2: API trả <b>link ký sẵn</b> sống 10 phút (<code>R2:SignedUrlMinutes</code>; <code>SignReadAsync</code> chỉ nhận 1–60 phút). <a class="src" data-src="ToeicMind/Services/Media/ExamMediaService.cs:34"></a> · <a class="src" data-src="ToeicMind/Services/Media/R2MediaStorage.cs:83"></a> · <a class="src" data-src="ToeicMind/Services/Media/MediaFileNaming.cs:10"></a></p>
+      </section>
+
+      <section class="sec" id="xuat-ban">
+        <h2>5. Xuất bản và khóa nội dung</h2>
+        <div class="grid-2">
+          <div class="card"><h4>Kiểm tra trước (chỉ đọc)</h4><p class="small"><code>GET /api/admin/exams/{id}/publish-check</code> → <code>EXEC sp_ValidateExam</code> → <code>{ isValid, issues[] }</code>. Ví dụ mã lỗi: <code>PART_QUESTION_COUNT</code>, <code>AUDIO_REQUIRED</code>, <code>IMAGE_REQUIRED</code>, <code>TRANSCRIPT_REQUIRED</code>, <code>PASSAGE_REQUIRED</code>, <code>OPTIONS_INVALID</code>, <code>CATEGORY_NOT_LEAF</code>, <code>DIRECTIONS_INCOMPLETE</code>…</p></div>
+          <div class="card"><h4>Xuất bản</h4><p class="small"><code>PUT /api/admin/exams/{id}/status { status: "PUBLISHED" }</code>: trong transaction <b>Serializable</b> chạy <code>sp_ValidateExam</code> + kiểm tra C#, rồi <code>sp_PublishExam</code> (tự kiểm lần nữa rồi <code>UPDATE Status = 'PUBLISHED'</code>). Lỗi deadlock 1205 → <code>CONCURRENT_CHANGE</code>. Còn lỗi → 400 <code>EXAM_PUBLICATION_INVALID</code>.</p></div>
+        </div>
+        <div class="sim">
+          <div class="sim-title">Admin làm thao tác này với đề thì sao?</div>
+          <div class="form-row">
+            <label>Trạng thái đề<select id="lk-st"><option>DRAFT</option><option>PUBLISHED</option></select></label>
+            <label>Đã có người làm? (<code>fn_ExamHasHistory</code>)<select id="lk-h"><option value="0">Chưa</option><option value="1">Có</option></select></label>
+            <label>Thao tác<select id="lk-act">
+              <option value="content">Sửa nội dung / đáp án / nhập lại Excel</option>
+              <option value="media">Tải media</option>
+              <option value="publish">Xuất bản</option>
+              <option value="draft">Chuyển về Nháp</option>
+            </select></label>
+          </div>
+          <div class="sim-out" id="lk-out"></div>
+        </div>
+        <script type="text/x-code" data-lang="sql" data-src="ToeicMind/Docs/DATABASE/02_views_procs_triggers.sql:113">
+          CREATE OR ALTER FUNCTION dbo.fn_ExamHasHistory(@ExamId INT) RETURNS BIT AS
+          BEGIN
+              RETURN CASE WHEN EXISTS(SELECT 1 FROM dbo.Attempt WHERE ExamId=@ExamId)
+                  OR EXISTS(SELECT 1 FROM dbo.AttemptAnswer a JOIN dbo.Question q ON q.QuestionId=a.QuestionId WHERE q.ExamId=@ExamId)
+                  THEN 1 ELSE 0 END;     -- có lượt làm, hoặc câu của đề đã được trả lời ở lượt khác (vd. ngân hàng)
+          END;
+        </script>
+        <div class="callout qa"><b class="title">Vì sao khóa?</b>Điểm đã chấm dựa trên đáp án lúc làm. Sửa đáp án sau đó làm điểm cũ “sai” mà không ai biết. Muốn sửa lớn thì tạo đề mới.</div>
+      </section>
+
+      <section class="sec" id="quan-ly">
+        <h2>6. Quản lý người dùng, báo lỗi, thống kê</h2>
+        <div class="sim">
+          <div class="sim-title">Luật đổi vai trò / khóa tài khoản (AdminUserService)</div>
+          <div class="table-wrap"><table id="us-tbl"></table></div>
+          <div class="form-row" style="margin-top:10px">
+            <label>Người thao tác<select id="us-actor"></select></label>
+            <label>Đối tượng<select id="us-target"></select></label>
+            <label>Thao tác<select id="us-act"><option value="role:LEARNER">Hạ về LEARNER</option><option value="role:ADMIN">Nâng lên ADMIN</option><option value="st:LOCKED">Khóa</option><option value="st:ACTIVE">Mở khóa</option></select></label>
+            <button class="btn btn-sm btn-primary" type="button" id="us-go">Thực hiện</button>
+            <button class="btn btn-sm" type="button" id="us-reset">Đặt lại</button>
+          </div>
+          <div class="log" id="us-log"></div>
+        </div>
+        <script type="text/x-code" data-lang="csharp" data-src="ToeicMind/Repositories/AdminUsers/AdminUserRepository.cs:66">
+          // Điều kiện "còn ADMIN đang hoạt động khác" nằm NGAY TRONG câu UPDATE → 2 admin hạ quyền nhau cùng lúc vẫn an toàn
+          _db.Users.Where(u => u.UserId == userId && (!demoting || u.Role != UserRole.ADMIN || u.Status != UserStatus.Active
+                  || _db.Users.Any(a => a.UserId != userId && a.Role == UserRole.ADMIN && a.Status == UserStatus.Active)))
+              .ExecuteUpdateAsync(s => s.SetProperty(u => u.Role, role));   // 0 dòng → LAST_ADMIN (409)
+        </script>
+        <div class="grid-2">
+          <div class="card"><h4>Báo lỗi nội dung</h4><p class="small">Người học: <code>POST /api/reports</code> với đúng <b>1</b> đối tượng (<code>QUESTION</code> / <code>VOCABULARY</code> / <code>GRAMMAR_ARTICLE</code> / <code>LISTENING_ITEM</code>) và loại lỗi (<code>WRONG_ANSWER</code>, <code>WRONG_EXPLANATION</code>, <code>MEDIA_ERROR</code>, <code>TYPO</code>, <code>OTHER</code> — OTHER bắt buộc mô tả). Còn báo cáo NEW/IN_PROGRESS cho cùng nội dung → 409 <code>REPORT_DUPLICATE</code>. Admin: <code>GET /api/admin/reports</code>, <code>PUT /api/admin/reports/{id}</code> đổi trạng thái NEW → IN_PROGRESS → RESOLVED / REJECTED kèm ghi chú.</p></div>
+          <div class="card"><h4>Tổng quan</h4><p class="small"><code>GET /api/admin/dashboard?days=30</code> (1–90): số người dùng, đề, lượt làm, người học hoạt động 7 ngày, điểm trung bình, tỉ lệ đúng, số báo lỗi mới, và biểu đồ hoạt động theo ngày (UTC). Chỉ đọc, một lần gọi. <a class="src" data-src="ToeicMind/Services/Dashboard/DashboardService.cs:24"></a></p></div>
+        </div>
+        <div class="callout tip"><b class="title">Việc cần làm (mục l12-g)</b>Mở web Admin → <b>Đề thi → Thêm đề</b> → “Tải file mẫu Excel”, mở file và xem 5 sheet. Đối chiếu tên cột với bảng ở mục 2.</div>
+      </section>
+
+      <section class="sec" id="kiem-tra-nhanh">
+        <h2>Kiểm tra nhanh</h2>
+        <div data-quiz></div>
+      </section>
+      <nav id="footer-nav"></nav>
+    </main>
+    <aside class="aside" id="aside"></aside>
+  </div>
+
+  <script src="assets/data/api.js"></script>
+  <script src="assets/course.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    TM.flows.import = {
+      title: 'Nhập một đề từ thư mục (màn Thêm đề)',
+      actors: [
+        { id: 'ad', k: 'admin', name: 'ExamUploadView', sub: 'folderParser.js' },
+        { id: 'xl', k: 'admin', name: 'SheetJS', sub: 'đọc .xlsx tại trình duyệt' },
+        { id: 'api', k: 'api', name: 'AdminExamsController', sub: 'ExamContentService' },
+        { id: 'db', k: 'db', name: 'SQL Server' },
+        { id: 'r2', k: 'ext', name: 'Cloudflare R2' },
+      ],
+      steps: [
+        { f: 'ad', t: 'ad', l: 'Chọn / kéo thả thư mục', n: '<code>parseFolderFiles</code> tách file Excel và media (mp3, wav, png, jpg), lập chỉ mục theo đường dẫn và tên file.', s: ['ToeicMindAdmin/src/features/exams/utils/folderParser.js:20'] },
+        { f: 'ad', t: 'xl', l: "parseExcelQuestions → import('xlsx')", n: 'File ≤ 20 MB; bắt buộc có sheet Questions; đọc thêm Vocab, Audio_Segments.', s: ['ToeicMindAdmin/src/features/exams/utils/folderParser.js:93'] },
+        { f: 'xl', t: 'ad', l: 'rows[] mỗi sheet', r: true },
+        { f: 'ad', t: 'ad', l: 'convertRowsToGroups', n: 'Gộp câu theo group_id, đổi mã phân loại → categoryId, gắn file audio/ảnh/clip.', s: ['ToeicMindAdmin/src/features/exams/utils/folderParser.js:125'] },
+        { f: 'ad', t: 'ad', l: 'Kiểm tra lớp 1: contentIssues + sourceIssues', n: 'Báo lỗi theo sheet + số dòng. Còn lỗi → không cho lưu.', s: ['ToeicMindAdmin/src/features/exams/utils/examContent.js:152'] },
+        { f: 'ad', t: 'api', l: 'POST /admin/exams/import  (hoặc PUT /admin/exams/{id}/content)', n: 'Gửi JSON cả đề: thông tin đề + groups[] (groupPayload) + các sheet gốc (để mở lại sau).' },
+        { f: 'api', t: 'api', l: 'Kiểm tra lớp 2: ExamContentValidator', n: 'Có lỗi → 400 <code>EXAM_CONTENT_INVALID</code> + errors[], chưa ghi gì.', s: ['ToeicMind/Services/Exams/ExamContentService.cs:131'] },
+        { f: 'api', t: 'db', l: 'Transaction Serializable: khớp khóa tự nhiên + lưu', n: 'Đề có lượt làm → <code>EXAM_CONTENT_LOCKED</code>; đề không ở Nháp → <code>EXAM_MUST_BE_DRAFT</code>. Từ vựng dùng lại theo Lemma.', s: ['ToeicMind/Repositories/Exams/ExamContentRepository/ExamContentRepository.Package.cs:11'] },
+        { f: 'api', t: 'ad', l: '201 ExamDto (+ importWarnings)', r: true },
+        { f: 'ad', t: 'api', l: 'GET /admin/exams/{id}/groups', n: 'Đọc lại để lấy groupId/clipId thật và so số lượng nhóm/câu/từ/clip với dữ liệu gửi đi.' },
+        { f: 'ad', t: 'api', l: 'POST …/groups/{gid}/media?fileName=…  (từng file)', n: 'Lần lượt từng audio nhóm, clip cắt (_s01, _s02…) và ảnh; lỗi file nào ghi lại file đó, chạy tiếp.' },
+        { f: 'api', t: 'r2', l: 'PutAsync(key, bytes)', n: 'Sau khi kiểm magic bytes, kích thước, tên file.', s: ['ToeicMind/Services/Media/ExamMediaService.cs:34'] },
+        { f: 'api', t: 'db', l: 'INSERT MediaFile (StorageKey)', n: 'CSDL chỉ lưu khóa, không lưu file.' },
+        { f: 'ad', t: 'api', l: 'GET publish-check → PUT status PUBLISHED', n: 'Xem mục 5.' },
+      ],
+    }
+
+    TM.ready.push(() => {
+      const $ = (id) => document.getElementById(id), esc = TM.esc
+
+      // ---------- Bản đồ màn hình ----------
+      const SCREENS = [
+        ['Tổng quan', '/dashboard', ['DashboardView.jsx']],
+        ['Đề thi', '/exams', ['ExamManagementView.jsx']],
+        ['Thêm / sửa đề', '/exams/new · /exams/:id/edit', ['ExamUploadView.jsx', 'ExamPreviewView.jsx', 'DirectionsEditor.jsx', 'MediaPreview.jsx']],
+        ['Hướng dẫn làm bài', '/directions', ['DirectionsView.jsx', 'MediaPreviewDialog.jsx']],
+        ['Media theo đề', '/media', ['MediaSlotsView.jsx', 'ExamPicker.jsx']],
+        ['Phân loại & cờ', '/catalog', ['CatalogView.jsx']],
+        ['Bài kiểm tra đầu vào', '/placement-tests', ['PlacementView.jsx']],
+        ['Bài ngữ pháp', '/grammar', ['GrammarArticlesView.jsx']],
+        ['Người dùng', '/users', ['UsersView.jsx', 'VipGrantDialog.jsx']],
+        ['VIP', '/vip', ['VipView.jsx']],
+        ['Báo lỗi', '/reports', ['ReportsView.jsx']],
+        ['Đăng nhập & tài khoản', '/login · /account', ['AuthPage.jsx', 'useAuthForm.js', 'useForgotPassword.js', 'SetPasswordModal.jsx', 'AdminAccountPage.jsx', 'UserInfoPage.jsx', 'App.jsx']],
+        ['Không màn hình nào', '—', null],
+      ]
+      const API = window.API_DATA || []
+      const adminCallers = (a) => (a.callers || []).filter((c) => c.app === 'Admin')
+      const apisFor = (files) =>
+        files
+          ? API.filter((a) => adminCallers(a).some((c) => c.usedIn.some((u) => files.includes(u))))
+          : API.filter((a) => a.route.startsWith('/api/admin') && (!adminCallers(a).length || adminCallers(a).every((c) => !c.usedIn.length)))
+      let cur = 0
+      const drawScr = () => {
+        $('scr-list').innerHTML = SCREENS.map((s, i) => `<button type="button" aria-pressed="${i === cur}" data-i="${i}">${esc(s[0])} <span class="muted">(${apisFor(s[2]).length})</span></button>`).join('')
+        $('scr-list').querySelectorAll('button').forEach((b) => (b.onclick = () => { cur = Number(b.dataset.i); drawScr() }))
+        const [name, path, files] = SCREENS[cur]
+        const list = apisFor(files)
+        $('scr-out').innerHTML = `<div class="small muted">Đường dẫn: <code>${esc(path)}</code>${files ? ` · File: ${files.map((f) => `<code>${esc(f)}</code>`).join(', ')}` : ' · API Admin không có file giao diện nào import hàm gọi nó'}</div>
+          <div class="table-wrap"><table><tr><th>API</th><th>Hàm FE</th><th>Controller.Action</th></tr>${list
+            .map((a) => {
+              const c = adminCallers(a)[0]
+              return `<tr><td><span class="verb" data-v="${a.verb}">${a.verb}</span> <code>${esc(a.route.replace('/api', ''))}</code>${a.note ? `<div class="small muted">${esc(a.note)}</div>` : ''}</td><td>${c ? `<code>${esc(c.fn)}</code>` : '<span class="muted">—</span>'}</td><td>${TM.srcLink(`ToeicMind/Controllers/${a.controller}.cs:${a.line}`)}<div class="small">${esc(a.action)}</div></td></tr>`
+            })
+            .join('')}</table></div>`
+      }
+      drawScr()
+
+      // ---------- Part finder ----------
+      const COUNTS = [6, 25, 39, 30, 30, 16, 54], STARTS = [1, 7, 32, 71, 101, 131, 147], LIMITS = [1, 1, 3, 3, 1, 4, 5]
+      const pf = () => {
+        const no = Math.min(200, Math.max(1, Number($('pf-no').value) || 1))
+        const p = STARTS.findLastIndex((s) => no >= s)
+        $('pf-bar').innerHTML = COUNTS.map((c, i) => `<div style="flex:${c}" data-on="${i === p}">P${i + 1}</div>`).join('')
+        $('pf-out').innerHTML = `Câu <b>${no}</b> thuộc <b>Part ${p + 1}</b> (câu ${STARTS[p]}–${STARTS[p] + COUNTS[p] - 1}, ${COUNTS[p]} câu) · là câu thứ ${no - STARTS[p] + 1} của Part · mỗi nhóm Part ${p + 1} tối đa <b>${LIMITS[p]}</b> câu · kỹ năng <b>${p < 4 ? 'Nghe' : 'Đọc'}</b>.<div class="small muted">Nguồn: PART_COUNTS / PART_STARTS / PART_GROUP_LIMITS trong examContent.js; tổng ${COUNTS.reduce((a, b) => a + b)} câu.</div>`
+      }
+      $('pf-no').oninput = pf
+      pf()
+
+      // ---------- Natural key matcher ----------
+      const STORED = [
+        { id: 501, part: 1, order: 1, q: { 1: 9001 }, media: '🎧🖼' },
+        { id: 502, part: 1, order: 2, q: { 2: 9002 }, media: '🎧🖼' },
+        { id: 530, part: 3, order: 32, q: { 32: 9032, 33: 9033, 34: 9034 }, media: '🎧 + 6 clip' },
+        { id: 531, part: 3, order: 35, q: { 35: 9035, 36: 9036, 37: 9037 }, media: '🎧 + 5 clip' },
+        { id: 560, part: 5, order: 101, q: { 101: 9101 }, media: '—' },
+      ]
+      $('nk-stored').innerHTML = '<tr><th>GroupId</th><th>Part</th><th>GroupOrder</th><th>Câu (QuestionId)</th><th>Media</th></tr>' + STORED.map((s) => `<tr><td>${s.id}</td><td>${s.part}</td><td>${s.order}</td><td class="small">${Object.entries(s.q).map(([n, id]) => `${n}→${id}`).join(', ')}</td><td>${s.media}</td></tr>`).join('')
+      const nk = () => {
+        const incoming = $('nk-in').value.split('\n').map((l) => l.split(',').map((x) => x.trim())).filter((x) => x.length >= 3 && x[0])
+          .map(([p, o, qs]) => ({ part: Number(p), order: Number(o), qs: qs.split(/\s+/).filter(Boolean).map(Number), id: 0 }))
+        const used = new Set()
+        for (const g of incoming) {
+          const m = STORED.find((s) => s.part === g.part && s.order === g.order && !used.has(s.id))
+          if (m) { g.id = m.id; used.add(m.id) }
+        }
+        const rows = incoming.map((g) => {
+          const st = STORED.find((s) => s.id === g.id)
+          const qcell = g.qs.map((n) => (st && st.q[n] ? `${n}→<b>${st.q[n]}</b>` : `${n}→<i>mới</i>`)).join(', ')
+          return `<tr><td data-k="${g.id ? 'upd' : 'new'}">${g.id ? `<b>${g.id}</b> (giữ)` : 'mới (INSERT)'}</td><td>Part ${g.part}, thứ tự ${g.order}</td><td class="small">${qcell}</td><td>${st ? st.media + ' giữ nguyên' : 'chưa có'}</td></tr>`
+        })
+        const removed = STORED.filter((s) => !used.has(s.id)).map((s) => `<tr><td data-k="del">${s.id}</td><td>Part ${s.part}, thứ tự ${s.order}</td><td class="small">không còn trong file</td><td>DeleteGroupAsync (xóa mềm)</td></tr>`)
+        $('nk-out').innerHTML = '<tr><th>Kết quả GroupId</th><th>Khóa tự nhiên</th><th>Câu → QuestionId</th><th>Media</th></tr>' + rows.join('') + removed.join('')
+      }
+      $('nk-in').oninput = nk
+      nk()
+
+      // ---------- Media naming ----------
+      const pad = (n, w) => String(n).padStart(w, '0')
+      const mn = () => {
+        const code = $('mn-code').value.trim().toUpperCase() || 'EXAM'
+        const part = $('mn-part').value
+        const nos = $('mn-nos').value.split(/[\s,]+/).map(Number).filter((n) => n > 0)
+        const seq = Number($('mn-seq').value)
+        if (!nos.length) { $('mn-out').textContent = 'Nhập ít nhất 1 số câu.'; return '' }
+        const a = Math.min(...nos), b = Math.max(...nos)
+        let name = `${code}_Part${part}_${a === b ? pad(a, 3) : `${pad(a, 3)}-${pad(b, 3)}`}`
+        if (seq > 0) name += `_s${pad(seq, 2)}`
+        $('mn-out').innerHTML = `Tên mong đợi: <code><b>${esc(name)}</b></code> + đuôi .mp3 / .wav / .png / .jpg<div class="small muted">${seq > 0 ? 'ClipName = GroupName + "_s" + seq 2 chữ số' : 'GroupName: số câu 3 chữ số; nhóm nhiều câu ghi đầu-cuối'}${Number(part) > 4 && seq > 0 ? ' · ⚠ Part 5–7 không có audio cắt (AUDIO_NOT_ALLOWED)' : ''}</div>`
+        const tryName = $('mn-try').value.trim().replace(/\.[^.]*$/, '')
+        const ok = tryName.toLowerCase() === name.toLowerCase()
+        $('mn-check').innerHTML = ok ? '<span class="chip chip-ok">Matches → true</span> <span class="small">(không phân biệt hoa thường, bỏ đuôi)</span>' : '<span class="chip chip-bad">400 MEDIA_FILE_NAME_INVALID</span> <span class="small">tên không khớp, máy chủ từ chối trước khi ghi R2</span>'
+      }
+      ;['mn-code', 'mn-part', 'mn-nos', 'mn-seq', 'mn-try'].forEach((id) => ($(id).oninput = mn))
+      $('mn-part').onchange = mn
+      mn()
+
+      // ---------- Magic bytes ----------
+      $('mv-file').onchange = async () => {
+        const f = $('mv-file').files[0]
+        if (!f) return
+        const buf = new Uint8Array(await f.arrayBuffer())
+        const ext = (f.name.match(/\.[^.]+$/)?.[0] || '').toLowerCase()
+        const eq = (off, s) => [...s].every((ch, i) => buf[off + i] === ch.charCodeAt(0))
+        let type = null
+        if (ext === '.mp3' && buf.length >= 3 && (eq(0, 'ID3') || (buf[0] === 0xff && (buf[1] & 0xe0) === 0xe0))) type = 'AUDIO audio/mpeg'
+        else if (ext === '.wav' && buf.length >= 44 && eq(0, 'RIFF') && eq(8, 'WAVE')) type = 'AUDIO audio/wav'
+        else if (ext === '.png' && buf.length >= 24 && [137, 80, 78, 71, 13, 10, 26, 10].every((v, i) => buf[i] === v)) type = 'IMAGE image/png'
+        else if ((ext === '.jpg' || ext === '.jpeg') && buf.length >= 4 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff && (() => { const t = buf.slice(-Math.min(64, buf.length)); for (let i = 0; i < t.length - 1; i++) if (t[i] === 0xff && t[i + 1] === 0xd9) return true; return false })()) type = 'IMAGE image/jpeg'
+        else if (['.webp', '.jpg', '.jpeg', '.png'].includes(ext) && buf.length >= 12 && eq(0, 'RIFF') && eq(8, 'WEBP')) type = 'IMAGE image/webp'
+        const head = [...buf.slice(0, 12)].map((b) => b.toString(16).padStart(2, '0').toUpperCase()).join(' ')
+        const big = type && ((type.startsWith('AUDIO') && f.size > 25 * 1024 * 1024) || (type.startsWith('IMAGE') && f.size > 10 * 1024 * 1024))
+        $('mv-out').innerHTML = `<div>File <code>${esc(f.name)}</code> · ${(f.size / 1024).toFixed(1)} KB · 12 byte đầu: <code>${head}</code></div><div style="margin-top:6px">${type ? (big ? '<span class="chip chip-bad">413 MEDIA_TOO_LARGE</span>' : `<span class="chip chip-ok">Detect → ${type}</span>`) : '<span class="chip chip-bad">MEDIA_TYPE_INVALID</span> nội dung không khớp đuôi (hoặc định dạng không hỗ trợ)'}</div>`
+      }
+
+      // ---------- Khóa nội dung ----------
+      const lk = () => {
+        const st = $('lk-st').value, h = $('lk-h').value === '1', act = $('lk-act').value
+        let r
+        if (act === 'content' || act === 'media') {
+          r = h ? ['bad', '409 EXAM_CONTENT_LOCKED', 'fn_ExamHasHistory = 1: đã có lượt làm → khóa vĩnh viễn nội dung, đáp án, cấu trúc. Sửa lớn = tạo đề mới.']
+            : st !== 'DRAFT' ? ['bad', '409 EXAM_MUST_BE_DRAFT', 'Đề đang PUBLISHED: chuyển về Nháp trước rồi mới sửa (để người học không thấy đề đang sửa dở).']
+            : ['ok', '200 OK', act === 'media' ? 'Tải media được.' : 'Lưu được (transaction Serializable, khớp khóa tự nhiên).']
+        } else if (act === 'publish') {
+          r = st === 'PUBLISHED' ? ['ok', '200 (đã xuất bản)', 'sp_PublishExam kiểm tra lại rồi UPDATE Status = PUBLISHED (giữ nguyên).']
+            : ['ok', '200 hoặc 400 EXAM_PUBLICATION_INVALID', 'Chạy sp_ValidateExam + kiểm tra C#; đủ điều kiện mới đổi sang PUBLISHED. Có lượt làm không cản xuất bản.']
+        } else {
+          r = ['ok', '200 OK', `UPDATE Status = 'DRAFT' (UnpublishAsync).${h ? ' Nhưng vì đã có lượt làm, về Nháp vẫn KHÔNG sửa được nội dung.' : ' Sau đó sửa nội dung được.'}`]
+        }
+        $('lk-out').innerHTML = `<span class="chip chip-${r[0]}">${r[1]}</span> ${r[2]}`
+      }
+      ;['lk-st', 'lk-h', 'lk-act'].forEach((id) => ($(id).onchange = lk))
+      lk()
+
+      // ---------- Người dùng ----------
+      let users, ulog
+      const ureset = () => {
+        users = [
+          { id: 1, name: 'admin.an', role: 'ADMIN', status: 'ACTIVE' },
+          { id: 2, name: 'admin.binh', role: 'ADMIN', status: 'ACTIVE' },
+          { id: 3, name: 'hoc.vien', role: 'LEARNER', status: 'ACTIVE' },
+        ]
+        ulog = []
+        udraw()
+      }
+      const udraw = () => {
+        $('us-tbl').innerHTML = '<tr><th>UserId</th><th>Tên</th><th>Role</th><th>Status</th></tr>' + users.map((u) => `<tr><td>${u.id}</td><td>${u.name}</td><td>${u.role}</td><td><span class="chip ${u.status === 'ACTIVE' ? 'chip-ok' : 'chip-bad'}">${u.status}</span></td></tr>`).join('')
+        const opts = users.map((u) => `<option value="${u.id}">${u.id} · ${u.name} (${u.role})</option>`).join('')
+        const a = $('us-actor').value, t = $('us-target').value
+        $('us-actor').innerHTML = users.filter((u) => u.role === 'ADMIN' && u.status === 'ACTIVE').map((u) => `<option value="${u.id}">${u.id} · ${u.name}</option>`).join('')
+        $('us-target').innerHTML = opts
+        if (a && [...$('us-actor').options].some((o) => o.value === a)) $('us-actor').value = a
+        if (t) $('us-target').value = t
+        $('us-log').innerHTML = ulog.join('\n') || '<span class="dim">Thử: admin 1 hạ quyền admin 2, rồi admin 1 tự hạ mình, rồi khóa admin cuối…</span>'
+      }
+      $('us-go').onclick = () => {
+        const actor = Number($('us-actor').value), target = users.find((u) => u.id === Number($('us-target').value))
+        const [kind, val] = $('us-act').value.split(':')
+        if (!actor) { ulog.push('<span class="bad">Không còn ADMIN hoạt động nào để thao tác.</span>'); return udraw() }
+        let line
+        if (actor === target.id) line = `<span class="bad">409 CANNOT_MODIFY_SELF</span> — không tự đổi vai trò / tự khóa mình`
+        else {
+          const removesAdmin = target.role === 'ADMIN' && target.status === 'ACTIVE' && ((kind === 'role' && val !== 'ADMIN') || (kind === 'st' && val !== 'ACTIVE'))
+          const otherAdmin = users.some((u) => u.id !== target.id && u.role === 'ADMIN' && u.status === 'ACTIVE')
+          if (removesAdmin && !otherAdmin) line = `<span class="bad">UPDATE đổi 0 dòng → 409 LAST_ADMIN</span> — phải còn ít nhất 1 ADMIN đang hoạt động`
+          else {
+            if (kind === 'role') target.role = val; else target.status = val
+            const revoke = kind === 'role' || val === 'LOCKED'
+            line = `<span class="ok">200 OK</span> ${target.name}: ${kind === 'role' ? 'Role = ' + val : 'Status = ' + val}${revoke ? ' · thu hồi mọi refresh token; access token cũ bị chặn ngay ở OnTokenValidated (đọc Role/Status mỗi request)' : ''}`
+          }
+        }
+        ulog.push(`[${actor} → ${target.id}] ${line}`)
+        udraw()
+      }
+      $('us-reset').onclick = ureset
+      ureset()
+    })
+  </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+# Hướng dẫn học code ToeicMind
+
+Bộ trang HTML tương tác để hiểu toàn bộ dự án ToeicMind: kiến trúc, thuật toán, CSS, luồng chạy, API nào gọi gì và trả gì. Có danh sách kiểm tiến độ, quiz, mô phỏng và thẻ ghi nhớ.
+
+## Cách mở
+
+Mở `index.html` bằng trình duyệt (Chrome, Edge hoặc Firefox). Không cần cài gì, không cần chạy máy chủ, không gửi dữ liệu ra ngoài.
+
+Trang chủ có:
+
+- vòng tiến độ toàn khóa và nút “Bắt đầu học” / “Học tiếp” (mở bài chưa xong đầu tiên);
+- kế hoạch 5 buổi, mỗi buổi khoảng 2 giờ;
+- danh sách kiểm của cả 14 bài.
+
+Để link “mở trong VS Code” chạy đúng, kiểm tra ô **Thư mục dự án** ở cuối trang chủ. Mặc định là `G:/ToeicMind`.
+
+## 14 bài
+
+| Bài | Nội dung | Phần tương tác chính |
+|---|---|---|
+| 01 | Tổng quan 3 ứng dụng, thư mục, vòng đời 1 request | sơ đồ kiến trúc bấm được, sơ đồ request từng bước |
+| 02 | Backend: Program.cs, middleware, Controller → Service → Repository, mã lỗi | mô phỏng vòng đời DI, tra mã lỗi |
+| 03 | Cơ sở dữ liệu: 35 bảng, 332 cột, 63 khóa ngoại | bản đồ bảng, mô phỏng ràng buộc |
+| 04 | Đăng nhập, JWT, refresh token, OTP, Google, XSS | phòng lab JWT (ký, sửa, kiểm), mô phỏng OTP |
+| 05 | Frontend React: khởi động, định tuyến, gọi API, hook | thử `safeReturnPath`, `withQuery`, đua request |
+| 06 | CSS: token, quy ước, bố cục, responsive, tiếp cận | thử token màu và độ tương phản, khung chia kéo được |
+| 07 | Làm bài thi: lượt làm, tải đề, đồng hồ, chấm điểm | mô phỏng cache/ETag, tính giờ, quy đổi điểm |
+| 08 | Ngân hàng câu hỏi, kiểm tra đầu vào, lộ trình, chuỗi ngày | mô phỏng chọn câu, gợi ý lộ trình, lịch chuỗi ngày |
+| 09 | Từ vựng: chọn từ, 7 dạng câu hỏi, chấm từ, SM-2 | mô phỏng SM-2 với nút chấm và lịch ôn |
+| 10 | Nghe chép và ngữ pháp | phòng lab LCS (bảng quy hoạch động), ẩn từ theo seed |
+| 11 | VIP và VNPay | phòng lab chữ ký HMAC-SHA512, cuộc đua IPN/Return |
+| 12 | Web Admin: nhập đề, kiểm tra, media, xuất bản, quản lý | bản đồ màn hình → API, khớp khóa tự nhiên, đặt tên media |
+| 13 | Bản đồ 134 API | tra cứu, bộ khớp route, trò chơi “Đoán API” |
+| 14 | Ôn tập | thẻ ghi nhớ SM-2 (46 hỏi đáp, 28 con số, 30 thuật ngữ), thi thử 20 câu, kể lại 9 luồng |
+
+## Danh sách kiểm
+
+Mỗi bài có một danh sách kiểm ở cột bên phải. Có 3 loại mục:
+
+- 📖 **Đọc hiểu:** bấm “Đánh dấu: đã hiểu phần này” ở cuối mỗi phần.
+- 🛠 **Tự làm:** mở code, chạy thử, rồi tự tích.
+- 📝 **Kiểm tra:** tự tích khi đạt từ 80%.
+  - Bài 13 cần đạt 8/10 câu trong trò chơi.
+  - Bài 14 cần nhớ đủ số thẻ yêu cầu.
+
+## Tiến độ lưu ở đâu
+
+Tiến độ lưu trong `localStorage` của trình duyệt, khóa `toeicmind-hoc-code-v1`. Dữ liệu lưu gồm:
+
+- dấu tích;
+- điểm quiz;
+- ghi chú;
+- lịch thẻ nhớ;
+- điểm trò chơi;
+- các ngày đã học.
+
+Đổi trình duyệt hoặc xóa dữ liệu duyệt web thì mất tiến độ. Dùng nút **Xuất tiến độ** / **Nhập tiến độ** ở trang chủ để sao lưu hoặc chuyển sang máy khác.
+
+## Cấu trúc thư mục
+
+```
+HuongDanHocCode/
+├─ index.html              trang chủ: lộ trình, kế hoạch 5 buổi, danh sách kiểm toàn khóa
+├─ 01-…html → 14-…html     14 bài học
+├─ assets/
+│  ├─ style.css            giao diện chung
+│  ├─ course.js            danh mục bài, mục kiểm, câu quiz, thẻ “Con số cần nhớ”
+│  ├─ app.js               tiến độ, quiz, sơ đồ từng bước, tô màu code, link VS Code,
+│  │                       bản chép SM-2, chuỗi ngày, SHA-256/512, HMAC
+│  └─ data/                dữ liệu TỰ SINH từ code (đừng sửa tay)
+│     ├─ api.js            134 API: route, quyền, controller, hàm FE gọi, màn hình dùng
+│     ├─ errors.js         mã lỗi → HTTP status (từ ApiErrors.cs)
+│     ├─ db.js             35 bảng, cột, khóa ngoại (từ CSDL_ToeicMind_BangVaCot.xlsx)
+│     ├─ score.js          bảng quy đổi điểm (từ 03_seed.sql)
+│     └─ qa.js             46 câu hỏi đáp và 30 thuật ngữ
+└─ tools/                  script sinh lại assets/data
+```
+
+## Cập nhật dữ liệu khi code thay đổi
+
+Cần Node.js và Python có gói `openpyxl`. Chạy từ thư mục gốc dự án:
+
+```bash
+node HuongDanHocCode/tools/extract-api.mjs "G:/ToeicMind" HuongDanHocCode/tools/endpoints.json
+py HuongDanHocCode/tools/build_data.py "G:/ToeicMind" HuongDanHocCode/assets/data HuongDanHocCode/tools
+```
+
+`extract-api.mjs` đọc các file trong `ToeicMind/Controllers`. Nó tìm hàm FE/Admin gọi tới từng route, và màn hình nào **import** hàm đó.
+
+`build_data.py` gộp kết quả với:
+
+- `ApiErrors.cs`;
+- `03_seed.sql`;
+- 2 file Excel ở thư mục gốc (bảng–cột CSDL, kế hoạch đọc hiểu code).
+
+Nội dung bài học (chữ, số dòng code trong link) viết tay, đã đối chiếu với code ngày 09/12/2026. Sửa code thì kiểm lại các link “mở trong VS Code” của phần liên quan.
+
+## Ghi chú khi đối chiếu code
+
+- **11 API `/api/admin/listening-items/…`:** không còn màn hình nào gọi, kể từ commit `91b813b` (08/12/2026). Backend vẫn chạy và gọi được qua Swagger.
+- **`createAdminExam` (`POST /api/admin/exams`):** có trong `examService.js` nhưng không màn hình nào dùng. Màn “Thêm đề” dùng `POST /api/admin/exams/import`.
+- **ETag của API tải đề:** máy chủ có trả ETag và hỗ trợ 304. Tuy nhiên `apiClient` của web người học gửi `cache: 'no-store'`, nên trình duyệt không dùng lại ETag. Cache thực sự có tác dụng là cache bộ nhớ phía máy chủ (30 phút).

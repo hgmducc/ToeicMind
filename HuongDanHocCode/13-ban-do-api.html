@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>13. Bản đồ 134 API</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .verb { display: inline-block; min-width: 54px; padding: 1px 6px; border-radius: 6px; font: 700 11px var(--mono); text-align: center; }
+    .verb[data-v='GET'] { background: var(--subtle); color: var(--info); }
+    .verb[data-v='POST'] { background: var(--ok-bg); color: var(--ok); }
+    .verb[data-v='PUT'] { background: var(--warn-bg); color: var(--warn); }
+    .verb[data-v='DELETE'] { background: var(--bad-bg); color: var(--bad); }
+    .seg { display: inline-block; margin: 2px; padding: 3px 8px; border-radius: 8px; border: 1px solid var(--border); font: 13px var(--mono); }
+    .seg[data-k='lit'] { background: var(--surface); }
+    .seg[data-k='par'] { background: var(--violet-bg); border-color: var(--violet); }
+    .api-tbl td { vertical-align: top; }
+    .api-tbl tr[data-open='true'] + tr.more { display: table-row; }
+    .api-tbl tr.more { display: none; }
+    .api-tbl tr.row { cursor: pointer; }
+    .api-tbl tr.row:hover { background: var(--hover); }
+    .game-q { font-size: 16px; font-weight: 700; margin: 6px 0 10px; }
+    .game-opts { display: grid; gap: 8px; }
+    .game-opts button { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font: inherit; text-align: left; cursor: pointer; }
+    .game-opts button[data-state='right'] { border-color: var(--ok); background: var(--ok-bg); }
+    .game-opts button[data-state='wrong'] { border-color: var(--bad); background: var(--bad-bg); }
+    .dots { display: flex; gap: 4px; margin: 8px 0; }
+    .dots span { width: 22px; height: 8px; border-radius: 4px; background: var(--border); }
+    .dots span[data-r='1'] { background: var(--ok); }
+    .dots span[data-r='0'] { background: var(--bad); }
+  </style>
+</head>
+<body data-lesson="l13">
+  <header id="top"></header>
+  <div class="layout">
+    <nav class="toc" id="toc"></nav>
+    <main class="content">
+      <header id="hero"></header>
+
+      <section class="sec" id="cach-doc">
+        <h2>1. Đọc một API trong controller</h2>
+        <script type="text/x-code" data-lang="csharp" data-src="ToeicMind/Controllers/DictationController.cs:8">
+          [Route("api/dictation")]          // tiền tố chung của cả controller
+          [Authorize]                       // mặc định: mọi action cần access token hợp lệ
+          public class DictationController : ApiControllerBase {
+              [AllowAnonymous, HttpGet("items")]                 // GET /api/dictation/items — ai cũng gọi được
+              public async Task<IActionResult> Items([FromQuery] DictationItemListRequestDto query) => …
+
+              [HttpGet("items/{itemId:int:min(1)}")]             // itemId phải là số nguyên ≥ 1
+              public async Task<IActionResult> Item(int itemId) => Respond(await _dictation.GetItemAsync(UserId, itemId));
+
+              [HttpPost("items/{itemId:int:min(1)}/progress")]   // body JSON → DTO có [Range], [Required]…
+              public async Task<IActionResult> SaveProgress(int itemId, [FromBody] SaveDictationProgressRequestDto dto) => …
+          }
+        </script>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Bạn thấy</th><th>Nghĩa là</th><th>Gọi sai thì</th></tr></thead>
+          <tbody>
+            <tr><td><code>{id:int:min(1)}</code></td><td>Đoạn đường dẫn phải là số nguyên ≥ 1 (71 chỗ dùng)</td><td><code>/exams/0</code>, <code>/exams/abc</code> <b>không khớp route → 404</b>, chưa vào controller</td></tr>
+            <tr><td><code>{partNo:int:range(1,7)}</code></td><td>Số nguyên 1–7 (4 chỗ dùng)</td><td><code>/parts/8</code> → 404</td></tr>
+            <tr><td><code>{cardKey}</code></td><td>Chuỗi bất kỳ; service tự kiểm bằng regex</td><td>sai mẫu → 400 <code>BANK_CARD_INVALID</code></td></tr>
+            <tr><td><code>[Authorize]</code> ở class</td><td>Cần access token</td><td>401 <code>UNAUTHORIZED</code> (từ <code>OnChallenge</code>)</td></tr>
+            <tr><td><code>[Authorize(Roles = "ADMIN")]</code></td><td>Cần token có role ADMIN</td><td>Token LEARNER → <b>403</b> (thân rỗng, mặc định ASP.NET)</td></tr>
+            <tr><td><code>[AllowAnonymous]</code> ở action</td><td>Bỏ yêu cầu đăng nhập cho riêng action đó; nếu có token vẫn đọc được <code>UserIdOrNull</code></td><td>—</td></tr>
+            <tr><td><code>[FromQuery]</code> / <code>[FromBody]</code> + DTO</td><td>Lấy tham số từ chuỗi truy vấn / JSON; kiểm tra bằng attribute</td><td>400 <code>VALIDATION_ERROR</code> + <code>errors</code></td></tr>
+            <tr><td><code>RequestSizeLimit</code>, <code>Consumes("multipart/form-data")</code></td><td>Giới hạn kích thước, kiểu nội dung (API tải media)</td><td>413 / 415</td></tr>
+          </tbody>
+        </table></div>
+        <div class="sim">
+          <div class="sim-title">Gõ một request — ASP.NET sẽ đưa nó đi đâu?</div>
+          <div class="form-row">
+            <label>Verb<select id="rt-verb"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select></label>
+            <label>Đường dẫn<input type="text" id="rt-path" value="/api/exams/12/parts/3" style="width:340px" /></label>
+            <label>Token<select id="rt-tok"><option value="none">Không có</option><option value="LEARNER" selected>LEARNER</option><option value="ADMIN">ADMIN</option></select></label>
+          </div>
+          <div class="btn-row small">Thử nhanh:
+            <button class="btn btn-sm" type="button" data-try="GET /api/exams/0/parts/3">/exams/0</button>
+            <button class="btn btn-sm" type="button" data-try="GET /api/exams/12/parts/9">/parts/9</button>
+            <button class="btn btn-sm" type="button" data-try="DELETE /api/exams">DELETE /exams</button>
+            <button class="btn btn-sm" type="button" data-try="GET /api/admin/users">/admin/users</button>
+            <button class="btn btn-sm" type="button" data-try="GET /api/grammar/topics?parentCategoryId=3">/grammar/topics</button>
+            <button class="btn btn-sm" type="button" data-try="DELETE /api/bank/parts/5/cards/cat-12/progress">xóa tiến độ thẻ</button>
+          </div>
+          <div class="sim-out" id="rt-out"></div>
+        </div>
+      </section>
+
+      <section class="sec" id="tra-cuu">
+        <h2>2. Tra cứu 134 API</h2>
+        <div class="grid-4" id="api-stats"></div>
+        <div class="sim">
+          <div class="sim-title">Lọc và bấm một dòng để xem chi tiết</div>
+          <div class="form-row">
+            <label>Tìm (route, controller, hàm FE, màn hình)<input type="text" id="q" placeholder="vd. vocab, VipPage, attempts" style="width:260px" /></label>
+            <label>Quyền<select id="f-auth"><option value="">Tất cả</option><option>Công khai</option><option>Đăng nhập</option><option>ADMIN</option></select></label>
+            <label>Ứng dụng gọi<select id="f-app"><option value="">Tất cả</option><option value="FE">Web người học</option><option value="Admin">Web Admin</option><option value="both">Cả hai</option><option value="none">Chưa có màn hình gọi</option></select></label>
+            <label>Verb<select id="f-verb"><option value="">Tất cả</option><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select></label>
+            <label>Controller<select id="f-ctl"><option value="">Tất cả</option></select></label>
+          </div>
+          <div class="small muted" id="api-count"></div>
+          <div class="table-wrap"><table class="api-tbl" id="api-tbl"></table></div>
+        </div>
+        <div class="callout tip"><b class="title">Việc cần làm (mục l13-c)</b>Chọn 3 API bất kỳ, bấm tên controller ở cột cuối để mở đúng dòng trong VS Code, đọc action → service → repository rồi tự tích.</div>
+      </section>
+
+      <section class="sec" id="doan-api">
+        <h2>3. Trò chơi “Đoán API”</h2>
+        <p>10 câu ngẫu nhiên lấy từ chính dữ liệu 134 API. Đúng <b>≥ 8/10</b> sẽ tự tích mục “Trò chơi Đoán API”.</p>
+        <div class="sim">
+          <div class="sim-title">Đoán API</div>
+          <div id="game"></div>
+        </div>
+      </section>
+      <nav id="footer-nav"></nav>
+    </main>
+    <aside class="aside" id="aside"></aside>
+  </div>
+
+  <script src="assets/data/api.js"></script>
+  <script src="assets/course.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    TM.ready.push(() => {
+      const $ = (id) => document.getElementById(id), esc = TM.esc
+      const API = window.API_DATA || []
+      const appsOf = (a) => new Set((a.callers || []).map((c) => c.app))
+      const short = (r) => r.replace(/^\/api/, '')
+      const AUTH_CHIP = { 'Công khai': 'chip-ok', 'Đăng nhập': 'chip-info', ADMIN: 'chip-warn' }
+
+      // ---------- Bộ khớp route ----------
+      const compiled = API.map((a) => {
+        const segs = a.route.split('/').filter(Boolean)
+        return { a, segs }
+      })
+      const matchSeg = (tpl, val) => {
+        const m = tpl.match(/^\{(\w+)(?::(.+))?\}$/)
+        if (!m) return tpl.toLowerCase() === val.toLowerCase() ? { ok: true } : null
+        const [, name, cons] = m
+        if (!cons) return { ok: true, name, val }
+        if (!/^-?\d+$/.test(val) || Math.abs(Number(val)) > 2147483647) return { fail: `${name} = "${val}" không phải int` }
+        const n = Number(val)
+        const mn = cons.match(/min\((\d+)\)/), rg = cons.match(/range\((\d+),(\d+)\)/)
+        if (mn && n < Number(mn[1])) return { fail: `${name} = ${n} < min(${mn[1]})` }
+        if (rg && (n < Number(rg[1]) || n > Number(rg[2]))) return { fail: `${name} = ${n} ngoài range(${rg[1]},${rg[2]})` }
+        return { ok: true, name, val: n }
+      }
+      const route = () => {
+        const verb = $('rt-verb').value, tok = $('rt-tok').value
+        const raw = $('rt-path').value.trim()
+        const [path, query] = raw.split('?')
+        const parts = path.split('/').filter(Boolean)
+        const near = [], hits = []
+        for (const { a, segs } of compiled) {
+          if (segs.length !== parts.length) continue
+          const binds = []
+          let fail = null
+          for (let i = 0; i < segs.length; i++) {
+            const r = matchSeg(segs[i], parts[i])
+            if (!r) { fail = 'lit'; break }
+            if (r.fail) { fail = r.fail; break }
+            if (r.name) binds.push(`${r.name} = ${r.val}`)
+          }
+          if (!fail) hits.push({ a, binds })
+          else if (fail !== 'lit') near.push({ a, fail })
+        }
+        const out = []
+        out.push(`<div>${parts.map((p) => `<span class="seg" data-k="lit">${esc(p)}</span>`).join('/')}${query ? ` <span class="small muted">?${esc(query)} → [FromQuery]</span>` : ''}</div>`)
+        const same = hits.filter((h) => h.a.verb === verb)
+        if (!hits.length) {
+          out.push(`<div style="margin-top:8px"><span class="chip chip-bad">404 Not Found</span> Không route nào khớp — request <b>không tới controller</b>.</div>`)
+          if (near.length) out.push(`<div class="small">Gần khớp nhưng hỏng ràng buộc: ${near.slice(0, 3).map((n) => `<code>${esc(n.a.verb + ' ' + n.a.route)}</code> (${esc(n.fail)})`).join('; ')}</div>`)
+        } else if (!same.length) {
+          out.push(`<div style="margin-top:8px"><span class="chip chip-bad">405 Method Not Allowed</span> Đường dẫn có, nhưng chỉ nhận: ${[...new Set(hits.map((h) => h.a.verb))].join(', ')}</div>`)
+        } else {
+          const { a, binds } = same[0]
+          out.push(`<div style="margin-top:8px">Khớp <span class="verb" data-v="${a.verb}">${a.verb}</span> <code>${esc(a.route)}</code> → ${TM.srcLink(`ToeicMind/Controllers/${a.controller}.cs:${a.line}`, `${a.controller}.${a.action}`)}${binds.length ? ` · tham số: <code>${esc(binds.join(', '))}</code>` : ''}</div>`)
+          let auth
+          if (a.auth === 'Công khai') auth = `<span class="chip chip-ok">Qua</span> [AllowAnonymous]: không cần token${tok !== 'none' ? ' (có token thì service biết bạn là ai, vd. kèm tiến độ)' : ''}.`
+          else if (tok === 'none') auth = `<span class="chip chip-bad">401 UNAUTHORIZED</span> cần access token.`
+          else if (a.auth === 'ADMIN' && tok !== 'ADMIN') auth = `<span class="chip chip-bad">403 Forbidden</span> token hợp lệ nhưng role ${tok} không phải ADMIN.`
+          else auth = `<span class="chip chip-ok">Qua</span> token hợp lệ${a.auth === 'ADMIN' ? ', role ADMIN' : ''} → vào action.`
+          out.push(`<div style="margin-top:6px">${auth}</div>`)
+          if (a.services?.length) out.push(`<div class="small muted">Action gọi: ${a.services.map((s) => `<code>${esc(s)}</code>`).join(', ')}</div>`)
+          if (a.note) out.push(`<div class="small">Ghi chú trong code: ${esc(a.note)}</div>`)
+        }
+        $('rt-out').innerHTML = out.join('')
+      }
+      ;['rt-verb', 'rt-tok'].forEach((id) => ($(id).onchange = route))
+      $('rt-path').oninput = route
+      document.querySelectorAll('[data-try]').forEach((b) => (b.onclick = () => { const [v, p] = b.dataset.try.split(' '); $('rt-verb').value = v; $('rt-path').value = p; route() }))
+      route()
+
+      // ---------- Thống kê ----------
+      const count = (f) => API.filter(f).length
+      $('api-stats').innerHTML = [
+        [API.length, 'API'],
+        [count((a) => a.auth === 'Công khai'), 'công khai'],
+        [count((a) => a.auth === 'Đăng nhập'), 'cần đăng nhập'],
+        [count((a) => a.auth === 'ADMIN'), 'chỉ ADMIN'],
+        [count((a) => appsOf(a).has('FE')), 'web người học gọi'],
+        [count((a) => appsOf(a).has('Admin')), 'web Admin gọi'],
+        [count((a) => appsOf(a).size === 2), 'cả hai cùng gọi'],
+        [count((a) => !appsOf(a).size), 'chưa có màn hình gọi'],
+      ].map(([n, t]) => `<div class="card"><div class="big-num">${n}</div><div class="small muted">${t}</div></div>`).join('')
+
+      // ---------- Bảng tra cứu ----------
+      const ctls = [...new Set(API.map((a) => a.controller))].sort()
+      $('f-ctl').innerHTML += ctls.map((c) => `<option>${c}</option>`).join('')
+      const hay = (a) => [a.route, a.controller, a.action, a.note, ...(a.callers || []).flatMap((c) => [c.fn, ...c.usedIn])].join(' ').toLowerCase()
+      const draw = () => {
+        const q = $('q').value.trim().toLowerCase(), au = $('f-auth').value, app = $('f-app').value, vb = $('f-verb').value, ct = $('f-ctl').value
+        const list = API.filter((a) => {
+          const s = appsOf(a)
+          if (au && a.auth !== au) return false
+          if (vb && a.verb !== vb) return false
+          if (ct && a.controller !== ct) return false
+          if (app === 'FE' && !s.has('FE')) return false
+          if (app === 'Admin' && !s.has('Admin')) return false
+          if (app === 'both' && s.size !== 2) return false
+          if (app === 'none' && s.size) return false
+          return !q || hay(a).includes(q)
+        })
+        $('api-count').textContent = `${list.length} / ${API.length} API`
+        $('api-tbl').innerHTML = '<tr><th>API</th><th>Quyền</th><th>Ai gọi</th><th>Controller</th></tr>' + list.map((a, i) => {
+          const callers = (a.callers || []).map((c) => `<div class="small"><span class="chip ${c.app === 'FE' ? 'chip-info' : 'chip-warn'}">${c.app === 'FE' ? 'Người học' : 'Admin'}</span> <code>${esc(c.fn)}</code></div>`).join('') || `<span class="small muted">${a.orphan ? 'chưa có màn hình gọi' : '—'}</span>`
+          const more = `<tr class="more"><td colspan="4"><div class="small">${a.classNote ? `<div><b>Controller:</b> ${esc(a.classNote)}</div>` : ''}${a.note ? `<div><b>Action:</b> ${esc(a.note)}</div>` : ''}${a.services?.length ? `<div><b>Gọi service:</b> ${a.services.map((s) => `<code>${esc(s)}</code>`).join(', ')}</div>` : ''}${(a.callers || []).map((c) => `<div><b>${c.app}:</b> ${TM.srcLink(c.file)} → <code>${esc(c.fn)}()</code> được dùng ở ${c.usedIn.length ? c.usedIn.map((u) => `<code>${esc(u)}</code>`).join(', ') : '<i>không file nào import (chỉ dùng nội bộ hoặc chưa dùng)</i>'}</div>`).join('')}${a.orphan ? `<div class="callout warn" style="margin:6px 0 0">${esc(a.orphan)}</div>` : ''}</div></td></tr>`
+          return `<tr class="row" data-i="${i}"><td><span class="verb" data-v="${a.verb}">${a.verb}</span> <code>${esc(short(a.route))}</code></td><td><span class="chip ${AUTH_CHIP[a.auth]}">${esc(a.auth)}</span></td><td>${callers}</td><td>${TM.srcLink(`ToeicMind/Controllers/${a.controller}.cs:${a.line}`, a.controller.replace('Controller', ''))}<div class="small muted">${esc(a.action)}</div></td></tr>${more}`
+        }).join('')
+        $('api-tbl').querySelectorAll('tr.row').forEach((tr) => tr.addEventListener('click', (e) => { if (e.target.closest('a')) return; tr.dataset.open = String(tr.dataset.open !== 'true') }))
+      }
+      ;['f-auth', 'f-app', 'f-verb', 'f-ctl'].forEach((id) => ($(id).onchange = draw))
+      $('q').oninput = draw
+      draw()
+
+      // ---------- Trò chơi ----------
+      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)]
+      const label = (a) => `${a.verb} ${short(a.route)}`
+      const distinct = (correct, pool, key, n = 3) => TM.shuffle(pool.filter((x) => key(x) !== key(correct))).filter((x, i, arr) => arr.findIndex((y) => key(y) === key(x)) === i).slice(0, n)
+      const MAKERS = [
+        // Hàm FE ở màn hình X gọi API nào?
+        () => {
+          const a = pick(API.filter((x) => (x.callers || []).some((c) => c.usedIn.length)))
+          const c = (a.callers || []).find((x) => x.usedIn.length)
+          const same = API.filter((x) => x.controller === a.controller)
+          const wrong = distinct(a, same.length >= 4 ? same : API, label)
+          return { q: `Màn hình ${c.usedIn[0]} gọi hàm ${c.fn}(). Hàm này gửi request nào?`, o: [label(a), ...wrong.map(label)], a: 0, w: `${c.file.split('/').pop()} → ${a.controller}.${a.action}` }
+        },
+        // API này cần quyền gì?
+        () => {
+          const a = pick(API)
+          const o = ['Công khai', 'Đăng nhập', 'ADMIN']
+          return { q: `${label(a)} cần quyền gì?`, o, a: o.indexOf(a.auth), w: a.auth === 'Công khai' ? 'Có [AllowAnonymous].' : a.auth === 'ADMIN' ? 'Controller có [Authorize(Roles = "ADMIN")] — mọi route /api/admin/….' : 'Controller có [Authorize], action không có [AllowAnonymous].' }
+        },
+        // API nằm ở controller nào?
+        () => {
+          const a = pick(API)
+          const wrong = distinct(a, API, (x) => x.controller).map((x) => x.controller)
+          return { q: `${label(a)} do controller nào xử lý?`, o: [a.controller, ...wrong], a: 0, w: `${a.controller}.${a.action}` }
+        },
+        // Mô tả → route
+        () => {
+          const a = pick(API.filter((x) => x.note && x.note.length > 12))
+          const wrong = distinct(a, API.filter((x) => x.controller === a.controller).length >= 4 ? API.filter((x) => x.controller === a.controller) : API, label)
+          return { q: `API nào có ghi chú: “${a.note}”?`, o: [label(a), ...wrong.map(label)], a: 0, w: `${a.controller}.${a.action}` }
+        },
+        // Ai gọi?
+        () => {
+          const a = pick(API.filter((x) => x.route.startsWith('/api/admin') || appsOf(x).size))
+          const s = appsOf(a)
+          const o = ['Chỉ web người học', 'Chỉ web Admin', 'Cả hai', 'Chưa có màn hình nào']
+          const ans = s.size === 2 ? 2 : s.has('FE') ? 0 : s.has('Admin') ? 1 : 3
+          return { q: `Ứng dụng nào gọi ${label(a)}?`, o, a: ans, w: a.orphan || ((a.callers || []).map((c) => `${c.app}: ${c.fn}()`).join(' · ') || '—') }
+        },
+      ]
+      const newGame = () => {
+        const qs = []
+        const seen = new Set()
+        while (qs.length < 10) {
+          const g = pick(MAKERS)()
+          if (seen.has(g.q) || g.o.length < 3) continue
+          seen.add(g.q)
+          const idx = TM.shuffle(g.o.map((_, i) => i))
+          qs.push({ ...g, o: idx.map((i) => g.o[i]), a: idx.indexOf(g.a) })
+        }
+        return { qs, i: 0, score: 0, res: [] }
+      }
+      let game = newGame()
+      const best = () => TM.state.games.l13?.best ?? null
+      const show = () => {
+        const g = game
+        const dots = `<div class="dots">${g.qs.map((_, k) => `<span data-r="${g.res[k] ?? ''}"></span>`).join('')}</div>`
+        if (g.i >= g.qs.length) {
+          const pass = g.score >= 8
+          TM.state.games.l13 = { best: Math.max(best() ?? 0, g.score), last: g.score, at: Date.now() }
+          TM.commit()
+          if (pass) TM.setDone('l13-q', true)
+          $('game').innerHTML = `${dots}<p class="game-q">${pass ? '🎉' : '💪'} ${g.score}/10 — ${pass ? 'Đạt! Đã tự tích mục “Trò chơi Đoán API”.' : 'Chưa đạt 8/10. Xem lại bảng tra cứu rồi chơi lại.'}</p><p class="small muted">Điểm cao nhất: ${TM.state.games.l13.best}/10</p><button class="btn btn-primary" type="button" id="g-again">Chơi ván mới</button>`
+          $('g-again').onclick = () => { game = newGame(); show() }
+          return
+        }
+        const q = g.qs[g.i]
+        $('game').innerHTML = `${dots}<div class="small muted">Câu ${g.i + 1}/10 · đúng ${g.score}${best() != null ? ` · cao nhất ${best()}/10` : ''}</div><div class="game-q">${esc(q.q)}</div><div class="game-opts">${q.o.map((o, k) => `<button type="button" data-k="${k}"><code>${esc(o)}</code></button>`).join('')}</div><div id="g-why" class="small" style="margin-top:8px"></div>`
+        $('game').querySelectorAll('.game-opts button').forEach((b) => (b.onclick = () => {
+          const k = Number(b.dataset.k), ok = k === q.a
+          $('game').querySelectorAll('.game-opts button').forEach((x) => { x.disabled = true; if (Number(x.dataset.k) === q.a) x.dataset.state = 'right' })
+          if (!ok) b.dataset.state = 'wrong'
+          g.res[g.i] = ok ? 1 : 0
+          if (ok) g.score++
+          $('g-why').innerHTML = `${ok ? '✅ Đúng.' : '❌ Chưa đúng.'} ${esc(q.w)} <button class="btn btn-sm btn-primary" type="button" id="g-next">${g.i === 9 ? 'Xem kết quả' : 'Câu tiếp ▶'}</button>`
+          $('g-next').onclick = () => { g.i++; show() }
+          $('g-next').focus()
+        }))
+      }
+      show()
+    })
+  </script>
+</body>
+</html>

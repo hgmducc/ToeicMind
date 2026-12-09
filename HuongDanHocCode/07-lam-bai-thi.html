@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>07. Làm bài thi</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .matrix td, .matrix th { text-align: center; }
+    .matrix td button { width: 100%; min-height: 40px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font: inherit; font-size: 13px; cursor: pointer; }
+    .matrix td button[data-on='true'] { border-color: var(--primary); background: var(--primary-soft); font-weight: 800; }
+    .matrix td button:disabled { opacity: .45; cursor: not-allowed; }
+    .sm-states { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .sm-states .chip { font-size: 14px; padding: 6px 12px; }
+    .tl { position: relative; height: 70px; margin: 14px 0 6px; border-radius: 8px; background: var(--subtle); }
+    .tl .seg { position: absolute; top: 18px; height: 22px; border-radius: 4px; font-size: 11px; color: #fff; padding: 3px 6px; overflow: hidden; white-space: nowrap; }
+    .tl .mark { position: absolute; top: 4px; bottom: 4px; width: 3px; background: var(--ink); }
+    .tl .mark span { position: absolute; bottom: -2px; left: 5px; font-size: 11px; white-space: nowrap; }
+    .opt { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 42px; margin: 5px 0; padding: 6px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font: inherit; text-align: left; cursor: pointer; }
+    .opt > b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--subtle); }
+    .opt[data-state='selected'] { border-color: var(--primary); background: var(--primary-soft); }
+    .opt[data-state='selected'] > b { background: var(--primary); color: #fff; }
+    .opt[data-state='pending'] { border-style: dashed; border-color: var(--primary); }
+    .opt[data-state='correct'] { border-color: var(--ok); background: var(--ok-bg); }
+    .opt[data-state='wrong'] { border-color: var(--bad); background: var(--bad-bg); }
+    .score-big { font-size: 44px; font-weight: 800; color: var(--primary); line-height: 1; }
+    .parts-pick label { flex-direction: row !important; align-items: center; gap: 4px !important; margin-right: 10px; }
+  </style>
+</head>
+<body data-lesson="l07">
+  <header id="top"></header>
+  <div class="layout">
+    <nav class="toc" id="toc"></nav>
+    <main class="content">
+      <header id="hero"></header>
+
+      <section class="sec" id="attempt">
+        <h2>1. Attempt = Mode × Scope × Status</h2>
+        <p>Mỗi lần bấm “Bắt đầu” tạo <b>1 dòng Attempt</b> + <b>1 dòng AttemptAnswer cho mỗi câu</b>. Ba cột quyết định mọi hành vi. Bấm từng ô:</p>
+        <div class="table-wrap"><table class="matrix">
+          <thead><tr><th>Mode \ Scope</th><th>FULL</th><th>LISTENING</th><th>READING</th><th>PART</th><th>BANK</th><th>PLACEMENT</th></tr></thead>
+          <tbody id="mx"></tbody>
+        </table></div>
+        <div class="sim-out" id="mx-out"></div>
+        <h3>Vòng đời Status</h3>
+        <div class="sm-states">
+          <span class="chip chip-info">IN_PROGRESS</span> → bấm Nộp / hết giờ (tự nộp) → <span class="chip chip-ok">SUBMITTED</span>
+          <span class="muted">hoặc</span> → bấm Bỏ dở → <span class="chip chip-warn">ABANDONED</span>
+          <span class="muted small">(CSDL còn cho ERROR nhưng code không dùng)</span>
+        </div>
+        <div class="callout mem"><b class="title">Mẹo nhớ</b><b>Luyện thi</b> (EXAM) = giống thi thật: có đồng hồ, chấm lúc nộp. <b>Luyện tập</b> (PRACTICE) = học: không đồng hồ, chấm từng câu khi bấm “Hiện đáp án”.</div>
+      </section>
+
+      <section class="sec" id="luong-thi">
+        <h2>2. Luồng làm bài Luyện thi</h2>
+        <div data-flow="exam"></div>
+      </section>
+
+      <section class="sec" id="tai-de">
+        <h2>3. Tải đề: tách nhỏ, cache RAM, ETag</h2>
+        <div class="grid-3">
+          <div class="card"><h4>Tách theo Part</h4><p class="small"><code>GET /exams/{id}/parts/{p}?media=false</code> chỉ lấy chữ (nhẹ), media tải sau bằng <code>/parts/{p}/media</code> khi tới Part đó. <b>Không bao giờ</b> trả đáp án đúng.</p></div>
+          <div class="card"><h4>Cache RAM (IMemoryCache)</h4><p class="small">Khóa <code>play:{examId}:{UpdatedAt.Ticks}:…</code>, sống 30 phút (hướng dẫn 5 phút). Admin sửa đề → UpdatedAt đổi → khóa mới → tự bỏ bản cũ.</p></div>
+          <div class="card"><h4>Link media ký 10 phút</h4><p class="small">Không cache link (mỗi người một link, hết hạn). Phát lỗi vì hết hạn → gọi lại <code>/media</code> lấy link mới (<code>ensureMedia(part, force)</code>).</p></div>
+        </div>
+        <div class="sim">
+          <div class="sim-title">Thử: cache “chống dồn cục” (Lazy&lt;Task&gt;)</div>
+          <div class="form-row">
+            <label>Số người mở cùng lúc<input type="number" id="ca-n" value="5" min="1" max="20" style="width:80px" /></label>
+            <label><span>Cách cache</span><select id="ca-mode"><option value="lazy">GetOrCreate + Lazy (dự án)</option><option value="naive">Kiểm tra rồi mới đặt (ngây thơ)</option></select></label>
+            <button class="btn btn-primary" id="ca-run" type="button">Gửi request</button>
+            <button class="btn" id="ca-admin" type="button">Admin sửa đề (UpdatedAt đổi)</button>
+            <button class="btn" id="ca-clear" type="button">Xóa cache</button>
+          </div>
+          <div class="log" id="ca-log"></div>
+        </div>
+        <script type="text/x-code" data-lang="cs" data-src="ToeicMind/Services/Learning/ExamPlayService.cs:257">
+          // Nhiều request cùng lúc chờ chung MỘT lần dựng; dựng lỗi thì không giữ lại.
+          var fresh = new Lazy<Task<T>>(build);
+          lazy = _cache.GetOrCreate(key, entry => { entry.AbsoluteExpirationRelativeToNow = ttl; return fresh; });
+          _timings.Note(ReferenceEquals(lazy, fresh) ? "cache-miss" : "cache-hit");
+          return await lazy.Value;          // Lazy bảo đảm build() chỉ chạy 1 lần
+        </script>
+        <h3>ETag / 304</h3>
+        <p>Máy chủ gắn <code>ETag: W/"{examId}-{UpdatedAt.Ticks}-{kind}"</code>. Client gửi lại <code>If-None-Match</code> trùng thì nhận <b>304 Not Modified</b> (không có thân) — tiết kiệm băng thông.</p>
+        <div class="sim">
+          <div class="sim-title">Thử: request có điều kiện</div>
+          <div class="form-row">
+            <label>If-None-Match gửi lên<select id="et-h"><option value="none">(không gửi)</option><option value="same">W/"12-638700000000000000-part-5"</option><option value="old">W/"12-638600000000000000-part-5" (bản trước khi Admin sửa)</option></select></label>
+            <button class="btn btn-primary" id="et-run" type="button">GET /api/exams/12/parts/5</button>
+          </div>
+          <div class="log" id="et-log"></div>
+        </div>
+        <div class="callout warn"><b class="title">Nói đúng khi bảo vệ</b><code>apiClient</code> của web người học gọi <code>fetch</code> với <code>cache: 'no-store'</code>, nên trình duyệt <b>không</b> gửi If-None-Match. Hiện tại lợi ích chính là <b>cache RAM</b> phía máy chủ; ETag/304 có sẵn cho client nào dùng cache HTTP (vd. Swagger, công cụ khác). Header <code>Server-Timing</code> cho thấy <code>cache-hit</code>/<code>cache-miss</code>.</div>
+      </section>
+
+      <section class="sec" id="dong-ho">
+        <h2>4. Đồng hồ, hạn chót, tự nộp</h2>
+        <script type="text/x-code" data-lang="cs" data-src="ToeicMind/Services/Learning/AttemptService.cs:309">
+          Deadline = StartedAt + TimeLimitSeconds + DirectionSeconds     // thời gian xem hướng dẫn được cộng bù
+          IsExpired = Status == IN_PROGRESS && UtcNow > Deadline + 5 giây   // dung sai mạng
+        </script>
+        <div class="sim">
+          <div class="sim-title">Máy tính thời gian (chép từ ExamTimeRules + AttemptService)</div>
+          <div class="form-row">
+            <label>Scope<select id="tm-scope"><option>FULL</option><option>LISTENING</option><option>READING</option><option>PART</option></select></label>
+            <label>Tự đặt thời gian (phút, để trống = mặc định)<input type="number" id="tm-custom" placeholder="mặc định" style="width:130px" /></label>
+            <label>Giây xem hướng dẫn (DirectionSeconds)<input type="number" id="tm-dir" value="300" style="width:100px" /></label>
+          </div>
+          <div class="form-row parts-pick" id="tm-parts"></div>
+          <div class="form-row">
+            <label style="flex:1">Thời điểm request tới (phút kể từ lúc bắt đầu): <b id="tm-at-v"></b><input type="range" id="tm-at" min="0" max="140" step="0.05" value="60" style="width:100%" /></label>
+          </div>
+          <div class="tl" id="tm-tl"></div>
+          <div class="sim-out" id="tm-out"></div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><h4>Phía FE (ExamRunner)</h4><p class="small">Đồng hồ đếm bằng <code>Date.now()</code> so với hạn chót (không đếm “trừ 1 mỗi giây” — tránh lệch khi tab bị ngủ). Cứ 30 giây hỏi lại máy chủ <code>remainingSeconds</code> để đồng bộ. Đang xem hướng dẫn → đồng hồ đứng, gửi <code>POST /direction-time</code> để máy chủ cộng bù. <a class="src" data-src="ToeicMindFE/src/features/exams/ExamRunner.jsx:518"></a></p></div>
+          <div class="card"><h4>Phía BE — 2 đường chốt</h4><p class="small"><b>Lười:</b> bất kỳ lần đọc/lưu/nộp nào thấy quá hạn → chấm ngay, giờ nộp = hạn chót. <b>Chủ động:</b> <code>AttemptAutoSubmitWorker</code> mỗi 60 giây chấm các lượt quá hạn &gt; 120 giây (người học đã tắt máy). <a class="src" data-src="ToeicMind/Services/Learning/AttemptService.cs:322"></a></p></div>
+        </div>
+      </section>
+
+      <section class="sec" id="chon-dap-an">
+        <h2>5. Chọn đáp án: EXAM vs PRACTICE, cập nhật lạc quan</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th></th><th>Luyện thi (EXAM)</th><th>Luyện tập / Ngân hàng (PRACTICE)</th></tr></thead>
+          <tbody>
+            <tr><td>Gọi API</td><td colspan="2" style="text-align:center"><code>PUT /api/attempts/{id}/answers/{questionId}</code> body <code>{ optionId }</code> hoặc <code>{ optionId, reveal: false }</code></td></tr>
+            <tr><td>Lưu</td><td>Chỉ lưu lựa chọn, <code>IsCorrect = NULL</code></td><td><code>reveal:false</code>: chỉ lưu · mặc định (hiện đáp án): chấm ngay, lưu <code>IsCorrect</code>, ghi tiến độ câu</td></tr>
+            <tr><td>Trả về</td><td><code>{ questionId, selectedOptionId }</code></td><td>Thêm <code>feedback</code>: đúng/sai, đáp án đúng, giải thích, transcript, bản dịch, từ vựng</td></tr>
+            <tr><td>Đổi/bỏ chọn</td><td>Được (bấm lại = bỏ chọn, gửi <code>optionId: null</code>)</td><td>Câu đã hiện đáp án bị khóa: <code>ANSWER_LOCKED</code></td></tr>
+            <tr><td>Hết giờ</td><td><code>ATTEMPT_EXPIRED</code> → chuyển trang kết quả</td><td>Không có đồng hồ</td></tr>
+          </tbody>
+        </table></div>
+        <div class="sim">
+          <div class="sim-title">Thử: cập nhật lạc quan (optimistic UI) + hoàn tác</div>
+          <div class="form-row">
+            <label>Mạng<select id="op-net"><option value="ok">Tốt (200 sau 600 ms)</option><option value="fail">Lỗi (500 sau 1 s)</option><option value="expired">Hết giờ (ATTEMPT_EXPIRED)</option></select></label>
+          </div>
+          <p><b>101.</b> The new policy ______ effective next Monday.</p>
+          <div id="op-opts"></div>
+          <div class="log" id="op-log"></div>
+        </div>
+        <script type="text/x-code" data-lang="js" data-src="ToeicMindFE/src/features/exams/ExamRunner.jsx:675">
+          async function choose(questionId, optionId) {
+            if (pending.current.has(questionId)) return            // đang gửi câu này → bỏ qua bấm thêm
+            const before = selected[questionId]
+            const target = before === optionId ? null : optionId    // bấm lại = bỏ chọn
+            setSelected((cur) => ({ ...cur, [questionId]: target })) // ① đổi giao diện NGAY
+            try { await saveAnswer(id, questionId, target) }        // ② gửi máy chủ
+            catch (error) {
+              setSelected((cur) => ({ ...cur, [questionId]: before }))  // ③ lỗi → trả lại như cũ
+              if (error.code === 'ATTEMPT_EXPIRED') return expired()
+              toast(error.message, 'error')
+            }
+          }
+        </script>
+      </section>
+
+      <section class="sec" id="cham-diem">
+        <h2>6. Chấm điểm và quy đổi</h2>
+        <ol>
+          <li>Đếm đúng: câu có <code>SelectedOptionId == CorrectOptionId</code>; bỏ trống = sai. Nghe = Part 1–4, Đọc = Part 5–7.</li>
+          <li>Quy đổi bằng bảng <code>ScoreConversion</code> (Skill, CorrectCount → ScaledScore) — <b>chỉ khi kỹ năng đó đủ 100 câu</b>. Tổng chỉ có khi đủ cả 2 kỹ năng. Ngân hàng (BANK) không quy đổi.</li>
+          <li>Kiểm tra đầu vào (bài ngắn): quy về thang 100 câu bằng <code>Per100</code> rồi mới tra bảng.</li>
+          <li><b>Chốt nguyên tử</b>: <code>UPDATE Attempt … WHERE Status = 'IN_PROGRESS'</code> — 0 dòng đổi = bên khác đã chốt.</li>
+        </ol>
+        <div class="sim">
+          <div class="sim-title">Quy đổi điểm TOEIC (bảng ScoreConversion thật)</div>
+          <div class="form-row parts-pick" id="sc-parts"></div>
+          <div class="form-row">
+            <label style="flex:1">Nghe đúng <b id="sc-l-v"></b><input type="range" id="sc-l" min="0" max="100" value="72" style="width:100%" /></label>
+            <label style="flex:1">Đọc đúng <b id="sc-r-v"></b><input type="range" id="sc-r" min="0" max="100" value="65" style="width:100%" /></label>
+          </div>
+          <div class="grid-3">
+            <div class="card"><div class="small muted">Listening</div><div class="score-big" id="sc-l-s"></div></div>
+            <div class="card"><div class="small muted">Reading</div><div class="score-big" id="sc-r-s"></div></div>
+            <div class="card hl"><div class="small muted">Tổng (TotalScaled)</div><div class="score-big" id="sc-t"></div></div>
+          </div>
+          <div class="small" id="sc-why" style="margin-top:8px"></div>
+        </div>
+        <div class="sim">
+          <div class="sim-title">Per100 — điểm ước tính của bài đầu vào</div>
+          <div class="form-row">
+            <label>Đúng<input type="number" id="pc-c" value="13" style="width:80px" /></label>
+            <label>Tổng câu kỹ năng<input type="number" id="pc-t" value="24" style="width:80px" /></label>
+            <label>Kỹ năng<select id="pc-s"><option value="L">LISTENING</option><option value="R">READING</option></select></label>
+          </div>
+          <div class="sim-out" id="pc-out"></div>
+        </div>
+        <div class="sim">
+          <div class="sim-title">Thử: người học bấm Nộp đúng lúc tác vụ nền tự nộp</div>
+          <button class="btn btn-primary" id="rc-run" type="button">Chạy đồng thời</button>
+          <div class="log" id="rc-log"></div>
+        </div>
+        <p class="small"><a class="src" data-src="ToeicMind/Services/Learning/AttemptService.cs:338">GradeAsync</a> · <a class="src" data-src="ToeicMind/Repositories/Learning/AttemptRepository.cs:212">FinalizeAsync</a> · <a class="src" data-src="ToeicMind/Services/Learning/ScoreBands.cs:10">ScoreBands</a></p>
+      </section>
+
+      <section class="sec" id="ket-qua">
+        <h2>7. Kết quả, xem lại, lịch sử, xóa</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Màn hình</th><th>API</th><th>Luật</th></tr></thead>
+          <tbody>
+            <tr><td>ResultPage</td><td><code>GET /attempts/{id}/result</code></td><td>Chưa nộp → <code>ATTEMPT_NOT_SUBMITTED</code>. Có điểm L/R/Tổng nếu đủ 100 câu; điểm theo Part, thời gian làm (<code>DurationSeconds</code> đã trừ thời gian hướng dẫn).</td></tr>
+            <tr><td>ReviewPage</td><td><code>GET /attempts/{id}/result?includeReview=true</code></td><td>Kèm đáp án đúng, giải thích, transcript, từ vựng. Luyện thi chỉ xem được khi <code>Learning:AllowExamReview</code> = true (mặc định) — không thì <code>REVIEW_NOT_ALLOWED</code>.</td></tr>
+            <tr><td>HistoryPage</td><td><code>GET /attempts?page=&amp;pageSize=</code></td><td>Chỉ lượt của mình, chưa xóa mềm.</td></tr>
+            <tr><td>Nút Xóa</td><td><code>DELETE /attempts/{id}</code></td><td>Xóa mềm; lượt đang làm → <code>ATTEMPT_IN_PROGRESS</code> (phải nộp/bỏ dở trước).</td></tr>
+            <tr><td>Nút Bỏ dở</td><td><code>POST /attempts/{id}/abandon</code></td><td>Chuyển ABANDONED, không chấm.</td></tr>
+          </tbody>
+        </table></div>
+        <div class="recall"><b>Nộp bài 2 lần (bấm đúp, mạng chập chờn) thì sao?</b><div class="reveal">Lần 2 thấy Status đã SUBMITTED → không chấm lại, trả <b>đúng kết quả cũ</b> (idempotent). Ở FE, nút bị khóa (<code>busy</code>) trong lúc gửi.</div></div>
+      </section>
+
+      <section class="sec" id="kiem-tra">
+        <h2>Kiểm tra nhanh</h2>
+        <div data-quiz></div>
+      </section>
+      <nav id="footer-nav"></nav>
+    </main>
+    <aside class="aside" id="aside"></aside>
+  </div>
+
+  <script src="assets/data/score.js"></script>
+  <script src="assets/course.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    TM.flows.exam = {
+      title: 'Chọn đề → Luyện thi → Nộp → Xem điểm',
+      actors: [
+        { id: 'ui', k: 'fe', name: 'TestsPage / ModeDialog', sub: 'AttemptPage → ExamRunner' },
+        { id: 'api', k: 'api', name: 'Exams/AttemptsController' },
+        { id: 'svc', k: 'api', name: 'ExamPlayService', sub: 'AttemptService' },
+        { id: 'db', k: 'db', name: 'SQL Server' },
+        { id: 'r2', k: 'ext', name: 'Cloudflare R2', sub: 'audio, ảnh' },
+      ],
+      steps: [
+        { f: 'ui', t: 'api', l: 'GET /exams/{id}/modes', n: 'Hộp chọn chế độ: các Part có trong đề, số câu, thời gian gợi ý. Công khai, có ETag.', s: ['ToeicMindFE/src/features/exams/services/examApi.js:10'] },
+        { f: 'ui', t: 'api', l: 'POST /attempts { examId, mode: EXAM, scope }', n: 'Kiểm VIP, tính danh sách Part và TimeLimitSeconds, tạo Attempt + AttemptAnswer.', s: ['ToeicMind/Services/Learning/AttemptService.cs:41'] },
+        { f: 'svc', t: 'db', l: 'INSERT Attempt + N dòng AttemptAnswer', s: ['ToeicMind/Repositories/Learning/AttemptRepository.cs:38'] },
+        { f: 'api', t: 'ui', l: '201 → navigate(/attempt/{id})', r: true },
+        { f: 'ui', t: 'api', l: 'GET /attempts/{id}', n: 'AttemptPage đọc lượt: mode, scope, câu đã chọn, remainingSeconds. Đã nộp → chuyển sang kết quả. EXAM → ExamRunner, PRACTICE/BANK → PracticeRunner.' },
+        { f: 'ui', t: 'api', l: 'GET /exams/{id}/parts/{1..7}?media=false', n: 'Tải chữ của mọi Part cần làm (song song). Không có đáp án đúng.', s: ['ToeicMindFE/src/features/exams/ExamRunner.jsx:429'] },
+        { f: 'api', t: 'svc', l: 'Cache RAM: hit/miss', n: 'Lần đầu đọc DB rồi giữ 30 phút; người sau lấy từ RAM.', s: ['ToeicMind/Services/Learning/ExamPlayService.cs:257'] },
+        { f: 'ui', t: 'api', l: 'GET /exams/{id}/parts/{p}/media', n: 'Tới Part nào lấy link ký của Part đó.' },
+        { f: 'svc', t: 'r2', l: 'Ký link GET (10 phút)', n: 'Link presigned S3: ai cầm link mới tải được, hết hạn sau 10 phút.', s: ['ToeicMind/Services/Learning/PlayMediaSigner.cs:28'] },
+        { f: 'ui', t: 'r2', l: '<audio src=link ký> phát trực tiếp', n: 'Trình duyệt tải audio thẳng từ R2, không qua API.' },
+        { f: 'ui', t: 'api', l: 'POST /direction-time { seconds }', n: 'Thời gian xem hướng dẫn được cộng bù vào hạn chót.' },
+        { f: 'ui', t: 'api', l: 'PUT /answers/{questionId} { optionId }', n: 'Mỗi lần chọn: cập nhật giao diện trước, gửi sau, lỗi thì hoàn tác.', s: ['ToeicMindFE/src/features/exams/ExamRunner.jsx:675'] },
+        { f: 'ui', t: 'api', l: 'POST /attempts/{id}/submit', s: ['ToeicMind/Controllers/AttemptsController.cs:41'] },
+        { f: 'svc', t: 'db', l: 'Chấm + tra ScoreConversion + chốt', n: 'GradeAsync → FinalizeAsync (UPDATE … WHERE Status = IN_PROGRESS), ghi UserQuestionProgress, StudyDay.', s: ['ToeicMind/Services/Learning/AttemptService.cs:338'] },
+        { f: 'api', t: 'ui', l: '200 → navigate(/result/{id})', r: true },
+        { f: 'ui', t: 'api', l: 'GET /attempts/{id}/result', n: 'Điểm L/R/Tổng, đúng theo Part, thời gian làm.' },
+      ],
+    }
+
+    TM.ready.push(() => {
+      const $ = (id) => document.getElementById(id), esc = TM.esc
+      // ---- Matrix ----
+      const SC = ['FULL', 'LISTENING', 'READING', 'PART', 'BANK', 'PLACEMENT']
+      const info = (mode, scope) => {
+        if (mode === 'EXAM' && scope === 'BANK') return null
+        if (mode === 'PRACTICE' && scope === 'PLACEMENT') return null
+        const parts = { FULL: '1–7 (200 câu)', LISTENING: '1–4 (100 câu)', READING: '5–7 (100 câu)', PART: 'các Part tự chọn', BANK: 'các nhóm câu chọn từ nhiều đề', PLACEMENT: 'các nhóm Admin chọn cho bài đầu vào' }[scope]
+        const time = mode === 'PRACTICE' ? 'Không có đồng hồ' : scope === 'PLACEMENT' ? 'Thời gian của bài kiểm tra (Admin đặt)' : scope === 'PART' ? 'Mặc định theo Part: 5/10/20/15/10/10/55 phút' : `Mặc định ${{ FULL: 120, LISTENING: 45, READING: 75 }[scope]} phút, tự đặt 1–240 phút`
+        const conv = scope === 'BANK' ? 'Không quy đổi điểm TOEIC' : scope === 'PLACEMENT' ? 'Ước tính: Per100 rồi tra bảng' : scope === 'PART' ? 'Chỉ quy đổi kỹ năng nào gom đủ 100 câu' : scope === 'FULL' ? 'Có L, R và Tổng' : `Có điểm ${scope === 'LISTENING' ? 'Listening' : 'Reading'}, không có Tổng`
+        const runner = scope === 'PLACEMENT' ? 'PlacementRunner' : mode === 'EXAM' ? 'ExamRunner' : 'PracticeRunner'
+        const api = scope === 'BANK' ? 'POST /api/bank/attempts' : scope === 'PLACEMENT' ? 'POST /api/placement/attempts' : 'POST /api/attempts'
+        return { parts, time, conv, runner, api, examId: scope === 'BANK' || scope === 'PLACEMENT' ? 'NULL' : 'bắt buộc' }
+      }
+      $('mx').innerHTML = ['EXAM', 'PRACTICE'].map((m) => `<tr><th>${m}<div class="small muted">${m === 'EXAM' ? 'Luyện thi' : 'Luyện tập'}</div></th>${SC.map((s) => `<td><button type="button" data-m="${m}" data-s="${s}" ${info(m, s) ? '' : 'disabled title="CHECK constraint chặn tổ hợp này"'}>${info(m, s) ? '✓' : '✗'}</button></td>`).join('')}</tr>`).join('')
+      const pick = (b) => {
+        $('mx').querySelectorAll('button').forEach((x) => (x.dataset.on = String(x === b)))
+        const d = info(b.dataset.m, b.dataset.s)
+        $('mx-out').innerHTML = `<b>${b.dataset.m} × ${b.dataset.s}</b><dl class="kv" style="margin-top:6px"><dt>Phạm vi</dt><dd>${d.parts}</dd><dt>Thời gian</dt><dd>${d.time}</dd><dt>Điểm</dt><dd>${d.conv}</dd><dt>ExamId</dt><dd>${d.examId}</dd><dt>API tạo</dt><dd><code>${d.api}</code></dd><dt>Màn làm bài</dt><dd>${d.runner}</dd></dl>`
+      }
+      $('mx').querySelectorAll('button:not(:disabled)').forEach((b) => (b.onclick = () => pick(b)))
+      pick($('mx').querySelector('button'))
+
+      // ---- Cache ----
+      let cache = new Map(), ticks = 638700000000000000n, dbReads = 0
+      const clog = []
+      $('ca-run').onclick = () => {
+        const n = Math.max(1, Math.min(20, Number($('ca-n').value) || 1)), lazy = $('ca-mode').value === 'lazy'
+        const key = `play:12:${ticks}:part-5`
+        const lines = [`<span class="dim">— ${n} request cùng lúc, khóa ${key}</span>`]
+        const had = cache.has(key)
+        let builds = 0
+        for (let i = 1; i <= n; i++) {
+          if (had) { lines.push(`<span class="ok">#${i} cache-hit → trả ngay (~1 ms)</span>`); continue }
+          if (lazy) {
+            if (i === 1) { builds++; lines.push(`<span class="warn">#1 cache-miss → GetOrCreate đặt Lazy, chạy build() đọc DB (~40 ms)</span>`) }
+            else lines.push(`<span class="ok">#${i} thấy Lazy của #1 → cache-hit, chờ chung kết quả</span>`)
+          } else { builds++; lines.push(`<span class="bad">#${i} TryGetValue chưa thấy (vì #1 chưa xong) → cũng đọc DB</span>`) }
+        }
+        dbReads += builds
+        cache.set(key, true)
+        lines.push(`<b>Số lần đọc DB lần này: ${builds}</b> · Tổng từ đầu: ${dbReads}`)
+        clog.push(...lines)
+        $('ca-log').innerHTML = clog.slice(-14).join('<br>')
+      }
+      $('ca-admin').onclick = () => { ticks += 10000000n; clog.push(`<span class="warn">Admin lưu đề → UpdatedAt.Ticks = ${ticks}. Khóa cũ không còn ai hỏi, tự hết hạn sau 30 phút.</span>`); $('ca-log').innerHTML = clog.slice(-14).join('<br>') }
+      $('ca-clear').onclick = () => { cache = new Map(); dbReads = 0; clog.length = 0; $('ca-log').innerHTML = 'Đã xóa cache (giống khởi động lại API).' }
+
+      // ---- ETag ----
+      $('et-run').onclick = () => {
+        const h = $('et-h').value, cur = 'W/"12-638700000000000000-part-5"'
+        const L = [`<span class="dim">&gt; GET /api/exams/12/parts/5${h === 'none' ? '' : `\n&gt; If-None-Match: ${h === 'same' ? cur : 'W/"12-638600000000000000-part-5"'}`}</span>`]
+        if (h === 'same') L.push('<span class="ok">← 304 Not Modified (thân rỗng). ETag khớp: đề chưa đổi từ lần trước.</span>')
+        else L.push(`<span class="ok">← 200 OK · ETag: ${esc(cur)} · Cache-Control: no-cache · thân ~${h === 'old' ? '40' : '40'} KB JSON</span>`, h === 'old' ? '<span class="warn">ETag cũ không khớp vì UpdatedAt đã đổi → gửi bản mới.</span>' : '')
+        $('et-log').innerHTML = L.join('<br>')
+      }
+      $('et-run').click()
+
+      // ---- Time calculator ----
+      const PM = [5, 10, 20, 15, 10, 10, 55], PCOUNT = [6, 25, 39, 30, 30, 16, 54]
+      $('tm-parts').innerHTML = '<span class="small muted">Part (khi Scope = PART):</span>' + PM.map((_, i) => `<label><input type="checkbox" value="${i + 1}" ${i === 4 ? 'checked' : ''}> ${i + 1}</label>`).join('')
+      const fmt = (s) => { s = Math.round(s); const sign = s < 0 ? '-' : ''; s = Math.abs(s); return `${sign}${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` }
+      const tm = () => {
+        const scope = $('tm-scope').value
+        const parts = [...$('tm-parts').querySelectorAll('input:checked')].map((x) => Number(x.value))
+        const custom = Number($('tm-custom').value)
+        let limit, how
+        if (custom) { limit = custom * 60; how = 'người học tự đặt' }
+        else if (scope === 'PART') { limit = Math.min(14400, Math.max(60, parts.reduce((s, p) => s + PM[p - 1] * 60, 0))); how = `ForParts(${parts.join(', ') || '∅'})` }
+        else { limit = { FULL: 7200, LISTENING: 2700, READING: 4500 }[scope]; how = `DefaultFor(${scope})` }
+        const valid = limit >= 60 && limit <= 14400
+        const dir = Math.max(0, Number($('tm-dir').value) || 0)
+        const deadline = limit + dir, at = Number($('tm-at').value) * 60
+        $('tm-at').max = Math.ceil((deadline + 240) / 60)
+        $('tm-at-v').textContent = fmt(at)
+        const max = Number($('tm-at').max) * 60, P = (s) => (s * 100) / max
+        $('tm-tl').innerHTML = `<div class="seg" style="left:0;width:${P(limit)}%;background:var(--primary)">làm bài ${fmt(limit)}</div><div class="seg" style="left:${P(limit)}%;width:${P(dir)}%;background:#6b5ca5">hướng dẫn +${fmt(dir)}</div><div class="seg" style="left:${P(deadline)}%;width:${P(5)}%;background:#c4a43a"></div><div class="seg" style="left:${P(deadline + 5)}%;width:${P(115)}%;background:#b45309">chờ worker</div><div class="mark" style="left:${P(at)}%"><span>request</span></div>`
+        let res
+        if (!valid) res = '<span class="chip chip-bad">400</span> TimeLimitSeconds phải trong 60–14400 giây.'
+        else if (at <= deadline) res = `<span class="chip chip-ok">Còn giờ</span> remainingSeconds = ${fmt(deadline - at)}. Lưu đáp án, nộp bình thường.`
+        else if (at <= deadline + 5) res = '<span class="chip chip-warn">Dung sai 5 giây</span> Đã quá hạn nhưng vẫn nhận (bù trễ mạng). Nộp được, giờ nộp = lúc thật.'
+        else if (at <= deadline + 120) res = `<span class="chip chip-bad">Quá hạn</span> Request này (lưu/xem/nộp) kích hoạt chốt “lười”: chấm ngay, SubmittedAt = hạn chót, IsAutoSubmitted = 1. Lưu đáp án trả <code>ATTEMPT_EXPIRED</code>.`
+        else res = '<span class="chip chip-info">Worker</span> Nếu chưa ai chạm vào lượt này, AttemptAutoSubmitWorker (chạy mỗi 60 s) đã tự chấm, SubmittedAt = hạn chót.'
+        $('tm-out').innerHTML = `<dl class="kv"><dt>TimeLimitSeconds</dt><dd>${limit} (${how})</dd><dt>Hạn chót</dt><dd>StartedAt + ${limit} + ${dir} = +${fmt(deadline)}</dd><dt>Request lúc</dt><dd>+${fmt(at)}</dd></dl><div style="margin-top:8px">${res}</div>`
+      }
+      ;['tm-scope', 'tm-custom', 'tm-dir', 'tm-at'].forEach((id) => ($(id).oninput = tm))
+      $('tm-parts').onchange = tm
+      tm()
+
+      // ---- Optimistic ----
+      const OPTS = ['become', 'becomes', 'will become', 'becoming']
+      let sel = null, pending = false
+      const olog = []
+      const draw = (pend) => {
+        $('op-opts').innerHTML = OPTS.map((o, i) => `<button class="opt" type="button" data-i="${i}" ${sel === i ? `data-state="${pend ? 'pending' : 'selected'}"` : ''}><b>${'ABCD'[i]}</b>${o}</button>`).join('')
+        $('op-opts').querySelectorAll('button').forEach((b) => (b.onclick = () => choose(Number(b.dataset.i))))
+        $('op-log').innerHTML = olog.slice(-7).join('<br>')
+      }
+      function choose(i) {
+        if (pending) { olog.push('<span class="dim">Đang gửi câu này → bỏ qua cú bấm (pending.has)</span>'); draw(true); return }
+        const before = sel, target = before === i ? null : i
+        sel = target; pending = true
+        olog.push(`① Giao diện đổi ngay: ${target === null ? 'bỏ chọn' : 'chọn ' + 'ABCD'[target]} · ② PUT { optionId: ${target === null ? 'null' : 500 + target} }`)
+        draw(true)
+        const net = $('op-net').value
+        setTimeout(() => {
+          pending = false
+          if (net === 'ok') olog.push('<span class="ok">③ 200 — giữ nguyên</span>')
+          else { sel = before; olog.push(`<span class="bad">③ ${net === 'fail' ? '500 — hoàn tác về lựa chọn cũ + toast lỗi' : '409 ATTEMPT_EXPIRED — hoàn tác, chuyển sang trang kết quả'}</span>`) }
+          draw(false)
+        }, net === 'ok' ? 600 : 1000)
+      }
+      draw(false)
+
+      // ---- Score ----
+      const S = window.SCORE_TABLE
+      $('sc-parts').innerHTML = '<span class="small muted">Part trong lượt:</span>' + PCOUNT.map((c, i) => `<label><input type="checkbox" value="${i}" checked> P${i + 1} <span class="muted">(${c})</span></label>`).join('')
+      const sc = () => {
+        const on = [...$('sc-parts').querySelectorAll('input:checked')].map((x) => Number(x.value))
+        const nL = on.filter((i) => i < 4).reduce((s, i) => s + PCOUNT[i], 0), nR = on.filter((i) => i >= 4).reduce((s, i) => s + PCOUNT[i], 0)
+        $('sc-l').max = nL; $('sc-r').max = nR
+        const l = Math.min(Number($('sc-l').value), nL), r = Math.min(Number($('sc-r').value), nR)
+        $('sc-l-v').textContent = `${l}/${nL}`; $('sc-r-v').textContent = `${r}/${nR}`
+        const ls = nL === 100 ? S.L[l] : null, rs = nR === 100 ? S.R[r] : null
+        $('sc-l-s').textContent = ls ?? '–'; $('sc-r-s').textContent = rs ?? '–'
+        $('sc-t').textContent = ls != null && rs != null ? ls + rs : '–'
+        const why = []
+        why.push(nL === 100 ? `Nghe đủ 100 câu → tra ScoreConversion(LISTENING, ${l}) = <b>${ls}</b>` : `Nghe có ${nL} câu ≠ 100 → <b>không quy đổi</b>`)
+        why.push(nR === 100 ? `Đọc đủ 100 câu → tra ScoreConversion(READING, ${r}) = <b>${rs}</b>` : `Đọc có ${nR} câu ≠ 100 → <b>không quy đổi</b>`)
+        $('sc-why').innerHTML = why.join('<br>') + (ls != null && rs != null ? '' : '<br>Tổng chỉ có khi đủ cả 2 kỹ năng.')
+      }
+      ;['sc-l', 'sc-r'].forEach((id) => ($(id).oninput = sc))
+      $('sc-parts').onchange = sc
+      sc()
+      // Per100 — Math.Round(..., AwayFromZero)
+      const pc = () => {
+        const c = Number($('pc-c').value), t = Number($('pc-t').value), k = $('pc-s').value
+        const raw = t > 0 ? (100 * c) / t : 0
+        const per = t <= 0 ? 0 : Math.min(100, Math.max(0, Math.sign(raw) * Math.floor(Math.abs(raw) + 0.5)))
+        $('pc-out').innerHTML = `Per100 = round(100 × ${c} / ${t}) = round(${raw.toFixed(2)}) = <b>${per}</b> → ScoreConversion(${k === 'L' ? 'LISTENING' : 'READING'}, ${per}) = <b>${S[k][per]}</b> điểm (ước tính)`
+      }
+      ;['pc-c', 'pc-t', 'pc-s'].forEach((id) => ($(id).oninput = pc))
+      pc()
+
+      // ---- Race ----
+      $('rc-run').onclick = () => {
+        const first = Math.random() < 0.5 ? 'Người học (SubmitAsync)' : 'Worker (AutoSubmitOverdueAsync)'
+        const second = first.startsWith('Người') ? 'Worker (AutoSubmitOverdueAsync)' : 'Người học (SubmitAsync)'
+        $('rc-log').innerHTML = [
+          '<span class="dim">Cả hai cùng đọc Attempt #42: Status = IN_PROGRESS, cùng chấm ra 151 câu đúng</span>',
+          `${esc(first)}: UPDATE Attempt SET Status='SUBMITTED', … WHERE AttemptId=42 AND Status='IN_PROGRESS'`,
+          '<span class="ok">  → 1 row affected → ghi IsCorrect, UserQuestionProgress, StudyDay, COMMIT</span>',
+          `${esc(second)}: UPDATE … WHERE AttemptId=42 AND Status='IN_PROGRESS'`,
+          '<span class="warn">  → 0 rows affected (Status đã là SUBMITTED) → FinalizeAsync trả false, không ghi gì thêm</span>',
+          '<span class="ok">Kết quả: chấm đúng 1 lần, tiến độ không bị cộng đôi. Người học vẫn nhận kết quả (đọc lại lượt đã nộp).</span>',
+        ].join('<br>')
+      }
+    })
+  </script>
+</body>
+</html>

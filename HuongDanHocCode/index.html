@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lộ trình học code ToeicMind</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header id="top"></header>
+  <div class="home-wrap">
+    <section class="home-hero">
+      <div>
+        <div class="small" style="font-weight:800;opacity:.85">BỘ TÀI LIỆU TỰ HỌC · 14 BÀI · KHOẢNG 10 GIỜ</div>
+        <h1>Hiểu toàn bộ code ToeicMind</h1>
+        <p>Đi từ tổng quan đến từng thuật toán: backend ASP.NET Core, CSDL 35 bảng, web người học và web Admin bằng React, CSS, và 134 API — gọi gì, lấy gì, lưu vào đâu. Mỗi bài có sơ đồ bấm từng bước, mô phỏng chạy được, link mở thẳng code trong VS Code, danh sách kiểm và câu hỏi tự kiểm tra.</p>
+        <div class="btn-row" style="margin-top:16px">
+          <a class="btn btn-primary" id="continue" href="01-tong-quan.html">Bắt đầu học →</a>
+          <a class="btn" href="14-on-tap.html" style="background:#ffffff1f;color:#fff;border-color:#ffffff66">Ôn tập bằng thẻ nhớ</a>
+        </div>
+      </div>
+      <div class="ring" id="ring"><span id="ring-text">0%</span></div>
+    </section>
+
+    <div class="stat-row" id="stats"></div>
+
+    <section>
+      <h2>Cách học để nhớ lâu</h2>
+      <ol class="howto">
+        <li><b>Đọc một phần</b> — mỗi phần chỉ 3–7 phút, có hộp <i>Mẹo nhớ</i> tóm ý chính.</li>
+        <li><b>Bấm sơ đồ từng bước</b> — trước khi bấm "Bước tiếp", tự đoán bước kế tiếp là gì.</li>
+        <li><b>Chạy mô phỏng</b> — đổi số liệu, xem thuật toán phản ứng thế nào (SM-2, LCS, đồng hồ thi…).</li>
+        <li><b>Mở code thật</b> — bấm nhãn <code>⟨/⟩ Tên.cs:dòng</code> để mở đúng dòng trong VS Code.</li>
+        <li><b>Tự trả lời ô mờ</b> — nói to câu trả lời rồi mới bấm xem. Đây là cách nhớ hiệu quả nhất.</li>
+        <li><b>Làm quiz + thẻ nhớ</b> — đạt 80% thì bài tự được tích; thẻ nhớ dùng chính thuật toán SM-2 của dự án.</li>
+      </ol>
+    </section>
+
+    <div id="phases"></div>
+
+    <section class="sec" style="margin-top:26px">
+      <h2>Kế hoạch 5 buổi (mỗi buổi khoảng 2 giờ)</h2>
+      <p class="muted">Cột tiến độ tự cập nhật theo danh sách kiểm của các bài trong buổi.</p>
+      <div class="table-wrap"><table class="plan-table"><thead><tr><th>Buổi</th><th>Nội dung</th><th>Bài</th><th>Mục tiêu</th><th style="width:160px">Tiến độ</th></tr></thead><tbody id="plan"></tbody></table></div>
+    </section>
+
+    <section class="sec">
+      <h2>Danh sách kiểm toàn khóa</h2>
+      <p class="muted">Tích trực tiếp ở đây hoặc trong từng bài — hai nơi dùng chung dữ liệu. 📖 đọc hiểu · 🛠 tự làm · 📝 kiểm tra (tự tích khi đạt).</p>
+      <div class="btn-row" style="margin-bottom:10px">
+        <button class="btn btn-sm" id="open-all">Mở tất cả</button>
+        <button class="btn btn-sm" id="close-all">Thu gọn</button>
+        <label class="small"><input type="checkbox" id="only-todo"> Chỉ hiện mục chưa xong</label>
+      </div>
+      <div id="all-items"></div>
+    </section>
+
+    <section class="sec">
+      <h2>Tiến độ được lưu ở đâu?</h2>
+      <p>Mọi dấu tích, điểm quiz, ghi chú và lịch thẻ nhớ được lưu trong <b>localStorage của trình duyệt</b> (khóa <code>toeicmind-hoc-code-v1</code>). Mở bằng trình duyệt khác hoặc máy khác sẽ không thấy — hãy xuất file để mang theo.</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="export">⬇ Xuất tiến độ (.json)</button>
+        <label class="btn">⬆ Nhập tiến độ<input type="file" accept="application/json" id="import" hidden></label>
+        <button class="btn" id="reset" style="color:var(--bad);border-color:var(--bad)">Xóa toàn bộ tiến độ</button>
+      </div>
+      <h3>Thư mục dự án (để mở code trong VS Code)</h3>
+      <p class="small muted">Tự nhận theo vị trí của bộ tài liệu. Chỉ cần sửa nếu bạn chép tài liệu ra chỗ khác.</p>
+      <div class="btn-row"><input class="field" id="root" style="min-width:280px"><button class="btn btn-sm" id="save-root">Lưu</button><span class="small" id="root-test"></span></div>
+    </section>
+  </div>
+
+  <script src="assets/course.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    TM.ready.push(() => {
+      const { C, esc, state } = TM
+      TM.renderTop('index.html')
+
+      function render() {
+        const o = TM.overall()
+        document.getElementById('ring').style.setProperty('--p', o.pct)
+        document.getElementById('ring-text').textContent = o.pct + '%'
+        const next = C.lessons.find((l) => TM.status(l) !== 'done')
+        const btn = document.getElementById('continue')
+        if (next) {
+          btn.href = next.file
+          btn.textContent = o.done ? `Học tiếp: ${next.n}. ${next.title} →` : 'Bắt đầu học →'
+        } else {
+          btn.href = '14-on-tap.html'
+          btn.textContent = '🎉 Đã xong cả khóa — ôn tập thôi →'
+        }
+        const st = TM.streaks(TM.state.days)
+        const doneLessons = C.lessons.filter((l) => TM.status(l) === 'done').length
+        const quizzes = Object.entries(TM.state.quiz).filter(([k]) => /^l\d\d$/.test(k))
+        const avg = quizzes.length ? Math.round(quizzes.reduce((s, [, v]) => s + v.best, 0) / quizzes.length) : 0
+        const minutesLeft = C.lessons.reduce((s, l) => s + (TM.status(l) === 'done' ? 0 : Math.round(l.minutes * (1 - TM.lessonProgress(l).pct / 100))), 0)
+        document.getElementById('stats').innerHTML = `
+          <div class="stat"><b>${o.done}/${o.total}</b>mục đã tích</div>
+          <div class="stat"><b>${doneLessons}/${C.lessons.length}</b>bài hoàn thành</div>
+          <div class="stat"><b>${avg ? avg + '%' : '—'}</b>điểm quiz trung bình (${quizzes.length} bài)</div>
+          <div class="stat"><b>🔥 ${st.current}</b>ngày học liên tiếp (dài nhất ${st.longest})</div>
+          <div class="stat"><b>≈ ${Math.floor(minutesLeft / 60)}h${String(minutesLeft % 60).padStart(2, '0')}</b>thời gian học còn lại</div>`
+
+        document.getElementById('phases').innerHTML = C.phases
+          .map((ph) => {
+            const ls = ph.lessons.map(TM.lessonById)
+            const done = ls.filter((l) => TM.status(l) === 'done').length
+            return `<section class="phase"><h2>${esc(ph.title)} <span class="chip ${done === ls.length ? 'chip-ok' : ''}">${done}/${ls.length} bài</span></h2><div class="lesson-grid">${ls
+              .map((l) => {
+                const p = TM.lessonProgress(l)
+                const s = TM.status(l)
+                const q = TM.state.quiz[l.id]
+                const label = s === 'done' ? '<span class="chip chip-ok">✓ Xong</span>' : s === 'doing' ? '<span class="chip chip-warn">Đang học</span>' : '<span class="chip">Chưa học</span>'
+                return `<a class="lesson-card" href="${l.file}" data-status="${s}"><div class="top"><span class="num">${s === 'done' ? '✓' : l.n}</span><h3>${esc(l.title)}</h3></div><p>${esc(l.desc)}</p><span class="bar"><i style="width:${p.pct}%"></i></span><div class="foot"><span>${label}</span><span>☑ ${p.done}/${p.total} · ⏱ ${l.minutes}′${q ? ` · 📝 ${q.best}%` : ''}</span></div></a>`
+              })
+              .join('')}</div></section>`
+          })
+          .join('')
+
+        document.getElementById('plan').innerHTML = C.plan
+          .map((d) => {
+            const ls = d.lessons.map(TM.lessonById)
+            let done = 0,
+              total = 0
+            ls.forEach((l) => {
+              const p = TM.lessonProgress(l)
+              done += p.done
+              total += p.total
+            })
+            const pct = Math.round((done * 100) / total)
+            return `<tr><td>${pct === 100 ? '✅' : '⬜'} Buổi ${d.day}</td><td>${esc(d.title)}</td><td>${ls.map((l) => `<a href="${l.file}">${l.n}</a>`).join(', ')}</td><td class="small">${esc(d.tip)}</td><td><span class="bar"><i style="width:${pct}%"></i></span><span class="small">${done}/${total} mục (${pct}%)</span></td></tr>`
+          })
+          .join('')
+
+        const onlyTodo = document.getElementById('only-todo').checked
+        const openIds = new Set([...document.querySelectorAll('#all-items details[open]')].map((d) => d.dataset.id))
+        document.getElementById('all-items').innerHTML = C.lessons
+          .map((l) => {
+            const p = TM.lessonProgress(l)
+            const items = l.items.filter((i) => !onlyTodo || !TM.state.done[i.id])
+            if (!items.length) return ''
+            return `<details class="card" style="margin-bottom:8px" data-id="${l.id}" ${openIds.has(l.id) ? 'open' : ''}><summary style="cursor:pointer;font-weight:800">${l.n}. ${esc(l.title)} <span class="chip ${p.pct === 100 ? 'chip-ok' : ''}">${p.done}/${p.total}</span></summary><ul class="check-list" style="margin-top:6px">${items
+              .map((it) => {
+                const d = !!TM.state.done[it.id]
+                const kind = it.kind === 'read' ? '📖' : it.kind === 'quiz' ? '📝' : '🛠'
+                return `<li><label class="check-item" data-done="${d}"><input type="checkbox" data-id="${it.id}" ${d ? 'checked' : ''}><span><span class="kind">${kind}</span>${esc(it.t)} ${it.sec ? `<a href="${l.file}#${it.sec}">↗</a>` : ''}</span></label></li>`
+              })
+              .join('')}</ul></details>`
+          })
+          .join('')
+        document.querySelectorAll('#all-items input[type=checkbox]').forEach((cb) => cb.addEventListener('change', () => TM.setDone(cb.dataset.id, cb.checked)))
+        TM.renderTop('index.html')
+      }
+      TM.onChange(render)
+      render()
+
+      document.getElementById('only-todo').addEventListener('change', render)
+      document.getElementById('open-all').onclick = () => document.querySelectorAll('#all-items details').forEach((d) => (d.open = true))
+      document.getElementById('close-all').onclick = () => document.querySelectorAll('#all-items details').forEach((d) => (d.open = false))
+      document.getElementById('export').onclick = TM.exportProgress
+      document.getElementById('import').onchange = (e) => {
+        const f = e.target.files[0]
+        if (f) TM.importProgress(f).then(() => alert('Đã nhập tiến độ.')).catch((err) => alert(err.message))
+      }
+      document.getElementById('reset').onclick = () => {
+        if (confirm('Xóa toàn bộ dấu tích, điểm quiz, ghi chú và lịch thẻ nhớ? Không hoàn tác được (trừ khi đã xuất file).')) TM.resetProgress()
+      }
+      const rootInput = document.getElementById('root')
+      rootInput.value = TM.root()
+      const test = () => (document.getElementById('root-test').innerHTML = TM.srcLink('ToeicMind/Program.cs:33', 'Thử mở Program.cs'))
+      test()
+      document.getElementById('save-root').onclick = () => {
+        TM.state.settings.root = rootInput.value.trim().replace(/[\\/]+$/, '').replace(/\\/g, '/') || undefined
+        TM.commit()
+        test()
+      }
+    })
+  </script>
+</body>
+</html>

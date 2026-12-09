@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>03. Cơ sở dữ liệu</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-lesson="l03">
+  <header id="top"></header>
+  <div class="layout">
+    <nav class="toc" id="toc"></nav>
+    <main class="content">
+      <header id="hero"></header>
+
+      <section class="sec" id="tong-quan-csdl">
+        <h2>1. Toàn cảnh CSDL</h2>
+        <div class="grid-4" id="db-nums"></div>
+        <h3>Database-first: script SQL là “nguồn chuẩn”</h3>
+        <p>Dự án <b>không dùng EF Migrations</b>. Cấu trúc bảng nằm hết trong 4 file ở <code>ToeicMind/Docs/DATABASE</code>, chạy theo thứ tự:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>File</th><th>Chứa gì</th></tr></thead>
+          <tbody>
+            <tr><td><code>00_create_database.sql</code></td><td>Tạo database rỗng</td></tr>
+            <tr><td><a class="src" data-src="ToeicMind/Docs/DATABASE/01_schema.sql">01_schema.sql</a></td><td>35 bảng, khóa chính/ngoại, CHECK, index; các phần nâng cấp có “guard” (<code>IF NOT EXISTS</code>) nên chạy lại nhiều lần vẫn an toàn</td></tr>
+            <tr><td><a class="src" data-src="ToeicMind/Docs/DATABASE/02_views_procs_triggers.sql">02_views_procs_triggers.sql</a></td><td>6 view, 1 hàm, 2 thủ tục, 11 trigger</td></tr>
+            <tr><td><code>03_seed.sql</code></td><td>Dữ liệu danh mục: Part, mức độ, bảng quy đổi điểm, loại câu hỏi, gói VIP…</td></tr>
+          </tbody>
+        </table></div>
+        <p>Phía C#, <a class="src" data-src="ToeicMind/Data/AppDbContext.cs:10">AppDbContext</a> chỉ khai báo 35 <code>DbSet</code>; model trong <code>Models/</code> phải khớp tên cột với script.</p>
+        <div class="callout mem"><b class="title">Vì sao không dùng migration?</b>Ràng buộc của đề TOEIC rất nhiều (khóa ngoại kép, CHECK theo Part, unique có điều kiện, trigger chặn xóa). Viết thẳng bằng SQL thì <b>đọc là hiểu</b>, chạy được trên SQL Server Management Studio, và có kịch bản nâng cấp kiểm tra dữ liệu trước khi đổi (dừng bằng lỗi 5100x nếu không an toàn).</div>
+        <div class="recall"><b>Thêm một cột mới thì phải sửa những chỗ nào?</b><div class="reveal">(1) <code>01_schema.sql</code>: thêm vào CREATE TABLE và một lệnh <code>ALTER TABLE … ADD</code> có guard cho DB đã có; (2) thuộc tính trong model C#; (3) DTO + service nếu API cần; (4) chạy lại script trên DB trước khi chạy backend mới.</div></div>
+      </section>
+
+      <section class="sec" id="ban-do-bang">
+        <h2>2. Bản đồ 35 bảng</h2>
+        <p>Chọn nhóm → chọn bảng để xem từng cột, luật, khóa ngoại. Bấm tên bảng cha/con để nhảy sang bảng đó.</p>
+        <div class="sim">
+          <div class="sim-title">Trình duyệt bảng</div>
+          <div class="form-row">
+            <label>Tìm bảng hoặc cột<input type="text" id="db-q" placeholder="vd. EaseFactor, Attempt, VIP…" style="min-width:260px" /></label>
+            <span class="small muted" id="db-hint"></span>
+          </div>
+          <div id="db-groups" class="btn-row" style="flex-wrap:wrap;margin-bottom:10px"></div>
+          <div id="db-tables" class="btn-row" style="flex-wrap:wrap;margin-bottom:10px"></div>
+          <div id="db-detail" class="sim-out">Chọn một bảng.</div>
+        </div>
+        <div class="callout tip"><b class="title">Cách nhớ 7 nhóm</b>Đi theo hành trình người học: <b>Người dùng</b> đăng ký → hệ thống có <b>Danh mục</b> → Admin nhập <b>Đề thi</b> → người học <b>Làm bài</b> → học <b>Từ vựng</b> → đọc <b>Ngữ pháp / nghe / báo lỗi</b> → mua <b>VIP</b>.</div>
+      </section>
+
+      <section class="sec" id="de-thi">
+        <h2>3. Cây đề thi</h2>
+        <p>Đây là phần lõi. Bấm từng tầng để xem nó lưu gì:</p>
+        <div class="sim">
+          <div class="sim-title">ExamSet → Exam → QuestionGroup → Question → QuestionOption</div>
+          <div id="exam-tree"></div>
+          <div class="sim-out" id="exam-tree-out">Bấm một tầng.</div>
+        </div>
+        <h3>Một đề đầy đủ có bao nhiêu câu mỗi Part?</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Part</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>Tổng</th></tr></thead>
+          <tbody>
+            <tr><td>Số câu</td><td>6</td><td>25</td><td>39</td><td>30</td><td>30</td><td>16</td><td>54</td><td><b>200</b></td></tr>
+            <tr><td>Câu / nhóm</td><td>1</td><td>1</td><td>3</td><td>3</td><td>1</td><td>4</td><td>2–5</td><td></td></tr>
+            <tr><td>Kỹ năng</td><td colspan="4">Nghe (LISTENING) — câu 1–100</td><td colspan="3">Đọc (READING) — câu 101–200</td><td></td></tr>
+          </tbody>
+        </table></div>
+        <div class="callout mem"><b class="title">Mẹo nhớ: “Bộ – Đề – Nhóm – Câu – Lựa”</b>Nhóm (QuestionGroup) là nơi giữ <b>thứ dùng chung</b>: audio, hình, đoạn văn, transcript. Câu (Question) chỉ giữ đề bài và lời giải riêng.</div>
+      </section>
+
+      <section class="sec" id="rang-buoc">
+        <h2>4. Ràng buộc — để CSDL tự chặn dữ liệu sai</h2>
+        <p>Code đã kiểm tra, nhưng CSDL vẫn chặn thêm một lớp nữa. Thử “chạy lệnh SQL” bên dưới:</p>
+        <div class="sim">
+          <div class="sim-title">Thử: CSDL có cho qua không?</div>
+          <div class="form-row">
+            <label>Lệnh<select id="ck-case" style="min-width:420px">
+              <option value="fk2-bad">AttemptAnswer chọn đáp án của câu khác</option>
+              <option value="fk2-ok">AttemptAnswer chọn đáp án đúng của câu đó</option>
+              <option value="media-part">Media gắn GroupId của Part 5 nhưng khai PartNo = 1</option>
+              <option value="media-audio">Media AUDIO gắn nhóm Part 6</option>
+              <option value="two-correct">Câu hỏi có 2 phương án IsCorrect = 1</option>
+              <option value="dup-live">Tạo bộ đề trùng tên với bộ đang dùng</option>
+              <option value="dup-deleted">Tạo bộ đề trùng tên với bộ ĐÃ xóa mềm</option>
+              <option value="hard-delete">DELETE FROM Exam WHERE ExamId = 3</option>
+              <option value="soft-delete">UPDATE Exam SET IsDeleted = 1, DeletedAt = SYSUTCDATETIME()</option>
+              <option value="soft-bad">UPDATE Exam SET IsDeleted = 1 (quên DeletedAt)</option>
+              <option value="placement">Lượt Scope = PLACEMENT nhưng PlacementTestId = NULL</option>
+            </select></label>
+            <button class="btn btn-primary" id="ck-run" type="button">Chạy</button>
+          </div>
+          <div class="log" id="ck-log"></div>
+        </div>
+        <div class="tabs">
+          <div class="tab-list"><button>Khóa ngoại kép</button><button>Unique có điều kiện</button><button>Xóa mềm + trigger</button></div>
+          <div class="tab-panel">
+            <p>Khóa ngoại trỏ tới <b>2 cột</b> cùng lúc, nên không chỉ “đáp án có tồn tại” mà còn “đáp án <b>thuộc đúng câu này</b>”.</p>
+            <script type="text/x-code" data-lang="sql" data-src="ToeicMind/Docs/DATABASE/01_schema.sql:744">
+              ALTER TABLE dbo.AttemptAnswer ADD CONSTRAINT FK_AttemptAnswer_Option
+                  FOREIGN KEY (SelectedOptionId, QuestionId) REFERENCES dbo.QuestionOption (OptionId, QuestionId);
+              ALTER TABLE dbo.Media ADD CONSTRAINT FK_Media_Group
+                  FOREIGN KEY (GroupId, PartNo) REFERENCES dbo.QuestionGroup (GroupId, PartNo);
+            </script>
+            <p class="small">Để làm được, bảng cha phải có unique trên cặp cột đó (<code>QuestionOption (OptionId, QuestionId)</code>). Media mang theo PartNo nên CHECK khác có thể dùng: <code>CK_Media_GroupAudioListening</code> — audio của nhóm chỉ ở Part 1–4.</p>
+          </div>
+          <div class="tab-panel" hidden>
+            <p>Unique thường sẽ chặn luôn cả dòng đã xóa mềm. Thêm <code>WHERE</code> để chỉ xét dòng còn sống:</p>
+            <script type="text/x-code" data-lang="sql" data-src="ToeicMind/Docs/DATABASE/01_schema.sql:798">
+              CREATE UNIQUE INDEX UX_ExamSet_Name ON dbo.ExamSet(Name) WHERE IsDeleted = 0;
+              CREATE UNIQUE INDEX UX_QuestionOption_Correct ON dbo.QuestionOption (QuestionId) WHERE IsCorrect = 1;   -- tối đa 1 đáp án đúng
+              CREATE UNIQUE INDEX UX_Media_GroupAudio ON dbo.Media (GroupId)
+                  WHERE MediaType = 'AUDIO' AND GroupId IS NOT NULL AND IsDeleted = 0;                              -- mỗi nhóm 1 audio
+            </script>
+          </div>
+          <div class="tab-panel" hidden>
+            <p>Nội dung (bộ đề, đề, nhóm, câu, media, từ vựng, bài ngữ pháp, bài nghe…) <b>không bao giờ xóa cứng</b>, vì lịch sử làm bài còn trỏ tới. 11 trigger chặn lệnh DELETE:</p>
+            <script type="text/x-code" data-lang="sql" data-src="ToeicMind/Docs/DATABASE/02_views_procs_triggers.sql:237">
+              CREATE OR ALTER TRIGGER dbo.TR_ExamSet_BlockDelete ON dbo.ExamSet INSTEAD OF DELETE AS
+              BEGIN SET NOCOUNT ON; THROW 50010, N'Bảng ExamSet: chỉ được xóa mềm.', 1; END;
+            </script>
+            <p class="small">Đi kèm CHECK <code>CK_*_SoftDelete</code>: <code>(IsDeleted = 0 AND DeletedAt IS NULL) OR (IsDeleted = 1 AND DeletedAt IS NOT NULL)</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="thu-tuc">
+        <h2>5. View, hàm, thủ tục, trigger — cái nào code thật sự gọi?</h2>
+        <div class="table-wrap"><table id="obj-table"><thead><tr><th>Loại</th><th>Tên</th><th>Làm gì</th><th>Code có gọi?</th></tr></thead><tbody></tbody></table></div>
+        <p>Code gọi bằng <code>SqlQuery</code> với chuỗi nội suy — EF Core tự đổi <code>{examId}</code> thành <b>tham số</b> <code>@p0</code>, không ghép chuỗi nên không bị SQL injection:</p>
+        <script type="text/x-code" data-lang="cs" data-src="ToeicMind/Repositories/Exams/ExamContentRepository/ExamContentRepository.Publishing.cs:12">
+          _db.Database.SqlQuery<ExamIssueDto>($"EXEC dbo.sp_ValidateExam @ExamId={examId}").ToListAsync();
+          // ...
+          _db.Database.SqlQuery<int>($"SELECT CONVERT(int,dbo.fn_ExamHasHistory({examId})) AS Value").SingleAsync();
+        </script>
+        <div class="callout warn"><b class="title">Nếu hội đồng hỏi “view dùng để làm gì?”</b>6 view <b>không được C# gọi</b>; chúng để tra cứu, báo cáo nhanh bằng SQL (vd. <code>vw_AttemptSummary</code>). Thống kê trong app viết bằng LINQ trong <code>StatsRepository</code>. Trả lời thẳng như vậy, đừng nói app dùng view.</div>
+      </section>
+
+      <section class="sec" id="lich-su">
+        <h2>6. Vì sao còn 35 bảng? (lịch sử thay đổi)</h2>
+        <div class="sim">
+          <div class="sim-title">Dòng thời gian — kéo thanh trượt</div>
+          <input type="range" id="hist" min="0" max="3" value="3" style="width:100%" />
+          <div class="sim-out" id="hist-out"></div>
+        </div>
+        <p class="small">Chi tiết từng lần đổi và kết quả kiểm chứng: <a class="src" data-src="ToeicMind/Docs/TOEIC_Database_Scripts.md:34"></a> (CHG-012), <a class="src" data-src="ToeicMind/Docs/TOEIC_Database_Scripts.md:61"></a> (CHG-013).</p>
+        <div class="recall"><b>Vì sao gộp LearnerProfile vào Users mà không gộp UserVocabProgress?</b><div class="reveal">LearnerProfile quan hệ <b>1–1</b> với Users (khóa chính chính là UserId) nên một bảng là đủ. UserVocabProgress là quan hệ <b>nhiều–nhiều</b> (một người – nhiều từ, khóa chính (UserId, VocabId)), bắt buộc phải là bảng riêng.</div></div>
+      </section>
+
+      <section class="sec" id="kiem-tra">
+        <h2>Kiểm tra nhanh</h2>
+        <div data-quiz></div>
+      </section>
+      <nav id="footer-nav"></nav>
+    </main>
+    <aside class="aside" id="aside"></aside>
+  </div>
+
+  <script src="assets/data/db.js"></script>
+  <script src="assets/course.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    TM.ready.push(() => {
+      const D = window.DB_DATA
+      const esc = TM.esc
+      const nCols = D.tables.reduce((s, t) => s + t.columns.length, 0)
+      const kinds = (k) => D.objects.filter((o) => o.kind === k).length
+      document.getElementById('db-nums').innerHTML = [
+        [D.tables.length, 'bảng'], [nCols, 'cột'], [D.fks.length, 'khóa ngoại'], [kinds('View'), 'view (không dùng trong C#)'],
+        [kinds('Thủ tục') + kinds('Hàm'), 'thủ tục + hàm được gọi'], [kinds('Trigger'), 'trigger chặn xóa cứng'], [7, 'nhóm bảng'], ['SQL Server', 'Express, ToeicDb_test_v1'],
+      ].map(([n, l]) => `<div class="card"><div class="big-num">${n}</div><div class="small muted">${l}</div></div>`).join('')
+
+      // ---- Explorer ----
+      const groups = [...new Set(D.tables.map((t) => t.group))]
+      let curGroup = groups[0], curTable = null
+      const gEl = document.getElementById('db-groups'), tEl = document.getElementById('db-tables'), dEl = document.getElementById('db-detail')
+      function drawGroups() {
+        gEl.innerHTML = groups.map((g) => `<button type="button" class="btn btn-sm ${g === curGroup ? 'btn-primary' : ''}" data-g="${esc(g)}">${esc(g)}</button>`).join('')
+        gEl.querySelectorAll('button').forEach((b) => (b.onclick = () => { curGroup = b.dataset.g; document.getElementById('db-q').value = ''; drawGroups(); drawTables() }))
+      }
+      function drawTables(list) {
+        const ts = list || D.tables.filter((t) => t.group === curGroup)
+        tEl.innerHTML = ts.map((t) => `<button type="button" class="btn btn-sm ${t.name === curTable ? 'btn-ok' : ''}" data-t="${t.name}">${t.name} <small class="muted">(${t.columns.length})</small></button>`).join('') || '<span class="muted small">Không có bảng khớp.</span>'
+        tEl.querySelectorAll('button').forEach((b) => (b.onclick = () => showTable(b.dataset.t)))
+      }
+      const linkT = (names) => names.split(/,\s*/).filter(Boolean).map((n) => `<a href="#" data-goto="${n.trim()}">${esc(n.trim())}</a>`).join(', ') || '<span class="muted">—</span>'
+      function showTable(name, hiCol) {
+        const t = D.tables.find((x) => x.name === name)
+        if (!t) return
+        curTable = name
+        if (t.group !== curGroup && !document.getElementById('db-q').value) { curGroup = t.group; drawGroups() }
+        drawTables(document.getElementById('db-q').value ? null : undefined)
+        const fks = D.fks.filter((f) => f.child === name || f.parent === name)
+        dEl.innerHTML = `<h3 style="margin-top:0">${esc(t.name)} <span class="chip">${esc(t.group)}</span></h3>
+          <p>${esc(t.desc)}</p>
+          <dl class="kv"><dt>Khóa chính</dt><dd>${esc(t.pk)}</dd><dt>Bảng cha</dt><dd>${linkT(t.parents)}</dd><dt>Bảng con</dt><dd>${linkT(t.children)}</dd>
+          <dt>Model C#</dt><dd>${t.model ? TM.srcLink('ToeicMind/Models/' + t.model) : '—'}</dd></dl>
+          <div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>Cột</th><th>Kiểu</th><th>Null?</th><th>Khóa</th><th>Luật</th><th>Ý nghĩa</th></tr></thead><tbody>
+          ${t.columns.map((c) => `<tr ${hiCol && c.n.toLowerCase() === hiCol ? 'style="background:var(--accent)"' : ''}><td><b>${esc(c.n)}</b></td><td><code>${esc(c.t)}</code></td><td>${c.null ? 'có' : 'không'}</td><td>${esc(c.k)}${c.ref ? `<br><a href="#" data-goto="${esc(c.ref.split('.')[0])}">→ ${esc(c.ref)}</a>` : ''}</td><td class="small">${esc(c.rule)}</td><td class="small">${esc(c.d)}</td></tr>`).join('')}
+          </tbody></table></div>
+          ${fks.length ? `<h4>Khóa ngoại liên quan (${fks.length})</h4><div class="table-wrap"><table><thead><tr><th>Tên</th><th>Con.cột → Cha.cột</th><th>Bắt buộc</th><th>Khi xóa cha</th></tr></thead><tbody>${fks.map((f) => `<tr><td class="small"><code>${esc(f.name)}</code></td><td class="small">${esc(f.child)}(${esc(f.col)}) → ${esc(f.parent)}(${esc(f.pcol)})<br><span class="muted">${esc(f.d)}</span></td><td>${esc(f.req)}</td><td class="small">${esc(f.del)}</td></tr>`).join('')}</tbody></table></div>` : ''}`
+        dEl.querySelectorAll('[data-goto]').forEach((a) => (a.onclick = (e) => { e.preventDefault(); showTable(a.dataset.goto) }))
+      }
+      document.getElementById('db-q').addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase()
+        if (!q) { document.getElementById('db-hint').textContent = ''; drawTables(); return }
+        const hits = D.tables.filter((t) => t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.columns.some((c) => c.n.toLowerCase().includes(q) || c.d.toLowerCase().includes(q)))
+        document.getElementById('db-hint').textContent = `${hits.length} bảng khớp`
+        drawTables(hits)
+        const exactCol = D.tables.find((t) => t.columns.some((c) => c.n.toLowerCase() === q))
+        if (exactCol) showTable(exactCol.name, q)
+      })
+      drawGroups()
+      drawTables()
+      showTable('Exam')
+
+      // ---- Exam tree ----
+      const LV = [
+        ['ExamSet', 'Bộ đề', 'Vd. “ETS 2024”. Đặt quyền FREE/VIP riêng cho 4 tính năng: ExamAccess, VocabAccess, ListeningAccess, ReadingAccess. Tên không trùng (trong các bộ chưa xóa).'],
+        ['Exam', 'Đề thi', '200 câu. Status DRAFT → PUBLISHED. ExamCode, Title không trùng trong bộ. AccessLevel = NULL nghĩa là theo bộ đề. ImportSourceJson giữ dữ liệu gốc lúc nhập Excel.'],
+        ['QuestionGroup', 'Nhóm câu', 'Mỗi nhóm thuộc 1 Part (PartNo 1–7), có GroupOrder trong đề. Giữ PassageHtml (chỉ Part 6, 7), TranscriptEn (chỉ Part 1–4), TranslationVi, CategoryId (loại câu), GroupLevelNo (chỉ Part 3, 4, 6, 7).'],
+        ['Question', 'Câu hỏi', 'QuestionNo 1–200 không trùng trong đề, LevelNo 1–4, QuestionText, Explanation, OptionExplanations (giải thích từng phương án).'],
+        ['QuestionOption', 'Phương án', 'OptionLabel A/B/C/D (Part 2 chỉ A–C), OptionText, IsCorrect — tối đa 1 phương án đúng mỗi câu (unique có điều kiện).'],
+        ['Media', 'File (nhánh bên)', 'Audio/ảnh trên Cloudflare R2. Gắn với đúng 1 chủ: nhóm câu (GroupId + PartNo), clip nghe, hoặc hướng dẫn. DB chỉ lưu StorageKey, không lưu file.'],
+      ]
+      const tree = document.getElementById('exam-tree')
+      tree.innerHTML = LV.map((l, i) => `<button type="button" class="card" data-i="${i}" style="display:block;width:calc(100% - ${i === 5 ? 120 : i * 28}px);margin:6px 0 0 ${i === 5 ? 120 : i * 28}px;text-align:left;cursor:pointer;font:inherit">${i === 5 ? '📎' : i ? '└─' : '📚'} <b>${l[0]}</b> <span class="muted small">— ${l[1]}</span></button>`).join('')
+      tree.querySelectorAll('button').forEach((b) => (b.onclick = () => {
+        tree.querySelectorAll('button').forEach((x) => x.classList.toggle('hl', x === b))
+        const l = LV[b.dataset.i]
+        document.getElementById('exam-tree-out').innerHTML = `<b>${l[0]} (${l[1]})</b><br>${l[2]}<br><a href="#ban-do-bang" data-goto="${l[0]}">Xem đủ cột trong bản đồ bảng ↑</a>`
+        document.querySelector('#exam-tree-out [data-goto]').onclick = () => showTable(l[0])
+      }))
+
+      // ---- Constraint simulator ----
+      const CK = {
+        'fk2-bad': ['INSERT/UPDATE AttemptAnswer SET SelectedOptionId = 812 WHERE QuestionId = 15', 'bad', 'Msg 547: conflicted with FOREIGN KEY constraint "FK_AttemptAnswer_Option". Cặp (812, 15) không có trong QuestionOption vì đáp án 812 thuộc câu 16.'],
+        'fk2-ok': ['UPDATE AttemptAnswer SET SelectedOptionId = 57 WHERE QuestionId = 15', 'ok', '(1 row affected). Cặp (57, 15) có trong QuestionOption.'],
+        'media-part': ['INSERT Media (GroupId = 40, PartNo = 1, MediaType = \'IMAGE\', …) -- nhóm 40 là Part 5', 'bad', 'Msg 547: FK_Media_Group. Cặp (40, 1) không tồn tại trong QuestionGroup vì nhóm 40 có PartNo = 5.'],
+        'media-audio': ['INSERT Media (GroupId = 90, PartNo = 6, MediaType = \'AUDIO\', …)', 'bad', 'Msg 547: CHECK constraint "CK_Media_GroupAudioListening". Audio của nhóm câu chỉ cho Part 1–4.'],
+        'two-correct': ['UPDATE QuestionOption SET IsCorrect = 1 WHERE OptionId = 58 -- câu này đã có 57 đúng', 'bad', 'Msg 2601: Cannot insert duplicate key row … unique index "UX_QuestionOption_Correct". Mỗi câu tối đa 1 phương án đúng.'],
+        'dup-live': ['INSERT ExamSet (Name = N\'ETS 2024\') -- đã có bộ ETS 2024 IsDeleted = 0', 'bad', 'Msg 2601: unique index "UX_ExamSet_Name". API kiểm tra trước nên thường trả 409 EXAM_SET_NAME_EXISTS, CSDL là lớp chặn cuối.'],
+        'dup-deleted': ['INSERT ExamSet (Name = N\'ETS 2023\') -- bộ ETS 2023 cũ đã IsDeleted = 1', 'ok', '(1 row affected). Index có WHERE IsDeleted = 0 nên dòng đã xóa mềm không bị tính.'],
+        'hard-delete': ['DELETE FROM dbo.Exam WHERE ExamId = 3', 'bad', 'Msg 50010: Bảng Exam: chỉ được xóa mềm. (trigger TR_Exam_BlockDelete, INSTEAD OF DELETE)'],
+        'soft-delete': ['UPDATE dbo.Exam SET IsDeleted = 1, DeletedAt = SYSUTCDATETIME() WHERE ExamId = 3', 'ok', '(1 row affected). Đây là cách code xóa. Lịch sử làm bài vẫn trỏ được tới đề.'],
+        'soft-bad': ['UPDATE dbo.Exam SET IsDeleted = 1 WHERE ExamId = 3', 'bad', 'Msg 547: CHECK constraint "CK_Exam_SoftDelete". IsDeleted = 1 thì DeletedAt phải có giá trị.'],
+        placement: ['INSERT Attempt (Scope = \'PLACEMENT\', PlacementTestId = NULL, …)', 'bad', 'Msg 547: CHECK "CK_Attempt_PlacementTest": lượt PLACEMENT bắt buộc có bài kiểm tra, lượt khác thì không.'],
+      }
+      document.getElementById('ck-run').onclick = () => {
+        const [sql, k, res] = CK[document.getElementById('ck-case').value]
+        document.getElementById('ck-log').innerHTML = `<span class="dim">&gt; ${esc(sql)}</span><br><span class="${k}">${k === 'ok' ? '✓' : '✗'} ${esc(res)}</span>`
+      }
+      document.getElementById('ck-run').click()
+
+      // ---- Objects ----
+      document.querySelector('#obj-table tbody').innerHTML = D.objects.map((o) => {
+        const used = /^Có/.test(o.used)
+        return `<tr><td>${esc(o.kind)}</td><td><code>${esc(o.name)}</code></td><td class="small">${esc(o.d)}</td><td><span class="chip ${used ? 'chip-ok' : 'chip-warn'}">${esc(o.used)}</span></td></tr>`
+      }).join('')
+
+      // ---- History ----
+      const H = [
+        ['Thiết kế ban đầu + CHG-006…010', '43 bảng', 'Thêm dần VIP (CHG-006), cá nhân hóa + kiểm tra đầu vào (CHG-007), PendingChecks cho từ “Dễ” (CHG-009), bộ từ riêng UserVocabSet (CHG-010).'],
+        ['CHG-011 · 04/12/2026', '43 → 38 bảng', 'Bỏ 5 bảng không dùng và đang trống: PartOfSpeech, VocabTopic, VocabularyRelation, VocabularyGroup, VocabularyGroupItem. Backend không đọc/ghi các bảng này (không có trong AppDbContext). Script nâng cấp dừng với lỗi 51004 nếu còn dữ liệu.'],
+        ['CHG-012 · 05/12/2026', '38 → 35 bảng', 'Gộp 3 bảng quan hệ 1–1: PlacementAttempt → cột Attempt.PlacementTestId; LearnerProfile → Users.TargetScore/ExamDate/DailyMinutes/ProfileUpdatedAt; GrammarTopic → QuestionCategory.GrammarSortOrder. Thêm CHECK mới (vd. TargetScore 10–990, bội số 5).'],
+        ['CHG-013 · 05/12/2026', '35 bảng, 344 → 332 cột', 'Bỏ 12 cột trống không dùng: PartSetting.AudioPlayLimit, Exam.IsPublic, Media.MimeType/FileSizeBytes, Question.QuestionTextVi, QuestionOption.OptionNoteVi, GrammarArticle.SortOrder, ListeningItem.ExternalKey/SourceKind, ListeningClip.ExternalId, AttemptAnswer.DisplayedAt, UserVocabulary.SourceClipId. Còn 63 khóa ngoại.'],
+      ]
+      const hist = document.getElementById('hist')
+      const drawH = () => {
+        const h = H[hist.value]
+        document.getElementById('hist-out').innerHTML = `<div class="big-num">${h[1]}</div><b>${h[0]}</b><p class="small" style="margin-bottom:0">${h[2]}</p>`
+      }
+      hist.oninput = drawH
+      drawH()
+    })
+  </script>
+</body>
+</html>

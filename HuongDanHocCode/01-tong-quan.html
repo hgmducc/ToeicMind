@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>01. Tổng quan hệ thống</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-lesson="l01">
+  <header id="top"></header>
+  <div class="layout">
+    <nav class="toc" id="toc"></nav>
+    <main class="content">
+      <header id="hero"></header>
+
+      <section class="sec" id="ba-ung-dung">
+        <h2>1. Ba ứng dụng và bốn dịch vụ ngoài</h2>
+        <p>ToeicMind là một <b>monorepo</b> (một kho git chứa nhiều ứng dụng). Có <b>3 ứng dụng</b> dùng chung <b>1 cơ sở dữ liệu</b>. Bấm vào từng ô trong sơ đồ để xem nó làm gì.</p>
+        <div class="sim">
+          <div class="sim-title">Sơ đồ kiến trúc — bấm từng ô</div>
+          <div id="arch" class="grid-3"></div>
+          <div class="sim-out" id="arch-out">Chọn một ô ở trên.</div>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Ứng dụng</th><th>Thư mục</th><th>Cổng local</th><th>Công nghệ chính</th><th>Ai dùng</th></tr></thead>
+          <tbody>
+            <tr><td><b>API backend</b></td><td><code>ToeicMind/</code></td><td>5078</td><td>ASP.NET Core (.NET 10), EF Core 10, SQL Server</td><td>Hai web bên dưới (và VNPay gọi IPN)</td></tr>
+            <tr><td><b>Web người học</b></td><td><code>ToeicMindFE/</code></td><td>5173</td><td>React 19, Vite 8, React Router 7, DOMPurify</td><td>Học viên (role LEARNER)</td></tr>
+            <tr><td><b>Web Admin</b></td><td><code>ToeicMindAdmin/</code></td><td>5174</td><td>React 19, Vite, SheetJS (đọc Excel)</td><td>Quản trị viên (role ADMIN)</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Thư viện quan trọng của backend (ToeicMind.csproj)</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Gói</th><th>Dùng để</th></tr></thead>
+          <tbody>
+            <tr><td>Microsoft.EntityFrameworkCore.SqlServer</td><td>Truy vấn SQL Server bằng LINQ (ORM)</td></tr>
+            <tr><td>Microsoft.AspNetCore.Authentication.JwtBearer</td><td>Kiểm tra access token JWT ở mỗi request</td></tr>
+            <tr><td>BCrypt.Net-Next</td><td>Băm mật khẩu</td></tr>
+            <tr><td>Google.Apis.Auth</td><td>Xác minh ID token khi đăng nhập Google</td></tr>
+            <tr><td>MailKit</td><td>Gửi email OTP qua SMTP</td></tr>
+            <tr><td>AWSSDK.S3</td><td>Lưu/ký link file trên Cloudflare R2 (tương thích S3)</td></tr>
+            <tr><td>HtmlSanitizer</td><td>Lọc HTML do Admin nhập (chống XSS)</td></tr>
+            <tr><td>DotNetEnv</td><td>Nạp file <code>.env</code> khi chạy Development</td></tr>
+            <tr><td>Microsoft.AspNetCore.OpenApi + Swashbuckle SwaggerUI</td><td>Trang thử API tại <code>/swagger</code></td></tr>
+          </tbody>
+        </table></div>
+        <div class="callout mem"><b class="title">Mẹo nhớ</b>“<b>3 app – 1 DB – 4 dịch vụ ngoài</b>”. Bốn dịch vụ ngoài nhớ theo chữ cái <b>R-V-G-S</b>: <b>R</b>2 (file), <b>V</b>NPay (tiền), <b>G</b>oogle (đăng nhập), <b>S</b>MTP (email OTP).</div>
+        <div class="recall"><b>Vì sao tách web Admin khỏi web người học?</b><div class="reveal">Khác người dùng và quyền; Admin cần thư viện nặng (SheetJS đọc Excel) và giao diện máy tính (DesktopOnly), tách ra để web người học nhẹ; mỗi app lưu phiên ở key localStorage riêng (<code>toeicmind_fe_session</code> / <code>toeicmind_admin_session</code>).</div></div>
+      </section>
+
+      <section class="sec" id="thu-muc">
+        <h2>2. Bản đồ thư mục</h2>
+        <p>Bấm để mở từng thư mục. Ba app cùng một kiểu chia: <b>backend chia theo tầng</b> (Controllers, Services, Repositories…), <b>frontend chia theo tính năng</b> (<code>features/exams</code>, <code>features/vocab</code>…).</p>
+        <div class="tree" id="tree"></div>
+        <div class="callout tip"><b class="title">Quy luật đặt tên giúp đoán file</b>
+          <ul>
+            <li>Backend: tính năng X thường có bộ 4 file <code>XController.cs</code> → <code>XService.cs</code> (+ <code>IXService.cs</code>) → <code>XRepository.cs</code> → model trong <code>Models/</code>.</li>
+            <li>Frontend: mỗi tính năng có <code>XPage.jsx</code> (màn hình), <code>components/</code> (mảnh giao diện), <code>services/xApi.js</code> (gọi API), và file <code>*.js</code> thuần (logic, có test).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sec" id="vong-doi">
+        <h2>3. Đường đi của một request</h2>
+        <p>Ví dụ thật: người học chọn đề, chọn “Luyện thi trọn đề” rồi bấm <b>Bắt đầu</b>. Bấm <b>Bước tiếp</b> để đi từng bước — trước khi bấm, thử đoán bước kế tiếp.</p>
+        <div data-flow="request"></div>
+        <div class="callout mem"><b class="title">Mẹo nhớ: “Bấm – Bọc – Bay – Gác – Bàn – Bảng”</b>
+          <b>Bấm</b> (component gọi hàm API) → <b>Bọc</b> (learnerHttp gắn token) → <b>Bay</b> (apiClient fetch qua proxy) → <b>Gác</b> (middleware + JWT ở cổng API) → <b>Bàn</b> (Controller → Service xử lý) → <b>Bảng</b> (Repository ghi SQL).</div>
+      </section>
+
+      <section class="sec" id="chay-du-an">
+        <h2>4. Chạy dự án trên máy</h2>
+        <ol>
+          <li><b>CSDL:</b> SQL Server, chạy các script ở <code>ToeicMind/Docs/DATABASE</code> theo thứ tự <code>01_schema.sql</code> → <code>02_views_procs_triggers.sql</code> → <code>03_seed.sql</code>. Máy này dùng CSDL <code>ToeicDb_test_v1</code> trên <code>.\SQLEXPRESS</code>.</li>
+          <li><b>Bí mật:</b> chuỗi kết nối, khóa JWT, SMTP, R2, VNPay nằm trong <code>ToeicMind/.env</code> (không commit). Mẫu: <a class="src" data-src="ToeicMind/.env.example"></a></li>
+          <li><b>API:</b> trong <code>ToeicMind</code> chạy <code>dotnet run --launch-profile http</code> → mở <code>http://localhost:5078/swagger</code>.</li>
+          <li><b>Hai web:</b> trong <code>ToeicMindFE</code> và <code>ToeicMindAdmin</code> chạy <code>npm ci</code> rồi <code>npm run dev</code> (2 terminal).</li>
+        </ol>
+        <div class="grid-3">
+          <div class="card"><h4>Thứ tự ưu tiên cấu hình</h4><p class="small">Tham số dòng lệnh → biến môi trường → <code>.env</code> → User Secrets → <code>appsettings*.json</code>. <code>.env</code> chỉ nạp khi Development (<a class="src" data-src="ToeicMind/Program.cs:36"></a>).</p></div>
+          <div class="card"><h4>Thử API không cần giao diện</h4><p class="small">Swagger UI, hoặc các file <code>*.http</code> trong VS Code: <a class="src" data-src="ToeicMind/ToeicMind.Learning.http"></a></p></div>
+          <div class="card"><h4>Kiểm tra code</h4><p class="small">FE/Admin: <code>npm test</code> (node --test cho logic thuần), <code>npm run build</code>. BE: <code>dotnet build</code> 0 lỗi/0 cảnh báo.</p></div>
+        </div>
+        <div class="callout warn"><b class="title">Lỗi hay gặp</b>Cổng 5078 bị chiếm → còn một backend cũ đang chạy. Xem README backend mục “Lỗi cổng 5078”.</div>
+      </section>
+
+      <section class="sec" id="thu-tu-doc">
+        <h2>5. Phương pháp “lần dây” khi đọc code</h2>
+        <p>Đừng đọc file theo thứ tự chữ cái. Hãy chọn <b>một nút bấm</b> trên màn hình rồi lần xuống tới bảng SQL. Ví dụ nút <b>Xóa lượt</b> ở trang Lịch sử:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>#</th><th>Tầng</th><th>Ở đâu</th><th>Làm gì</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Màn hình</td><td><a class="src" data-src="ToeicMindFE/src/features/exams/HistoryPage.jsx:55"></a></td><td>Gọi <code>deleteAttempt(id)</code> sau khi người học xác nhận</td></tr>
+            <tr><td>2</td><td>Hàm API</td><td><a class="src" data-src="ToeicMindFE/src/features/exams/services/examApi.js:31"></a></td><td><code>api.del(`/attempts/${id}`)</code></td></tr>
+            <tr><td>3</td><td>Controller</td><td><a class="src" data-src="ToeicMind/Controllers/AttemptsController.cs:53"></a></td><td><code>[HttpDelete("{id}")]</code> → gọi service</td></tr>
+            <tr><td>4</td><td>Service</td><td><a class="src" data-src="ToeicMind/Services/Learning/AttemptService.cs:297"></a></td><td>Kiểm tra lượt của mình, không xóa lượt đang làm (<code>ATTEMPT_IN_PROGRESS</code>)</td></tr>
+            <tr><td>5</td><td>Repository</td><td><a class="src" data-src="ToeicMind/Repositories/Learning/AttemptRepository.cs:259"></a></td><td>Xóa mềm: đặt <code>IsDeleted = 1</code></td></tr>
+            <tr><td>6</td><td>Bảng</td><td><code>Attempt</code></td><td>Dòng vẫn còn, chỉ bị ẩn khỏi lịch sử</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Phím tắt VS Code nên dùng khi lần dây</h3>
+        <div class="grid-4">
+          <div class="card"><b>Ctrl + P</b><p class="small">Mở nhanh file theo tên</p></div>
+          <div class="card"><b>Ctrl + Shift + F</b><p class="small">Tìm chuỗi trong cả dự án (vd. <code>/attempts</code>)</p></div>
+          <div class="card"><b>F12</b><p class="small">Nhảy tới định nghĩa hàm</p></div>
+          <div class="card"><b>Shift + F12</b><p class="small">Ai đang gọi hàm này?</p></div>
+        </div>
+        <div class="recall"><b>Muốn biết API <code>POST /api/vocab/{id}/review</code> do màn hình nào gọi, tìm gì?</b><div class="reveal">Tìm chuỗi <code>/review</code> trong <code>ToeicMindFE/src</code> → ra <code>vocabApi.js</code> (hàm <code>reviewVocab</code>) → Shift+F12 trên tên hàm → <code>VocabSession.jsx</code>, <code>VocabWordsPage.jsx</code>. Hoặc tra nhanh ở trang <a href="13-ban-do-api.html">Bản đồ API</a>.</div></div>
+      </section>
+
+      <section class="sec" id="kiem-tra">
+        <h2>Kiểm tra nhanh</h2>
+        <div data-quiz></div>
+      </section>
+      <nav id="footer-nav"></nav>
+    </main>
+    <aside class="aside" id="aside"></aside>
+  </div>
+
+  <script src="assets/course.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    TM.flows.request = {
+      title: 'Bấm "Bắt đầu" → POST /api/attempts → bảng Attempt',
+      actors: [
+        { id: 'ui', k: 'fe', name: 'Component', sub: 'ModeDialog.jsx' },
+        { id: 'lib', k: 'fe', name: 'Tầng HTTP FE', sub: 'learnerHttp + apiClient' },
+        { id: 'vite', k: 'ext', name: 'Vite proxy', sub: 'localhost:5173' },
+        { id: 'api', k: 'api', name: 'API', sub: 'middleware + Controller' },
+        { id: 'svc', k: 'api', name: 'Service / Repo', sub: 'AttemptService' },
+        { id: 'db', k: 'db', name: 'SQL Server', sub: 'ToeicDb' },
+      ],
+      steps: [
+        { f: 'ui', t: 'ui', l: 'Người học bấm Bắt đầu', n: 'Hộp chọn chế độ gom lựa chọn: examId, mode = EXAM, scope = FULL, (tùy chọn) timeLimitSeconds.', s: ['ToeicMindFE/src/features/exams/components/ModeDialog.jsx:117'] },
+        { f: 'ui', t: 'lib', l: 'startAttempt(body)', n: 'Hàm trong <code>examApi.js</code> chỉ là một dòng: <code>api.post("/attempts", body)</code>.', s: ['ToeicMindFE/src/features/exams/services/examApi.js:17'] },
+        { f: 'lib', t: 'lib', l: 'Gắn Authorization: Bearer', n: '<code>learnerHttp.authOptions</code> đọc access token của phiên hiện tại và gắn header.', s: ['ToeicMindFE/src/lib/learnerHttp.js:23'] },
+        { f: 'lib', t: 'vite', l: 'fetch("/api/attempts")', n: '<code>apiClient.request</code> gọi fetch với timeout 60 giây (AbortController). Khi dev, API_BASE_URL = "/api" nên request đi tới chính Vite.', s: ['ToeicMindFE/src/lib/apiClient.js:162', 'ToeicMindFE/src/config/api.js:7'] },
+        { f: 'vite', t: 'api', l: 'proxy → localhost:5078', n: 'Vite chuyển mọi đường dẫn bắt đầu bằng <code>/api</code> sang backend, nên không vướng CORS khi dev.', s: ['ToeicMindFE/vite.config.js:21'] },
+        { f: 'api', t: 'api', l: 'Middleware: nén, CORS, JWT', n: 'Request đi qua pipeline. <code>UseAuthentication</code> kiểm chữ ký + hạn token; <code>OnTokenValidated</code> đọc Users xem còn ACTIVE và đúng role.', s: ['ToeicMind/Program.cs:131', 'ToeicMind/Program.cs:328'] },
+        { f: 'api', t: 'svc', l: 'AttemptsController.Start', n: '<code>[HttpPost]</code> nhận DTO đã được kiểm tra hợp lệ, lấy UserId từ token, gọi <code>_attempts.StartAsync</code>.', s: ['ToeicMind/Controllers/AttemptsController.cs:18'] },
+        { f: 'svc', t: 'db', l: 'Đọc đề + kiểm tra VIP', n: 'Lấy đề đã xuất bản; nếu đề VIP thì <code>AccessService.CanUseAsync</code> phải đúng, không thì trả mã <code>VIP_REQUIRED</code>.', s: ['ToeicMind/Services/Learning/AttemptService.cs:41'] },
+        { f: 'svc', t: 'svc', l: 'Tính Part + thời gian', n: 'FULL → Part 1–7; thời gian mặc định 7200 giây (ExamTimeRules).', s: ['ToeicMind/Services/Learning/ExamTimeRules.cs:37'] },
+        { f: 'svc', t: 'db', l: 'INSERT Attempt + AttemptAnswer', n: 'Repository tạo 1 dòng Attempt và 1 dòng AttemptAnswer cho mỗi câu, trong cùng transaction.', s: ['ToeicMind/Repositories/Learning/AttemptRepository.cs:38'] },
+        { f: 'db', t: 'api', l: 'Trả dữ liệu đã lưu', r: true, n: 'Service dựng AttemptDto (danh sách câu, remainingSeconds…). Controller trả <b>201 Created</b>.' },
+        { f: 'api', t: 'lib', l: '201 + JSON', r: true, n: 'apiClient đọc JSON; nếu lỗi thì ném <code>ApiError</code> có status, code, message tiếng Việt.' },
+        { f: 'lib', t: 'ui', l: 'navigate(/attempt/{id})', r: true, n: 'Component chuyển sang trang làm bài.', s: ['ToeicMindFE/src/features/exams/components/ModeDialog.jsx:119'] },
+      ],
+    }
+
+    TM.ready.push(() => {
+      const boxes = [
+        ['🧑‍🎓 Web người học', 'ToeicMindFE — React 19 + Vite, cổng 5173. Trang chủ, lộ trình, đề thi, luyện nghe/đọc, từ vựng, VIP, lịch sử. Gọi API qua <code>/api</code>.'],
+        ['🛠 Web Admin', 'ToeicMindAdmin — React 19 + Vite, cổng 5174, chỉ chạy trên màn hình ≥ 1024px. Nhập đề từ Excel (SheetJS), media, người dùng, VIP, báo lỗi, thống kê.'],
+        ['⚙️ API ASP.NET Core', 'ToeicMind — .NET 10, cổng 5078. 22 controller, 134 endpoint. Phân tầng Controller → Service → Repository → AppDbContext.'],
+        ['🗄 SQL Server', 'CSDL ToeicDb: 35 bảng, 332 cột, 63 khóa ngoại, 6 view, 2 thủ tục + 1 hàm được code gọi, 11 trigger chặn xóa cứng.'],
+        ['☁️ Cloudflare R2', 'Kho file kiểu S3 cho audio/ảnh. Bucket riêng tư; DB chỉ lưu StorageKey; người học nhận link ký hết hạn sau 10 phút.'],
+        ['💳 VNPay', 'Cổng thanh toán (sandbox). API tạo URL có chữ ký HMAC-SHA512; VNPay gọi lại IPN và đưa trình duyệt về vnpay-return.'],
+        ['🔐 Google', 'Đăng nhập Google: FE lấy ID token, backend xác minh bằng GoogleJsonWebSignature với ClientId.'],
+        ['✉️ SMTP (MailKit)', 'Gửi mã OTP quên mật khẩu. Chưa cấu hình SMTP thì khi chạy local OTP được ghi ra log.'],
+      ]
+      const arch = document.getElementById('arch')
+      arch.innerHTML = boxes.map((b, i) => `<button class="card" style="text-align:left;cursor:pointer;font:inherit" data-i="${i}"><b>${b[0]}</b></button>`).join('')
+      arch.querySelectorAll('button').forEach((b) =>
+        b.addEventListener('click', () => {
+          arch.querySelectorAll('button').forEach((x) => x.classList.remove('hl'))
+          b.classList.add('hl')
+          document.getElementById('arch-out').innerHTML = `<b>${boxes[b.dataset.i][0]}</b><br>${boxes[b.dataset.i][1]}`
+        }),
+      )
+
+      const T = [
+        ['ToeicMind/', 'API backend (.NET)', [
+          ['Program.cs', 'Điểm khởi động: đăng ký DI, JWT, CORS, pipeline'],
+          ['Controllers/', '22 controller — nhận HTTP, đổi kết quả service thành status code'],
+          ['Services/', 'Nghiệp vụ: Auth, Exams, Learning (làm bài, từ vựng, lộ trình…), Media, Vip, Email'],
+          ['Repositories/', 'Truy vấn CSDL bằng EF Core (LINQ), transaction'],
+          ['Models/', 'Lớp ánh xạ bảng (entity): Identity, Exams, Learning, Catalogs, Vip'],
+          ['DTOs/', 'Lớp dữ liệu vào/ra API, chia Request/Response'],
+          ['Data/AppDbContext.cs', 'Chỉ khai báo DbSet cho 35 bảng'],
+          ['Docs/DATABASE/', '4 script SQL: tạo CSDL, schema, view/thủ tục/trigger, dữ liệu mẫu'],
+          ['Docs/*.md', 'Đặc tả use case, thiết kế CSDL, tài liệu API, kế hoạch'],
+          ['*.http', 'Gọi thử API ngay trong VS Code'],
+        ]],
+        ['ToeicMindFE/', 'Web người học (React)', [
+          ['src/main.jsx', 'Gắn React vào trang, bọc Router + Toast + Confirm'],
+          ['src/App.jsx', 'Quản lý phiên đăng nhập, chọn hiển thị trang đăng nhập hay khu học'],
+          ['src/routes/', 'Khai báo đường dẫn (LearnerRoutes.jsx) và luật điều hướng (learnerRoutes.js)'],
+          ['src/features/', 'Mỗi tính năng một thư mục: auth, home, plan, exams, bank, dictation, grammar, vocab, vip, reports'],
+          ['src/lib/', 'apiClient.js (fetch + refresh token), learnerHttp.js, sanitize.js, format.js, speech.js'],
+          ['src/components/', 'Thành phần dùng chung: layout, nút, hộp thoại, icon'],
+          ['src/hooks/', 'useAsync, useStoredState, useHotkeys, useDocumentTitle'],
+          ['src/providers/', 'ToastProvider, ConfirmProvider (Context)'],
+          ['src/styles/', 'CSS: shared/ (dùng chung với Admin) + file theo màn hình'],
+          ['tests/', 'Kiểm thử logic thuần bằng node --test'],
+          ['scripts/', 'Kiểm thử giao diện bằng Playwright, API giả'],
+        ]],
+        ['ToeicMindAdmin/', 'Web quản trị (React)', [
+          ['src/App.jsx', 'Phiên Admin + các Route màn hình quản trị'],
+          ['src/features/exams/', 'Quản lý đề, nhập Excel (utils/folderParser.js, examContent.js), xem trước, xuất bản'],
+          ['src/features/admin/', 'Người dùng, VIP, báo lỗi, hướng dẫn, media, danh mục, đầu vào, ngữ pháp'],
+          ['src/components/DesktopOnly.jsx', 'Chặn màn hình nhỏ hơn 1024px'],
+          ['src/styles/admin/', '9 file CSS riêng của Admin (01-layout … 09-grammar-preview)'],
+        ]],
+        ['samples/', 'Dữ liệu mẫu để nhập (đề, bài ngữ pháp)', []],
+        ['Tài Liệu/', 'Báo cáo, slide, bản cũ', []],
+        ['HuongDanHocCode/', 'Bộ tài liệu bạn đang đọc', []],
+      ]
+      const html = (nodes) =>
+        nodes.map(([name, desc, kids]) =>
+          kids && kids.length
+            ? `<details><summary>📁 <b>${name}</b> <span class="desc">— ${desc}</span></summary>${html(kids)}</details>`
+            : `<div class="leaf">${name.endsWith('/') ? '📁' : '📄'} ${name} <span class="desc">— ${desc}</span></div>`,
+        ).join('')
+      document.getElementById('tree').innerHTML = html(T)
+    })
+  </script>
+</body>
+</html>

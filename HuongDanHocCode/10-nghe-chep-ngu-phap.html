@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>10. Nghe chép và Ngữ pháp</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .dp-wrap { overflow-x: auto; margin-top: 10px; }
+    .dp th { background: var(--subtle); }
+    .hid { display: inline-block; min-width: 40px; margin: 2px; padding: 2px 8px; border-bottom: 2px solid var(--primary); color: transparent; background: var(--primary-soft); border-radius: 4px; }
+    .ex { padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    .ex ol { list-style: none; padding: 0; }
+    .ex li button { width: 100%; margin: 4px 0; padding: 8px 12px; text-align: left; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font: inherit; cursor: pointer; }
+    .ex li button[data-state='right'] { border-color: var(--ok); background: var(--ok-bg); }
+    .ex li button[data-state='wrong'] { border-color: var(--bad); background: var(--bad-bg); }
+  </style>
+</head>
+<body data-lesson="l10">
+  <header id="top"></header>
+  <div class="layout">
+    <nav class="toc" id="toc"></nav>
+    <main class="content">
+      <header id="hero"></header>
+
+      <section class="sec" id="nghe-chep">
+        <h2>1. Nghe chép: bộ clip, 3 cách luyện</h2>
+        <p>Một <b>bộ clip</b> (<code>ListeningItem</code>) = nhiều <b>clip</b> ngắn (<code>ListeningClip</code>, mỗi clip 1 câu, có audio + transcript + bản dịch). Bộ clip cắt từ nhóm câu Part 1–4 của đề (TH1) hoặc clip sưu tầm riêng (TH2).</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Tab</th><th>Cách luyện</th><th>Độ chính xác của 1 clip</th><th>Mode ghi lên máy chủ</th></tr></thead>
+          <tbody>
+            <tr><td><b>Nghe chép</b> (DICT), ẩn một phần</td><td>Gõ các từ bị ẩn</td><td>số từ ẩn gõ đúng / số từ ẩn</td><td><code>HIDE_SOME</code></td></tr>
+            <tr><td><b>Nghe chép</b> (DICT), ẩn 100%</td><td>Gõ lại cả câu</td><td>LCS: số từ khớp / số từ câu chuẩn</td><td><code>HIDE_ALL</code></td></tr>
+            <tr><td><b>Nghe check</b> (CHECK)</td><td>Từ bị che, bấm để lật như thẻ</td><td>(số từ ẩn − số từ phải lật) / số từ ẩn</td><td><code>FLIP</code></td></tr>
+            <tr><td><b>Nghe full</b> (FULL)</td><td>Nghe lần lượt cả bộ (shadowing)</td><td>không chấm</td><td><code>SHADOW</code></td></tr>
+          </tbody>
+        </table></div>
+        <div data-flow="dict"></div>
+        <div class="callout mem"><b class="title">Ghi nhớ</b>Hết bộ clip: điểm = <b>trung bình các clip</b> (làm tròn 1 chữ số) → <code>POST /api/dictation/items/{id}/progress { mode, accuracyPercent }</code>. Máy chủ lưu <code>LastAccuracy</code>, <code>BestAccuracy</code>, <code>PracticeCount</code> trong <code>UserListeningProgress</code>. Lần gần nhất dưới <b>80%</b> (<code>Learning:DictationNeedsPracticePercent</code>) → bộ clip có trạng thái <code>NEEDS_PRACTICE</code> (“cần luyện”) và lộ trình gợi ý nghe lại.</div>
+      </section>
+
+      <section class="sec" id="lcs">
+        <h2>2. Phòng lab LCS — chấm câu gõ lại</h2>
+        <p>Người học gõ thiếu, thừa, sai thứ tự… So từng vị trí sẽ chấm sai hết khi chỉ thiếu 1 từ đầu câu. Dự án dùng <b>dãy con chung dài nhất</b> (LCS): tìm nhiều từ nhất xuất hiện ở cả 2 câu <b>theo đúng thứ tự</b>.</p>
+        <div class="sim">
+          <div class="sim-title">Gõ thử và xem bảng quy hoạch động</div>
+          <label style="display:flex">Câu chuẩn (transcript)<input type="text" id="lc-ref" value="The meeting has been moved to Thursday afternoon" style="width:100%" /></label>
+          <label style="display:flex;margin-top:8px">Người học gõ<input type="text" id="lc-typed" value="meeting has moved to thursday after noon" style="width:100%" /></label>
+          <div class="sim-out" id="lc-out"></div>
+          <div class="dp-wrap"><table class="dp" id="lc-dp"></table></div>
+          <p class="small muted">Ô <code>table[i][j]</code> = độ dài LCS của phần câu chuẩn từ từ i và phần câu gõ từ từ j. Điền từ dưới-phải lên trên-trái: giống nhau → 1 + ô chéo; khác → max(ô dưới, ô phải). Ô tô vàng là đường truy vết.</p>
+        </div>
+        <script type="text/x-code" data-lang="js" data-src="ToeicMindFE/src/features/dictation/dictationText.js:14">
+          export function alignWords(reference, typed) {
+            const table = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0))
+            for (let i = n - 1; i >= 0; i--)
+              for (let j = m - 1; j >= 0; j--)
+                table[i][j] = reference[i] === typed[j] ? table[i + 1][j + 1] + 1
+                                                         : Math.max(table[i + 1][j], table[i][j + 1])
+            // Truy vết từ (0,0): khớp → đánh dấu hit[i], đi chéo; không thì đi về phía ô lớn hơn
+            while (i < n && j < m) {
+              if (reference[i] === typed[j]) { hit[i] = true; i++; j++ }
+              else if (table[i + 1][j] >= table[i][j + 1]) i++
+              else j++
+            }
+            return hit                                   // cờ khớp cho từng từ của câu chuẩn
+          }
+        </script>
+        <p class="small">Trước khi so, mỗi từ được chuẩn hóa bằng <code>normWord</code>: chữ thường, đổi ’ thành ', bỏ dấu câu. Độ phức tạp O(n × m) — câu TOEIC ~10–30 từ nên rất nhanh.</p>
+      </section>
+
+      <section class="sec" id="an-tu">
+        <h2>3. Ẩn từ bằng số ngẫu nhiên có seed</h2>
+        <p>Nếu dùng <code>Math.random()</code>, mỗi lần tải lại trang sẽ ẩn từ khác → người học “né” được từ khó, và điểm các lần không so sánh được. <code>pickHidden(words, clipId, %)</code> dùng <b>seed = clipId</b> nên cùng một clip luôn ẩn cùng các từ.</p>
+        <div class="sim">
+          <div class="sim-title">Thử: cùng seed → cùng kết quả</div>
+          <div class="form-row">
+            <label>clipId (seed)<input type="number" id="ph-seed" value="1201" style="width:100px" /></label>
+            <label>Tỉ lệ ẩn: <b id="ph-pct-v"></b><input type="range" id="ph-pct" min="10" max="100" step="10" value="40" /></label>
+            <button class="btn btn-sm" id="ph-again" type="button">Tải lại trang (gọi lại)</button>
+          </div>
+          <div class="sim-out" id="ph-out"></div>
+        </div>
+        <script type="text/x-code" data-lang="js" data-src="ToeicMindFE/src/features/dictation/dictationText.js:58">
+          export function seededRandom(seed) {          // bộ sinh đồng dư tuyến tính (LCG) 32-bit
+            let state = (seed * 2654435761) >>> 0
+            return () => { state = (state * 1664525 + 1013904223) >>> 0; return state / 4294967296 }
+          }
+          // Ưu tiên từ ≥ 3 chữ cái (ẩn "a", "to" thì vô nghĩa), xáo Fisher–Yates bằng RNG trên, lấy round(n × %) từ đầu.
+        </script>
+      </section>
+
+      <section class="sec" id="ngu-phap">
+        <h2>4. Ngữ pháp: chủ điểm và bài học tương tác</h2>
+        <div class="grid-3">
+          <div class="card"><h4>15 chủ điểm</h4><p class="small">Là các loại câu Part 5 có <code>QuestionCategory.GrammarSortOrder</code> khác NULL (từ CHG-012). Mỗi chủ điểm tối đa 1 bài chưa xóa (<code>UX_GrammarArticle_Category</code>).</p></div>
+          <div class="card"><h4>API</h4><p class="small"><code>GET /api/grammar/topics</code> (công khai; nhóm theo phân loại cha, mỗi chủ điểm có <code>hasArticle</code>, <code>cardKey</code>, tổng câu, số câu đã làm/đúng/sai) · <code>GET /api/grammar/topics/{categoryId}/article</code> (cần đăng nhập). Admin: <code>/api/admin/grammar-articles</code>.</p></div>
+          <div class="card"><h4>Luyện câu</h4><p class="small">Nút luyện của chủ điểm mở lượt BANK với <code>cardKey = cat-{categoryId}</code> ở Part 5; thẻ “Ngữ pháp” dùng <code>cardKey = grammar</code>.</p></div>
+        </div>
+        <p>Admin soạn bài bằng HTML với một số <b>class quy ước</b>. Backend lọc bằng HtmlSanitizer nhưng <b>cho giữ</b> thuộc tính <code>class</code> với đúng các tên <code>grammar-structure, grammar-example, grammar-exercise, grammar-tip, grammar-options, grammar-correct, grammar-explain</code>. FE lọc lại bằng DOMPurify rồi <code>parseLesson</code> tách thành mục lục (theo <code>&lt;h2&gt;</code>) và bài tập bấm được.</p>
+        <div class="sim">
+          <div class="sim-title">Thử: HTML bài tập → bài tập tương tác (như parseLesson)</div>
+          <textarea id="gr-in" style="min-height:150px">&lt;div class="grammar-exercise"&gt;
+  &lt;p&gt;The report ______ by the manager before the meeting.&lt;/p&gt;
+  &lt;ol class="grammar-options"&gt;
+    &lt;li&gt;reviewed&lt;/li&gt;
+    &lt;li class="grammar-correct"&gt;was reviewed&lt;/li&gt;
+    &lt;li&gt;reviewing&lt;/li&gt;
+    &lt;li&gt;has reviewing&lt;/li&gt;
+  &lt;/ol&gt;
+  &lt;div class="grammar-explain"&gt;Chủ ngữ "the report" chịu tác động → bị động: was + V3.&lt;/div&gt;
+&lt;/div&gt;</textarea>
+          <div class="ex" id="gr-out" style="margin-top:10px"></div>
+        </div>
+        <p class="small"><a class="src" data-src="ToeicMind/Services/Grammar/GrammarArticleService.cs:27"></a> · <a class="src" data-src="ToeicMindFE/src/features/grammar/grammarLesson.js"></a> · <a class="src" data-src="ToeicMindFE/src/features/grammar/GrammarTopicPage.jsx:92"></a></p>
+        <div class="callout warn"><b class="title">Đừng xóa nhầm CSS</b>Các class <code>grammar-*</code> trong <code>study.css</code> chỉ xuất hiện trong <b>HTML bài học lưu ở DB</b>, không có trong JSX. Tìm trong <code>src/</code> sẽ tưởng “không dùng” — README CSS đã cảnh báo điều này.</div>
+      </section>
+
+      <section class="sec" id="kiem-tra">
+        <h2>Kiểm tra nhanh</h2>
+        <div data-quiz></div>
+      </section>
+      <nav id="footer-nav"></nav>
+    </main>
+    <aside class="aside" id="aside"></aside>
+  </div>
+
+  <script src="assets/course.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    TM.flows.dict = {
+      title: 'Luyện một bộ clip nghe chép',
+      actors: [
+        { id: 'ui', k: 'fe', name: 'DictationTrainerPage', sub: 'ClipStage' },
+        { id: 'api', k: 'api', name: 'DictationController' },
+        { id: 'svc', k: 'api', name: 'DictationService' },
+        { id: 'db', k: 'db', name: 'SQL Server', sub: 'UserListeningProgress' },
+        { id: 'r2', k: 'ext', name: 'R2', sub: 'audio clip' },
+      ],
+      steps: [
+        { f: 'ui', t: 'api', l: 'GET /dictation/items?examId=&partNo=&status=…', n: 'Danh sách bộ clip (công khai, phân trang 20/trang), kèm tiến độ NEW / NEEDS_PRACTICE / DONE nếu đã đăng nhập.' },
+        { f: 'ui', t: 'api', l: 'GET /dictation/items/{itemId}', n: 'Chi tiết: kiểm VIP, lấy các clip.', s: ['ToeicMind/Services/Learning/DictationService.cs:218'] },
+        { f: 'svc', t: 'r2', l: 'Ký link audio cả bộ 1 lượt', n: 'PlayMediaSigner ký mọi audio trong 1 lần gọi rồi chia lại theo clip.' },
+        { f: 'svc', t: 'svc', l: 'Ghép bản dịch', n: 'Clip không có bản dịch riêng: Part 1–2 tách bản dịch của nhóm theo dòng (A)(B)(C)(D); Part 3–4 trả nguyên bản dịch nhóm.' },
+        { f: 'api', t: 'ui', l: '200 { item, clips[] }', r: true },
+        { f: 'ui', t: 'r2', l: 'Phát audio clip', n: 'useClipPlayer: phát, tua, lặp, đổi tốc độ.' },
+        { f: 'ui', t: 'ui', l: 'pickHidden + chấm từng clip', n: 'HIDE_SOME: so từng từ ẩn; HIDE_ALL: sentenceAccuracy (LCS); CHECK: flipAccuracy.', s: ['ToeicMindFE/src/features/dictation/dictationText.js:14'] },
+        { f: 'ui', t: 'api', l: 'POST /items/{id}/progress { mode, accuracyPercent }', n: 'Điểm = trung bình các clip.', s: ['ToeicMindFE/src/features/dictation/DictationTrainerPage.jsx:395'] },
+        { f: 'svc', t: 'db', l: 'UPDATE hoặc INSERT tiến độ + StudyDay', n: 'Thử UPDATE trước; chưa có dòng thì INSERT; trùng khóa (2 request cùng lúc) thì UPDATE lại.', s: ['ToeicMind/Services/Learning/DictationService.cs:283'] },
+        { f: 'api', t: 'ui', l: '200 { practiceCount, lastAccuracy, bestAccuracy, status }', r: true, n: 'status = NEEDS_PRACTICE nếu lần này < 80%, ngược lại DONE.' },
+      ],
+    }
+
+    TM.ready.push(() => {
+      const $ = (id) => document.getElementById(id), esc = TM.esc
+      const normWord = (w) => String(w).toLowerCase().replace(/[’‘]/g, "'").replace(/[^\p{L}\p{N}']/gu, '')
+      const wordsOf = (t) => String(t || '').split(/\s+/).filter(Boolean)
+
+      // ---- LCS ----
+      const lc = () => {
+        const refW = wordsOf($('lc-ref').value), ref = refW.map(normWord), typed = wordsOf($('lc-typed').value).map(normWord).filter(Boolean)
+        const n = ref.length, m = typed.length
+        const T = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0))
+        for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) T[i][j] = ref[i] === typed[j] ? T[i + 1][j + 1] + 1 : Math.max(T[i + 1][j], T[i][j + 1])
+        const hit = new Array(n).fill(false), path = new Set()
+        let i = 0, j = 0
+        while (i < n && j < m) {
+          path.add(i + ',' + j)
+          if (ref[i] === typed[j]) { hit[i] = true; i++; j++ } else if (T[i + 1][j] >= T[i][j + 1]) i++; else j++
+        }
+        const acc = m ? (hit.filter(Boolean).length * 100) / n : 0
+        $('lc-out').innerHTML = `<div>${refW.map((w, k) => `<span class="word" data-hit="${hit[k]}">${esc(w)}</span>`).join(' ')}</div><div style="margin-top:6px">LCS = <b>${T[0]?.[0] ?? 0}</b> từ · độ chính xác = ${hit.filter(Boolean).length} / ${n} = <b>${acc.toFixed(1)}%</b></div>`
+        if (n * m > 600) { $('lc-dp').innerHTML = '<tr><td>Câu quá dài để vẽ bảng</td></tr>'; return }
+        $('lc-dp').innerHTML = `<tr><th></th>${typed.map((t) => `<th>${esc(t)}</th>`).join('')}<th>∅</th></tr>` + T.map((row, r) => `<tr><th>${r < n ? esc(ref[r]) : '∅'}</th>${row.map((v, c) => `<td data-path="${path.has(r + ',' + c)}" data-match="${r < n && c < m && ref[r] === typed[c]}">${v}</td>`).join('')}</tr>`).join('')
+      }
+      $('lc-ref').oninput = lc; $('lc-typed').oninput = lc
+      lc()
+
+      // ---- pickHidden ----
+      function seededRandom(seed) { let s = (seed * 2654435761) >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296 } }
+      function pickHidden(words, seed, pct) {
+        if (pct >= 100) return new Set(words.map((_, i) => i))
+        const rnd = seededRandom(seed)
+        const long = words.map((w, i) => [i, normWord(w).length]).filter((e) => e[1] >= 3).map((e) => e[0])
+        const pool = (long.length ? long : words.map((_, i) => i)).slice()
+        for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]] }
+        return new Set(pool.slice(0, Math.max(1, Math.round((pool.length * pct) / 100))))
+      }
+      const SENT = 'Could you send me the updated price list by the end of the day'
+      let calls = 0
+      const ph = () => {
+        const seed = Number($('ph-seed').value) || 0, pct = Number($('ph-pct').value)
+        $('ph-pct-v').textContent = pct + '%'
+        const words = wordsOf(SENT), h = pickHidden(words, seed, pct)
+        calls++
+        $('ph-out').innerHTML = `<div>${words.map((w, i) => (h.has(i) ? `<span class="hid">${esc(w)}</span>` : `<span>${esc(w)}</span>`)).join(' ')}</div><div class="small muted" style="margin-top:6px">Lần gọi #${calls}: ẩn vị trí [${[...h].sort((a, b) => a - b).join(', ')}] — ${h.size} từ. Từ ≤ 2 chữ cái (you, me, by, of) không bị ẩn khi còn từ dài.</div>`
+      }
+      $('ph-seed').oninput = ph; $('ph-pct').oninput = ph; $('ph-again').onclick = ph
+      ph()
+
+      // ---- Grammar exercise ----
+      const gr = () => {
+        const clean = new DOMParser().parseFromString($('gr-in').value, 'text/html')
+        clean.querySelectorAll('script,style,iframe,form,object,embed').forEach((x) => x.remove())
+        clean.querySelectorAll('*').forEach((el) => [...el.attributes].forEach((a) => { if (/^on/i.test(a.name) || a.name === 'style') el.removeAttribute(a.name) }))
+        const ex = clean.querySelector('.grammar-exercise')
+        const out = $('gr-out')
+        if (!ex || !ex.querySelector('ol.grammar-options')) { out.innerHTML = '<span class="muted">Không thấy khối .grammar-exercise có ol.grammar-options → hiển thị như HTML thường.</span>'; return }
+        const q = [...ex.children].filter((c) => !c.matches('ol.grammar-options, .grammar-explain')).map((c) => c.outerHTML).join('')
+        const opts = [...ex.querySelectorAll('ol.grammar-options > li')]
+        const explain = ex.querySelector('.grammar-explain')?.innerHTML || ''
+        out.innerHTML = `${q}<ol>${opts.map((li, k) => `<li><button type="button" data-ok="${li.classList.contains('grammar-correct')}"><b>${'ABCDEF'[k]}.</b> ${li.innerHTML}</button></li>`).join('')}</ol><div class="small" id="gr-exp" hidden></div>`
+        out.querySelectorAll('button').forEach((b) => (b.onclick = () => {
+          out.querySelectorAll('button').forEach((x) => { x.disabled = true; if (x.dataset.ok === 'true') x.dataset.state = 'right' })
+          if (b.dataset.ok !== 'true') b.dataset.state = 'wrong'
+          const e = $('gr-exp'); e.hidden = false; e.innerHTML = `${b.dataset.ok === 'true' ? '✅ Đúng.' : '❌ Chưa đúng.'} ${explain}`
+        }))
+      }
+      $('gr-in').oninput = gr
+      gr()
+    })
+  </script>
+</body>
+</html>

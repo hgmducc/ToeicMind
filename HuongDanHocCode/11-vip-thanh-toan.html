@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>11. VIP và thanh toán VNPay</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .canon { font-family: var(--mono); font-size: 12.5px; word-break: break-all; }
+    .canon .k { color: var(--info); font-weight: 700; }
+    .canon s { color: var(--muted); }
+    .pr-table td input { width: 100%; min-height: 32px; }
+    .sig { font-family: var(--mono); font-size: 12px; word-break: break-all; }
+    .race { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+    .race .card { margin: 0; }
+  </style>
+</head>
+<body data-lesson="l11">
+  <header id="top"></header>
+  <div class="layout">
+    <nav class="toc" id="toc"></nav>
+    <main class="content">
+      <header id="hero"></header>
+
+      <section class="sec" id="quyen">
+        <h2>1. FREE hay VIP: ai quyết định?</h2>
+        <p>Nội dung VIP được đánh dấu ở <b>bộ đề</b> (<code>ExamSet</code>) theo 4 cột, riêng đề thi còn ghi đè được từng đề:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Cột</th><th>Khóa cái gì</th><th>Kiểm ở đâu</th></tr></thead>
+          <tbody>
+            <tr><td><code>ExamSet.ExamAccess</code> (+ <code>Exam.AccessLevel</code> ghi đè, NULL = theo bộ)</td><td>Làm đề thi</td><td><code>AttemptService.StartAsync</code>, <code>ExamPlayService</code> (tải Part, media)</td></tr>
+            <tr><td><code>ListeningAccess</code></td><td>Câu Part 1–4 trong ngân hàng, bộ clip nghe chép</td><td><code>LearnerService</code> (thẻ ngân hàng), <code>DictationService</code></td></tr>
+            <tr><td><code>ReadingAccess</code></td><td>Câu Part 5–7 trong ngân hàng</td><td><code>LearnerService</code></td></tr>
+            <tr><td><code>VocabAccess</code></td><td>Từ vựng của bộ đề</td><td><code>VocabLearningService</code></td></tr>
+          </tbody>
+        </table></div>
+        <script type="text/x-code" data-lang="csharp" data-src="ToeicMind/Services/Vip/AccessService.cs:22">
+          public async Task<bool> HasVipAsync(int? userId) {
+              if (userId is not { } id) return false;                       // khách → không VIP
+              if (_memo is { } known && known.UserId == id) return known.Vip; // nhớ trong 1 request (Scoped)
+              var info = await _repo.GetVipInfoAsync(id);
+              var vip = info is { } i && (i.Role == UserRole.ADMIN || i.VipExpiresAt > DateTime.UtcNow);
+              _memo = (id, vip);
+              return vip;
+          }
+          public async Task<bool> CanUseAsync(int? userId, string access) => access != Access.Vip || await HasVipAsync(userId);
+        </script>
+        <div class="sim">
+          <div class="sim-title">Thử: request này được 200 hay 402?</div>
+          <div class="form-row">
+            <label>Vai trò<select id="ac-role"><option>LEARNER</option><option>ADMIN</option><option value="GUEST">Khách (chưa đăng nhập)</option></select></label>
+            <label>VipExpiresAt<select id="ac-exp"><option value="null">NULL (chưa từng mua)</option><option value="past">Hôm qua (đã hết)</option><option value="future">30 ngày nữa</option></select></label>
+            <label>Nội dung<select id="ac-what">
+              <option value="exam">Làm đề (bộ đề ExamAccess)</option>
+              <option value="bank">Ngân hàng Part 3 (ListeningAccess)</option>
+              <option value="bank7">Ngân hàng Part 7 (ReadingAccess)</option>
+              <option value="dict">Nghe chép (ListeningAccess)</option>
+              <option value="vocab">Từ vựng bộ đề (VocabAccess)</option>
+            </select></label>
+            <label>Bộ đề đặt<select id="ac-set"><option>FREE</option><option>VIP</option></select></label>
+            <label>Đề ghi đè (chỉ đề thi)<select id="ac-over"><option value="">NULL (theo bộ)</option><option>FREE</option><option>VIP</option></select></label>
+          </div>
+          <div class="sim-out" id="ac-out"></div>
+        </div>
+        <div class="callout tip"><b class="title">FE chỉ hiển thị, máy chủ mới quyết định</b>Danh sách trả kèm <code>isLocked</code> để FE vẽ ổ khóa. Nhưng dù ai đó gọi API trực tiếp, service vẫn trả <b>402 <code>VIP_REQUIRED</code></b>. Ở FE, <code>learnerHttp</code> bắt mọi lỗi 402 rồi báo cho <code>LearnerLayout</code> mở <b>một</b> hộp thoại mời nâng cấp (<a class="src" data-src="ToeicMindFE/src/lib/learnerHttp.js:35"></a>).</div>
+      </section>
+
+      <section class="sec" id="luong-vnpay">
+        <h2>2. Luồng mua VIP qua VNPay</h2>
+        <p>Có <b>5 bên</b>: trình duyệt (trang VIP), API, CSDL, cổng VNPay và <b>máy chủ VNPay gọi ngược</b> (IPN). Bấm “Bước tiếp” hoặc “🧠 Tự nhớ” để tự kể lại.</p>
+        <div data-flow="vnpay"></div>
+        <div class="grid-3">
+          <div class="card"><h4>Mã đơn (TxnRef)</h4><p class="small"><code>TM</code> + <code>yyMMddHHmmss</code> + 6 chữ số ngẫu nhiên, ví dụ <code>TM261209143015482913</code>. Cột có UNIQUE nên không trùng.</p></div>
+          <div class="card"><h4>Chụp giá lúc mua</h4><p class="small">Đơn lưu lại <code>PlanName</code>, <code>DurationDays</code>, <code>Amount</code>. Admin đổi giá gói sau này không làm sai đơn cũ.</p></div>
+          <div class="card"><h4>Hạn đơn</h4><p class="small"><code>VnPay:OrderExpireMinutes</code> = 15 (kẹp 5–60) → gửi sang VNPay thành <code>vnp_ExpireDate</code> (giờ Việt Nam). Không có job đổi trạng thái đơn quá hạn: đơn bỏ dở vẫn PENDING, VNPay tự từ chối khi quá hạn.</p></div>
+        </div>
+      </section>
+
+      <section class="sec" id="chu-ky">
+        <h2>3. Phòng lab chữ ký HMAC-SHA512</h2>
+        <p>URL thanh toán và dữ liệu VNPay gửi về đi qua trình duyệt người dùng, ai cũng sửa được. Chữ ký giúp hai bên chắc chắn dữ liệu <b>không bị sửa</b>: chỉ ToeicMind và VNPay biết <code>HashSecret</code>.</p>
+        <ol class="small">
+          <li><b>Lọc</b>: chỉ giữ tham số bắt đầu bằng <code>vnp_</code>, có giá trị, bỏ <code>vnp_SecureHash</code> và <code>vnp_SecureHashType</code>.</li>
+          <li><b>Sắp xếp</b> theo tên (so sánh ordinal — từng mã ký tự).</li>
+          <li><b>Mã hóa URL</b> từng tên và giá trị (<code>WebUtility.UrlEncode</code>: dấu cách → <code>+</code>) rồi nối <code>tên=giá trị</code> bằng <code>&amp;</code>.</li>
+          <li><b>Ký</b>: HMAC-SHA512(HashSecret, chuỗi trên) → 128 ký tự hex chữ thường.</li>
+        </ol>
+        <div class="sim">
+          <div class="sim-title">Thử ký như VnPayClient (khóa là khóa mẫu, không phải khóa thật)</div>
+          <div class="form-row"><label>HashSecret<input type="text" id="vp-secret" value="DEMOSECRETKEY123456789" style="width:260px" /></label></div>
+          <div class="table-wrap"><table class="pr-table" id="vp-params"></table></div>
+          <div class="btn-row" style="margin-top:8px">
+            <button class="btn btn-sm" type="button" id="vp-add">+ Thêm tham số rác “foo=bar”</button>
+            <button class="btn btn-sm" type="button" id="vp-shuffle">Xáo thứ tự tham số</button>
+          </div>
+          <div class="sim-out">
+            <div class="small muted">Chuỗi chuẩn (canonical) — dùng làm query string và để ký:</div>
+            <div class="canon" id="vp-canon"></div>
+            <div class="small muted" style="margin-top:8px">vnp_SecureHash =</div>
+            <div class="sig" id="vp-sig"></div>
+          </div>
+          <h4 style="margin-top:16px">Kẻ gian sửa URL trên đường về</h4>
+          <div class="btn-row">
+            <button class="btn btn-sm" type="button" id="vp-tamper">Sửa vnp_Amount thành 100 đ</button>
+            <button class="btn btn-sm" type="button" id="vp-tamper2">Sửa vnp_ResponseCode thành 00</button>
+            <button class="btn btn-sm" type="button" id="vp-wrongkey">Ký lại bằng khóa đoán mò</button>
+            <button class="btn btn-sm btn-ok" type="button" id="vp-honest">Gửi nguyên vẹn</button>
+          </div>
+          <div class="log" id="vp-log"><span class="dim">Bấm một nút để xem VerifySignature trả gì.</span></div>
+        </div>
+        <script type="text/x-code" data-lang="csharp" data-src="ToeicMind/Services/Vip/VnPayClient.cs:50">
+          public bool VerifySignature(IReadOnlyDictionary<string, string> query) {
+              if (!_options.IsConfigured || !query.TryGetValue(SecureHash, out var received) || string.IsNullOrWhiteSpace(received))
+                  return false;
+              var expected = Encoding.ASCII.GetBytes(Sign(Canonical(query)));      // tự ký lại dữ liệu nhận được
+              return CryptographicOperations.FixedTimeEquals(expected,              // so sánh thời gian cố định
+                  Encoding.ASCII.GetBytes(received.Trim().ToLowerInvariant()));
+          }
+        </script>
+        <div class="callout mem"><b class="title">Vì sao FixedTimeEquals?</b>So sánh chuỗi thông thường dừng ngay ở ký tự sai đầu tiên → đo thời gian phản hồi có thể đoán dần từng ký tự của chữ ký. <code>FixedTimeEquals</code> luôn so hết, thời gian như nhau.</div>
+      </section>
+
+      <section class="sec" id="chot-don">
+        <h2>4. Chốt đơn: IPN và Return đến cùng lúc</h2>
+        <p>VNPay báo kết quả theo <b>2 đường</b> và cả hai đều gọi <code>ConfirmPaymentAsync</code>:</p>
+        <div class="grid-2">
+          <div class="card"><h4>IPN — <code>GET /api/vip/vnpay-ipn</code></h4><p class="small">Máy chủ VNPay gọi thẳng máy chủ ToeicMind (cần URL công khai). Vẫn chạy khi người dùng tắt trình duyệt. Trả JSON <code>{ RspCode, Message }</code> đúng tên khóa VNPay yêu cầu.</p></div>
+          <div class="card"><h4>Return — <code>GET /api/vip/vnpay-return</code></h4><p class="small">VNPay đưa <b>trình duyệt</b> về đây. API chốt đơn rồi <b>chuyển hướng 302</b> sang <code>/vip/result?status=PAID&amp;txnRef=…</code> của FE. Khi chạy ở máy cá nhân (VNPay không gọi được IPN vào localhost), đây là đường chốt đơn.</p></div>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Bước kiểm tra trong ConfirmPaymentAsync</th><th>Kết quả</th><th>IPN trả RspCode</th><th>Return chuyển về status</th></tr></thead>
+          <tbody>
+            <tr><td>1. Chữ ký sai / chưa cấu hình</td><td><code>InvalidSignature</code></td><td>97</td><td>INVALID</td></tr>
+            <tr><td>2. Không thấy đơn theo <code>vnp_TxnRef</code></td><td><code>OrderNotFound</code></td><td>01</td><td>NOT_FOUND</td></tr>
+            <tr><td>3. <code>vnp_Amount</code> ≠ Amount × 100</td><td><code>AmountMismatch</code></td><td>04</td><td>INVALID</td></tr>
+            <tr><td>4. Đơn không còn PENDING</td><td><code>AlreadyConfirmed</code></td><td>02</td><td>trạng thái đơn (PAID/FAILED)</td></tr>
+            <tr><td>5. <code>UPDATE … WHERE Status = 'PENDING'</code> đổi 0 dòng (thua cuộc đua)</td><td><code>AlreadyConfirmed</code></td><td>02</td><td>trạng thái đơn</td></tr>
+            <tr><td>6. Đổi được: <code>vnp_ResponseCode</code> = 00 và <code>vnp_TransactionStatus</code> = 00</td><td><code>Paid</code> (cộng VIP) / <code>Failed</code></td><td>00</td><td>PAID / FAILED</td></tr>
+          </tbody>
+        </table></div>
+        <div class="sim">
+          <div class="sim-title">Mô phỏng: IPN và Return tranh nhau chốt một đơn</div>
+          <div class="form-row">
+            <label>Kết quả thanh toán<select id="rc-ok"><option value="1">Thành công (00/00)</option><option value="0">Hủy / lỗi (24)</option></select></label>
+            <label>VIP hiện tại<select id="rc-cur"><option value="0">Chưa có</option><option value="10">Còn 10 ngày</option></select></label>
+            <label>Gói<select id="rc-plan"><option value="30">30 ngày</option><option value="90">90 ngày</option></select></label>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm btn-primary" type="button" id="rc-both">IPN và Return đến cùng lúc</button>
+            <button class="btn btn-sm" type="button" id="rc-ipn">Chỉ IPN</button>
+            <button class="btn btn-sm" type="button" id="rc-ret">Chỉ Return</button>
+            <button class="btn btn-sm" type="button" id="rc-again">VNPay gửi lại IPN</button>
+            <button class="btn btn-sm" type="button" id="rc-reset">Đơn mới</button>
+          </div>
+          <div class="race" style="margin-top:12px">
+            <div class="card"><h4>PaymentOrder</h4><dl class="kv" id="rc-order"></dl></div>
+            <div class="card"><h4>Users</h4><dl class="kv" id="rc-user"></dl></div>
+          </div>
+          <div class="log" id="rc-log"></div>
+        </div>
+        <script type="text/x-code" data-lang="csharp" data-src="ToeicMind/Repositories/Vip/VipRepository.cs:101">
+          await using var transaction = await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+          var changed = await _db.PaymentOrders
+              .Where(o => o.OrderId == orderId && o.Status == OrderStatus.Pending)    // điều kiện nằm TRONG câu UPDATE
+              .ExecuteUpdateAsync(s => s.SetProperty(o => o.Status, status) /* … */);
+          if (order is null || changed == 0) { await transaction.RollbackAsync(); return (order, false); } // thua → không cộng
+          if (success) {
+              var expires = (current is { } c && c > now ? c : now).AddDays(order.DurationDays);   // nối tiếp hạn cũ
+              // UPDATE Users.VipExpiresAt + INSERT VipHistory (PURCHASE)
+          }
+          await transaction.CommitAsync();
+        </script>
+        <div class="callout qa"><b class="title">Hội đồng hỏi: “Đã kiểm Status ở bước 4 rồi, sao còn cần WHERE ở bước 5?”</b>Hai request có thể cùng đọc thấy PENDING ở bước 4 (cùng lúc, trước khi ai kịp ghi). Chỉ câu UPDATE có điều kiện là “nguyên tử”: SQL Server chỉ cho <b>một</b> câu đổi được dòng đó, câu còn lại đổi 0 dòng. Đây là kiểu <b>check-then-act</b> phải gộp vào một lệnh.</div>
+      </section>
+
+      <section class="sec" id="admin-vip">
+        <h2>5. Admin quản lý VIP</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>API (<code>[Authorize(Roles = "ADMIN")]</code>)</th><th>Việc</th><th>Luật</th></tr></thead>
+          <tbody>
+            <tr><td><code>GET /api/admin/vip/plans</code></td><td>Tất cả gói, kể cả gói ẩn</td><td>Người học chỉ thấy gói <code>IsActive</code> qua <code>GET /api/vip/plans</code></td></tr>
+            <tr><td><code>POST</code> / <code>PUT /api/admin/vip/plans/{id}</code></td><td>Tạo / sửa gói</td><td>Mã viết hoa, duy nhất (409 <code>VIP_PLAN_CODE_EXISTS</code>); 1–3660 ngày; giá 5.000–100.000.000 đ (VNPay tối thiểu 5.000 đ). Không xóa gói, chỉ ẩn.</td></tr>
+            <tr><td><code>GET /api/admin/vip/orders?status=&amp;userId=</code></td><td>Mọi đơn, kèm email</td><td>Lọc PENDING / PAID / FAILED</td></tr>
+            <tr><td><code>PUT /api/admin/vip/users/{userId}</code></td><td>Tặng (GRANT) / thu hồi (REVOKE)</td><td>GRANT 1–3660 ngày, nối tiếp hạn cũ; REVOKE chỉ khi còn VIP (409 <code>VIP_NOT_ACTIVE</code>); không áp dụng cho ADMIN (409 <code>VIP_TARGET_ADMIN</code>); bắt buộc lý do ≤ 300 ký tự. <b>Không tạo đơn thanh toán.</b></td></tr>
+            <tr><td><code>GET /api/admin/vip/users/{userId}/history</code></td><td>Lịch sử VIP có lý do và người thao tác</td><td>Người học xem <code>GET /api/vip/history</code> <b>không có</b> lý do nội bộ</td></tr>
+          </tbody>
+        </table></div>
+        <p>Mọi thay đổi hạn VIP đều ghi 1 dòng <code>VipHistory</code> với <code>Kind</code> = <code>PURCHASE</code> / <code>ADMIN_GRANT</code> / <code>ADMIN_REVOKE</code>, kèm hạn cũ và hạn mới — đủ để giải thích “vì sao tôi có / mất VIP”.</p>
+        <p class="small">Màn hình: <a class="src" data-src="ToeicMindAdmin/src/features/admin/components/VipView.jsx"></a> · <a class="src" data-src="ToeicMindAdmin/src/features/admin/components/VipGrantDialog.jsx"></a> · <a class="src" data-src="ToeicMind/Services/Vip/VipService.cs:173"></a></p>
+      </section>
+
+      <section class="sec" id="kiem-tra">
+        <h2>Kiểm tra nhanh</h2>
+        <div data-quiz></div>
+      </section>
+      <nav id="footer-nav"></nav>
+    </main>
+    <aside class="aside" id="aside"></aside>
+  </div>
+
+  <script src="assets/course.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    TM.flows.vnpay = {
+      title: 'Mua gói VIP qua VNPay',
+      actors: [
+        { id: 'ui', k: 'fe', name: 'Trình duyệt', sub: 'VipPage / VipResultPage' },
+        { id: 'api', k: 'api', name: 'VipController', sub: 'VipService' },
+        { id: 'db', k: 'db', name: 'SQL Server', sub: 'PaymentOrder, Users' },
+        { id: 'vn', k: 'ext', name: 'Cổng VNPay', sub: 'trang thanh toán' },
+        { id: 'ipn', k: 'ext', name: 'Máy chủ VNPay', sub: 'gọi IPN' },
+      ],
+      steps: [
+        { f: 'ui', t: 'api', l: 'GET /vip/plans, /vip/me, /vip/orders, /vip/history', n: 'Trang VIP tải song song (Promise.all) gói, trạng thái, đơn gần đây và lịch sử VIP.', s: ['ToeicMindFE/src/features/vip/VipPage.jsx:159'] },
+        { f: 'ui', t: 'api', l: 'POST /vip/orders { planCode }', n: 'Kiểm: đã cấu hình VNPay (503 <code>PAYMENT_NOT_CONFIGURED</code>), gói còn bán (404), không phải ADMIN (409 <code>ADMIN_NO_PURCHASE</code>).', s: ['ToeicMind/Services/Vip/VipService.cs:43'] },
+        { f: 'api', t: 'db', l: 'INSERT PaymentOrder (PENDING)', n: 'TxnRef mới, chụp giá/thời hạn gói, ExpiresAt = bây giờ + 15 phút.' },
+        { f: 'api', t: 'api', l: 'BuildPaymentUrl + ký HMAC-SHA512', n: 'vnp_Amount = giá × 100, giờ Việt Nam yyyyMMddHHmmss, nối vnp_SecureHash vào cuối.', s: ['ToeicMind/Services/Vip/VnPayClient.cs:21'] },
+        { f: 'api', t: 'ui', l: '201 { orderId, txnRef, amount, paymentUrl, expiresAt }', r: true },
+        { f: 'ui', t: 'vn', l: 'window.location.assign(paymentUrl)', s: ['ToeicMindFE/src/features/vip/VipPage.jsx:184'], n: 'Rời hẳn trang ToeicMind sang VNPay. Nếu bấm Back quay lại, sự kiện <code>pageshow</code> (bfcache) tải lại trang VIP.' },
+        { f: 'vn', t: 'vn', l: 'Người dùng nhập thẻ / quét QR', n: 'ToeicMind không bao giờ thấy số thẻ.' },
+        { f: 'ipn', t: 'api', l: 'GET /vip/vnpay-ipn?vnp_…&vnp_SecureHash=…', n: 'Máy chủ gọi máy chủ: kiểm chữ ký, đơn, số tiền, chốt đơn một lần.', s: ['ToeicMind/Controllers/VipController.cs:59'] },
+        { f: 'api', t: 'db', l: 'UPDATE đơn WHERE PENDING + cộng VipExpiresAt', n: 'Transaction Serializable; ghi VipHistory PURCHASE.', s: ['ToeicMind/Repositories/Vip/VipRepository.cs:101'] },
+        { f: 'api', t: 'ipn', l: '{ "RspCode": "00", "Message": "Confirm Success" }', r: true },
+        { f: 'vn', t: 'api', l: 'Trình duyệt về GET /vip/vnpay-return?vnp_…', n: 'Cùng hàm ConfirmPaymentAsync. Nếu IPN đã chốt thì ra AlreadyConfirmed, không cộng lần 2.', s: ['ToeicMind/Controllers/VipController.cs:38'] },
+        { f: 'api', t: 'ui', l: '302 → /vip/result?status=PAID&txnRef=…', r: true, n: 'Đích lấy từ <code>VnPay:FrontendResultUrl</code>.' },
+        { f: 'ui', t: 'api', l: 'GET /vip/me', n: 'VipResultPage hiện “VIP đến … (còn N ngày)”.', s: ['ToeicMindFE/src/features/vip/VipResultPage.jsx:34'] },
+      ],
+    }
+
+    TM.ready.push(() => {
+      const $ = (id) => document.getElementById(id), esc = TM.esc
+
+      // ---------- Ai được vào ----------
+      const ac = () => {
+        const role = $('ac-role').value, exp = $('ac-exp').value, what = $('ac-what').value
+        const setAcc = $('ac-set').value, over = $('ac-over').value
+        $('ac-over').disabled = what !== 'exam'
+        const eff = what === 'exam' && over ? over : setAcc
+        const lines = []
+        lines.push(`Quyền hiệu lực của nội dung: <b>${eff}</b>${what === 'exam' ? ` (= ${over ? 'Exam.AccessLevel' : 'ExamSet.ExamAccess vì AccessLevel NULL'})` : ''}`)
+        if (role === 'GUEST') {
+          lines.push('<span class="chip chip-warn">401 UNAUTHORIZED</span> API làm bài / luyện / mở bộ clip / chấm từ nằm trong controller có <code>[Authorize]</code> → bị chặn ở middleware xác thực, chưa tới service. Chỉ các API <b>xem danh sách</b> có <code>[AllowAnonymous]</code>: chúng trả <code>isLocked</code> để FE vẽ ổ khóa.')
+          $('ac-out').innerHTML = lines.map((l) => `<div>${l}</div>`).join('')
+          return
+        }
+        let ok, why
+        if (eff === 'FREE') { ok = true; why = 'Nội dung FREE: CanUseAsync trả true ngay, không cần đọc Users.' }
+        else if (role === 'ADMIN') { ok = true; why = 'Role = ADMIN được coi như VIP (không cần mua).' }
+        else if (exp === 'future') { ok = true; why = 'VipExpiresAt > UtcNow → còn VIP.' }
+        else { ok = false; why = exp === 'past' ? 'VipExpiresAt đã qua → hết VIP (không cần job dọn, so sánh thời gian là đủ).' : 'VipExpiresAt NULL → chưa từng có VIP.' }
+        lines.push(ok ? `<span class="chip chip-ok">200 OK</span> ${why}` : `<span class="chip chip-bad">402 VIP_REQUIRED</span> ${why}`)
+        $('ac-out').innerHTML = lines.map((l) => `<div>${l}</div>`).join('')
+      }
+      ;['ac-role', 'ac-exp', 'ac-what', 'ac-set', 'ac-over'].forEach((id) => ($(id).onchange = ac))
+      ac()
+
+      // ---------- Phòng lab chữ ký ----------
+      const enc = (s) => encodeURIComponent(s).replace(/%20/g, '+').replace(/'/g, '%27').replace(/~/g, '%7E')
+      const canonical = (list) => list
+        .filter(([k, v]) => k.startsWith('vnp_') && k !== 'vnp_SecureHash' && k !== 'vnp_SecureHashType' && v !== '')
+        .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
+        .map(([k, v]) => `${enc(k)}=${enc(v)}`).join('&')
+      const sign = async (secret, data) => TM.crypto.hex(await TM.crypto.hmac('SHA-512', secret, data))
+      let params = [
+        ['vnp_Version', '2.1.0'], ['vnp_Command', 'pay'], ['vnp_TmnCode', 'DEMO0001'], ['vnp_Amount', '9900000'],
+        ['vnp_CreateDate', '20261209143015'], ['vnp_CurrCode', 'VND'], ['vnp_IpAddr', '127.0.0.1'], ['vnp_Locale', 'vn'],
+        ['vnp_OrderInfo', 'Thanh toan goi VIP VIP30 ma don TM261209143015482913'], ['vnp_OrderType', 'other'],
+        ['vnp_ReturnUrl', 'https://localhost:7001/api/vip/vnpay-return'], ['vnp_TxnRef', 'TM261209143015482913'],
+        ['vnp_ExpireDate', '20261209144515'], ['vnp_BankCode', ''],
+      ]
+      const drawParams = () => {
+        $('vp-params').innerHTML = '<tr><th>Tên</th><th>Giá trị</th></tr>' + params.map(([k, v], i) => `<tr><td><code>${esc(k)}</code></td><td><input type="text" data-i="${i}" value="${esc(v)}" /></td></tr>`).join('')
+        $('vp-params').querySelectorAll('input').forEach((inp) => (inp.oninput = () => { params[inp.dataset.i][1] = inp.value; vp() }))
+      }
+      let lastSig = ''
+      const vp = async () => {
+        const kept = new Set(canonical(params).split('&').map((p) => decodeURIComponent(p.split('=')[0])))
+        $('vp-canon').innerHTML = params
+          .slice().sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
+          .map(([k, v]) => (kept.has(k) ? `<span class="k">${esc(enc(k))}</span>=${esc(enc(v))}` : `<s title="bị loại">${esc(k)}=${esc(v)}</s>`))
+          .join(' &amp; ')
+        lastSig = await sign($('vp-secret').value, canonical(params))
+        $('vp-sig').textContent = lastSig
+      }
+      $('vp-secret').oninput = vp
+      $('vp-add').onclick = () => { if (!params.some((p) => p[0] === 'foo')) params.push(['foo', 'bar']); drawParams(); vp() }
+      $('vp-shuffle').onclick = () => { params = TM.shuffle(params.slice()); drawParams(); vp() }
+      const log = (html) => ($('vp-log').innerHTML = html)
+      // VNPay trả về: một số tham số của đơn + kết quả giao dịch (ở đây: người dùng hủy, mã 24)
+      const returned = () => {
+        const pick = (k) => params.find((p) => p[0] === k)?.[1] ?? ''
+        return [
+          ['vnp_Amount', pick('vnp_Amount')], ['vnp_BankCode', 'NCB'], ['vnp_OrderInfo', pick('vnp_OrderInfo')],
+          ['vnp_PayDate', '20261209143200'], ['vnp_ResponseCode', '24'], ['vnp_TmnCode', pick('vnp_TmnCode')],
+          ['vnp_TransactionNo', '0'], ['vnp_TransactionStatus', '02'], ['vnp_TxnRef', pick('vnp_TxnRef')],
+        ]
+      }
+      const verify = async (mutate, label, attackerKey) => {
+        await vp()
+        const got = returned()
+        let sentSig
+        if (attackerKey) { mutate(got); sentSig = await sign(attackerKey, canonical(got)) } // kẻ gian sửa rồi tự ký
+        else { sentSig = await sign($('vp-secret').value, canonical(got)); mutate(got) }   // VNPay ký, kẻ gian sửa sau
+        const expect = await sign($('vp-secret').value, canonical(got))
+        const ok = expect === sentSig
+        log(`<span class="dim">// ${esc(label)}</span>\nnhận vnp_SecureHash = ${sentSig.slice(0, 32)}…\nmáy chủ tự ký lại   = ${expect.slice(0, 32)}…\n${ok ? '<span class="ok">FixedTimeEquals → true: dữ liệu nguyên vẹn, xử lý tiếp.</span>' : '<span class="bad">FixedTimeEquals → false → InvalidSignature: IPN trả RspCode 97, Return chuyển về status=INVALID.</span>'}`)
+      }
+      $('vp-honest').onclick = () => verify(() => {}, 'Gửi nguyên vẹn (giao dịch bị hủy: ResponseCode 24)')
+      $('vp-tamper').onclick = () => verify((g) => (g.find((p) => p[0] === 'vnp_Amount')[1] = '10000'), 'Sửa vnp_Amount = 10000 (100 đ) mà không có HashSecret')
+      $('vp-tamper2').onclick = () => verify((g) => { g.find((p) => p[0] === 'vnp_ResponseCode')[1] = '00'; g.find((p) => p[0] === 'vnp_TransactionStatus')[1] = '00' }, 'Sửa giao dịch hủy thành “thành công” (00/00)')
+      $('vp-wrongkey').onclick = () => verify((g) => (g.find((p) => p[0] === 'vnp_ResponseCode')[1] = '00'), 'Sửa ResponseCode = 00 rồi tự ký lại bằng khóa đoán mò', 'doan-mo-123')
+      drawParams(); vp()
+
+      // ---------- Cuộc đua IPN / Return ----------
+      let order, user, rlog
+      const fmt = (d) => (d ? new Date(d).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' }) : 'NULL')
+      const reset = () => {
+        const now = Date.now()
+        order = { txn: 'TM261209143015482913', status: 'PENDING', amount: 99000, days: Number($('rc-plan').value), paidAt: null }
+        user = { exp: Number($('rc-cur').value) ? now + Number($('rc-cur').value) * 864e5 : null, hist: 0 }
+        rlog = []
+        draw()
+      }
+      const draw = () => {
+        $('rc-order').innerHTML = `<dt>TxnRef</dt><dd>${order.txn}</dd><dt>Status</dt><dd><span class="chip ${order.status === 'PAID' ? 'chip-ok' : order.status === 'FAILED' ? 'chip-bad' : 'chip-warn'}">${order.status}</span></dd><dt>Amount</dt><dd>${order.amount.toLocaleString('vi-VN')} đ (gửi VNPay ${(order.amount * 100).toLocaleString('vi-VN')})</dd><dt>PaidAt</dt><dd>${fmt(order.paidAt)}</dd>`
+        $('rc-user').innerHTML = `<dt>VipExpiresAt</dt><dd>${fmt(user.exp)}</dd><dt>Dòng VipHistory</dt><dd>${user.hist}</dd>`
+        $('rc-log').innerHTML = rlog.join('\n') || '<span class="dim">Chọn một tình huống ở trên.</span>'
+        $('rc-log').scrollTop = 1e9
+      }
+      const confirmPay = (who, readStatus) => {
+        // readStatus: trạng thái đơn mà request này đọc được ở bước 4 (có thể đã cũ)
+        const success = $('rc-ok').value === '1'
+        if (readStatus !== 'PENDING') return { who, outcome: 'AlreadyConfirmed' }
+        // bước 5: UPDATE ... WHERE Status = PENDING (chỉ một request đổi được)
+        if (order.status !== 'PENDING') return { who, outcome: 'AlreadyConfirmed', lost: true }
+        const now = Date.now()
+        order.status = success ? 'PAID' : 'FAILED'
+        order.paidAt = success ? now : null
+        if (success) { user.exp = (user.exp && user.exp > now ? user.exp : now) + order.days * 864e5; user.hist++ }
+        return { who, outcome: success ? 'Paid' : 'Failed' }
+      }
+      const report = (r) => {
+        const ipn = { Paid: '00 Confirm Success', Failed: '00 Confirm Success', AlreadyConfirmed: '02 Order already confirmed' }[r.outcome]
+        const cls = r.outcome === 'AlreadyConfirmed' ? 'warn' : 'ok'
+        const tail = r.who === 'IPN' ? `→ trả { RspCode: "${ipn.slice(0, 2)}", Message: "${ipn.slice(3)}" }` : `→ 302 /vip/result?status=${order.status}&txnRef=${order.txn}`
+        rlog.push(`<span class="${cls}">[${r.who}] ${r.outcome}${r.lost ? ' (đọc thấy PENDING nhưng UPDATE đổi 0 dòng)' : ''}</span> ${esc(tail)}`)
+      }
+      $('rc-both').onclick = () => {
+        reset()
+        rlog.push('<span class="dim">IPN và Return cùng đọc đơn: cả hai thấy PENDING ở bước 4.</span>')
+        const seen = order.status
+        report(confirmPay('IPN', seen)); report(confirmPay('Return', seen))
+        rlog.push(`<span class="dim">→ VIP chỉ được cộng ${order.status === 'PAID' ? '1 lần' : '0 lần (giao dịch không thành công)'}.</span>`)
+        draw()
+      }
+      $('rc-ipn').onclick = () => { report(confirmPay('IPN', order.status)); draw() }
+      $('rc-ret').onclick = () => { report(confirmPay('Return', order.status)); draw() }
+      $('rc-again').onclick = () => { rlog.push('<span class="dim">VNPay chưa nhận được phản hồi nên gửi lại IPN…</span>'); report(confirmPay('IPN', order.status)); draw() }
+      $('rc-reset').onclick = reset
+      ;['rc-ok', 'rc-cur', 'rc-plan'].forEach((id) => ($(id).onchange = reset))
+      reset()
+    })
+  </script>
+</body>
+</html>

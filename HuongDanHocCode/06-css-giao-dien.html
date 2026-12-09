@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>06. CSS và giao diện</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    /* Khung xem trước dùng token riêng (giống ToeicMindFE) */
+    .pv { --color-primary: #25634d; --color-ink: #193b32; --color-canvas: #f8faf7; --color-on-primary: #fff; --radius-card: 16px; --text-base: 16px; --control-height: 44px;
+      --color-primary-soft: color-mix(in srgb, var(--color-primary) 14%, white); --color-border: #dce4db;
+      padding: 16px; border-radius: 14px; background: var(--color-canvas); color: var(--color-ink); font-size: var(--text-base); border: 1px solid var(--border); }
+    .pv .p-card { padding: 14px 16px; border: 1px solid var(--color-border); border-top: 3px solid var(--color-primary); border-radius: var(--radius-card); background: #fff; }
+    .pv .p-btn { min-height: var(--control-height); padding: 0 16px; border: 0; border-radius: 12px; background: var(--color-primary); color: var(--color-on-primary); font: inherit; font-weight: 800; cursor: pointer; }
+    .pv .p-btn.o { background: transparent; color: var(--color-primary); border: 1px solid var(--color-primary); }
+    .pv .p-pill { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--color-primary-soft); color: var(--color-primary); font-weight: 700; font-size: 13px; }
+    .pv .p-opt { display: flex; gap: 10px; align-items: center; width: 100%; min-height: var(--control-height); margin: 6px 0; padding: 6px 12px; border: 1px solid var(--color-border); border-radius: 12px; background: #fff; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+    .pv .p-opt > b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #eef2ec; }
+    .pv .p-opt[data-state='selected'] { border-color: var(--color-primary); background: var(--color-primary-soft); }
+    .pv .p-opt[data-state='selected'] > b { background: var(--color-primary); color: #fff; }
+    .pv .p-opt[data-state='correct'] { border-color: #1e6b47; background: #eff8f1; }
+    .pv .p-opt[data-state='correct'] > b { background: #1e6b47; color: #fff; }
+    .pv .p-opt[data-state='wrong'] { border-color: #b34040; background: #fff3f1; }
+    .pv .p-opt[data-state='wrong'] > b { background: #b34040; color: #fff; }
+    .split-demo { display: grid; height: 200px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; grid-template-columns: minmax(0, var(--study-split, 50%)) 12px minmax(0, 1fr); }
+    .split-demo > section { padding: 12px; overflow: auto; font-size: 13px; }
+    .split-demo > section:first-child { background: #fff; } .split-demo > section:last-child { background: #f6f9f4; }
+    .split-demo .divider { display: grid; place-items: center; background: #eaf0e5; cursor: col-resize; touch-action: none; color: var(--muted); }
+    .split-demo .divider:focus-visible, .split-demo .divider:hover { background: var(--primary-soft); outline: 3px solid #3f7d5f; outline-offset: -3px; }
+    .grid-demo-box { resize: horizontal; overflow: auto; min-width: 200px; max-width: 100%; padding: 10px; border: 2px dashed var(--border-strong); border-radius: 12px; background: var(--surface); }
+    .grid-demo { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+    .grid-demo > div { min-height: 70px; padding: 10px; border-top: 3px solid var(--primary); border-radius: 12px; background: var(--subtle); font-weight: 700; }
+    .ruler { position: relative; height: 54px; margin: 8px 0; border-radius: 8px; background: var(--subtle); }
+    .ruler i { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--border-strong); }
+    .ruler i span { position: absolute; top: 2px; left: 4px; font-size: 11px; font-style: normal; color: var(--muted); white-space: nowrap; }
+    .ruler b { position: absolute; top: 26px; height: 22px; border-radius: 6px; background: var(--primary); }
+    .phone { margin: 0 auto; border: 3px solid var(--ink); border-radius: 14px; padding: 6px; background: #fff; transition: width .2s; }
+    .phone .mini { display: grid; gap: 4px; height: 120px; }
+    .phone .mini div { border-radius: 6px; background: var(--primary-soft); display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+    .swatch { display: inline-block; width: 18px; height: 18px; border-radius: 4px; vertical-align: middle; border: 1px solid var(--border); }
+    .focus-demo button { margin: 4px; }
+    .focus-demo .no-focus:focus { outline: none; }
+  </style>
+</head>
+<body data-lesson="l06">
+  <header id="top"></header>
+  <div class="layout">
+    <nav class="toc" id="toc"></nav>
+    <main class="content">
+      <header id="hero"></header>
+
+      <section class="sec" id="to-chuc">
+        <h2>1. index.css là “mục lục”</h2>
+        <p>Không có CSS-in-JS hay Tailwind. Toàn bộ giao diện là <b>CSS thuần</b>, gom về <a class="src" data-src="ToeicMindFE/src/index.css:11"></a> bằng <code>@import</code> theo thứ tự cố định:</p>
+        <div class="grid-2">
+          <div class="card"><h4>① shared/ — chung với Admin</h4><p class="small"><code>00-tokens</code> (biến thiết kế) → <code>00-global</code> (reset, focus) → <code>01-shell-brand</code> → <code>02-illustrations</code> → <code>03-forms</code> → <code>04-google-modal</code> → <code>05-account-pages</code>. Phải <b>giống hệt</b> ở 2 app — test <a class="src" data-src="ToeicMindAdmin/tests/styles.test.js:52">styles.test.js</a> báo lỗi nếu lệch. Test này còn kiểm: mã màu hex chỉ nằm trong 00-tokens.css, index.css nạp đủ mọi file.</p></div>
+          <div class="card"><h4>② Riêng người học — theo màn hình</h4><p class="small"><code>components</code> (nút, thẻ, nhãn dùng nhiều nơi) → <code>learner</code> (khung trang, menu, lưới thẻ) → <code>vocab</code> → <code>exam</code> → <code>study</code> (màn làm bài 2 khung) → <code>dictation</code> → <code>plan</code>.</p></div>
+        </div>
+        <div class="sim">
+          <div class="sim-title">Thử: vì sao thứ tự nạp quan trọng?</div>
+          <p class="small">Hai file cùng viết <code>.btn-primary { background: … }</code> — cùng độ ưu tiên selector (0,1,0). Đổi thứ tự bằng ô chọn:</p>
+          <div class="form-row">
+            <label>Thứ tự @import<select id="cs-order"><option value="ab">components.css → exam.css</option><option value="ba">exam.css → components.css</option></select></label>
+            <label>Selector trong exam.css<select id="cs-spec"><option value="same">.btn-primary (0,1,0)</option><option value="more">.run-footer .btn-primary (0,2,0)</option></select></label>
+          </div>
+          <div class="grid-2">
+            <pre id="cs-code" style="margin:0"></pre>
+            <div class="sim-out" style="margin:0"><button class="btn" id="cs-btn" type="button" style="color:#fff;border:0">Nộp bài</button><div class="small" id="cs-why" style="margin-top:8px"></div></div>
+          </div>
+        </div>
+        <div class="callout mem"><b class="title">Luật cascade rút gọn</b>So <b>độ ưu tiên selector</b> trước (id &gt; class/thuộc tính &gt; thẻ). Bằng nhau thì <b>rule viết sau thắng</b>. Vì vậy file chung nạp trước, file riêng màn hình nạp sau để ghi đè được.</div>
+      </section>
+
+      <section class="sec" id="token">
+        <h2>2. Token thiết kế — đổi 1 chỗ, cả app đổi theo</h2>
+        <p>Mọi màu hex chỉ được viết trong <a class="src" data-src="ToeicMindFE/src/styles/shared/00-tokens.css:28"></a>. Component dùng <code>var(--color-primary)</code>, cần màu nhạt hơn thì <code>color-mix()</code>. Kéo các nút bên dưới:</p>
+        <div class="sim">
+          <div class="sim-title">Bảng điều khiển token</div>
+          <div class="form-row">
+            <label>--color-primary<input type="color" id="tk-primary" value="#25634d" /></label>
+            <label>--color-ink<input type="color" id="tk-ink" value="#193b32" /></label>
+            <label>--color-canvas<input type="color" id="tk-canvas" value="#f8faf7" /></label>
+            <label>--radius-card <span id="tk-radius-v">16px</span><input type="range" id="tk-radius" min="0" max="32" value="16" /></label>
+            <label>--text-base <span id="tk-text-v">16px</span><input type="range" id="tk-text" min="12" max="22" value="16" /></label>
+            <label>--control-height <span id="tk-ch-v">44px</span><input type="range" id="tk-ch" min="28" max="60" value="44" /></label>
+            <button class="btn btn-sm" id="tk-reset" type="button">Về mặc định</button>
+          </div>
+          <div class="pv" id="pv">
+            <div class="grid-2">
+              <div class="p-card"><span class="p-pill">Part 5</span><h4 style="margin:6px 0">ETS 2024 — Test 1</h4><p style="margin:0 0 10px;font-size:.875em">200 câu · 120 phút</p><button class="p-btn" type="button">Bắt đầu</button> <button class="p-btn o" type="button">Xem đề</button></div>
+              <div><button class="p-opt" data-state="selected" type="button"><b>A</b> has been</button><button class="p-opt" data-state="correct" type="button"><b>B</b> was being</button><button class="p-opt" data-state="wrong" type="button"><b>C</b> will be</button></div>
+            </div>
+          </div>
+          <div class="small" id="tk-contrast" style="margin-top:8px"></div>
+        </div>
+        <script type="text/x-code" data-lang="css" data-src="ToeicMindFE/src/styles/shared/00-tokens.css:28">
+          :root {
+            --color-primary: #25634d;     /* xanh thương hiệu */
+            --color-ink: #193b32;         /* màu chữ chính */
+            --color-canvas: #f8faf7;      /* nền trang */
+            --color-accent: #dbef9d;      /* xanh chanh điểm nhấn */
+            --radius-card: 16px;
+            --control-height: 44px;       /* vùng bấm tối thiểu */
+            --space-4: 16px;              /* khoảng cách theo bội số 4px */
+          }
+          .chip[data-active='true'] { background: color-mix(in srgb, var(--color-primary) 12%, transparent); }
+        </script>
+        <div class="callout tip"><b class="title">Làm mục 🛠 của bài này</b>Mở web người học → F12 → tab Elements → chọn <code>&lt;html&gt;</code> → trong Styles tìm <code>:root</code>, sửa <code>--color-primary</code> thành <code>#7c3aed</code>. Toàn trang đổi tím ngay — vì mọi nơi đều đọc từ token.</div>
+      </section>
+
+      <section class="sec" id="quy-uoc">
+        <h2>3. Quy ước tên class và trạng thái</h2>
+        <div class="grid-3">
+          <div class="card"><h4>khối-phần</h4><p class="small">Viết thường, gạch nối: <code>study-pane</code>, <code>dict-input</code>, <code>run-footer</code>. Tiền tố cho biết file chứa nó.</p></div>
+          <div class="card"><h4>biến thể: <code>--</code></h4><p class="small"><code>study-pane--context</code>, <code>seg-tabs--fill</code>. Riêng bộ nút giữ tên cũ <code>btn btn-primary btn-sm</code>.</p></div>
+          <div class="card"><h4>trạng thái: data-* / aria-*</h4><p class="small">Không thêm class <code>.is-active</code>. Dùng <code>[data-state='correct']</code>, <code>[data-active='true']</code>, <code>[aria-selected='true']</code>.</p></div>
+        </div>
+        <div class="sim">
+          <div class="sim-title">Thử: đổi trạng thái của một phương án</div>
+          <div class="btn-row" id="st-btns"></div>
+          <div class="grid-2" style="margin-top:10px">
+            <div class="pv"><button class="p-opt" id="st-opt" type="button"><b>A</b> has been completed</button></div>
+            <div><pre id="st-code" style="margin:0"></pre></div>
+          </div>
+        </div>
+        <p class="small">Vì sao? JSX chỉ cần <code>data-state={state}</code> (một thuộc tính, một giá trị) thay vì ghép chuỗi class; thuộc tính ARIA vừa tạo kiểu vừa giúp trình đọc màn hình. Xem <a class="src" data-src="ToeicMindFE/src/styles/exam.css:131"></a>.</p>
+      </section>
+
+      <section class="sec" id="bo-cuc">
+        <h2>4. Bố cục: khung chia đôi và lưới tự co giãn</h2>
+        <h3>Màn làm bài 2 khung (kéo được)</h3>
+        <p>Trái: đoạn văn/ảnh; phải: câu hỏi. Kéo thanh giữa (hoặc focus rồi bấm ← → Home End):</p>
+        <div class="split-demo" id="split">
+          <section><b>Đoạn văn Part 7</b><p>Dear Ms. Tran, Thank you for your recent order of 200 TOEIC practice books. We are pleased to inform you that…</p></section>
+          <div class="divider" role="separator" tabindex="0" aria-orientation="vertical" aria-valuemin="32" aria-valuemax="68" aria-valuenow="50" aria-label="Kéo để đổi độ rộng hai khung">⋮</div>
+          <section><b>Câu 147–150</b><p>147. What is the purpose of the letter?</p><p>(A) To confirm an order …</p></section>
+        </div>
+        <div class="small" id="split-info"></div>
+        <script type="text/x-code" data-lang="css" data-src="ToeicMindFE/src/styles/study.css:165">
+          .study-split {
+            display: grid;
+            grid-template-columns: minmax(0, var(--study-split, 50%)) 12px minmax(0, 1fr);
+          }
+        </script>
+        <p class="small">JSX chỉ đặt biến CSS: <code>style={{ '--study-split': `${ratio * 100}%` }}</code>, tỷ lệ kẹp 32–68% (<code>clampSplit</code>) và nhớ bằng <code>useStoredState('toeicmind_fe_study_split')</code>. <a class="src" data-src="ToeicMindFE/src/features/exams/workspace/StudyLayout.jsx:37"></a></p>
+        <h3>Lưới thẻ tự xuống dòng — không cần @media</h3>
+        <p>Kéo góc dưới-phải của khung nét đứt để đổi độ rộng:</p>
+        <div class="grid-demo-box" id="gbox"><div class="small muted" id="ginfo"></div><div class="grid-demo"><div>Đề 1</div><div>Đề 2</div><div>Đề 3</div><div>Đề 4</div><div>Đề 5</div><div>Đề 6</div></div></div>
+        <script type="text/x-code" data-lang="css" data-src="ToeicMindFE/src/styles/learner.css:287">
+          .grid-cards {
+            display: grid;
+            gap: var(--space-4);
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+            /* mỗi cột ≥ 250px; khung hẹp hơn 250px thì 1 cột rộng 100% (không tràn ngang) */
+          }
+        </script>
+      </section>
+
+      <section class="sec" id="responsive">
+        <h2>5. Responsive: các mốc màn hình</h2>
+        <p>Quy ước: viết <code>@media (max-width: …)</code> <b>ngay dưới</b> rule nó điều chỉnh. Mốc dùng: <b>1100 · 900 · 760 · 640 · 480 · 420</b> px. Kéo thanh để “đổi cỡ màn hình”:</p>
+        <div class="sim">
+          <div class="sim-title">Thước mốc màn hình</div>
+          <input type="range" id="bp" min="320" max="1440" value="1280" style="width:100%" />
+          <div class="ruler" id="ruler"></div>
+          <div class="grid-2">
+            <div class="sim-out" id="bp-out" style="margin:0"></div>
+            <div><div class="phone" id="phone"><div class="mini" id="mini"></div></div><div class="small muted" style="text-align:center" id="mini-cap"></div></div>
+          </div>
+        </div>
+        <div class="callout tip"><b class="title">Màn làm bài trên điện thoại (≤ 900 px)</b>Lưới 2 khung thành 1 cột, ẩn thanh kéo, thanh trên và thanh dưới dính (<code>position: sticky</code>) để luôn thấy đồng hồ và nút Nộp bài; chiều cao dùng <code>100dvh</code> để không bị thanh địa chỉ của trình duyệt điện thoại che.</div>
+      </section>
+
+      <section class="sec" id="tiep-can">
+        <h2>6. Khả năng tiếp cận (a11y)</h2>
+        <div class="grid-4">
+          <div class="card"><div class="big-num">4.5:1</div><p class="small">tương phản chữ thường với nền</p></div>
+          <div class="card"><div class="big-num">3:1</div><p class="small">viền ô nhập, vòng focus</p></div>
+          <div class="card"><div class="big-num">44px</div><p class="small">vùng bấm (nút gọn 36px)</p></div>
+          <div class="card"><div class="big-num">12px</div><p class="small">cỡ chữ nhỏ nhất</p></div>
+        </div>
+        <div class="sim">
+          <div class="sim-title">Đo tương phản (công thức WCAG)</div>
+          <div class="form-row">
+            <label>Màu chữ<input type="color" id="cc-fg" value="#56665f" /></label>
+            <label>Màu nền<input type="color" id="cc-bg" value="#ffffff" /></label>
+            <span class="btn-row" id="cc-quick"></span>
+          </div>
+          <div class="sim-out" id="cc-out"></div>
+        </div>
+        <div class="sim focus-demo">
+          <div class="sim-title">Thử: bấm Tab để đi qua các nút</div>
+          <button class="btn" type="button">Có :focus-visible (dự án)</button>
+          <button class="btn no-focus" type="button">Bị tắt outline (đừng làm!)</button>
+          <button class="btn" type="button">Nút kế tiếp</button>
+          <p class="small muted">Dùng chuột thì không thấy viền; dùng bàn phím thì thấy viền 3px — nhờ <code>:focus-visible</code> trong <code>00-global.css</code>.</p>
+        </div>
+        <ul class="small">
+          <li>Không dùng màu đỏ/xanh làm tín hiệu duy nhất: phương án đúng/sai có thêm dấu ✓ ✗.</li>
+          <li>Có <code>@media (prefers-reduced-motion: reduce)</code> tắt chuyển động cho người nhạy cảm.</li>
+          <li>Thanh kéo có <code>role="separator"</code>, <code>aria-valuenow</code>, điều khiển được bằng phím.</li>
+        </ul>
+      </section>
+
+      <section class="sec" id="kiem-tra">
+        <h2>Kiểm tra nhanh</h2>
+        <div data-quiz></div>
+      </section>
+      <nav id="footer-nav"></nav>
+    </main>
+    <aside class="aside" id="aside"></aside>
+  </div>
+
+  <script src="assets/course.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    TM.ready.push(() => {
+      const $ = (id) => document.getElementById(id)
+      // ---- Cascade ----
+      const cs = () => {
+        const order = $('cs-order').value, spec = $('cs-spec').value
+        const A = ['components.css', '.btn-primary { background: #25634d; }   /* xanh */', '#25634d']
+        const B = ['exam.css', `${spec === 'more' ? '.run-footer .btn-primary' : '.btn-primary'} { background: #b45309; }   /* cam */`, '#b45309']
+        const files = order === 'ab' ? [A, B] : [B, A]
+        $('cs-code').innerHTML = TM.highlight(`/* index.css */\n@import './${files[0][0]}';\n@import './${files[1][0]}';\n\n/* ${A[0]} */\n${A[1]}\n/* ${B[0]} */\n${B[1]}`, 'css')
+        let win, why
+        if (spec === 'more') { win = B; why = 'exam.css thắng vì selector cụ thể hơn (0,2,0 > 0,1,0) — thứ tự không còn quan trọng.' }
+        else { win = files[1]; why = `Cùng độ ưu tiên (0,1,0) → file nạp <b>sau</b> (${files[1][0]}) thắng.` }
+        $('cs-btn').style.background = win[2]
+        $('cs-why').innerHTML = why
+      }
+      $('cs-order').onchange = cs; $('cs-spec').onchange = cs; cs()
+
+      // ---- Token playground ----
+      const pv = $('pv')
+      const lum = (hex) => {
+        const c = hex.replace('#', '').match(/../g).map((x) => parseInt(x, 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+      }
+      const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05) }
+      const badge = (r, need) => `<span class="chip ${r >= need ? 'chip-ok' : 'chip-bad'}">${r.toFixed(2)}:1 ${r >= need ? 'đạt' : 'chưa đạt'} ${need}:1</span>`
+      const tk = () => {
+        pv.style.setProperty('--color-primary', $('tk-primary').value)
+        pv.style.setProperty('--color-ink', $('tk-ink').value)
+        pv.style.setProperty('--color-canvas', $('tk-canvas').value)
+        pv.style.setProperty('--radius-card', $('tk-radius').value + 'px'); $('tk-radius-v').textContent = $('tk-radius').value + 'px'
+        pv.style.setProperty('--text-base', $('tk-text').value + 'px'); $('tk-text-v').textContent = $('tk-text').value + 'px'
+        pv.style.setProperty('--control-height', $('tk-ch').value + 'px'); $('tk-ch-v').textContent = $('tk-ch').value + 'px'
+        $('tk-contrast').innerHTML = `Chữ trên nền: ${badge(ratio($('tk-ink').value, $('tk-canvas').value), 4.5)} · Chữ trắng trên nút: ${badge(ratio('#ffffff', $('tk-primary').value), 4.5)}${Number($('tk-ch').value) < 44 ? ' · <span class="chip chip-warn">Nút &lt; 44px: khó bấm trên điện thoại</span>' : ''}`
+      }
+      ;['tk-primary', 'tk-ink', 'tk-canvas', 'tk-radius', 'tk-text', 'tk-ch'].forEach((id) => ($(id).oninput = tk))
+      $('tk-reset').onclick = () => { $('tk-primary').value = '#25634d'; $('tk-ink').value = '#193b32'; $('tk-canvas').value = '#f8faf7'; $('tk-radius').value = 16; $('tk-text').value = 16; $('tk-ch').value = 44; tk() }
+      tk()
+
+      // ---- data-state ----
+      const states = ['(không có)', 'selected', 'correct', 'wrong']
+      $('st-btns').innerHTML = states.map((s) => `<button class="btn btn-sm" type="button" data-s="${s}">${s}</button>`).join('')
+      const css = {
+        '(không có)': '.option { border: 1px solid var(--color-border); }',
+        selected: ".option[data-state='selected'] {\n  border-color: var(--color-primary);\n  background: var(--color-primary-soft);\n}",
+        correct: ".option[data-state='correct'] {\n  border-color: var(--color-success);\n  background: var(--color-success-bg);\n}",
+        wrong: ".option[data-state='wrong'] {\n  border-color: var(--color-danger);\n  background: var(--color-danger-bg);\n}",
+      }
+      const st = (s) => {
+        const o = $('st-opt')
+        if (s === '(không có)') o.removeAttribute('data-state'); else o.dataset.state = s
+        $('st-btns').querySelectorAll('button').forEach((b) => b.classList.toggle('btn-primary', b.dataset.s === s))
+        $('st-code').innerHTML = TM.highlight(`/* JSX */\n<button className="option"${s === '(không có)' ? '' : ` data-state="${s}"`}>\n\n/* exam.css */\n${css[s]}`, 'css')
+      }
+      $('st-btns').querySelectorAll('button').forEach((b) => (b.onclick = () => st(b.dataset.s)))
+      st('selected')
+
+      // ---- Split ----
+      const split = $('split'), div = split.querySelector('.divider')
+      const clamp = (r) => Math.min(0.68, Math.max(0.32, Number.isFinite(r) ? r : 0.5))
+      let r = 0.5
+      const setR = (v) => { r = clamp(v); split.style.setProperty('--study-split', `${r * 100}%`); div.setAttribute('aria-valuenow', Math.round(r * 100)); $('split-info').innerHTML = `--study-split: <b>${Math.round(r * 100)}%</b> (kẹp trong 32–68%)` }
+      div.addEventListener('pointerdown', (e) => {
+        e.preventDefault()
+        const rect = split.getBoundingClientRect()
+        const move = (ev) => setR((ev.clientX - rect.left) / rect.width)
+        const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up) }
+        window.addEventListener('pointermove', move); window.addEventListener('pointerup', up)
+      })
+      div.addEventListener('keydown', (e) => {
+        const step = { ArrowLeft: -0.04, ArrowRight: 0.04, Home: -1, End: 1 }[e.key]
+        if (step === undefined) return
+        e.preventDefault(); setR(r + step)
+      })
+      setR(0.5)
+
+      // ---- Grid ----
+      const gbox = $('gbox'), grid = gbox.querySelector('.grid-demo')
+      const gi = () => {
+        const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length
+        $('ginfo').textContent = `Khung rộng ${Math.round(grid.clientWidth)}px → ${cols} cột`
+      }
+      new ResizeObserver(gi).observe(gbox)
+      gi()
+
+      // ---- Breakpoints ----
+      const BP = [
+        [1100, 'plan.css: phần tổng quan lộ trình xếp lại'],
+        [900, 'Màn làm bài: 2 khung → 1 cột, thanh trên/dưới dính; menu trên thu gọn; trang chủ, lộ trình xếp dọc'],
+        [760, 'Bài ngữ pháp: bỏ mục lục bên; thẻ từ vựng gọn lại'],
+        [640, 'Đầu trang nghe chép, thẻ gợi ý, nút nhanh trang chủ xếp dọc'],
+        [480, 'Nút công cụ khi làm bài chỉ còn biểu tượng; thông tin tài khoản 1 cột'],
+        [420, 'Hộp thoại sát mép; số thống kê nhỏ lại'],
+      ]
+      const ruler = $('ruler'), min = 320, max = 1440
+      const pos = (w) => ((w - min) * 100) / (max - min)
+      ruler.innerHTML = BP.map(([w]) => `<i style="left:${pos(w)}%"><span>${w}</span></i>`).join('') + '<b id="rb"></b>'
+      const bp = () => {
+        const w = Number($('bp').value)
+        $('rb').style.width = pos(w) + '%'
+        const active = BP.filter(([b]) => w <= b)
+        $('bp-out').innerHTML = `<b>Màn hình ${w}px</b> — ${active.length ? 'các @media (max-width) đang bật:' : 'chưa chạm mốc nào (bố cục máy tính).'}<ul style="margin:6px 0 0;padding-left:18px">${active.map(([b, d]) => `<li class="small"><b>≤ ${b}px</b>: ${d}</li>`).join('')}</ul>`
+        const phone = $('phone'), mini = $('mini')
+        phone.style.width = Math.max(90, Math.min(260, w / 5.5)) + 'px'
+        if (w <= 900) { mini.style.gridTemplateColumns = '1fr'; mini.innerHTML = '<div>⏱ thanh trên (dính)</div><div>Đoạn văn</div><div>Câu hỏi</div><div>Nộp bài (dính)</div>'; $('mini-cap').textContent = 'Màn làm bài: 1 cột' }
+        else { mini.style.gridTemplateColumns = '1fr 1fr'; mini.innerHTML = '<div style="grid-column:1/3">⏱ thanh trên</div><div>Đoạn văn</div><div>Câu hỏi</div>'; $('mini-cap').textContent = 'Màn làm bài: 2 khung' }
+      }
+      $('bp').oninput = bp
+      bp()
+
+      // ---- Contrast ----
+      const QC = [['#56665f', '#ffffff', 'chữ phụ'], ['#ffffff', '#25634d', 'nút chính'], ['#748a78', '#ffffff', 'viền ô nhập'], ['#adc3ac', '#ffffff', 'viền trang trí'], ['#8a5a00', '#fff4d6', 'cảnh báo']]
+      $('cc-quick').innerHTML = QC.map((q, i) => `<button class="btn btn-sm" type="button" data-i="${i}"><span class="swatch" style="background:${q[0]}"></span><span class="swatch" style="background:${q[1]}"></span> ${q[2]}</button>`).join('')
+      const cc = () => {
+        const f = $('cc-fg').value, b = $('cc-bg').value, r = ratio(f, b)
+        $('cc-out').innerHTML = `<div style="padding:10px 14px;border-radius:10px;background:${b};color:${f};font-weight:700;border:1px solid var(--border)">Câu 101. The manager ______ the report yesterday.</div><div style="margin-top:8px">Tỷ lệ: <b>${r.toFixed(2)}:1</b> — chữ: ${badge(r, 4.5)} · viền/focus: ${badge(r, 3)}</div>`
+      }
+      $('cc-quick').querySelectorAll('button').forEach((b) => (b.onclick = () => { const q = QC[b.dataset.i]; $('cc-fg').value = q[0]; $('cc-bg').value = q[1]; cc() }))
+      $('cc-fg').oninput = cc; $('cc-bg').oninput = cc
+      cc()
+    })
+  </script>
+</body>
+</html>

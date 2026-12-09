@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>08. Ngân hàng câu hỏi, kiểm tra đầu vào, lộ trình</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .pool { display: flex; flex-wrap: wrap; gap: 6px; }
+    .grp { min-width: 74px; padding: 5px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: 12px; line-height: 1.35; }
+    .grp[data-picked='true'] { border-color: var(--primary); background: var(--primary-soft); font-weight: 700; }
+    .grp .lv { display: inline-block; min-width: 18px; padding: 0 4px; border-radius: 4px; color: #fff; text-align: center; }
+    .lv1 { background: #6c8f4e; } .lv2 { background: #1557b0; } .lv3 { background: #c4a43a; } .lv4 { background: #b34040; }
+    .rec { display: grid; grid-template-columns: 54px 1fr 70px; gap: 10px; align-items: center; padding: 8px 10px; margin: 4px 0; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+    .rec[data-today='true'] { border-color: var(--primary); background: var(--primary-soft); }
+    .rec .pri { font-family: var(--mono); font-weight: 800; text-align: center; }
+    .cal-head { display: grid; grid-template-columns: repeat(7, 34px); gap: 4px; font-size: 11px; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body data-lesson="l08">
+  <header id="top"></header>
+  <div class="layout">
+    <nav class="toc" id="toc"></nav>
+    <main class="content">
+      <header id="hero"></header>
+
+      <section class="sec" id="ngan-hang">
+        <h2>1. Ngân hàng câu hỏi: thẻ và lượt BANK</h2>
+        <p>Trang <b>Nghe</b>/<b>Đọc</b> chia câu hỏi của mọi đề đã xuất bản thành <b>thẻ</b>, theo Part. Mỗi thẻ có một <b>cardKey</b>:</p>
+        <div class="grid-4">
+          <div class="card"><code>level-N</code><p class="small">Câu ở Level N (1–4: Cơ bản → Nâng cao)</p></div>
+          <div class="card"><code>cat-N</code><p class="small">Câu thuộc loại câu hỏi N và mọi loại con của nó (cây phân loại)</p></div>
+          <div class="card"><code>all</code><p class="small">Cả Part</p></div>
+          <div class="card"><code>grammar</code><p class="small">Chỉ Part 5: các loại là chủ điểm ngữ pháp (<code>GrammarSortOrder</code> khác NULL)</p></div>
+        </div>
+        <div class="sim">
+          <div class="sim-title">Thử: bắt đầu một lượt từ thẻ</div>
+          <div class="form-row">
+            <label>Part<select id="bk-part"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></label>
+            <label>cardKey<input type="text" id="bk-key" value="level-2" style="width:140px" /></label>
+            <label>Pick<select id="bk-pick"><option value="NEW">NEW — câu chưa luyện</option><option value="WRONG">WRONG — câu đang sai</option><option value="ALL">ALL — cả thẻ</option></select></label>
+            <label>Thẻ còn câu mới?<select id="bk-left"><option value="yes">Còn</option><option value="none">Hết câu mới</option><option value="vip">Chỉ còn câu VIP (tài khoản FREE)</option></select></label>
+            <button class="btn btn-primary" id="bk-run" type="button">Bắt đầu</button>
+          </div>
+          <div class="log" id="bk-log"></div>
+        </div>
+        <div class="callout mem"><b class="title">Ghi nhớ</b>Lượt BANK: <code>ExamId = NULL</code>, <code>Mode = PRACTICE</code>, mỗi lượt ~<b>20 câu</b> (<code>Learning:BankBatchQuestions</code>, 5–100), lấy <b>trọn nhóm</b> câu (Part 3 không bị cắt giữa hội thoại). Không quy đổi điểm TOEIC. Trạng thái thẻ: <span class="chip">NEW</span> chưa làm câu nào · <span class="chip chip-info">IN_PROGRESS</span> · <span class="chip chip-ok">DONE</span> làm hết. Tiến độ từng câu lưu ở <code>UserQuestionProgress</code>.</div>
+        <p class="small"><a class="src" data-src="ToeicMind/Services/Learning/LearnerService.cs:73">GetBankCardsAsync</a> · <a class="src" data-src="ToeicMind/Services/Learning/LearnerService.cs:204">StartBankAttemptAsync</a> · <a class="src" data-src="ToeicMindFE/src/features/bank/useStartBank.js:7"></a></p>
+      </section>
+
+      <section class="sec" id="muc-tieu">
+        <h2>2. Mục tiêu học và cổng /welcome</h2>
+        <p>Từ CHG-012 mục tiêu nằm thẳng trong bảng <b>Users</b>: <code>TargetScore</code>, <code>ExamDate</code>, <code>DailyMinutes</code>, <code>ProfileUpdatedAt</code> (NULL = chưa đặt). Tài khoản chưa đặt mục tiêu bị đưa về <code>/welcome</code> trước khi dùng các trang khác.</p>
+        <div class="sim">
+          <div class="sim-title">Thử: PUT /api/me/profile</div>
+          <div class="form-row">
+            <label>Điểm mục tiêu<input type="number" id="pf-score" value="652" style="width:100px" /></label>
+            <label>Ngày thi<input type="date" id="pf-date" /></label>
+            <label>Phút mỗi ngày<input type="number" id="pf-min" value="45" style="width:90px" /></label>
+          </div>
+          <div class="sim-out" id="pf-out"></div>
+        </div>
+        <p class="small">Ràng buộc nằm cả ở DTO và CSDL: <code>CK_Users_TargetScore</code> (10–990, bội số 5), <code>CK_Users_DailyMinutes</code> (5–600), <code>CK_Users_Profile</code> (chưa đặt mục tiêu thì 3 cột kia phải trống).</p>
+      </section>
+
+      <section class="sec" id="dau-vao">
+        <h2>3. Kiểm tra đầu vào</h2>
+        <div class="grid-2">
+          <div class="card"><h4>Admin tạo bài</h4><p class="small">Màn “Kiểm tra đầu vào” → nhập số câu mỗi Part → <code>POST /api/admin/placement-tests/generate</code> tự chọn nhóm (<b>PickPart</b>) → Admin sửa tay nếu muốn → lưu. Chỉ <b>1 bài đang dùng</b> (unique có điều kiện).</p></div>
+          <div class="card"><h4>Người học làm</h4><p class="small"><code>GET /api/placement</code> (trạng thái) → <code>POST /api/placement/attempts</code> tạo lượt <code>Scope = PLACEMENT</code>, <code>Mode = EXAM</code>, có giờ, <b>không kiểm VIP</b>. Chấm bằng <code>Per100</code> → tra bảng (bài 7).</p></div>
+        </div>
+        <div class="sim">
+          <div class="sim-title">Mô phỏng PickPart — chọn trọn nhóm cho đủ số câu</div>
+          <div class="form-row">
+            <label>Part<select id="pp-part"><option value="3">3 (nhóm 3 câu)</option><option value="5">5 (nhóm 1 câu)</option><option value="7" selected>7 (nhóm 2–5 câu)</option></select></label>
+            <label>Số câu cần (quota)<input type="number" id="pp-quota" value="12" style="width:90px" /></label>
+            <button class="btn" id="pp-pool" type="button">🎲 Kho nhóm mới</button>
+            <button class="btn btn-primary" id="pp-run" type="button">Chạy PickPart</button>
+          </div>
+          <div class="small muted">Kho ứng viên (Level: <span class="lv lv1">1</span> <span class="lv lv2">2</span> <span class="lv lv3">3</span> <span class="lv lv4">4</span>, C = mã loại câu, số câu):</div>
+          <div class="pool" id="pp-pool-view"></div>
+          <div class="log" id="pp-log"></div>
+        </div>
+        <script type="text/x-code" data-lang="cs" data-src="ToeicMind/Services/Learning/PlacementService.cs:128">
+          // Luân phiên các Level (dễ → khó); mỗi vòng lấy 1 nhóm / Level, ưu tiên loại câu chưa dùng.
+          var buckets = candidates.OrderBy(_ => Random.Shared.Next()).GroupBy(g => g.LevelNo ?? 0).OrderBy(g => g.Key) ...;
+          while (total < quota && progress) {
+              foreach (var bucket in buckets) {
+                  var fits = bucket.Where(g => total + g.QuestionCount <= quota).ToList();   // không vượt quota
+                  var choice = fits.FirstOrDefault(g => !categories.Contains(g.CategoryId)) ?? fits.FirstOrDefault();
+                  ...
+              }
+          }
+        </script>
+      </section>
+
+      <section class="sec" id="lo-trinh">
+        <h2>4. Lộ trình cá nhân hóa</h2>
+        <p><code>GET /api/me/learning-plan</code> → <a class="src" data-src="ToeicMind/Services/Learning/PersonalizationService.cs:80">GetPlanAsync</a> tính mọi thứ <b>mỗi lần gọi</b> từ dữ liệu có sẵn (không lưu bảng riêng):</p>
+        <div class="tabs">
+          <div class="tab-list"><button>① Điểm hiện tại</button><button>② Mạnh / yếu</button><button>③ Level nên luyện</button><button>④ Gợi ý + hôm nay</button></div>
+          <div class="tab-panel">
+            <p>Mỗi kỹ năng lấy theo thứ tự ưu tiên:</p>
+            <ol class="small"><li>Lượt <b>mới nhất có điểm</b> kỹ năng đó (Luyện thi đủ 100 câu, hoặc kiểm tra đầu vào — kể cả khi đã xóa khỏi lịch sử).</li><li>Không có → ước tính từ <b>luyện tập</b> nếu đã làm ≥ <b>20 câu</b> của kỹ năng: <code>Per100(đúng, đã làm)</code> → bảng quy đổi.</li><li>Vẫn không có → chưa có điểm.</li></ol>
+            <div class="sim">
+              <div class="sim-title">Thử: nguồn điểm Listening</div>
+              <div class="form-row">
+                <label>Có lượt EXAM/PLACEMENT có điểm L?<select id="es-has"><option value="no">Không</option><option value="yes">Có (L = 315)</option></select></label>
+                <label>Câu nghe đã luyện<input type="number" id="es-n" value="26" style="width:80px" /></label>
+                <label>Trong đó đúng<input type="number" id="es-c" value="17" style="width:80px" /></label>
+              </div>
+              <div class="sim-out" id="es-out"></div>
+            </div>
+          </div>
+          <div class="tab-panel" hidden>
+            <p>Mỗi chủ điểm (loại câu) được xếp nhãn theo <b>lần trả lời gần nhất</b> của từng câu:</p>
+            <div class="sim">
+              <div class="sim-title">Thử: xếp nhãn chủ điểm</div>
+              <div class="form-row">
+                <label>Số câu đã làm<input type="range" id="th-n" min="0" max="30" value="12" /> <b id="th-n-v"></b></label>
+                <label>Số câu đúng<input type="range" id="th-c" min="0" max="30" value="8" /> <b id="th-c-v"></b></label>
+              </div>
+              <div class="sim-out" id="th-out"></div>
+            </div>
+            <div class="grid-4">
+              <div class="card"><b>&lt; 3 câu</b><p class="small">UNTESTED — chưa đủ dữ liệu</p></div>
+              <div class="card"><b>&lt; 60%</b><p class="small">WEAK — yếu</p></div>
+              <div class="card"><b>60–80%</b><p class="small">FAIR — tạm</p></div>
+              <div class="card"><b>≥ 80%</b><p class="small">STRONG — vững</p></div>
+            </div>
+          </div>
+          <div class="tab-panel" hidden>
+            <p>Level của điểm kỹ năng: &lt; 200 → 1 · &lt; 300 → 2 · &lt; 400 → 3 · còn lại → 4. <b>Lên Level</b> khi Level hiện tại đã làm ≥ 10 câu và đúng ≥ 75%.</p>
+            <div class="sim">
+              <div class="sim-title">Thử: PracticeLevel</div>
+              <div class="form-row">
+                <label>Điểm kỹ năng (để trống = chưa có)<input type="number" id="pl-s" value="280" style="width:120px" /></label>
+              </div>
+              <div class="form-row" id="pl-rows"></div>
+              <div class="sim-out" id="pl-out"></div>
+            </div>
+          </div>
+          <div class="tab-panel" hidden>
+            <p>9 bước tạo gợi ý, mỗi gợi ý có <b>độ ưu tiên</b> và <b>số phút ước tính</b>. Sắp theo ưu tiên giảm dần rồi <code>Schedule</code> lấp đầy số phút mỗi ngày:</p>
+            <div class="sim">
+              <div class="sim-title">Thử: kế hoạch hôm nay</div>
+              <div class="form-row">
+                <label>Phút mỗi ngày: <b id="sd-v"></b><input type="range" id="sd-min" min="5" max="180" step="5" value="45" /></label>
+                <label>Còn bao nhiêu ngày tới kỳ thi?<input type="number" id="sd-days" value="40" style="width:80px" /></label>
+              </div>
+              <div id="sd-list"></div>
+              <div class="sim-out" id="sd-out"></div>
+            </div>
+            <script type="text/x-code" data-lang="cs" data-src="ToeicMind/Services/Learning/PersonalizationService.cs:677">
+              foreach (var item in recommendations) {             // đã sắp theo Priority giảm dần
+                  if (item.Kind == "PROFILE") { item.IsToday = true; continue; }   // nhắc đặt mục tiêu: luôn hiện
+                  if (used > 0 && used + item.EstimatedMinutes > dailyMinutes) continue;   // không vừa → bỏ qua, xét mục sau
+                  item.IsToday = true;
+                  used += item.EstimatedMinutes;                   // mục đầu tiên luôn được nhận dù dài hơn quỹ thời gian
+              }
+            </script>
+          </div>
+        </div>
+        <div class="callout tip"><b class="title">Làm mục 🛠 của bài</b>Mở <a class="src" data-src="ToeicMind/Services/Learning/PersonalizationService.cs:383">PersonalizationService.cs</a>, tìm lần lượt comment <code>// 1.</code> đến <code>// 9.</code>: đầu vào → mục tiêu → ôn từ đến hạn → chủ điểm yếu → Level vừa sức → nghe chép → Part chưa luyện → từ mới → thi thử định kỳ.</div>
+      </section>
+
+      <section class="sec" id="chuoi-ngay">
+        <h2>5. Chuỗi ngày học</h2>
+        <p>Mỗi lần nộp bài, ôn từ, nghe chép… backend ghi 1 dòng <code>StudyDay (UserId, StudyDate)</code>. Ngày học tính theo <b>UTC+7</b> (<code>Learning:UtcOffsetHours</code>), nên 23:30 tối ở Việt Nam vẫn là “hôm nay”.</p>
+        <div class="sim">
+          <div class="sim-title">Lịch mô phỏng — bấm ngày để bật/tắt “đã học”</div>
+          <div class="form-row">
+            <label>Hôm nay là<input type="date" id="st-today" /></label>
+            <button class="btn btn-sm" id="st-clear" type="button">Xóa hết</button>
+            <button class="btn btn-sm" id="st-demo" type="button">Dữ liệu mẫu</button>
+          </div>
+          <div class="cal-head"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
+          <div class="cal" id="st-cal"></div>
+          <div class="sim-out" id="st-out"></div>
+        </div>
+        <script type="text/x-code" data-lang="cs" data-src="ToeicMind/Services/Learning/LearnerService.cs:307">
+          // Chuỗi hiện tại: các ngày liên tiếp tính đến hôm nay, hoặc đến hôm qua nếu hôm nay chưa học (chưa mất chuỗi).
+          var cursor = studiedToday ? today : today.AddDays(-1);
+          while (set.Contains(cursor)) { current++; cursor = cursor.AddDays(-1); }
+        </script>
+        <div class="sim">
+          <div class="sim-title">Thử: giờ UTC → ngày học</div>
+          <div class="form-row"><label>Thời điểm nộp bài (UTC)<input type="datetime-local" id="tz-utc" value="2026-12-08T17:30" /></label></div>
+          <div class="sim-out" id="tz-out"></div>
+        </div>
+      </section>
+
+      <section class="sec" id="kiem-tra">
+        <h2>Kiểm tra nhanh</h2>
+        <div data-quiz></div>
+      </section>
+      <nav id="footer-nav"></nav>
+    </main>
+    <aside class="aside" id="aside"></aside>
+  </div>
+
+  <script src="assets/data/score.js"></script>
+  <script src="assets/course.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    TM.ready.push(() => {
+      const $ = (id) => document.getElementById(id), esc = TM.esc, S = window.SCORE_TABLE
+      const per100 = (c, t) => (t <= 0 ? 0 : Math.min(100, Math.max(0, Math.floor((100 * c) / t + 0.5))))
+
+      // ---- Bank ----
+      $('bk-run').onclick = () => {
+        const part = Number($('bk-part').value), key = $('bk-key').value.trim(), pick = $('bk-pick').value, left = $('bk-left').value
+        const L = [`<span class="dim">POST /api/bank/attempts { partNo: ${part}, cardKey: "${esc(key)}", pick: "${pick}" }</span>`]
+        const m = key.match(/^(level|cat)-([0-9]{1,9})$|^(all|grammar)$/)
+        if (!m) L.push('<span class="bad">Regex ^(level|cat)-([0-9]{1,9})$|^(all|grammar)$ không khớp → 400 BANK_CARD_INVALID</span>')
+        else if (m[3] === 'grammar' && part !== 5) L.push('<span class="bad">grammar chỉ hợp lệ với Part 5 → BANK_CARD_INVALID</span>')
+        else if (m[1] === 'level' && (Number(m[2]) < 1 || Number(m[2]) > 4)) L.push('<span class="bad">Level không có câu nào → total = 0 → BANK_CARD_INVALID</span>')
+        else {
+          const scope = m[1] === 'level' ? `LevelNo = ${m[2]}` : m[1] === 'cat' ? `CategoryId ∈ cây con của ${m[2]}` : m[3] === 'grammar' ? 'các chủ điểm ngữ pháp Part 5' : 'cả Part'
+          L.push(`<span class="ok">ResolveScopeAsync → Part ${part}, ${scope}</span>`)
+          L.push('PickBankGroupsAsync(batch = 20) lấy trọn nhóm theo pick')
+          if (left === 'yes' || pick !== 'NEW') {
+            if (pick === 'WRONG' && left === 'none') { L.push('<span class="warn">Không có câu sai → 409 BANK_EMPTY</span>'); L.push('<span class="dim">FE: toast "Bạn chưa có câu sai nào ở mục này."</span>') }
+            else if (left === 'vip') { L.push('<span class="warn">Còn câu nhưng đều thuộc bộ đề VIP → 402 VIP_REQUIRED</span>'); L.push('<span class="dim">FE: learnerHttp báo onVipRequired → hộp mời nâng cấp</span>') }
+            else { L.push('<span class="ok">AttemptService.StartBankAsync → INSERT Attempt (Scope BANK, Mode PRACTICE, ExamId NULL)</span>'); L.push('<span class="ok">← 201 → saveLastBank(body) → navigate(/attempt/{id}) → PracticeRunner</span>') }
+          } else if (left === 'none') {
+            L.push('<span class="warn">Hết câu mới → 409 BANK_EMPTY</span>')
+            L.push('FE (useStartBank): confirm "Hết câu mới. Làm lại toàn bộ các câu?" → đồng ý → gọi lại với pick = ALL')
+          } else { L.push('<span class="warn">Câu mới còn lại đều VIP → 402 VIP_REQUIRED</span>') }
+        }
+        $('bk-log').innerHTML = L.join('<br>')
+      }
+      $('bk-run').click()
+
+      // ---- Profile ----
+      const d = new Date(); d.setDate(d.getDate() + 75)
+      $('pf-date').value = d.toISOString().slice(0, 10)
+      const pf = () => {
+        const s = Number($('pf-score').value), m = Number($('pf-min').value), date = $('pf-date').value
+        const errs = []
+        if (!(s >= 10 && s <= 990)) errs.push('TargetScore phải trong 10–990')
+        else if (s % 5) errs.push(`TargetScore phải là bội số của 5 (gần nhất: ${Math.round(s / 5) * 5})`)
+        if (!(m >= 5 && m <= 600)) errs.push('DailyMinutes phải trong 5–600')
+        const days = date ? Math.round((new Date(date) - new Date(TM.isoDay())) / 86400000) : null
+        $('pf-out').innerHTML = errs.length
+          ? `<span class="chip chip-bad">400 VALIDATION_ERROR</span><ul class="small" style="margin:6px 0 0">${errs.map((e) => `<li>${e}</li>`).join('')}</ul>`
+          : `<span class="chip chip-ok">200</span> <code>{ isSet: true, targetScore: ${s}, examDate: "${date || null}", daysToExam: ${days}, dailyMinutes: ${m} }</code><div class="small muted">useProfileGate gọi markSet() → nhớ toeicmind_fe_profile_ok_{userId} → hết bị chuyển về /welcome.</div>`
+      }
+      ;['pf-score', 'pf-min', 'pf-date'].forEach((id) => ($(id).oninput = pf))
+      pf()
+
+      // ---- PickPart ----
+      let pool = []
+      const makePool = () => {
+        const part = Number($('pp-part').value)
+        const size = () => (part === 3 ? 3 : part === 5 ? 1 : 2 + Math.floor(Math.random() * 4))
+        pool = Array.from({ length: part === 5 ? 18 : 14 }, (_, i) => ({ id: 100 + i, lv: 1 + Math.floor(Math.random() * 4), cat: 10 + Math.floor(Math.random() * 5), q: size() }))
+        drawPool([])
+        $('pp-log').innerHTML = ''
+      }
+      const drawPool = (picked) => {
+        $('pp-pool-view').innerHTML = pool.map((g) => `<div class="grp" data-picked="${picked.includes(g.id)}"><span class="lv lv${g.lv}">${g.lv}</span> #${g.id}<br>C${g.cat} · ${g.q} câu</div>`).join('')
+      }
+      $('pp-pool').onclick = makePool
+      $('pp-part').onchange = makePool
+      $('pp-run').onclick = () => {
+        const quota = Math.max(1, Number($('pp-quota').value) || 1)
+        const shuffled = pool.slice().sort(() => Math.random() - 0.5)
+        const levels = [...new Set(shuffled.map((g) => g.lv))].sort()
+        const buckets = levels.map((lv) => shuffled.filter((g) => g.lv === lv))
+        const picked = [], cats = new Set(), L = []
+        let total = 0, progress = true, round = 0
+        while (total < quota && progress) {
+          progress = false; round++
+          for (const bucket of buckets) {
+            if (total >= quota) break
+            const fits = bucket.filter((g) => total + g.q <= quota)
+            const choice = fits.find((g) => !cats.has(g.cat)) || fits[0]
+            if (!choice) continue
+            bucket.splice(bucket.indexOf(choice), 1)
+            picked.push(choice); cats.add(choice.cat); total += choice.q; progress = true
+            L.push(`Vòng ${round} · Level ${choice.lv}: chọn #${choice.id} (C${choice.cat}${fits[0] !== choice ? ', ưu tiên loại chưa dùng' : ''}, ${choice.q} câu) → ${total}/${quota}`)
+          }
+        }
+        L.push(total === quota ? `<span class="ok">Đủ ${quota} câu với ${picked.length} nhóm, phủ ${cats.size} loại câu.</span>` : `<span class="warn">Chỉ gom được ${total}/${quota} câu (không còn nhóm vừa khít).</span>`)
+        L.push('<span class="dim">Sau đó xếp trong Part theo Level tăng dần (dễ trước) và gợi ý thời gian = Σ câu × giây/câu (Nghe 27 s, Đọc 45 s), làm tròn lên phút, tối thiểu 5 phút.</span>')
+        drawPool(picked.map((g) => g.id))
+        $('pp-log').innerHTML = L.join('<br>')
+      }
+      makePool()
+
+      // ---- Estimate ----
+      const es = () => {
+        const has = $('es-has').value === 'yes', n = Number($('es-n').value), c = Math.min(Number($('es-c').value), n)
+        let out
+        if (has) out = '<span class="chip chip-ok">EXAM/PLACEMENT</span> Lấy luôn 315 từ lượt mới nhất có điểm Listening (ListeningSource = "EXAM" hoặc "PLACEMENT").'
+        else if (n < 20) out = `<span class="chip chip-warn">Chưa có điểm</span> Mới luyện ${n} câu nghe (&lt; 20) → không ước tính.`
+        else { const p = per100(c, n); out = `<span class="chip chip-info">PRACTICE</span> Per100(${c}, ${n}) = ${p} → ScoreConversion(LISTENING, ${p}) = <b>${S.L[p]}</b>` }
+        $('es-out').innerHTML = out
+      }
+      ;['es-has', 'es-n', 'es-c'].forEach((id) => ($(id).oninput = es))
+      es()
+
+      // ---- Thresholds ----
+      const th = () => {
+        const n = Number($('th-n').value); $('th-c').max = n
+        const c = Math.min(Number($('th-c').value), n)
+        $('th-n-v').textContent = n; $('th-c-v').textContent = c
+        const acc = n ? Math.round((1000 * c) / n) / 10 : null
+        const st = n < 3 ? ['UNTESTED', 'chip'] : acc < 60 ? ['WEAK', 'chip-bad'] : acc < 80 ? ['FAIR', 'chip-warn'] : ['STRONG', 'chip-ok']
+        $('th-out').innerHTML = `Độ chính xác: <b>${acc ?? '—'}%</b> → <span class="chip ${st[1]}">${st[0]}</span>${st[0] === 'WEAK' ? ' → vào danh sách chủ điểm yếu, sinh gợi ý WEAK_TOPIC (sai nhiều thì "làm lại câu sai").' : ''}`
+      }
+      ;['th-n', 'th-c'].forEach((id) => ($(id).oninput = th))
+      th()
+
+      // ---- PracticeLevel ----
+      const LV = [1, 2, 3, 4]
+      $('pl-rows').innerHTML = LV.map((l) => `<label>Level ${l}: làm / đúng<span><input type="number" id="pl-n${l}" value="${l === 2 ? 14 : l === 1 ? 20 : 0}" style="width:60px" /> <input type="number" id="pl-c${l}" value="${l === 2 ? 11 : l === 1 ? 17 : 0}" style="width:60px" /></span></label>`).join('')
+      const pl = () => {
+        const sRaw = $('pl-s').value.trim(), score = sRaw === '' ? null : Number(sRaw)
+        const levelFor = (s) => (s < 200 ? 1 : s < 300 ? 2 : s < 400 ? 3 : 4)
+        const mastered = (l) => { const n = Number($('pl-n' + l).value), c = Number($('pl-c' + l).value); return n >= 10 && (100 * c) / n >= 75 }
+        let res, why
+        if (score != null) {
+          const cur = levelFor(score), next = LV.find((l) => l > cur)
+          res = mastered(cur) && next ? next : cur
+          why = `Điểm ${score} → Level ${cur}. ${mastered(cur) ? `Level ${cur} đã vững (≥ 10 câu, ≥ 75%)${next ? ` → lên Level ${next}` : ' nhưng đã là Level cao nhất'}.` : `Level ${cur} chưa vững → luyện tiếp Level ${cur}.`}`
+        } else {
+          res = LV.find((l) => !mastered(l)) ?? LV[LV.length - 1]
+          why = `Chưa có điểm → Level thấp nhất chưa vững: Level ${res}.`
+        }
+        $('pl-out').innerHTML = `${why}<br>PracticeLevel = <b>${res}</b> — thẻ ngân hàng gợi ý sẽ là <code>level-${res}</code>.`
+      }
+      $('pl-s').oninput = pl
+      $('pl-rows').oninput = pl
+      pl()
+
+      // ---- Schedule ----
+      const RECS = (days) => [
+        ['PROFILE', 95, 'Đặt mục tiêu điểm TOEIC', 1, false],
+        ['VOCAB_REVIEW', 85, 'Ôn 14 từ đến hạn', 9],
+        ['WEAK_TOPIC', 80, 'Củng cố Part 5: Thì của động từ', 15],
+        ['WEAK_TOPIC', 78, 'Củng cố Part 3: Hỏi chi tiết', 15],
+        ['LEVEL_PRACTICE', 70, 'Luyện Part 2 – Level 2', 12],
+        ['DICTATION', 62, 'Nghe chép – Trung bình', 10],
+        ['NEW_PART', 52, 'Làm quen Part 6 – Điền đoạn văn', 15],
+        ['VOCAB_NEW', 50, 'Học 10 từ mới', 8],
+        ['MOCK_TEST', days >= 0 && days <= 14 ? 90 : 45, 'Làm một đề thi thử', 120],
+      ]
+      const sd = () => {
+        const daily = Number($('sd-min').value), days = Number($('sd-days').value)
+        $('sd-v').textContent = daily + ' phút'
+        const list = RECS(days).map(([kind, priority, title, minutes]) => ({ kind, priority, title, minutes, today: false })).sort((a, b) => b.priority - a.priority)
+        let used = 0
+        for (const it of list) {
+          if (it.kind === 'PROFILE') { it.today = true; continue }
+          if (used > 0 && used + it.minutes > daily) continue
+          it.today = true; used += it.minutes
+        }
+        $('sd-list').innerHTML = list.map((r) => `<div class="rec" data-today="${r.today}"><span class="pri">${r.priority}</span><span><b>${esc(r.title)}</b><br><span class="small muted">${r.kind}</span></span><span class="small">${r.minutes} phút ${r.today ? '✅' : ''}</span></div>`).join('')
+        $('sd-out').innerHTML = `TodayMinutes = <b>${used}</b> / ${daily} phút. ${days >= 0 && days <= 14 ? 'Sắp thi (≤ 14 ngày) → thi thử được đẩy lên ưu tiên 90.' : ''}`
+      }
+      ;['sd-min', 'sd-days'].forEach((id) => ($(id).oninput = sd))
+      sd()
+
+      // ---- Streak calendar ----
+      const today0 = new Date()
+      $('st-today').value = TM.isoDay(today0)
+      let days = new Set()
+      const iso = TM.isoDay
+      const demo = () => {
+        const t = new Date($('st-today').value + 'T00:00:00'); days = new Set()
+        for (const back of [1, 2, 3, 6, 7, 8, 9, 10, 15, 16]) { const x = new Date(t); x.setDate(x.getDate() - back); days.add(iso(x)) }
+      }
+      const drawCal = () => {
+        const t = new Date($('st-today').value + 'T00:00:00')
+        const start = new Date(t); start.setDate(start.getDate() - 34)
+        while (start.getDay() !== 1) start.setDate(start.getDate() - 1)
+        const cells = []
+        for (let x = new Date(start); x <= t || x.getDay() !== 1; x.setDate(x.getDate() + 1)) {
+          const k = iso(x), future = x > t
+          cells.push(`<button type="button" data-d="${k}" data-on="${days.has(k)}" data-today="${k === iso(t)}" ${future ? 'disabled style="opacity:.3"' : ''} title="${k}">${x.getDate()}</button>`)
+          if (cells.length > 49) break
+        }
+        $('st-cal').innerHTML = cells.join('')
+        $('st-cal').querySelectorAll('button:not(:disabled)').forEach((b) => (b.onclick = () => { days.has(b.dataset.d) ? days.delete(b.dataset.d) : days.add(b.dataset.d); drawCal() }))
+        const s = TM.streaks([...days], iso(t))
+        $('st-out').innerHTML = `<dl class="kv"><dt>Hôm nay đã học?</dt><dd>${s.studiedToday ? 'Có' : 'Chưa'}</dd><dt>Chuỗi hiện tại</dt><dd>${s.current} ngày ${!s.studiedToday && s.current ? '(tính đến hôm qua — học hôm nay để giữ chuỗi)' : ''}</dd><dt>Chuỗi dài nhất</dt><dd>${s.longest} ngày</dd></dl>`
+      }
+      $('st-today').oninput = drawCal
+      $('st-clear').onclick = () => { days = new Set(); drawCal() }
+      $('st-demo').onclick = () => { demo(); drawCal() }
+      demo(); drawCal()
+
+      // ---- Timezone ----
+      const tz = () => {
+        const v = $('tz-utc').value
+        if (!v) return
+        const utc = new Date(v + ':00Z'), local = new Date(utc.getTime() + 7 * 3600000)
+        const dUtc = v.slice(0, 10), dLocal = local.toISOString().slice(0, 10), hh = local.toISOString().slice(11, 16)
+        $('tz-out').innerHTML = `UTC: ${dUtc} ${v.slice(11)} → giờ VN: <b>${dLocal} ${hh}</b> → StudyDate = <b>${dLocal}</b>${dLocal !== dUtc ? ' <span class="chip chip-warn">khác ngày UTC!</span>' : ''}`
+      }
+      $('tz-utc').oninput = tz
+      tz()
+    })
+  </script>
+</body>
+</html>

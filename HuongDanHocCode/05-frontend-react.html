@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>05. Frontend React</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .nest { padding: 10px 12px; margin: 6px 0 0; border: 2px solid var(--border); border-radius: 12px; background: var(--surface); cursor: pointer; }
+    .nest > .nest { margin-left: 18px; }
+    .nest > b { font-family: var(--mono); font-size: 13px; }
+    .nest.hl { border-color: var(--primary); background: var(--primary-soft); }
+    .states { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .states .card[data-on='true'] { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 3px var(--accent); }
+    .race { position: relative; height: 120px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); overflow: hidden; }
+    .race .lane-bar { position: absolute; left: 0; height: 26px; border-radius: 6px; padding: 3px 8px; font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap; transition: width linear; }
+    .screen { padding: 12px; border: 2px dashed var(--border-strong); border-radius: 10px; font-weight: 800; text-align: center; }
+  </style>
+</head>
+<body data-lesson="l05">
+  <header id="top"></header>
+  <div class="layout">
+    <nav class="toc" id="toc"></nav>
+    <main class="content">
+      <header id="hero"></header>
+
+      <section class="sec" id="khoi-dong">
+        <h2>1. Khởi động: từ index.html tới App</h2>
+        <p>Vite phục vụ <code>index.html</code> có <code>&lt;div id="root"&gt;</code> và nạp <code>src/main.jsx</code>. File này nạp CSS, rồi bọc <code>App</code> trong nhiều lớp. Bấm từng lớp:</p>
+        <div id="nest"></div>
+        <div class="sim-out" id="nest-out">Bấm một lớp.</div>
+        <script type="text/x-code" data-lang="js" data-src="ToeicMindFE/src/main.jsx">
+          createRoot(document.getElementById('root')).render(
+            <StrictMode>
+              <BrowserRouter>
+                <ToastProvider>
+                  <ConfirmProvider>
+                    <App />
+                  </ConfirmProvider>
+                </ToastProvider>
+              </BrowserRouter>
+            </StrictMode>,
+          )
+        </script>
+        <div class="callout mem"><b class="title">Mẹo nhớ “S-B-T-C-A”</b><b>S</b>trict → <b>B</b>rowser Router → <b>T</b>oast → <b>C</b>onfirm → <b>A</b>pp. Lớp ngoài cung cấp thứ mà lớp trong dùng: App cần Router (để <code>useNavigate</code>), các trang cần Toast/Confirm.</div>
+      </section>
+
+      <section class="sec" id="app-jsx">
+        <h2>2. App.jsx: 3 trạng thái</h2>
+        <div class="states">
+          <div class="card" data-st="restoring"><h4>⏳ Đang khôi phục</h4><p class="small"><code>restoring = true</code>. Có phiên cũ trong localStorage → gọi <code>getMe()</code> kiểm tra. Hiện “Đang kiểm tra phiên đăng nhập…”.</p></div>
+          <div class="card" data-st="guest"><h4>🚪 Chưa đăng nhập</h4><p class="small"><code>session = null</code>. Chỉ có <code>/login</code>, <code>/forgot-password</code>; mọi đường khác chuyển về <code>/login</code> và nhớ trang định mở (<code>state.from</code>).</p></div>
+          <div class="card" data-st="user"><h4>✅ Đã đăng nhập</h4><p class="small"><code>LearnerLayout</code> (menu) + <code>LearnerRoutes</code> (các trang). Có thể hiện hộp “Đặt mật khẩu” cho tài khoản Google.</p></div>
+        </div>
+        <div class="sim">
+          <div class="sim-title">Thử: mở lại trang web sau một thời gian</div>
+          <div class="form-row">
+            <label>localStorage có phiên?<select id="ap-saved"><option value="1">Có</option><option value="0">Không</option></select></label>
+            <label>getMe() trả về<select id="ap-me"><option value="200">200 (token còn hạn)</option><option value="401r">401 → refresh thành công</option><option value="401">401 → refresh cũng hỏng</option><option value="admin">200 nhưng role không hợp lệ (vd. Admin mở nhầm)</option></select></label>
+            <label>Đang mở URL<input type="text" id="ap-url" value="/vocab/play?scope=level-2" /></label>
+            <button class="btn btn-primary" id="ap-run" type="button">Mở trang</button>
+          </div>
+          <div class="log" id="ap-log"></div>
+        </div>
+        <p class="small"><a class="src" data-src="ToeicMindFE/src/App.jsx:78">getMe khi khởi động</a> · <a class="src" data-src="ToeicMindFE/src/App.jsx:136">handleAuthSuccess</a> · <a class="src" data-src="ToeicMindFE/src/App.jsx:174">if (restoring)</a></p>
+        <div class="recall"><b>Vì sao App không tin luôn phiên trong localStorage mà phải gọi getMe()?</b><div class="reveal">Phiên có thể đã hết hạn, tài khoản có thể đã bị khóa, hoặc thông tin user (tên, hasPassword) đã đổi. getMe() xác nhận với máy chủ và lấy user mới nhất; nếu access token hết hạn thì apiClient tự refresh ở giữa.</div></div>
+      </section>
+
+      <section class="sec" id="dinh-tuyen">
+        <h2>3. Định tuyến: LearnerRoutes, lazy, cổng /welcome</h2>
+        <p><a class="src" data-src="ToeicMindFE/src/routes/LearnerRoutes.jsx:20"></a> khai báo <b>18 trang tải lazy</b> (chỉ tải file JS khi mở lần đầu). Trang chủ, /welcome, tài khoản nạp thẳng vì luôn cần.</p>
+        <script type="text/x-code" data-lang="js" data-cap="React.lazy + Suspense">
+          const AttemptPage = lazy(() => import('../features/exams/AttemptPage.jsx'))   // Vite tách thành file JS riêng
+          // ...
+          <Suspense fallback={<Loading />}>        {/* hiện "Đang tải…" trong lúc tải file */}
+            <Routes>
+              <Route path="/attempt/:attemptId" element={<AttemptPage />} />
+            </Routes>
+          </Suspense>
+        </script>
+        <div class="sim">
+          <div class="sim-title">Thử: gõ một đường dẫn</div>
+          <div class="form-row">
+            <label>URL<input type="text" id="rt-url" value="/attempt/42" style="min-width:260px" /></label>
+            <label>Đã đặt mục tiêu?<select id="rt-gate"><option value="ok">Rồi</option><option value="required">Chưa (tài khoản mới)</option></select></label>
+          </div>
+          <div class="sim-out" id="rt-out"></div>
+        </div>
+        <div class="sim">
+          <div class="sim-title">Thử: safeReturnPath — chống chuyển hướng ra ngoài sau đăng nhập</div>
+          <div class="form-row">
+            <label>state.from<input type="text" id="sp-in" value="//evil.example/login" style="min-width:260px" /></label>
+            <span class="btn-row" id="sp-quick"></span>
+          </div>
+          <div class="sim-out" id="sp-out"></div>
+        </div>
+        <script type="text/x-code" data-lang="js" data-src="ToeicMindFE/src/routes/learnerRoutes.js:33">
+          export function safeReturnPath(value) {
+            if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//') || value.includes('\\'))
+              return LANDING_PATH                                               // '/'
+            if (/^\/(login|forgot-password|registered)(\/|\?|$)/.test(value)) return LANDING_PATH   // tránh vòng lặp
+            return value
+          }
+        </script>
+        <p class="small">Cổng hồ sơ: <a class="src" data-src="ToeicMindFE/src/features/plan/useProfileGate.js:27"></a> gọi <code>GET /api/me/profile</code> một lần; đã đặt mục tiêu thì nhớ trong localStorage (<code>toeicmind_fe_profile_ok_{userId}</code>) để lần sau khỏi hỏi lại. Lỗi mạng không chặn người học.</p>
+      </section>
+
+      <section class="sec" id="goi-api">
+        <h2>4. Ba tầng gọi API</h2>
+        <div class="grid-3">
+          <div class="card"><h4>① Hàm API của tính năng</h4><p class="small">Mỗi tính năng có <code>services/xApi.js</code>, mỗi hàm 1 dòng, đặt tên theo việc: <code>startAttempt</code>, <code>reviewVocab</code>… Component chỉ gọi tầng này.</p><p class="small"><a class="src" data-src="ToeicMindFE/src/features/exams/services/examApi.js:17"></a></p></div>
+          <div class="card"><h4>② learnerHttp</h4><p class="small">Gắn <code>Authorization: Bearer</code> từ phiên hiện tại, dựng query string (bỏ giá trị rỗng), gặp <b>402 VIP_REQUIRED</b> thì báo cho người nghe (hiện hộp mời mua VIP).</p><p class="small"><a class="src" data-src="ToeicMindFE/src/lib/learnerHttp.js:23"></a></p></div>
+          <div class="card"><h4>③ apiClient</h4><p class="small"><code>fetch</code> + timeout 60 s, đọc JSON, đổi lỗi thành <code>ApiError {status, code, message}</code> có câu tiếng Việt, gặp 401 thì refresh 1 lần dùng chung.</p><p class="small"><a class="src" data-src="ToeicMindFE/src/lib/apiClient.js:162"></a></p></div>
+        </div>
+        <div class="sim">
+          <div class="sim-title">Thử: withQuery — dựng URL có query</div>
+          <div class="form-row">
+            <label>Đường dẫn<input type="text" id="wq-path" value="/attempts" /></label>
+            <label>Tham số (JSON)<input type="text" id="wq-q" value='{"page":2,"pageSize":10,"mode":"","examId":null,"onlyVip":false,"scope":"FULL"}' style="min-width:420px" /></label>
+          </div>
+          <div class="sim-out" id="wq-out"></div>
+        </div>
+        <div class="callout tip"><b class="title">Lợi ích của việc chia tầng</b>Đổi cách gắn token, đổi xử lý lỗi, thêm timeout… chỉ sửa 1 file thay vì 60 file. Component chỉ thấy “gọi hàm, nhận dữ liệu hoặc ApiError”.</div>
+      </section>
+
+      <section class="sec" id="hooks">
+        <h2>5. Hook dùng chung</h2>
+        <h3>useAsync — chống “kết quả cũ đè kết quả mới”</h3>
+        <p>Người học bấm tab <b>Part 3</b> (máy chủ trả chậm 2 giây) rồi bấm ngay <b>Part 5</b> (trả nhanh 0,5 giây). Không cẩn thận thì kết quả Part 3 về sau và <b>đè lên</b> màn Part 5.</p>
+        <div class="sim">
+          <div class="sim-title">Thử: cuộc đua của 2 request</div>
+          <div class="form-row">
+            <label>Cách viết<select id="ra-mode"><option value="naive">useEffect + setState thường</option><option value="safe">useAsync (có token/active)</option></select></label>
+            <button class="btn btn-primary" id="ra-run" type="button">Bấm Part 3 rồi Part 5</button>
+          </div>
+          <div class="race" id="ra-track"></div>
+          <div class="grid-2" style="margin-top:10px"><div><span class="small muted">Tab đang chọn</span><div class="screen" id="ra-tab">—</div></div><div><span class="small muted">Dữ liệu đang hiển thị</span><div class="screen" id="ra-screen">—</div></div></div>
+        </div>
+        <script type="text/x-code" data-lang="js" data-src="ToeicMindFE/src/hooks/useAsync.js:6">
+          export function useAsync(task, deps = []) {
+            const token = `${JSON.stringify(deps)}#${nonce}`     // "chìa khóa" của lần tải hiện tại
+            useEffect(() => {
+              let active = true
+              latestTask.current().then((data) => { if (active) setResult({ token, data, error: null }) })
+              return () => { active = false }                    // deps đổi → bỏ kết quả lần cũ
+            }, [token])
+            const loading = result.token !== token               // kết quả chưa khớp chìa khóa → coi như đang tải
+            return { data: loading ? undefined : result.data, error, loading, reload, setData }
+          }
+        </script>
+        <div class="grid-3">
+          <div class="card"><h4>useStoredState</h4><p class="small">Như <code>useState</code> nhưng nhớ vào localStorage (vd. cỡ chữ, tốc độ audio). Storage bị chặn vẫn chạy bằng bộ nhớ.</p></div>
+          <div class="card"><h4>ToastProvider</h4><p class="small">Context cung cấp <code>toast.success/error(...)</code>: thông báo nhỏ góc màn hình, tự tắt.</p></div>
+          <div class="card"><h4>ConfirmProvider</h4><p class="small"><code>await confirm({ title, message })</code> trả <code>true/false</code> — hộp xác nhận đẹp thay cho <code>window.confirm</code>.</p></div>
+        </div>
+      </section>
+
+      <section class="sec" id="admin-khac">
+        <h2>6. Web Admin khác gì?</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th></th><th>Web người học (ToeicMindFE)</th><th>Web Admin (ToeicMindAdmin)</th></tr></thead>
+          <tbody>
+            <tr><td>Bọc ngoài</td><td>StrictMode → BrowserRouter → Toast → Confirm → App</td><td>StrictMode → <b>DesktopOnly</b> → RouterProvider (createBrowserRouter)</td></tr>
+            <tr><td>Màn hình</td><td>Điện thoại → máy tính (responsive)</td><td>Chỉ ≥ 1024 px (<a class="src" data-src="ToeicMindAdmin/src/components/DesktopOnly.jsx:4"></a>)</td></tr>
+            <tr><td>Tải trang</td><td>18 trang lazy</td><td>Nạp thẳng 12 View (ít người dùng, máy tính)</td></tr>
+            <tr><td>Gọi API</td><td><code>learnerHttp</code> tự gắn token</td><td>Hàm trong <code>adminApi.js</code> nhận <code>token</code> làm tham số đầu; vẫn dùng chung kiểu <code>apiClient</code></td></tr>
+            <tr><td>Danh sách</td><td><code>useAsync</code></td><td><code>usePagedList</code>: chờ 200 ms sau khi gõ lọc mới gọi API (debounce) (<a class="src" data-src="ToeicMindAdmin/src/features/exams/hooks/usePagedList.js:4"></a>)</td></tr>
+            <tr><td>Phiên</td><td><code>toeicmind_fe_session</code></td><td><code>toeicmind_admin_session</code>, chỉ chấp nhận role ADMIN</td></tr>
+            <tr><td>Đường dẫn</td><td>/, /plan, /tests, /vocab…</td><td>/dashboard, /exams, /exams/new, /exams/:id/edit, /directions, /media, /catalog, /placement-tests, /grammar, /users, /vip, /reports, /account (<a class="src" data-src="ToeicMindAdmin/src/routes/adminRoutes.js:2"></a>)</td></tr>
+            <tr><td>Thư viện thêm</td><td>dompurify</td><td>xlsx (SheetJS) để đọc Excel ngay trên trình duyệt</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="sec" id="kiem-tra">
+        <h2>Kiểm tra nhanh</h2>
+        <div data-quiz></div>
+      </section>
+      <nav id="footer-nav"></nav>
+    </main>
+    <aside class="aside" id="aside"></aside>
+  </div>
+
+  <script src="assets/course.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    TM.ready.push(() => {
+      const esc = TM.esc
+      // ---- Provider nest ----
+      const N = [
+        ['StrictMode', 'Chỉ chạy khi dev: render 2 lần, chạy effect 2 lần để lộ lỗi quên dọn dẹp (cleanup). Bản build không có tác dụng gì.'],
+        ['BrowserRouter', 'React Router 7: đọc URL thật (không dùng #), cung cấp useNavigate, useLocation, useParams cho mọi thứ bên trong.'],
+        ['ToastProvider', 'Context hiển thị thông báo nhỏ. Trang nào cũng gọi được useToast().'],
+        ['ConfirmProvider', 'Context hộp xác nhận: const ok = await confirm({...}).'],
+        ['App', 'Giữ state phiên đăng nhập; chọn hiển thị màn chờ / khu đăng nhập / khu học.'],
+      ]
+      const build = (i) => (i >= N.length ? '' : `<div class="nest" data-i="${i}"><b>&lt;${N[i][0]}&gt;</b>${build(i + 1)}</div>`)
+      document.getElementById('nest').innerHTML = build(0)
+      document.querySelectorAll('#nest .nest').forEach((el) => el.addEventListener('click', (e) => {
+        e.stopPropagation()
+        document.querySelectorAll('#nest .nest').forEach((x) => x.classList.toggle('hl', x === el))
+        const [n, d] = N[el.dataset.i]
+        document.getElementById('nest-out').innerHTML = `<b>${n}</b> — ${d}`
+      }))
+
+      // ---- App states ----
+      const mark = (st) => document.querySelectorAll('.states .card').forEach((c) => (c.dataset.on = String(c.dataset.st === st)))
+      document.getElementById('ap-run').onclick = () => {
+        const saved = document.getElementById('ap-saved').value === '1', me = document.getElementById('ap-me').value
+        const url = document.getElementById('ap-url').value || '/'
+        const L = []
+        if (!saved) {
+          L.push('loadSavedSession() → null ⇒ restoring = false, session = null')
+          L.push(`<span class="warn">Trạng thái: 🚪 Chưa đăng nhập. Route "*" chuyển ${esc(url)} → /login, state.from = "${esc(url)}"</span>`)
+          L.push(`<span class="dim">Đăng nhập xong: AfterLogin chuyển tới safeReturnPath(from) = ${esc(url)}</span>`)
+          mark('guest')
+        } else {
+          L.push('loadSavedSession() → có ⇒ restoring = true → <b>⏳ Đang kiểm tra phiên…</b>')
+          L.push('useEffect: getMe(saved.accessToken) → GET /api/auth/me')
+          if (me === '200' || me === '401r') {
+            if (me === '401r') L.push('<span class="warn">401 → apiClient tự gọi /auth/refresh → gửi lại /auth/me → 200</span>')
+            L.push('sessionData({...saved, user}) → isAuthSession OK → setSession, persist, restoring = false')
+            L.push(`<span class="ok">Trạng thái: ✅ Đã đăng nhập, ở lại đúng ${esc(url)}</span>`)
+            mark('user')
+          } else {
+            L.push(me === '401' ? '<span class="bad">401 và refresh cũng 401 → xóa phiên</span>' : '<span class="bad">isAuthSession thất bại → ném lỗi "Tài khoản không có quyền truy cập khu vực này."</span>')
+            L.push(`<span class="warn">Trạng thái: 🚪 Chưa đăng nhập, hiện thông báo; toLogin(true) nhớ trang ${esc(url)}</span>`)
+            mark('guest')
+          }
+        }
+        document.getElementById('ap-log').innerHTML = L.join('<br>')
+      }
+      document.getElementById('ap-run').click()
+
+      // ---- Route lookup ----
+      const R = [
+        ['/', 'HomePage', false, 'home'], ['/welcome', 'WelcomePage', false, null], ['/plan', 'PlanPage', true, 'plan'], ['/placement', 'PlacementPage', true, 'plan'],
+        ['/tests', 'TestsPage', true, 'tests'], ['/attempt/:attemptId', 'AttemptPage', true, 'tests'], ['/result/:attemptId', 'ResultPage', true, 'history'], ['/review/:attemptId', 'ReviewPage', true, 'history'],
+        ['/history', 'HistoryPage', true, 'history'], ['/listen', '→ chuyển /listen/dictation', false, 'listen'], ['/listen/:tab', 'BankPage kind="listen"', true, 'listen'], ['/read', '→ chuyển /read/grammar', false, 'read'],
+        ['/read/grammar/topics/:topicId', 'GrammarTopicPage', true, 'read'], ['/read/:tab', 'BankPage kind="read"', true, 'read'], ['/dictation/items', 'DictationItemsPage', true, 'listen'], ['/dictation/item/:itemId', 'DictationTrainerPage', true, 'listen'],
+        ['/vocab', 'VocabHomePage', true, 'vocab'], ['/vocab/learn', '→ chuyển /vocab/play (giữ query)', false, 'vocab'], ['/vocab/play', 'VocabPlayPage', true, 'vocab'], ['/vocab/words', 'VocabWordsPage', true, 'vocab'], ['/vocab/mine', 'MyVocabPage', true, 'vocab'],
+        ['/reports', 'ReportsPage', true, null], ['/vip', 'VipPage', true, 'vip'], ['/vip/result', 'VipResultPage', true, 'vip'], ['/account', 'UserInfoPage', false, null], ['/login', 'AfterLogin → safeReturnPath(state.from)', false, null],
+      ]
+      const match = (pattern, path) => {
+        const re = new RegExp('^' + pattern.replace(/:[a-zA-Z]+/g, '([^/]+)') + '/?$')
+        const m = path.match(re)
+        if (!m) return null
+        const names = (pattern.match(/:[a-zA-Z]+/g) || []).map((x) => x.slice(1))
+        return Object.fromEntries(names.map((n, i) => [n, m[i + 1]]))
+      }
+      const rt = () => {
+        const raw = document.getElementById('rt-url').value.trim() || '/'
+        const path = raw.split(/[?#]/)[0]
+        const gate = document.getElementById('rt-gate').value
+        let out
+        if (gate === 'required' && path !== '/welcome') {
+          out = `<span class="chip chip-warn">Cổng hồ sơ</span> Chưa đặt mục tiêu → <b>Navigate /welcome</b>, nhớ from = <code>${esc(raw)}</code>. Lưu mục tiêu xong mới quay lại.`
+        } else {
+          let hit = null
+          for (const r of R) { const p = match(r[0], path); if (p) { hit = [r, p]; break } }
+          if (!hit) out = '<span class="chip chip-bad">Không khớp</span> Route <code>*</code> → chuyển về trang chủ.'
+          else {
+            const [[pat, comp, lazy, nav], params] = hit
+            out = `<dl class="kv"><dt>Khớp route</dt><dd><code>${esc(pat)}</code></dd><dt>Component</dt><dd>${esc(comp)}</dd>
+              <dt>Tải</dt><dd>${lazy ? 'lazy — lần đầu tải file JS riêng, hiện &lt;Loading /&gt;' : 'nạp sẵn trong bản đầu'}</dd>
+              <dt>useParams()</dt><dd><code>${esc(JSON.stringify(params))}</code></dd><dt>Menu sáng</dt><dd>${nav || '(không mục nào)'}</dd></dl>`
+          }
+        }
+        document.getElementById('rt-out').innerHTML = out
+      }
+      document.getElementById('rt-url').oninput = rt
+      document.getElementById('rt-gate').onchange = rt
+      rt()
+
+      // ---- safeReturnPath (chép từ learnerRoutes.js) ----
+      function safeReturnPath(value) {
+        if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return '/'
+        if (/^\/(login|forgot-password|registered)(\/|\?|$)/.test(value)) return '/'
+        return value
+      }
+      const sp = () => {
+        const v = document.getElementById('sp-in').value
+        const r = safeReturnPath(v)
+        const why = r === v ? 'đường dẫn nội bộ hợp lệ' : !v.startsWith('/') ? 'không bắt đầu bằng "/" (URL tuyệt đối)' : v.startsWith('//') ? '"//host" là URL tới trang khác!' : v.includes('\\') ? 'có dấu \\ (trình duyệt có thể hiểu thành //)' : 'trỏ về trang đăng nhập → tránh vòng lặp'
+        document.getElementById('sp-out').innerHTML = `Kết quả: <code>${esc(r)}</code> — ${why}`
+      }
+      document.getElementById('sp-quick').innerHTML = ['/vip/result?status=PAID', '//evil.example', 'https://evil.example', '/\\evil.example', '/login?x=1'].map((x) => `<button class="btn btn-sm" type="button">${esc(x)}</button>`).join('')
+      document.querySelectorAll('#sp-quick button').forEach((b) => (b.onclick = () => { document.getElementById('sp-in').value = b.textContent; sp() }))
+      document.getElementById('sp-in').oninput = sp
+      sp()
+
+      // ---- withQuery ----
+      const wq = () => {
+        let q
+        try { q = JSON.parse(document.getElementById('wq-q').value) } catch { document.getElementById('wq-out').textContent = 'JSON chưa hợp lệ'; return }
+        const params = new URLSearchParams(), skipped = []
+        for (const [k, v] of Object.entries(q || {})) {
+          if (v === undefined || v === null || v === '' || v === false) { skipped.push(k); continue }
+          params.set(k, String(v))
+        }
+        const t = params.toString(), path = document.getElementById('wq-path').value
+        document.getElementById('wq-out').innerHTML = `<code>${esc(t ? `${path}?${t}` : path)}</code>${skipped.length ? `<div class="small muted">Bỏ qua (rỗng/null/false): ${skipped.map(esc).join(', ')}</div>` : ''}`
+      }
+      document.getElementById('wq-q').oninput = wq
+      document.getElementById('wq-path').oninput = wq
+      wq()
+
+      // ---- Race ----
+      const track = document.getElementById('ra-track')
+      let timers = []
+      document.getElementById('ra-run').onclick = () => {
+        timers.forEach(clearTimeout); timers = []
+        const safe = document.getElementById('ra-mode').value === 'safe'
+        const tab = document.getElementById('ra-tab'), screen = document.getElementById('ra-screen')
+        track.innerHTML = `<div class="lane-bar" style="top:14px;width:0;background:#b45309">Part 3 (2 giây)</div><div class="lane-bar" style="top:52px;width:0;background:#25634d">Part 5 (0,5 giây)</div><div class="small muted" style="position:absolute;bottom:6px;left:8px" id="ra-note"></div>`
+        const [a, b] = track.querySelectorAll('.lane-bar')
+        let current = 'Part 3'
+        tab.textContent = 'Part 3'; screen.textContent = '⏳ đang tải…'
+        requestAnimationFrame(() => { a.style.transition = 'width 2s linear'; a.style.width = '92%' })
+        timers.push(setTimeout(() => {
+          current = 'Part 5'; tab.textContent = 'Part 5'; screen.textContent = '⏳ đang tải…'
+          b.style.left = '14%'; b.style.transition = 'width .5s linear'; b.style.width = '23%'
+          document.getElementById('ra-note').textContent = safe ? 'deps đổi → cleanup đặt active = false cho request Part 3' : 'Request Part 3 vẫn chạy và không ai bỏ kết quả của nó'
+        }, 300))
+        timers.push(setTimeout(() => { screen.textContent = '📄 Dữ liệu Part 5'; screen.style.background = 'var(--ok-bg)' }, 800))
+        timers.push(setTimeout(() => {
+          if (safe) { document.getElementById('ra-note').textContent = '✓ Part 3 về sau nhưng active = false → bỏ qua. Màn hình đúng.'; screen.style.background = 'var(--ok-bg)' }
+          else { screen.textContent = '📄 Dữ liệu Part 3 ❌'; screen.style.background = 'var(--bad-bg)'; document.getElementById('ra-note').textContent = '✗ Tab ghi Part 5 nhưng màn hình hiện dữ liệu Part 3!' }
+        }, 2000))
+        screen.style.background = ''
+      }
+    })
+  </script>
+</body>
+</html>

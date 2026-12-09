@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>09. Từ vựng và thuật toán SM-2</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .mode-tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 800; color: #fff; }
+    .m-quiz { background: #25634d; } .m-match { background: #6b5ca5; } .m-scramble { background: #b45309; } .m-tf { background: #8a8f98; }
+    .m-fill { background: #1557b0; } .m-flash { background: #a16207; } .m-missing { background: #b34040; }
+    .slots { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .slot { padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: 12px; }
+    .slot b { display: block; }
+    .round-sep { padding: 0 6px; font-weight: 800; color: var(--muted); }
+    .q-row { display: grid; grid-template-columns: 120px 90px 120px 80px 1fr; gap: 8px; align-items: center; margin: 4px 0; }
+    .sm-hist td { font-family: var(--mono); font-size: 12.5px; }
+  </style>
+</head>
+<body data-lesson="l09">
+  <header id="top"></header>
+  <div class="layout">
+    <nav class="toc" id="toc"></nav>
+    <main class="content">
+      <header id="hero"></header>
+
+      <section class="sec" id="luong-tu-vung">
+        <h2>1. Luồng học từ vựng</h2>
+        <p>Chia việc rõ ràng: <b>FE</b> lo trò chơi (chọn dạng câu, chấm nhanh/chậm, ra mức quen 0–3). <b>BE</b> chỉ nhận mức quen của từng từ và tính <b>lịch ôn</b> bằng SM-2.</p>
+        <div data-flow="vocab"></div>
+      </section>
+
+      <section class="sec" id="chon-tu">
+        <h2>2. Chọn từ cho một phiên</h2>
+        <p><code>GET /api/vocab/study?mode=&amp;limit=&amp;examSetId=…</code> — phạm vi từ: đề (+Part) &gt; bộ đề (+Part) &gt; Part &gt; tất cả; có thể giao với bộ từ cá nhân, lọc CEFR.</p>
+        <div class="sim">
+          <div class="sim-title">Thử: máy chủ chọn bao nhiêu từ?</div>
+          <div class="form-row">
+            <label>Nguồn (mode)<select id="cs-mode"><option value="MIXED">Thông minh (MIXED)</option><option value="NEW">Chỉ từ mới (NEW)</option><option value="REVIEW">Chỉ ôn lại (REVIEW)</option><option value="PRACTICE">Luyện tự do (PRACTICE)</option></select></label>
+            <label>Số từ (limit)<select id="cs-limit"><option>5</option><option>10</option><option selected>20</option></select></label>
+            <label>Từ đến hạn trong phạm vi<input type="number" id="cs-due" value="8" style="width:80px" /></label>
+            <label>Từ mới (chưa học)<input type="number" id="cs-new" value="120" style="width:80px" /></label>
+            <label>Hạn mức từ mới/ngày<input type="number" id="cs-perday" value="10" style="width:80px" /></label>
+          </div>
+          <div class="sim-out" id="cs-out"></div>
+        </div>
+        <script type="text/x-code" data-lang="cs" data-src="ToeicMind/Services/Learning/VocabLearningService.cs:268">
+          var due   = ids.Where(id => progress[id].NextReviewAt <= now).OrderBy(id => progress[id].NextReviewAt);  // quá hạn lâu nhất trước
+          var fresh = ids.Where(id => !progress.ContainsKey(id)).OrderBy(id => id);                              // chưa có dòng tiến độ = từ mới
+          var dueTake = query.Mode == "NEW" ? 0 : Math.Min(due.Count, limit);
+          var newTake = query.Mode == "REVIEW" ? 0 : Math.Min(Math.Min(newLimit, fresh.Count), limit - dueTake);
+          picked = due.Take(dueTake).Concat(fresh.Take(newTake));
+        </script>
+      </section>
+
+      <section class="sec" id="bay-dang">
+        <h2>3. Bảy dạng câu hỏi và cách chia vòng</h2>
+        <div class="grid-4" id="modes"></div>
+        <p>Mỗi từ được hỏi bằng <b>2–3 dạng khác nhau</b>. Các câu xếp theo <b>vòng</b>: vòng 1 là câu đầu của mọi từ, vòng 2 là câu thứ hai… nên hai câu của cùng một từ luôn cách nhau cả một vòng — đo được <b>nhớ thật</b> chứ không phải nhớ câu vừa thấy.</p>
+        <div class="sim">
+          <div class="sim-title">Mô phỏng planSession (chép từ planner.js)</div>
+          <div class="form-row">
+            <label>Số từ<input type="number" id="pl-n" value="6" min="1" max="12" style="width:70px" /></label>
+            <label>Độ quen ban đầu (level 0–3)<select id="pl-lv"><option value="0">0 — từ mới</option><option value="1">1</option><option value="2">2</option><option value="3">3 — đã thuộc</option></select></label>
+            <button class="btn btn-primary" id="pl-run" type="button">Lập kế hoạch</button>
+          </div>
+          <div class="table-wrap"><table id="pl-table"></table></div>
+          <div class="small muted" style="margin:6px 0">Thứ tự câu trong phiên (ghép cặp gom 3–6 từ thành 1 lượt):</div>
+          <div class="slots" id="pl-slots"></div>
+          <div class="small" id="pl-note" style="margin-top:6px"></div>
+        </div>
+        <p class="small">Trọng số chọn dạng: <code>(strong(level) ? 1 : 0.25) / (1 + số lần đã dùng)²</code> — dạng “yếu” (Đúng/Sai 50% đoán mò, Thẻ tự chấm) ít được chọn với từ đã quen; dạng đã dùng nhiều trong phiên ít được chọn lại. <a class="src" data-src="ToeicMindFE/src/features/vocab/engine/planner.js:49"></a> · <a class="src" data-src="ToeicMindFE/src/features/vocab/engine/modeCatalog.js:11"></a></p>
+      </section>
+
+      <section class="sec" id="cham-tu">
+        <h2>4. Chấm một từ: câu → loại → mức quen 0–3</h2>
+        <div class="grid-2">
+          <div class="card"><h4>① Mỗi câu → 1 loại</h4><p class="small"><b>wrong</b> (sai) · <b>slow</b> (đúng nhưng quá giờ hoặc dùng gợi ý) · <b>fast</b> (đúng, dưới nửa thời gian) · <b>good</b> (còn lại). Giờ “chậm” = (gốc theo dạng + ms/chữ cái) × (1 + 0,2 × level).</p></div>
+          <div class="card"><h4>② Cả từ → mức quen (grade)</h4><p class="small">Sai hết → <b>0</b> Chưa quen · sai một phần → <b>1</b> Mới quen · đúng hết: điểm TB (slow 1, good 2, fast 3) ≥ 2,5 → <b>3</b> Rất quen; ≥ 1,75 → <b>2</b> Quen; còn lại 1.</p></div>
+        </div>
+        <div class="sim">
+          <div class="sim-title">Thử: từ “negotiate” được hỏi 3 câu</div>
+          <div id="cl-rows"></div>
+          <div class="sim-out" id="cl-out"></div>
+        </div>
+        <script type="text/x-code" data-lang="js" data-src="ToeicMindFE/src/features/vocab/engine/scoring.js:50">
+          export function evaluateWord(results) {
+            const wrong = results.filter((r) => r.cls === 'wrong').length
+            const correct = results.length - wrong
+            const average = results.reduce((sum, r) => sum + CLS_POINTS[r.cls], 0) / results.length
+            if (correct === 0) grade = 0
+            else if (wrong > 0) grade = 1
+            else grade = average >= 2.5 ? 3 : average >= 1.75 ? 2 : 1
+          }
+        </script>
+      </section>
+
+      <section class="sec" id="sm2">
+        <h2>5. SM-2 cải biên — tính lịch ôn</h2>
+        <p>Máy chủ lưu cho mỗi (người, từ) một dòng <code>UserVocabProgress</code>: <code>Repetitions</code>, <code>IntervalDays</code>, <code>EaseFactor</code> (1,3–3,0, mặc định 2,5), <code>Lapses</code>, <code>NextReviewAt</code>, <code>Status</code>, <code>PendingChecks</code>.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Grade</th><th>Khoảng ôn mới</th><th>Ease</th><th>Khác</th></tr></thead>
+          <tbody>
+            <tr><td><span class="chip chip-bad">0 Quên</span></td><td><b>10 phút</b> nữa ôn lại</td><td>−0,2</td><td>Repetitions = 0, Lapses + 1</td></tr>
+            <tr><td><span class="chip chip-warn">1 Khó</span></td><td>lần đầu 1 ngày; sau đó max(I + 1, I × 1,2)</td><td>−0,15</td><td></td></tr>
+            <tr><td><span class="chip chip-info">2 Nhớ</span></td><td>1 → 3 → max(I + 1, I × Ease)</td><td>giữ</td><td>Repetitions + 1</td></tr>
+            <tr><td><span class="chip chip-ok">3 Dễ</span></td><td>4 → 7 → max(I + 2, I × Ease × 1,3)</td><td>+0,15</td><td>Repetitions + 1</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small">Khoảng ôn kẹp 1–365 ngày. <b>≥ 21 ngày → MASTERED</b> (đã thuộc). Làm tròn kiểu C# <code>Math.Round</code> = <b>làm tròn ngân hàng</b> (7,5 → 8 nhưng 2,5 → 2).</p>
+        <div class="sim">
+          <div class="sim-title">Máy mô phỏng lịch ôn (chép đúng VocabScheduler.cs)</div>
+          <div class="form-row">
+            <span class="small muted">Từ mới — bấm mức đánh giá cho lần ôn kế tiếp. Dòng nhỏ dưới nút là khoảng ôn sẽ nhận.</span>
+          </div>
+          <div class="grade-row" id="sm-grades"></div>
+          <div class="btn-row" style="justify-content:center;flex-wrap:wrap">
+            <button class="btn btn-sm" id="sm-easy" type="button">Phân loại thẻ: “Dễ” (EASY)</button>
+            <button class="btn btn-sm" id="sm-known" type="button">Đánh dấu “Đã thuộc” (KNOWN)</button>
+            <button class="btn btn-sm" id="sm-reset" type="button">Làm lại từ đầu</button>
+          </div>
+          <div class="grid-4" id="sm-state" style="margin-top:10px"></div>
+          <div class="table-wrap" style="margin-top:10px"><table class="sm-hist"><thead><tr><th>#</th><th>Hành động</th><th>Reps</th><th>Interval</th><th>Ease</th><th>Lapses</th><th>Pending</th><th>Status</th><th>Ôn lại sau</th></tr></thead><tbody id="sm-hist"></tbody></table></div>
+        </div>
+        <div class="tabs">
+          <div class="tab-list"><button>Dễ (EASY) + kiểm tra lại</button><button>Đã thuộc (KNOWN)</button><button>Code</button></div>
+          <div class="tab-panel">
+            <p class="small">Từ <b>mới</b> mà người học bấm “Dễ” ở bước phân loại thẻ lật: không tin ngay, đặt <code>PendingChecks = 2</code>. Mỗi lần kiểm tra (cách nhau 1 ngày) đúng thì giảm 1; lần cuối đúng → tính như ôn bình thường từ đầu (thường ra 4 ngày nếu “Dễ”). Sai bất kỳ lúc nào → bỏ kiểm tra, Ease −0,2, ôn ngay như từ đang học.</p>
+          </div>
+          <div class="tab-panel" hidden><p class="small">Người học tự khẳng định đã thuộc: <code>Status = MASTERED</code>, <code>IntervalDays = max(hiện tại, 21)</code>, Repetitions ≥ 2. Bỏ đánh dấu = gửi grade 0 → về LEARNING.</p></div>
+          <div class="tab-panel" hidden>
+            <script type="text/x-code" data-lang="cs" data-src="ToeicMind/Services/Learning/VocabScheduler.cs:110">
+              case 2:
+                  interval = reps == 0 ? 1 : reps == 1 ? 3 : Math.Max(interval + 1, (int)Math.Round(interval * (double)ease));
+                  reps++;
+                  break;
+              case 3:
+                  interval = reps == 0 ? 4 : reps == 1 ? 7 : Math.Max(interval + 2, (int)Math.Round(interval * (double)ease * 1.3));
+                  reps++;
+                  ease = Math.Min(MaxEase, ease + 0.15m);
+                  break;
+            </script>
+          </div>
+        </div>
+        <div class="recall"><b>Làm mục 🛠: tính tay 3 lần ôn liên tiếp “Nhớ” (grade 2) của một từ mới</b><div class="reveal">Lần 1: reps 0 → interval 1 ngày, reps 1. Lần 2: reps 1 → 3 ngày, reps 2. Lần 3: max(3 + 1, round(3 × 2,5 = 7,5)) = max(4, 8) = <b>8 ngày</b>, reps 3. Ease giữ 2,5. Chưa đến 21 ngày nên vẫn LEARNING.</div></div>
+      </section>
+
+      <section class="sec" id="bo-tu">
+        <h2>6. Bộ từ cá nhân và từ gắn với câu hỏi</h2>
+        <div class="grid-2">
+          <div class="card"><h4>Từ gắn với đề</h4><p class="small">Bảng <code>Vocabulary</code> (từ gốc, nghĩa, phiên âm, CEFR) + <code>VocabularyContext</code> (từ xuất hiện ở nhóm câu nào, dạng gặp trong bài, nghĩa theo ngữ cảnh, câu ví dụ). Admin nhập từ sheet <code>vocab</code> trong Excel đề. Phần xem lại đáp án hiện từ vựng của từng câu.</p></div>
+          <div class="card"><h4>Bộ từ riêng</h4><p class="small"><code>UserVocabSet</code> (tên bộ, unique theo người) + <code>UserVocabulary</code> (từ đã lưu, <code>SourceQuestionId</code> nhớ câu đã gặp). API <code>/api/me/vocabulary/sets</code> và <code>/api/me/vocabulary</code>. Học bộ riêng: <code>/vocab/study?mine=true&amp;userSetId=…</code>.</p></div>
+        </div>
+        <div class="callout tip"><b class="title">Quyền VIP</b>Từ thuộc bộ đề có <code>VocabAccess = VIP</code> chỉ hiện cho tài khoản VIP; gửi review từ không được phép → <code>402 VIP_REQUIRED</code>.</div>
+      </section>
+
+      <section class="sec" id="kiem-tra">
+        <h2>Kiểm tra nhanh</h2>
+        <div data-quiz></div>
+      </section>
+      <nav id="footer-nav"></nav>
+    </main>
+    <aside class="aside" id="aside"></aside>
+  </div>
+
+  <script src="assets/course.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    TM.flows.vocab = {
+      title: 'Một phiên học từ vựng',
+      actors: [
+        { id: 'ui', k: 'fe', name: 'VocabPlayPage', sub: 'VocabSession.jsx' },
+        { id: 'eng', k: 'fe', name: 'engine/', sub: 'planner + scoring' },
+        { id: 'api', k: 'api', name: 'VocabLearningController' },
+        { id: 'svc', k: 'api', name: 'VocabLearningService', sub: '+ VocabScheduler' },
+        { id: 'db', k: 'db', name: 'SQL Server', sub: 'UserVocabProgress' },
+      ],
+      steps: [
+        { f: 'ui', t: 'api', l: 'GET /vocab/study?mode=MIXED&limit=20…', n: 'Cấu hình phiên nằm trên URL (sessionLoader.parseConfig) để tải lại vẫn giữ.', s: ['ToeicMindFE/src/features/vocab/services/sessionLoader.js:3'] },
+        { f: 'svc', t: 'db', l: 'Đọc tiến độ + danh mục từ', n: 'Lọc theo phạm vi và quyền VIP; chọn từ đến hạn trước, rồi từ mới.', s: ['ToeicMind/Services/Learning/VocabLearningService.cs:268'] },
+        { f: 'api', t: 'ui', l: '200 { cards[], pool[], dueTotal, newTotal }', r: true, n: 'cards: mỗi từ kèm tiến độ (status, reps, interval, isDue, pendingChecks), tối đa 2 ngữ cảnh, ; pool: các từ gây nhiễu cho câu trắc nghiệm/ghép cặp.' },
+        { f: 'ui', t: 'ui', l: 'Từ mới: lật thẻ phân loại', n: 'Người học xếp từ mới vào “Dễ” hoặc “Cần học”. Từ “Dễ” gửi review kind = EASY.' },
+        { f: 'ui', t: 'eng', l: 'planSession(items, levelOf)', n: 'Mỗi từ 2–3 dạng, chia vòng.', s: ['ToeicMindFE/src/features/vocab/engine/planner.js:49'] },
+        { f: 'eng', t: 'ui', l: 'slots[] theo vòng', r: true },
+        { f: 'ui', t: 'eng', l: 'classify({ ok, ms, hint, mode })', n: 'Sau mỗi câu: wrong / slow / good / fast. Câu sau của cùng từ khó hơn nếu nhanh, dễ hơn nếu sai (adaptLevel).', s: ['ToeicMindFE/src/features/vocab/engine/scoring.js:27'] },
+        { f: 'ui', t: 'eng', l: 'evaluateWord(results)', n: 'Đủ các câu của một từ → grade 0–3.', s: ['ToeicMindFE/src/features/vocab/engine/scoring.js:50'] },
+        { f: 'ui', t: 'api', l: 'POST /vocab/{id}/review { grade }', n: 'Chỉ gửi với từ mới, từ đến hạn hoặc đang kiểm tra lại; luyện tự do từ chưa đến hạn thì không đổi lịch. Các lần ghi của một từ chạy nối tiếp.', s: ['ToeicMindFE/src/features/vocab/VocabSession.jsx:25'] },
+        { f: 'svc', t: 'svc', l: 'Easy / Known / Check / Next', n: 'Chọn hàm của VocabScheduler theo kind và PendingChecks.', s: ['ToeicMind/Services/Learning/VocabLearningService.cs:355'] },
+        { f: 'svc', t: 'db', l: 'UPSERT UserVocabProgress + StudyDay', s: ['ToeicMind/Models/Learning/UserVocabProgress.cs:11'] },
+        { f: 'api', t: 'ui', l: '200 { status, intervalDays, nextReviewAt }', r: true, n: 'Màn tổng kết hiện mức quen và ngày ôn lại của từng từ.' },
+      ],
+    }
+
+    TM.ready.push(() => {
+      const $ = (id) => document.getElementById(id), esc = TM.esc
+      // ---- Session selection ----
+      const cs = () => {
+        const mode = $('cs-mode').value, limit = Number($('cs-limit').value), due = Number($('cs-due').value), fresh = Number($('cs-new').value), perDay = Number($('cs-perday').value)
+        let html
+        if (mode === 'PRACTICE') html = `Lấy ngẫu nhiên <b>${Math.min(limit, due + fresh + 50)}</b> từ trong phạm vi (gồm cả từ chưa đến hạn). Từ chưa đến hạn: FE <b>không gửi</b> review → lịch ôn giữ nguyên.`
+        else {
+          const dueTake = mode === 'NEW' ? 0 : Math.min(due, limit)
+          const newTake = mode === 'REVIEW' ? 0 : Math.min(Math.min(perDay, fresh), limit - dueTake)
+          html = `dueTake = ${mode === 'NEW' ? '0 (chế độ NEW)' : `min(${due}, ${limit}) = ${dueTake}`}<br>newTake = ${mode === 'REVIEW' ? '0 (chế độ REVIEW)' : `min(min(${perDay}, ${fresh}), ${limit} − ${dueTake}) = ${newTake}`}<br>→ Phiên có <b>${dueTake + newTake}</b> từ: ${dueTake} từ ôn + ${newTake} từ mới.${dueTake + newTake === 0 ? ' <span class="chip chip-warn">Phiên rỗng</span>' : ''}`
+        }
+        $('cs-out').innerHTML = html
+      }
+      ;['cs-mode', 'cs-limit', 'cs-due', 'cs-new', 'cs-perday'].forEach((id) => ($(id).oninput = cs))
+      cs()
+
+      // ---- Modes ----
+      const MODES = {
+        quiz: ['Trắc nghiệm', 'Chọn nghĩa đúng / từ đúng. Cần ≥ 3 từ trong phiên.', () => true],
+        match: ['Ghép cặp', 'Nối từ – nghĩa, tính giờ. Gom 3–6 từ một lượt.', () => true],
+        scramble: ['Xếp chữ', 'Sắp xếp chữ cái. Từ dài 3–14 chữ.', () => true],
+        tf: ['Đúng/Sai', 'Phán đoán nhận định. Dạng “yếu” với từ level 3.', (l) => l <= 2],
+        fill: ['Điền từ', 'Điền vào câu ví dụ; mức cao phải tự gõ.', () => true],
+        flash: ['Thẻ ghi nhớ', 'Lật thẻ rồi tự chấm. Dạng “yếu” với level ≥ 2.', (l) => l <= 1],
+        missing: ['Điền chữ thiếu', 'Từ bị khuyết vài chữ cái.', () => true],
+      }
+      const IDS = Object.keys(MODES)
+      $('modes').innerHTML = IDS.map((id) => `<div class="card"><span class="mode-tag m-${id}">${id}</span><h4 style="margin:6px 0 2px">${MODES[id][0]}</h4><p class="small">${MODES[id][1]}</p></div>`).join('')
+
+      // ---- planSession port (rút gọn phần eligible: mọi dạng dùng được, quiz cần ≥ 3 từ) ----
+      const shuffle = (a) => TM.shuffle(a)
+      function chunkEvenly(entries, max = 6) {
+        const count = Math.ceil(entries.length / max), base = Math.floor(entries.length / count), extra = entries.length % count
+        const groups = []; let at = 0
+        for (let g = 0; g < count; g++) { const size = base + (g < extra ? 1 : 0); groups.push(entries.slice(at, at + size)); at += size }
+        return groups
+      }
+      function weightedIndex(w) { const t = w.reduce((s, x) => s + x, 0); let p = Math.random() * t; for (let i = 0; i < w.length; i++) { p -= w[i]; if (p <= 0) return i } return w.length - 1 }
+      function plan(words, level) {
+        const usable = (id) => id !== 'quiz' || words.length >= 3
+        const usage = Object.fromEntries(IDS.map((id) => [id, 0]))
+        const plans = []
+        for (const w of shuffle(words)) {
+          const eligible = IDS.filter(usable)
+          const want = Math.min(eligible.length, 2 + Math.floor(Math.random() * 2))
+          const pool = eligible.slice(), chosen = []
+          while (chosen.length < want) {
+            const weights = pool.map((id) => (MODES[id][2](level) ? 1 : 0.25) / (1 + usage[id]) ** 2)
+            const [id] = pool.splice(weightedIndex(weights), 1)
+            chosen.push(id); usage[id]++
+          }
+          plans.push({ w, modes: chosen, final: [] })
+        }
+        const rounds = Array.from({ length: Math.max(0, ...plans.map((p) => p.modes.length)) }, () => [])
+        plans.forEach((p) => p.modes.forEach((m, r) => rounds[r].push({ p, mode: m })))
+        const slots = [], notes = []
+        rounds.forEach((entries, round) => {
+          let grouped = entries.filter((e) => e.mode === 'match'), singles = entries.filter((e) => e.mode !== 'match')
+          if (grouped.length && grouped.length < 3) {
+            const donors = shuffle(singles.filter((e) => !e.p.modes.includes('match'))), need = 3 - grouped.length
+            if (donors.length >= need) {
+              donors.slice(0, need).forEach((e) => { e.mode = 'match'; e.p.modes[round] = 'match'; grouped.push(e) })
+              singles = singles.filter((e) => e.mode !== 'match')
+              notes.push(`Vòng ${round + 1}: chỉ ${3 - need} từ ghép cặp (&lt; 3) → kéo thêm ${need} từ khác sang ghép cặp.`)
+            } else {
+              grouped.splice(0).forEach((e) => {
+                const alt = shuffle(IDS.filter((id) => id !== 'match' && !e.p.modes.includes(id) && usable(id)))
+                if (!alt.length) return
+                e.mode = alt[0]; e.p.modes[round] = alt[0]; singles.push(e)
+              })
+              notes.push(`Vòng ${round + 1}: không đủ 3 từ cho ghép cặp → đổi sang dạng khác.`)
+            }
+          }
+          const rs = shuffle([...singles.map((e) => [e]), ...(grouped.length ? chunkEvenly(grouped) : [])].map((c) => ({ mode: c[0].mode, entries: c })))
+          const prev = slots[slots.length - 1]
+          const share = (a, b) => a.entries.some((x) => b.entries.some((y) => x.p.w === y.p.w))
+          if (prev && rs.length > 1 && share(prev, rs[0])) { const s = rs.findIndex((x) => !share(prev, x)); if (s > 0) [rs[0], rs[s]] = [rs[s], rs[0]] }
+          rs.forEach((s) => { s.entries.forEach((e) => e.p.final.push(s.mode)); slots.push({ ...s, round }) })
+        })
+        return { plans, slots, notes }
+      }
+      const WORDS = ['negotiate', 'invoice', 'deadline', 'supplier', 'refund', 'warehouse', 'brochure', 'itinerary', 'quarterly', 'colleague', 'overtime', 'shipment']
+      $('pl-run').onclick = () => {
+        const n = Math.max(1, Math.min(12, Number($('pl-n').value) || 1)), level = Number($('pl-lv').value)
+        const { plans, slots, notes } = plan(WORDS.slice(0, n), level)
+        const R = Math.max(...plans.map((p) => p.final.length))
+        $('pl-table').innerHTML = `<thead><tr><th>Từ</th>${Array.from({ length: R }, (_, i) => `<th>Vòng ${i + 1}</th>`).join('')}</tr></thead><tbody>${plans.map((p) => `<tr><td><b>${p.w}</b></td>${Array.from({ length: R }, (_, i) => `<td>${p.final[i] ? `<span class="mode-tag m-${p.final[i]}">${p.final[i]}</span>` : ''}</td>`).join('')}</tr>`).join('')}</tbody>`
+        let last = -1
+        $('pl-slots').innerHTML = slots.map((s) => { const sep = s.round !== last ? `<span class="round-sep">Vòng ${s.round + 1} ›</span>` : ''; last = s.round; return `${sep}<span class="slot"><span class="mode-tag m-${s.mode}">${s.mode}</span><b>${s.entries.map((e) => e.p.w).join(', ')}</b></span>` }).join('')
+        $('pl-note').innerHTML = (notes.join('<br>') || '') + `<br>Tổng ${slots.length} lượt câu hỏi cho ${n} từ.`
+      }
+      $('pl-run').click()
+
+      // ---- classify / evaluateWord ----
+      const BASE = { quiz: 7000, match: 7000, scramble: 12000, tf: 5000, fill: 12000, flash: 6000, missing: 11000 }, PER = { scramble: 600, missing: 500, fill: 400 }
+      const lemma = 'negotiate'
+      const slowLimit = (mode, level) => (BASE[mode] + (PER[mode] || 0) * lemma.length) * (1 + 0.2 * level)
+      const POINTS = { wrong: 0, slow: 1, good: 2, fast: 3 }
+      const ROWS = [['quiz', true, 3000, false], ['scramble', true, 9000, false], ['fill', true, 6000, false]]
+      $('cl-rows').innerHTML = ROWS.map((r, i) => `<div class="q-row" data-i="${i}"><select class="field">${IDS.filter((x) => x !== 'match' && x !== 'flash').map((m) => `<option ${m === r[0] ? 'selected' : ''}>${m}</option>`).join('')}</select><select class="field"><option value="1" ${r[1] ? 'selected' : ''}>Đúng</option><option value="0" ${r[1] ? '' : 'selected'}>Sai</option></select><label class="small" style="flex-direction:row;align-items:center;gap:4px"><input type="number" class="field" value="${r[2]}" step="500" style="width:90px"> ms</label><label class="small" style="flex-direction:row;align-items:center;gap:4px"><input type="checkbox"> gợi ý</label><span class="out small"></span></div>`).join('')
+      const cl = () => {
+        const results = []
+        $('cl-rows').querySelectorAll('.q-row').forEach((row, i) => {
+          const [mSel, okSel] = row.querySelectorAll('select'), ms = Number(row.querySelector('input[type=number]').value), hint = row.querySelector('input[type=checkbox]').checked
+          const level = Math.max(0, Math.min(3, results.filter((r) => r === 'fast').length - results.filter((r) => r === 'wrong').length))
+          const lim = slowLimit(mSel.value, level)
+          const cls = okSel.value !== '1' ? 'wrong' : hint || ms > lim ? 'slow' : ms < lim * 0.5 ? 'fast' : 'good'
+          results.push(cls)
+          row.querySelector('.out').innerHTML = `level ${level} · giờ chậm ${Math.round(lim / 100) / 10}s → <b>${cls}</b>`
+        })
+        const wrong = results.filter((r) => r === 'wrong').length, correct = results.length - wrong
+        const avg = results.reduce((s, r) => s + POINTS[r], 0) / results.length
+        const grade = correct === 0 ? 0 : wrong > 0 ? 1 : avg >= 2.5 ? 3 : avg >= 1.75 ? 2 : 1
+        const label = ['Chưa quen', 'Mới quen', 'Quen', 'Rất quen'][grade]
+        $('cl-out').innerHTML = `Kết quả: [${results.join(', ')}] · đúng ${correct}/${results.length} · điểm TB ${avg.toFixed(2)} → <b>grade ${grade} — ${label}</b> → POST /api/vocab/{id}/review { grade: ${grade} }`
+      }
+      $('cl-rows').oninput = cl
+      $('cl-rows').onchange = cl
+      cl()
+
+      // ---- SM-2 ----
+      const sm = TM.sm
+      let cur = null, now = Date.UTC(2026, 11, 9, 1, 0), hist = []
+      const G = [['g0', 'Quên'], ['g1', 'Khó'], ['g2', 'Nhớ'], ['g3', 'Dễ']]
+      const fmtNext = (p) => (p ? TM.humanDelay(p.next - p.last) : '—')
+      function draw() {
+        $('sm-grades').innerHTML = G.map(([c, l], g) => { const p = sm.review(cur, g, now); return `<button class="btn ${c}" type="button" data-g="${g}">${g} · ${l}<small>${fmtNext(p)}${cur?.pending ? ' (kiểm tra)' : ''}</small></button>` }).join('')
+        $('sm-grades').querySelectorAll('button').forEach((b) => (b.onclick = () => act(`grade ${b.dataset.g}${cur?.pending > 0 ? ' (Check)' : ''}`, sm.review(cur, Number(b.dataset.g), now))))
+        $('sm-state').innerHTML = cur
+          ? [['Status', cur.status], ['IntervalDays', cur.interval], ['EaseFactor', cur.ease.toFixed(2)], ['Lapses', cur.lapses]].map(([k, v]) => `<div class="card"><div class="small muted">${k}</div><div class="big-num" style="font-size:22px">${v}</div></div>`).join('')
+          : '<div class="card"><div class="small muted">Chưa có dòng UserVocabProgress</div><div class="big-num" style="font-size:22px">NEW</div></div>'
+        $('sm-hist').innerHTML = hist.map((h, i) => `<tr><td>${i + 1}</td><td>${esc(h.a)}</td><td>${h.p.reps}</td><td>${h.p.interval}</td><td>${h.p.ease.toFixed(2)}</td><td>${h.p.lapses}</td><td>${h.p.pending}</td><td>${h.p.status}</td><td>${fmtNext(h.p)}</td></tr>`).join('')
+      }
+      function act(label, p) {
+        cur = p; hist.push({ a: label, p })
+        now = p.next > now ? p.next : now // tua tới lúc đến hạn
+        draw()
+      }
+      $('sm-easy').onclick = () => { if (cur) { alert('Chỉ từ chưa học mới được xếp Dễ (máy chủ trả VOCAB_ALREADY_STARTED).'); return } act('EASY', sm.easy(now)) }
+      $('sm-known').onclick = () => act('KNOWN', sm.known(cur, now))
+      $('sm-reset').onclick = () => { cur = null; hist = []; now = Date.UTC(2026, 11, 9, 1, 0); draw() }
+      draw()
+    })
+  </script>
+</body>
+</html>
