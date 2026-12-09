@@ -18,7 +18,8 @@ const messages = {
   INVALID_CREDENTIALS: 'Email hoặc mật khẩu không chính xác, hoặc tài khoản đã bị khóa.',
   EMAIL_EXISTS: 'Email này đã được sử dụng. Vui lòng đăng nhập hoặc dùng email khác.',
   PASSWORD_MISMATCH: 'Mật khẩu xác nhận chưa khớp. Vui lòng kiểm tra lại.',
-  PASSWORD_TOO_LONG: 'Mật khẩu vượt quá 72 byte. Hãy dùng mật khẩu ngắn hơn, đặc biệt khi có ký tự có dấu.',
+  PASSWORD_TOO_LONG:
+    'Mật khẩu vượt quá 72 byte. Hãy dùng mật khẩu ngắn hơn, đặc biệt khi có ký tự có dấu.',
   VALIDATION_ERROR: 'Một vài thông tin chưa hợp lệ. Vui lòng kiểm tra lại.',
   OTP_COOLDOWN: 'Vui lòng đợi 60 giây trước khi yêu cầu gửi lại mã OTP mới.',
   OTP_EXPIRED_OR_NOT_FOUND: 'Mã OTP không tồn tại hoặc đã hết hạn.',
@@ -54,13 +55,14 @@ async function responseData(response) {
       code: 'INVALID_RESPONSE',
     })
   }
-  if (!response.ok)
+  if (!response.ok) {
     throw new ApiError(errorMessage(data, response.status), {
       status: response.status,
       code: data?.code,
       errors: data?.errors,
       raw: data,
     })
+  }
   return data
 }
 
@@ -98,23 +100,26 @@ export async function requestTokenRefresh() {
     version = sessionVersion
   activeRefresh = (async () => {
     try {
-      if (!saved?.refreshToken)
+      if (!saved?.refreshToken) {
         throw new ApiError('Phiên làm việc đã hết hạn. Vui lòng đăng nhập lại.', {
           status: 401,
           code: 'INVALID_REFRESH_TOKEN',
         })
+      }
       const result = await request(
         '/auth/refresh',
         { method: 'POST', body: { refreshToken: saved.refreshToken } },
         true,
       )
-      if (!isAuthSession(result))
+      if (!isAuthSession(result)) {
         throw new ApiError('Phiên đăng nhập không còn hợp lệ.', {
           status: 401,
           code: 'INVALID_REFRESH_TOKEN',
         })
-      if (version !== sessionVersion)
+      }
+      if (version !== sessionVersion) {
         throw new ApiError('Phiên đăng nhập đã thay đổi.', { code: 'SESSION_CHANGED' })
+      }
       const next = sessionData({ ...saved, ...result })
       memorySession = next
       try {
@@ -142,11 +147,16 @@ export async function requestTokenRefresh() {
   return activeRefresh
 }
 
-// 401 mang mã nghiệp vụ (vd. sai mật khẩu hiện tại khi đổi mật khẩu) không phải phiên hết hạn: không làm mới token, không đăng xuất.
+// 401 mang mã nghiệp vụ (vd. sai mật khẩu hiện tại khi đổi mật khẩu) không phải phiên hết hạn:
+// không làm mới token, không đăng xuất.
 const BUSINESS_401_CODES = new Set(['INVALID_OLD_PASSWORD'])
 async function isSessionFailure(response) {
   if (response.status !== 401) return false
-  try { return !BUSINESS_401_CODES.has((await response.clone().json())?.code) } catch { return true }
+  try {
+    return !BUSINESS_401_CODES.has((await response.clone().json())?.code)
+  } catch {
+    return true
+  }
 }
 
 async function request(
@@ -184,7 +194,12 @@ async function request(
           : await requestTokenRefresh()
       return request(
         path,
-        { method, body, timeoutMs, headers: { ...headers, Authorization: `Bearer ${next.accessToken}` } },
+        {
+          method,
+          body,
+          timeoutMs,
+          headers: { ...headers, Authorization: `Bearer ${next.accessToken}` },
+        },
         true,
       )
     }
@@ -199,7 +214,9 @@ async function request(
       } catch {
         /* Storage bị chặn. */
       }
-      for (const fn of expiredListeners) fn(new ApiError('Phiên đăng nhập đã hết hạn.', { status: 401 }))
+      for (const fn of expiredListeners) {
+        fn(new ApiError('Phiên đăng nhập đã hết hạn.', { status: 401 }))
+      }
     }
     return await responseData(response)
   } catch (error) {

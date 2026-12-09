@@ -1,4 +1,5 @@
 namespace ToeicMind.DTOs.Exams.Response;
+
 public class ExamCatalogDto
 {
     public List<PartCatalogDto> Parts { get; set; } = [];

@@ -13,9 +13,18 @@ export function MediaPreviewDialog({ token, media, onClose }) {
   }, [token, media.mediaId])
   return (
     <FormDialog title={media.mediaType === 'AUDIO' ? 'Nghe audio' : 'Xem hình'} onClose={onClose}>
-      {error && <p role="alert" className="muted">{error}</p>}
+      {error && (
+        <p role="alert" className="muted">
+          {error}
+        </p>
+      )}
       {!url && !error && <p role="status">Đang lấy liên kết…</p>}
-      {url && (media.mediaType === 'AUDIO' ? <audio controls autoPlay src={url} style={{ width: '100%' }} /> : <img src={url} alt="" style={{ maxWidth: '100%' }} />)}
+      {url &&
+        (media.mediaType === 'AUDIO' ? (
+          <audio controls autoPlay src={url} style={{ width: '100%' }} />
+        ) : (
+          <img src={url} alt="" style={{ maxWidth: '100%' }} />
+        ))}
     </FormDialog>
   )
 }

@@ -1,12 +1,19 @@
-// Tách văn bản giải thích do quản trị biên soạn (văn bản thuần, mỗi ý một dòng) thành dữ liệu có cấu trúc để hiển thị.
-// Không đoán được cấu trúc thì trả về dạng đơn giản để giao diện hiện nguyên văn, không làm mất chữ.
+// Tách văn bản giải thích do quản trị biên soạn (văn bản thuần, mỗi ý một dòng) thành dữ liệu có
+// cấu trúc để hiển thị.
+// Không đoán được cấu trúc thì trả về dạng đơn giản để giao diện hiện nguyên văn, không làm mất
+// chữ.
 
-const lines = (text) => String(text ?? '').split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
+const lines = (text) =>
+  String(text ?? '')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
 
 const STEP = /^(Bước\s*\d+)\s*[:.]\s*(.*)$/i
 const TIP = /\s*\b(Mẹo|Lưu ý|Tip)\s*:\s*/i
 
-// "Bước 1: …", "Bước 2: … Mẹo: …" → { steps: [{ label, text }], tips: [{ label, text }] }. Dòng không có "Bước N" giữ label null.
+// "Bước 1: …", "Bước 2: … Mẹo: …" → { steps: [{ label, text }], tips: [{ label, text }] }. Dòng
+// không có "Bước N" giữ label null.
 export function explanationSteps(text) {
   const steps = []
   const tips = []
@@ -29,8 +36,10 @@ export function explanationSteps(text) {
 const OPTION_LINE = /^\(?([A-D])\)?\s*[:.)\-–]\s*(.*)$/
 const VERDICT = /(?:^|\s[-–—]\s*)(Đúng|Sai)\s*[:\-–—.]\s*/i
 
-// "A: The woman is wiping … - Sai: Người phụ nữ không lau bàn." → [{ label: 'A', quote, verdict: 'wrong', reason }].
-// Dòng không bắt đầu bằng nhãn được nối vào lý do của phương án trước. Dòng đầu không có nhãn → null (hiện nguyên văn).
+// "A: The woman is wiping … - Sai: Người phụ nữ không lau bàn." → [{ label: 'A', quote, verdict:
+// 'wrong', reason }].
+// Dòng không bắt đầu bằng nhãn được nối vào lý do của phương án trước. Dòng đầu không có nhãn →
+// null (hiện nguyên văn).
 export function parseOptionAnalysis(text) {
   const items = []
   for (const line of lines(text)) {
@@ -46,7 +55,10 @@ export function parseOptionAnalysis(text) {
     if (verdict) {
       items.push({
         label,
-        quote: body.slice(0, verdict.index).trim().replace(/\s*[-–—]$/, ''),
+        quote: body
+          .slice(0, verdict.index)
+          .trim()
+          .replace(/\s*[-–—]$/, ''),
         verdict: verdict[1].toLowerCase() === 'đúng' ? 'correct' : 'wrong',
         reason: body.slice(verdict.index + verdict[0].length).trim(),
       })
@@ -57,7 +69,8 @@ export function parseOptionAnalysis(text) {
 
 const PAIR_LABEL = /^\(([A-D])\)\s*/
 
-// Script tiếng Anh và bản dịch: số dòng bằng nhau → ghép từng cặp (nhãn (A)…(D) tách ra); khác nhau → hai khối riêng.
+// Script tiếng Anh và bản dịch: số dòng bằng nhau → ghép từng cặp (nhãn (A)…(D) tách ra); khác nhau
+// → hai khối riêng.
 export function pairTranscript(english, vietnamese) {
   const en = lines(english)
   const vi = lines(vietnamese)
@@ -67,7 +80,11 @@ export function pairTranscript(english, vietnamese) {
     pairs: en.map((line, index) => {
       const labelEn = line.match(PAIR_LABEL)
       const labelVi = vi[index].match(PAIR_LABEL)
-      return { label: labelEn?.[1] || labelVi?.[1] || null, en: line.replace(PAIR_LABEL, ''), vi: vi[index].replace(PAIR_LABEL, '') }
+      return {
+        label: labelEn?.[1] || labelVi?.[1] || null,
+        en: line.replace(PAIR_LABEL, ''),
+        vi: vi[index].replace(PAIR_LABEL, ''),
+      }
     }),
     en,
     vi,
@@ -78,5 +95,7 @@ export function pairTranscript(english, vietnamese) {
 const SPEAKER = /^((?:M|W|Man|Woman|Narrator)\s?\d?)\s*:\s*/i
 export function splitSpeaker(line) {
   const match = String(line ?? '').match(SPEAKER)
-  return match ? { speaker: match[1], text: line.slice(match[0].length) } : { speaker: null, text: line }
+  return match
+    ? { speaker: match[1], text: line.slice(match[0].length) }
+    : { speaker: null, text: line }
 }

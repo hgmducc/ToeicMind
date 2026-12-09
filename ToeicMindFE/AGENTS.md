@@ -3,6 +3,7 @@
 - Trước khi chỉnh giao diện, đọc [quy chuẩn thiết kế chung](../ToeicMindAdmin/docs/DESIGN_SYSTEM.md) và [tích hợp xác thực](docs/AUTH_INTEGRATION.md).
 - Tài liệu chuẩn của cả hai frontend là `../ToeicMindAdmin/docs/DESIGN_SYSTEM.md`; `docs/DESIGN_SYSTEM.md` tại đây chỉ dẫn đến bản chuẩn. Cập nhật bản chuẩn khi thay đổi quy ước chung.
 - Giữ cấu trúc theo trách nhiệm: component dùng lại trong `src/components`, nghiệp vụ xác thực trong `src/features/auth`, giao tiếp HTTP trong tầng dịch vụ, token giao diện trong `src/styles/shared/00-tokens.css` (cấu trúc và quy ước CSS: `src/styles/README.md`).
+- Sau khi sửa code, chạy `npm run format` (Prettier, dòng tối đa 100 ký tự). Thân `if`/`for`/`while` trải trên nhiều dòng phải có `{ }`; chú thích dài thì tự xuống dòng.
 - Hai ứng dụng build độc lập. Khi sửa token/component giao diện dùng chung, đồng bộ bản tương ứng trong `../ToeicMindAdmin`; không import mã trực tiếp từ thư mục frontend bên cạnh.
 - FE có đăng nhập và đăng ký. Request đăng ký chỉ gửi các trường DTO cho phép; không gửi `role` và không tự cấp quyền.
 - Phạm vi mới (29/10/2026): đổi form ngay trên trang; lưu access/refresh token sau đăng nhập hợp lệ; Google chưa có mật khẩu có onboarding thiết lập hoặc bỏ qua; sau đăng nhập/đăng ký hiển thị trang UserDto để kiểm thử. Không lưu mật khẩu. Đăng ký email chỉ trả UserDto, không tự tạo token.

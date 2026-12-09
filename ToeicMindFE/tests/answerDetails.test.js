@@ -1,9 +1,15 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { explanationSteps, pairTranscript, parseOptionAnalysis, splitSpeaker } from '../src/features/exams/answerDetails.js'
+import {
+  explanationSteps,
+  pairTranscript,
+  parseOptionAnalysis,
+  splitSpeaker,
+} from '../src/features/exams/answerDetails.js'
 
 test('giải thích: tách "Bước N" và mẹo nằm giữa dòng', () => {
-  const text = 'Bước 1: Xác định dạng câu hỏi.\nBước 2: Phân tích câu.\n\nBước 3: Chọn đáp án B (cầm một chiếc ly). Mẹo: Tập trung quan sát hành động chính.'
+  const text =
+    'Bước 1: Xác định dạng câu hỏi.\nBước 2: Phân tích câu.\n\nBước 3: Chọn đáp án B (cầm một chiếc ly). Mẹo: Tập trung quan sát hành động chính.'
   assert.deepEqual(explanationSteps(text), {
     steps: [
       { label: 'Bước 1', text: 'Xác định dạng câu hỏi.' },
@@ -15,16 +21,36 @@ test('giải thích: tách "Bước N" và mẹo nằm giữa dòng', () => {
 })
 
 test('giải thích không theo bước vẫn giữ nguyên chữ; dòng chỉ có mẹo; rỗng', () => {
-  assert.deepEqual(explanationSteps('Câu hỏi về thì.\nDùng hiện tại hoàn thành.'), { steps: [{ label: null, text: 'Câu hỏi về thì.' }, { label: null, text: 'Dùng hiện tại hoàn thành.' }], tips: [] })
-  assert.deepEqual(explanationSteps('Lưu ý: nghe kỹ động từ.'), { steps: [], tips: [{ label: 'Lưu ý', text: 'nghe kỹ động từ.' }] })
+  assert.deepEqual(explanationSteps('Câu hỏi về thì.\nDùng hiện tại hoàn thành.'), {
+    steps: [
+      { label: null, text: 'Câu hỏi về thì.' },
+      { label: null, text: 'Dùng hiện tại hoàn thành.' },
+    ],
+    tips: [],
+  })
+  assert.deepEqual(explanationSteps('Lưu ý: nghe kỹ động từ.'), {
+    steps: [],
+    tips: [{ label: 'Lưu ý', text: 'nghe kỹ động từ.' }],
+  })
   assert.deepEqual(explanationSteps(null), { steps: [], tips: [] })
 })
 
 test('phân tích đáp án: nhãn, câu trích, Đúng/Sai, lý do', () => {
-  const text = 'A: The woman is wiping off the dining table. - Sai: Người phụ nữ không lau bàn.\nB: The woman is holding a glass. - Đúng: Người phụ nữ đang cầm chiếc ly.\n(C) Rót đồ uống – Sai: không có hành động rót.\nD. Không liên quan đến tranh.'
+  const text =
+    'A: The woman is wiping off the dining table. - Sai: Người phụ nữ không lau bàn.\nB: The woman is holding a glass. - Đúng: Người phụ nữ đang cầm chiếc ly.\n(C) Rót đồ uống – Sai: không có hành động rót.\nD. Không liên quan đến tranh.'
   assert.deepEqual(parseOptionAnalysis(text), [
-    { label: 'A', quote: 'The woman is wiping off the dining table.', verdict: 'wrong', reason: 'Người phụ nữ không lau bàn.' },
-    { label: 'B', quote: 'The woman is holding a glass.', verdict: 'correct', reason: 'Người phụ nữ đang cầm chiếc ly.' },
+    {
+      label: 'A',
+      quote: 'The woman is wiping off the dining table.',
+      verdict: 'wrong',
+      reason: 'Người phụ nữ không lau bàn.',
+    },
+    {
+      label: 'B',
+      quote: 'The woman is holding a glass.',
+      verdict: 'correct',
+      reason: 'Người phụ nữ đang cầm chiếc ly.',
+    },
     { label: 'C', quote: 'Rót đồ uống', verdict: 'wrong', reason: 'không có hành động rót.' },
     { label: 'D', quote: '', verdict: null, reason: 'Không liên quan đến tranh.' },
   ])
@@ -41,7 +67,10 @@ test('phân tích đáp án: chữ "đúng" giữa câu không bị hiểu là k
 })
 
 test('script: ghép từng dòng với bản dịch (bỏ dòng trống, tách nhãn (A))', () => {
-  const data = pairTranscript('The woman is wiping.\nThe woman is holding a glass.', '(A) Người phụ nữ đang lau.\n\n(B) Người phụ nữ đang cầm ly.')
+  const data = pairTranscript(
+    'The woman is wiping.\nThe woman is holding a glass.',
+    '(A) Người phụ nữ đang lau.\n\n(B) Người phụ nữ đang cầm ly.',
+  )
   assert.deepEqual(data.pairs, [
     { label: 'A', en: 'The woman is wiping.', vi: 'Người phụ nữ đang lau.' },
     { label: 'B', en: 'The woman is holding a glass.', vi: 'Người phụ nữ đang cầm ly.' },
@@ -59,5 +88,8 @@ test('script: số dòng lệch → hai khối; không có bản dịch; không 
 test('người nói đầu dòng hội thoại', () => {
   assert.deepEqual(splitSpeaker('W1: Where is it?'), { speaker: 'W1', text: 'Where is it?' })
   assert.deepEqual(splitSpeaker('Man: Sure.'), { speaker: 'Man', text: 'Sure.' })
-  assert.deepEqual(splitSpeaker('Meeting at 3: room B'), { speaker: null, text: 'Meeting at 3: room B' })
+  assert.deepEqual(splitSpeaker('Meeting at 3: room B'), {
+    speaker: null,
+    text: 'Meeting at 3: room B',
+  })
 })

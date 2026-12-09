@@ -2,7 +2,14 @@ import { useEffect, useState } from 'react'
 import { getAdminExams } from '../../exams/services/examService.js'
 
 // Ô chọn đề (tối đa 100 đề chưa xóa, mới nhất trước) dùng chung cho Media, Hướng dẫn, Nhập JSON.
-export function ExamPicker({ token, value, onChange, label = 'Đề thi', allowEmpty, emptyLabel = 'Chọn đề…' }) {
+export function ExamPicker({
+  token,
+  value,
+  onChange,
+  label = 'Đề thi',
+  allowEmpty,
+  emptyLabel = 'Chọn đề…',
+}) {
   const [items, setItems] = useState([]),
     [error, setError] = useState('')
   useEffect(() => {
@@ -17,7 +24,15 @@ export function ExamPicker({ token, value, onChange, label = 'Đề thi', allowE
   return (
     <label>
       {label}
-      <select value={value ?? ''} onChange={(e) => onChange(e.target.value, items.find((x) => String(x.examId) === e.target.value))}>
+      <select
+        value={value ?? ''}
+        onChange={(e) =>
+          onChange(
+            e.target.value,
+            items.find((x) => String(x.examId) === e.target.value),
+          )
+        }
+      >
         {(allowEmpty || !value) && <option value="">{emptyLabel}</option>}
         {items.map((x) => (
           <option key={x.examId} value={x.examId}>

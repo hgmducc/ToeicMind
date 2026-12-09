@@ -10,19 +10,23 @@ namespace ToeicMind.Controllers;
 public class DictationController : ApiControllerBase
 {
     private readonly IDictationService _dictation;
+
     public DictationController(IDictationService dictation) => _dictation = dictation;
 
     [AllowAnonymous, HttpGet("sets")]
     public async Task<IActionResult> Sets() => Ok(await _dictation.GetOverviewAsync(UserIdOrNull));
 
     [AllowAnonymous, HttpGet("sets/{examSetId:int:min(1)}/exams")]
-    public async Task<IActionResult> Exams(int examSetId) => Ok(await _dictation.GetExamsAsync(UserIdOrNull, examSetId));
+    public async Task<IActionResult> Exams(int examSetId) =>
+        Ok(await _dictation.GetExamsAsync(UserIdOrNull, examSetId));
 
     [AllowAnonymous, HttpGet("topics")]
-    public async Task<IActionResult> Topics([FromQuery] DictationTopicsRequestDto query) => Ok(await _dictation.GetTopicsAsync(UserIdOrNull, query));
+    public async Task<IActionResult> Topics([FromQuery] DictationTopicsRequestDto query) =>
+        Ok(await _dictation.GetTopicsAsync(UserIdOrNull, query));
 
     [AllowAnonymous, HttpGet("items")]
-    public async Task<IActionResult> Items([FromQuery] DictationItemListRequestDto query) => Ok(await _dictation.GetItemsAsync(UserIdOrNull, query));
+    public async Task<IActionResult> Items([FromQuery] DictationItemListRequestDto query) =>
+        Ok(await _dictation.GetItemsAsync(UserIdOrNull, query));
 
     // Link audio đã ký, chỉ có hạn vài phút
     [HttpGet("items/{itemId:int:min(1)}")]

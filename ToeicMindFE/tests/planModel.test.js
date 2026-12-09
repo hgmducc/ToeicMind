@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { daysLabel, kindMeta, minutesLabel, needsOnboarding, onboardingRedirect, recommendationTarget, skillProgress, validateProfile } from '../src/features/plan/planModel.js'
+import {
+  daysLabel,
+  kindMeta,
+  minutesLabel,
+  needsOnboarding,
+  onboardingRedirect,
+  recommendationTarget,
+  skillProgress,
+  validateProfile,
+} from '../src/features/plan/planModel.js'
 
 test('thiết lập ban đầu: chỉ chặn khi hồ sơ chưa từng lưu; mọi trang trừ /welcome chuyển về /welcome', () => {
   assert.equal(needsOnboarding({ isSet: false }), true)
@@ -15,23 +24,51 @@ test('thiết lập ban đầu: chỉ chặn khi hồ sơ chưa từng lưu; m�
 
 test('form mục tiêu bắt buộc: thiếu điểm mục tiêu hoặc số phút thì báo lỗi, ngày thi vẫn tùy chọn', () => {
   const today = '2026-11-17'
-  const empty = validateProfile({ targetScore: '', examDate: '', dailyMinutes: '' }, today, { required: true })
+  const empty = validateProfile({ targetScore: '', examDate: '', dailyMinutes: '' }, today, {
+    required: true,
+  })
   assert.ok(empty.errors.targetScore)
   assert.ok(empty.errors.dailyMinutes)
   assert.equal(empty.errors.examDate, undefined)
-  assert.deepEqual(validateProfile({ targetScore: 650, examDate: '', dailyMinutes: 30 }, today, { required: true }), { errors: {}, body: { targetScore: 650, examDate: null, dailyMinutes: 30 } })
-  assert.match(validateProfile({ targetScore: '652', dailyMinutes: 30 }, today, { required: true }).errors.targetScore, /bội số của 5/)
+  assert.deepEqual(
+    validateProfile({ targetScore: 650, examDate: '', dailyMinutes: 30 }, today, {
+      required: true,
+    }),
+    { errors: {}, body: { targetScore: 650, examDate: null, dailyMinutes: 30 } },
+  )
+  assert.match(
+    validateProfile({ targetScore: '652', dailyMinutes: 30 }, today, { required: true }).errors
+      .targetScore,
+    /bội số của 5/,
+  )
 })
 import { navKeyForPath } from '../src/routes/learnerRoutes.js'
 
 test('recommendation actions open the matching lesson', () => {
-  assert.deepEqual(recommendationTarget({ type: 'BANK', partNo: 5, cardKey: 'cat-63', pick: 'WRONG' }), { kind: 'bank', partNo: 5, cardKey: 'cat-63', pick: 'WRONG' })
-  assert.deepEqual(recommendationTarget({ type: 'BANK', partNo: 1 }), { kind: 'bank', partNo: 1, cardKey: 'all', pick: 'NEW' })
+  assert.deepEqual(
+    recommendationTarget({ type: 'BANK', partNo: 5, cardKey: 'cat-63', pick: 'WRONG' }),
+    { kind: 'bank', partNo: 5, cardKey: 'cat-63', pick: 'WRONG' },
+  )
+  assert.deepEqual(recommendationTarget({ type: 'BANK', partNo: 1 }), {
+    kind: 'bank',
+    partNo: 1,
+    cardKey: 'all',
+    pick: 'NEW',
+  })
   assert.equal(recommendationTarget({ type: 'PLACEMENT' }).to, '/placement')
   assert.equal(recommendationTarget({ type: 'PLACEMENT', attemptId: 42 }).to, '/attempt/42')
-  assert.equal(recommendationTarget({ type: 'VOCAB', vocabMode: 'REVIEW', count: 14 }).to, '/vocab/play?src=REVIEW&n=14')
-  assert.equal(recommendationTarget({ type: 'VOCAB', vocabMode: 'NEW', count: 100 }).to, '/vocab/play?src=NEW&n=30')
-  assert.equal(recommendationTarget({ type: 'DICTATION', dictationStatus: 'NEW', levelNo: 2 }).to, '/dictation/items?status=NEW&levelNo=2')
+  assert.equal(
+    recommendationTarget({ type: 'VOCAB', vocabMode: 'REVIEW', count: 14 }).to,
+    '/vocab/play?src=REVIEW&n=14',
+  )
+  assert.equal(
+    recommendationTarget({ type: 'VOCAB', vocabMode: 'NEW', count: 100 }).to,
+    '/vocab/play?src=NEW&n=30',
+  )
+  assert.equal(
+    recommendationTarget({ type: 'DICTATION', dictationStatus: 'NEW', levelNo: 2 }).to,
+    '/dictation/items?status=NEW&levelNo=2',
+  )
   assert.equal(recommendationTarget({ type: 'DICTATION' }).to, '/dictation/items')
   assert.equal(recommendationTarget({ type: 'EXAM' }).to, '/tests')
   assert.deepEqual(recommendationTarget({ type: 'PROFILE' }), { kind: 'profile' })
@@ -41,8 +78,14 @@ test('recommendation actions open the matching lesson', () => {
 
 test('profile validation mirrors the backend rules', () => {
   const today = '2026-11-17'
-  assert.deepEqual(validateProfile({ targetScore: '650', examDate: '2026-12-20', dailyMinutes: '45' }, today), { errors: {}, body: { targetScore: 650, examDate: '2026-12-20', dailyMinutes: 45 } })
-  assert.deepEqual(validateProfile({ targetScore: '', examDate: '', dailyMinutes: '' }, today).body, { targetScore: null, examDate: null, dailyMinutes: null })
+  assert.deepEqual(
+    validateProfile({ targetScore: '650', examDate: '2026-12-20', dailyMinutes: '45' }, today),
+    { errors: {}, body: { targetScore: 650, examDate: '2026-12-20', dailyMinutes: 45 } },
+  )
+  assert.deepEqual(
+    validateProfile({ targetScore: '', examDate: '', dailyMinutes: '' }, today).body,
+    { targetScore: null, examDate: null, dailyMinutes: null },
+  )
   assert.ok(validateProfile({ targetScore: '652' }, today).errors.targetScore)
   assert.ok(validateProfile({ targetScore: '995' }, today).errors.targetScore)
   assert.ok(validateProfile({ targetScore: '5' }, today).errors.targetScore)

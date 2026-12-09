@@ -14,8 +14,14 @@ public static class CategoryTree
         var ids = new HashSet<int> { rootId };
         var queue = new Queue<int>([rootId]);
         while (queue.Count > 0)
+        {
             foreach (var child in children[queue.Dequeue()])
-                if (ids.Add(child.CategoryId)) queue.Enqueue(child.CategoryId);
+            {
+                if (ids.Add(child.CategoryId))
+                    queue.Enqueue(child.CategoryId);
+            }
+        }
+
         return ids;
     }
 }

@@ -44,7 +44,7 @@
 }
 
 .passage-rendered-paper .grammar-exercise::before {
-  content: "Thử ngay";
+  content: 'Thử ngay';
   display: block;
   margin-bottom: 4px;
   color: var(--color-primary);
@@ -66,7 +66,7 @@
 }
 
 .passage-rendered-paper .grammar-options li::before {
-  content: "(" counter(opt, upper-alpha) ") ";
+  content: '(' counter(opt, upper-alpha) ') ';
   font-weight: 600;
 }
 
@@ -76,7 +76,7 @@
 }
 
 .passage-rendered-paper .grammar-options .grammar-correct::after {
-  content: "  ✓ đáp án đúng";
+  content: '  ✓ đáp án đúng';
   font-size: var(--text-xs);
 }
 
@@ -89,7 +89,7 @@
 }
 
 .passage-rendered-paper .grammar-explain::before {
-  content: "Giải thích: ";
+  content: 'Giải thích: ';
   font-weight: 700;
 }
 

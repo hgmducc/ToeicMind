@@ -10,6 +10,7 @@ public class VocabOverviewDto
     public int NewToday { get; set; }
     public int ReviewedToday { get; set; }
     public int NewPerDay { get; set; }
+
     // Từ VIP chưa mở khóa
     public int LockedWords { get; set; }
     public List<VocabSetDto> Sets { get; set; } = [];

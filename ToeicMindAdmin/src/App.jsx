@@ -1,6 +1,14 @@
 // Gốc ứng dụng Admin: phiên đăng nhập và điều hướng
 import { useCallback, useEffect, useState } from 'react'
-import { Navigate, Route, Routes, useBlocker, useLocation, useNavigate, useParams } from 'react-router-dom'
+import {
+  Navigate,
+  Route,
+  Routes,
+  useBlocker,
+  useLocation,
+  useNavigate,
+  useParams,
+} from 'react-router-dom'
 import { AuthLayout } from './components/auth/AuthLayout.jsx'
 import { APP_AUDIENCE } from './config/app.js'
 import AuthPage from './features/auth/AuthPage.jsx'
@@ -8,7 +16,12 @@ import ForgotPasswordPage from './features/auth/ForgotPasswordPage.jsx'
 import SetPasswordModal from './features/auth/components/SetPasswordModal.jsx'
 import UserInfoPage from './features/auth/components/AdminAccountPage.jsx'
 import { getMe, logout } from './features/auth/services/authApi.js'
-import { isAuthSession, readSession, sessionData, writeSession } from './features/auth/services/sessionStore.js'
+import {
+  isAuthSession,
+  readSession,
+  sessionData,
+  writeSession,
+} from './features/auth/services/sessionStore.js'
 import { CatalogView } from './features/admin/components/CatalogView.jsx'
 import { DirectionsView } from './features/admin/components/DirectionsView.jsx'
 import { GrammarArticlesView } from './features/admin/components/GrammarArticlesView.jsx'
@@ -21,16 +34,33 @@ import { AdminLayout } from './features/exams/components/AdminLayout.jsx'
 import { DashboardView } from './features/exams/components/DashboardView.jsx'
 import { ExamManagementView } from './features/exams/components/ExamManagementView.jsx'
 import { ExamUploadView } from './features/exams/components/ExamUploadView.jsx'
-import { getClientSession, onSessionExpired, onSessionRefreshed, setClientSession } from './lib/apiClient.js'
+import {
+  getClientSession,
+  onSessionExpired,
+  onSessionRefreshed,
+  setClientSession,
+} from './lib/apiClient.js'
 import { pathForView, viewForPath } from './routes/adminRoutes.js'
 
 function loadSavedSession() {
-  try { return readSession(window.localStorage) } catch { return null }
+  try {
+    return readSession(window.localStorage)
+  } catch {
+    return null
+  }
 }
 
 function RoutedExamUpload({ session, onDirtyChange, onNavigateToExams }) {
   const { examId } = useParams()
-  return <ExamUploadView key={examId || 'new'} session={session} examId={examId} onDirtyChange={onDirtyChange} onNavigateToExams={onNavigateToExams} />
+  return (
+    <ExamUploadView
+      key={examId || 'new'}
+      session={session}
+      examId={examId}
+      onDirtyChange={onDirtyChange}
+      onNavigateToExams={onNavigateToExams}
+    />
+  )
 }
 
 export default function App() {
@@ -58,8 +88,16 @@ export default function App() {
   function persist(next) {
     setClientSession(next)
     let saved = false
-    try { saved = writeSession(window.localStorage, next) } catch { /* In-memory fallback */ }
-    if (!saved && next) setNotice('Trình duyệt không cho lưu phiên. Phiên đăng nhập hiện tại chỉ được giữ đến khi tải lại trang.')
+    try {
+      saved = writeSession(window.localStorage, next)
+    } catch {
+      /* In-memory fallback */
+    }
+    if (!saved && next) {
+      setNotice(
+        'Trình duyệt không cho lưu phiên. Phiên đăng nhập hiện tại chỉ được giữ đến khi tải lại trang.',
+      )
+    }
   }
 
   const handleLogout = useCallback(() => {
@@ -93,12 +131,18 @@ export default function App() {
         setSession(null)
         persist(null)
         setRestoring(false)
-        setNotice(error.status === 401 ? 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.' : error.message)
+        setNotice(
+          error.status === 401
+            ? 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.'
+            : error.message,
+        )
         routerNavigate('/login', { replace: true })
       }
     }
     void restore()
-    return () => { active = false }
+    return () => {
+      active = false
+    }
   }, [routerNavigate])
 
   useEffect(() => {
@@ -114,19 +158,28 @@ export default function App() {
       handleLogout()
       setNotice('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.')
     })
-    return () => { unsubRefresh(); unsubExpired() }
+    return () => {
+      unsubRefresh()
+      unsubExpired()
+    }
   }, [handleLogout])
 
   useEffect(() => {
     if (!editorDirty) return undefined
-    const warnBeforeUnload = (event) => { event.preventDefault(); event.returnValue = '' }
+    const warnBeforeUnload = (event) => {
+      event.preventDefault()
+      event.returnValue = ''
+    }
     window.addEventListener('beforeunload', warnBeforeUnload)
     return () => window.removeEventListener('beforeunload', warnBeforeUnload)
   }, [editorDirty])
 
   function handleAuthSuccess(result, { provider } = {}) {
     if (!isAuthSession(result)) return
-    const next = sessionData({ ...result, pendingPasswordPrompt: provider === 'google' && result.user.hasPassword === false })
+    const next = sessionData({
+      ...result,
+      pendingPasswordPrompt: provider === 'google' && result.user.hasPassword === false,
+    })
     setNotice(null)
     setSession(next)
     persist(next)
@@ -161,16 +214,42 @@ export default function App() {
     routerNavigate(pathForView(nextView, exam?.examId))
   }
 
-  if (restoring) return <AuthLayout variant={APP_AUDIENCE}><p role="status" style={{ textAlign: 'center', padding: '40px' }}>Đang kiểm tra phiên đăng nhập…</p></AuthLayout>
+  if (restoring) {
+    return (
+      <AuthLayout variant={APP_AUDIENCE}>
+        <p role="status" style={{ textAlign: 'center', padding: '40px' }}>
+          Đang kiểm tra phiên đăng nhập…
+        </p>
+      </AuthLayout>
+    )
+  }
 
   if (!session) {
     return (
       <AuthLayout variant={APP_AUDIENCE}>
-        {notice && <p className="form-notice" role="status">{notice}</p>}
+        {notice && (
+          <p className="form-notice" role="status">
+            {notice}
+          </p>
+        )}
         <Routes>
-          <Route path="/login" element={<AuthPage onForgotPassword={() => routerNavigate('/forgot-password')} onAuthSuccess={handleAuthSuccess} />} />
-          <Route path="/forgot-password" element={<ForgotPasswordPage onBack={() => routerNavigate('/login')} />} />
-          <Route path="*" element={<Navigate to="/login" replace state={{ from: location.pathname }} />} />
+          <Route
+            path="/login"
+            element={
+              <AuthPage
+                onForgotPassword={() => routerNavigate('/forgot-password')}
+                onAuthSuccess={handleAuthSuccess}
+              />
+            }
+          />
+          <Route
+            path="/forgot-password"
+            element={<ForgotPasswordPage onBack={() => routerNavigate('/login')} />}
+          />
+          <Route
+            path="*"
+            element={<Navigate to="/login" replace state={{ from: location.pathname }} />}
+          />
         </Routes>
       </AuthLayout>
     )
@@ -178,16 +257,55 @@ export default function App() {
 
   return (
     <>
-      <AdminLayout session={session} activeView={viewForPath(location.pathname)} onNavigate={navigateToView} onLogout={handleLogout}>
-        {notice && <div className="admin-notice" role="status">{notice}</div>}
+      <AdminLayout
+        session={session}
+        activeView={viewForPath(location.pathname)}
+        onNavigate={navigateToView}
+        onLogout={handleLogout}
+      >
+        {notice && (
+          <div className="admin-notice" role="status">
+            {notice}
+          </div>
+        )}
         <Routes>
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="/login" element={<Navigate to="/account" replace />} />
           <Route path="/forgot-password" element={<Navigate to="/account" replace />} />
-          <Route path="/dashboard" element={<DashboardView session={session} onNavigate={navigateToView} />} />
-          <Route path="/exams" element={<ExamManagementView session={session} onEditExamDirectly={(exam) => navigateToView('upload', exam)} onUploadNewExam={() => navigateToView('upload')} />} />
-          <Route path="/exams/new" element={<RoutedExamUpload session={session} onDirtyChange={setEditorDirty} onNavigateToExams={() => navigateToView('exams')} />} />
-          <Route path="/exams/:examId/edit" element={<RoutedExamUpload session={session} onDirtyChange={setEditorDirty} onNavigateToExams={() => navigateToView('exams')} />} />
+          <Route
+            path="/dashboard"
+            element={<DashboardView session={session} onNavigate={navigateToView} />}
+          />
+          <Route
+            path="/exams"
+            element={
+              <ExamManagementView
+                session={session}
+                onEditExamDirectly={(exam) => navigateToView('upload', exam)}
+                onUploadNewExam={() => navigateToView('upload')}
+              />
+            }
+          />
+          <Route
+            path="/exams/new"
+            element={
+              <RoutedExamUpload
+                session={session}
+                onDirtyChange={setEditorDirty}
+                onNavigateToExams={() => navigateToView('exams')}
+              />
+            }
+          />
+          <Route
+            path="/exams/:examId/edit"
+            element={
+              <RoutedExamUpload
+                session={session}
+                onDirtyChange={setEditorDirty}
+                onNavigateToExams={() => navigateToView('exams')}
+              />
+            }
+          />
           <Route path="/directions" element={<DirectionsView session={session} />} />
           <Route path="/media" element={<MediaSlotsView session={session} />} />
           <Route path="/catalog" element={<CatalogView session={session} />} />
@@ -197,12 +315,44 @@ export default function App() {
           <Route path="/vip" element={<VipView session={session} />} />
           <Route path="/stats" element={<Navigate to="/dashboard" replace />} />
           <Route path="/reports" element={<ReportsView session={session} />} />
-          <Route path="/account" element={<UserInfoPage session={session} onLogout={handleLogout} onUpdateUser={updateUser} onUpdateSession={updateSession} onSetPassword={() => setPasswordModal(true)} onSessionExpired={() => { handleLogout(); setNotice('Phiên đăng nhập không còn hợp lệ. Vui lòng đăng nhập lại.') }} />} />
+          <Route
+            path="/account"
+            element={
+              <UserInfoPage
+                session={session}
+                onLogout={handleLogout}
+                onUpdateUser={updateUser}
+                onUpdateSession={updateSession}
+                onSetPassword={() => setPasswordModal(true)}
+                onSessionExpired={() => {
+                  handleLogout()
+                  setNotice('Phiên đăng nhập không còn hợp lệ. Vui lòng đăng nhập lại.')
+                }}
+              />
+            }
+          />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </AdminLayout>
 
-      {passwordModal && session?.accessToken && <SetPasswordModal accessToken={session.accessToken} initialStep={session.pendingPasswordPrompt ? 'prompt' : 'form'} onClose={skipPassword} onSuccess={(user) => { updateUser(user || { ...session.user, hasPassword: true }); setPasswordModal(false); setNotice('Thiết lập mật khẩu thành công. Bạn có thể đăng nhập bằng Google hoặc email và mật khẩu.') }} onSessionExpired={() => { handleLogout(); setNotice('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.') }} />}
+      {passwordModal && session?.accessToken && (
+        <SetPasswordModal
+          accessToken={session.accessToken}
+          initialStep={session.pendingPasswordPrompt ? 'prompt' : 'form'}
+          onClose={skipPassword}
+          onSuccess={(user) => {
+            updateUser(user || { ...session.user, hasPassword: true })
+            setPasswordModal(false)
+            setNotice(
+              'Thiết lập mật khẩu thành công. Bạn có thể đăng nhập bằng Google hoặc email và mật khẩu.',
+            )
+          }}
+          onSessionExpired={() => {
+            handleLogout()
+            setNotice('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.')
+          }}
+        />
+      )}
     </>
   )
 }

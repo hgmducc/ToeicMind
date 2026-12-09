@@ -2,7 +2,8 @@ const normalizePath = (path = '') => String(path).replace(/\\/g, '/').toLowerCas
 const basename = (path) => normalizePath(path).split('/').at(-1)
 const groupKey = (value) => normalizePath(value).replace(/^grp-/, '')
 const text = (value) => (value == null ? '' : String(value).trim())
-// Bản dịch nhiều dòng: bỏ dòng trắng (Excel hay để trống giữa các đáp án) và khoảng trắng đầu/cuối mỗi dòng.
+// Bản dịch nhiều dòng: bỏ dòng trắng (Excel hay để trống giữa các đáp án) và khoảng trắng đầu/cuối
+// mỗi dòng.
 export const lines = (value) =>
   text(value)
     .split(/\r\n|\r|\n/)
@@ -18,7 +19,9 @@ const escapeHtml = (value) =>
 
 export function parseFolderFiles(fileList) {
   const files = Array.from(fileList || [])
-  const excelFiles = files.filter((f) => /\.(xlsx|xls|csv)$/i.test(f.name) && !f.name.startsWith('~$'))
+  const excelFiles = files.filter(
+    (f) => /\.(xlsx|xls|csv)$/i.test(f.name) && !f.name.startsWith('~$'),
+  )
   const mediaFiles = files
     .filter((f) => /\.(mp3|wav|png|jpe?g)$/i.test(f.name))
     .map((file) => {
@@ -99,16 +102,23 @@ export async function parseExcelQuestions(file) {
     ]),
   )
   const findSheet = (names) =>
-    Object.entries(sourceSheets).find(([name]) => names.includes(name.trim().toLowerCase()))?.[1] || []
+    Object.entries(sourceSheets).find(([name]) => names.includes(name.trim().toLowerCase()))?.[1] ||
+    []
   const rows = findSheet(['questions'])
-  if (!rows.length)
-    throw new Error('Thiếu sheet Questions hoặc sheet không có dữ liệu. Không nạp dữ liệu mẫu thay thế.')
+  if (!rows.length) {
+    throw new Error(
+      'Thiếu sheet Questions hoặc sheet không có dữ liệu. Không nạp dữ liệu mẫu thay thế.',
+    )
+  }
   return {
     rows,
     segments: findSheet(['audio_segments']),
     vocabRows: findSheet(['vocab', 'vocabulary', 'vocabularies']),
     sourceSheets,
-    sheetSummary: Object.entries(sourceSheets).map(([name, data]) => ({ name, count: data.length })),
+    sheetSummary: Object.entries(sourceSheets).map(([name, data]) => ({
+      name,
+      count: data.length,
+    })),
   }
 }
 
@@ -126,27 +136,25 @@ export function convertRowsToGroups(
     const no = Number(row.question_no || row.QuestionNo)
     if (!vocabByQuestion.has(no)) vocabByQuestion.set(no, [])
     const pos = text(row.pos).toLowerCase()
-    vocabByQuestion
-      .get(no)
-      .push({
-        sourceRow: rowIndex + 2,
-        term: text(row.term),
-        base: text(row.base || row.term),
-        pos: { 'v.phr': 'phr.v', 'n.phr': 'phr', 'adv.phr': 'phr' }[pos] || pos,
-        ipa: text(row.ipa),
-        cefr: text(row.cefr).toUpperCase(),
-        meaning_base: text(row.meaning_base || row.meaning_vi || row.term_meaning_vi),
-        term_meaning_vi: text(row.term_meaning_vi || row.meaning_vi),
-        definition_en: text(row.definition_en),
-        example_en: text(row.example_en),
-        example_vi: text(row.example_vi),
-      })
+    vocabByQuestion.get(no).push({
+      sourceRow: rowIndex + 2,
+      term: text(row.term),
+      base: text(row.base || row.term),
+      pos: { 'v.phr': 'phr.v', 'n.phr': 'phr', 'adv.phr': 'phr' }[pos] || pos,
+      ipa: text(row.ipa),
+      cefr: text(row.cefr).toUpperCase(),
+      meaning_base: text(row.meaning_base || row.meaning_vi || row.term_meaning_vi),
+      term_meaning_vi: text(row.term_meaning_vi || row.meaning_vi),
+      definition_en: text(row.definition_en),
+      example_en: text(row.example_en),
+      example_vi: text(row.example_vi),
+    })
   }
   for (const [rowIndex, row] of rows.entries()) {
     const questionNo = Number(row.question_no || row.QuestionNo || row.qNo),
       partNo = Number(row.part || row.Part)
     const key = groupKey(row.group_id || row.GroupId || `p${partNo}-q${questionNo}`)
-    if (!groups.has(key))
+    if (!groups.has(key)) {
       groups.set(key, {
         tempId: `grp-${key}`,
         sourceGroupId: key,
@@ -158,7 +166,9 @@ export function convertRowsToGroups(
         groupLevelNo: [3, 4, 6, 7].includes(partNo) ? nullableNumber(row.group_level) : null,
         passageHtml:
           text(row.passage_html) ||
-          (row.passage_text ? `<p>${escapeHtml(row.passage_text).replace(/\n/g, '<br>')}</p>` : null),
+          (row.passage_text
+            ? `<p>${escapeHtml(row.passage_text).replace(/\n/g, '<br>')}</p>`
+            : null),
         transcriptEn: text(row.script_en || row.transcript_en) || null,
         translationVi: lines(row.script_vi || row.translation_vi) || null,
         specialCodes: [],
@@ -172,6 +182,7 @@ export function convertRowsToGroups(
         audioSegments: [],
         questions: [],
       })
+    }
     const group = groups.get(key)
     if (!group.categoryCode && row.cat) {
       group.categoryCode = text(row.cat)
@@ -182,7 +193,9 @@ export function convertRowsToGroups(
       ['transcriptEn', row.script_en || row.transcript_en],
       ['translationVi', row.script_vi || row.translation_vi],
     ]) {
-      if (!group[field] && value) group[field] = field === 'translationVi' ? lines(value) : text(value)
+      if (!group[field] && value) {
+        group[field] = field === 'translationVi' ? lines(value) : text(value)
+      }
     }
     if (!group.audioRef && row.audio) group.audioRef = text(row.audio)
     group.imageRefs = [
@@ -334,8 +347,9 @@ export async function downloadExcelTemplate() {
     ],
     Media: ['type', 'path', 'url'],
     Dict: ['part', 'field', 'cat_group', 'value', 'name', 'english'],
-  }))
+  })) {
     XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([columns]), name)
+  }
   XLSX.writeFile(workbook, 'ToeicMind_Import_Template.xlsx')
 }
 
@@ -351,7 +365,9 @@ export async function generateTest3ExamPackage(mediaIndex = new Map()) {
     examCode: 'ETS2024_TEST03',
     title: 'ETS TOEIC 2024 - Test 03',
     totalQuestions: data.test3RawQuestions.length,
-    totalVocabularies: groups.flatMap((g) => g.questions).reduce((sum, q) => sum + q.vocabularies.length, 0),
+    totalVocabularies: groups
+      .flatMap((g) => g.questions)
+      .reduce((sum, q) => sum + q.vocabularies.length, 0),
     groups,
   }
 }

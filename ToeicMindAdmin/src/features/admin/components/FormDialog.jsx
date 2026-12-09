@@ -1,11 +1,25 @@
 import { useEffect, useRef, useState } from 'react'
 
 // Hộp thoại dùng chung (dialog native, cùng kiểu PublishCheckModal).
-// fields: [{ key, label, type: text|email|password|textarea|select, options: [[value,label]], required, maxLength }]
+// fields: [{ key, label, type: text|email|password|textarea|select, options: [[value,label]],
+// required, maxLength }]
 // Không truyền fields => chỉ hiển thị nội dung (children) và nút Đóng.
-export function FormDialog({ title, fields = [], initial = {}, submitLabel = 'Lưu', busy, error, onSubmit, onClose, wide, children }) {
+export function FormDialog({
+  title,
+  fields = [],
+  initial = {},
+  submitLabel = 'Lưu',
+  busy,
+  error,
+  onSubmit,
+  onClose,
+  wide,
+  children,
+}) {
   const ref = useRef(null)
-  const [values, setValues] = useState(() => Object.fromEntries(fields.map((f) => [f.key, initial[f.key] ?? ''])))
+  const [values, setValues] = useState(() =>
+    Object.fromEntries(fields.map((f) => [f.key, initial[f.key] ?? ''])),
+  )
   useEffect(() => {
     const d = ref.current
     if (!d.open) d.showModal()
@@ -26,7 +40,13 @@ export function FormDialog({ title, fields = [], initial = {}, submitLabel = 'L�
     >
       <div className="modal-header">
         <h2 id="form-dialog-title">{title}</h2>
-        <button type="button" className="modal-close-btn" disabled={busy} onClick={onClose} aria-label="Đóng">
+        <button
+          type="button"
+          className="modal-close-btn"
+          disabled={busy}
+          onClick={onClose}
+          aria-label="Đóng"
+        >
           ×
         </button>
       </div>
@@ -45,9 +65,21 @@ export function FormDialog({ title, fields = [], initial = {}, submitLabel = 'L�
           <label key={f.key} className="dialog-field">
             {f.label}
             {f.type === 'textarea' ? (
-              <textarea rows={4} required={f.required} disabled={f.disabled} maxLength={f.maxLength} value={values[f.key]} onChange={(e) => set(f.key, e.target.value)} />
+              <textarea
+                rows={4}
+                required={f.required}
+                disabled={f.disabled}
+                maxLength={f.maxLength}
+                value={values[f.key]}
+                onChange={(e) => set(f.key, e.target.value)}
+              />
             ) : f.type === 'select' ? (
-              <select required={f.required} disabled={f.disabled} value={values[f.key]} onChange={(e) => set(f.key, e.target.value)}>
+              <select
+                required={f.required}
+                disabled={f.disabled}
+                value={values[f.key]}
+                onChange={(e) => set(f.key, e.target.value)}
+              >
                 {f.options.map(([v, l]) => (
                   <option key={v} value={v}>
                     {l}

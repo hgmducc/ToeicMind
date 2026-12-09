@@ -10,6 +10,7 @@ namespace ToeicMind.Controllers;
 public class ReportsController : ApiControllerBase
 {
     private readonly IReportService _reports;
+
     public ReportsController(IReportService reports) => _reports = reports;
 
     [HttpGet]

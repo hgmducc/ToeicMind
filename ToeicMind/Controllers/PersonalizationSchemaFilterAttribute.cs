@@ -10,11 +10,15 @@ public sealed class PersonalizationSchemaFilterAttribute : ExceptionFilterAttrib
 {
     public override void OnException(ExceptionContext context)
     {
-        var sql = context.Exception as SqlException ?? (context.Exception as DbUpdateException)?.InnerException as SqlException
-                  ?? context.Exception.InnerException as SqlException;
-        if (sql is not { Number: 207 or 208 or 547 }) return;
+        var sql =
+            context.Exception as SqlException
+            ?? (context.Exception as DbUpdateException)?.InnerException as SqlException
+            ?? context.Exception.InnerException as SqlException;
+        if (sql is not { Number: 207 or 208 or 547 })
+            return;
         // 547 cũng là lỗi khóa ngoại thật; chỉ coi là thiếu migration khi vướng CHECK phạm vi của Attempt.
-        if (sql.Number == 547 && !sql.Message.Contains("CK_Attempt_", StringComparison.Ordinal)) return;
+        if (sql.Number == 547 && !sql.Message.Contains("CK_Attempt_", StringComparison.Ordinal))
+            return;
         context.Result = ApiErrors.Result(context.HttpContext, "PERSONALIZATION_SCHEMA_MISSING");
         context.ExceptionHandled = true;
     }

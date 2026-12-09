@@ -10,6 +10,7 @@ public class GrammarArticle
     [Key]
     public int ArticleId { get; set; }
     public int CategoryId { get; set; }
+
     [MaxLength(200)]
     public string Title { get; set; } = string.Empty;
     public string Content { get; set; } = string.Empty;

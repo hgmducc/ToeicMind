@@ -6,7 +6,11 @@ namespace ToeicMind.Services.Exams;
 public interface IExamContentService
 {
     Task<ExamCatalogDto> GetCatalogAsync();
-    Task<(ExamDto? Result, string? Error, List<ExamIssueDto> Issues)> SavePackageAsync(int? examId, SaveExamContentRequestDto dto, int userId);
+    Task<(ExamDto? Result, string? Error, List<ExamIssueDto> Issues)> SavePackageAsync(
+        int? examId,
+        SaveExamContentRequestDto dto,
+        int userId
+    );
     Task<string?> GetImportSourceAsync(int examId);
     Task<(IReadOnlyList<QuestionGroupDto>? Result, string? Error)> GetGroupsAsync(int examId, byte? partNo);
     Task<List<ExamDirectionDto>> GetDirectionsAsync(int? examId, bool effective);

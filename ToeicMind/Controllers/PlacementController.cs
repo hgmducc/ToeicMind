@@ -11,6 +11,7 @@ namespace ToeicMind.Controllers;
 public class PlacementController : ApiControllerBase
 {
     private readonly IPlacementService _placement;
+
     public PlacementController(IPlacementService placement) => _placement = placement;
 
     [HttpGet]
@@ -18,5 +19,6 @@ public class PlacementController : ApiControllerBase
 
     // Nếu đang làm dở thì trả lại lượt đó
     [HttpPost("attempts")]
-    public async Task<IActionResult> Start() => Respond(await _placement.StartAsync(UserId), StatusCodes.Status201Created);
+    public async Task<IActionResult> Start() =>
+        Respond(await _placement.StartAsync(UserId), StatusCodes.Status201Created);
 }

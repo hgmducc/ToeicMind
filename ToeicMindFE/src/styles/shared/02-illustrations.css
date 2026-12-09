@@ -231,7 +231,7 @@
   max-height: 23px;
 }
 
-.waveform i:nth-child(n+16) {
+.waveform i:nth-child(n + 16) {
   background: var(--color-brand-200);
 }
 

@@ -14,7 +14,12 @@ import {
   updateAdminExamSet,
 } from '../services/examService.js'
 import { usePagedList } from '../hooks/usePagedList.js'
-import { AccessBadge, DEFAULT_SET_ACCESS, SetAccessBadges, SetAccessFields } from './AccessControls.jsx'
+import {
+  AccessBadge,
+  DEFAULT_SET_ACCESS,
+  SetAccessBadges,
+  SetAccessFields,
+} from './AccessControls.jsx'
 import { ApiNotice } from './ApiNotice.jsx'
 import { errorNotice } from '../utils/apiErrors.js'
 import { PublishCheckModal } from './PublishCheckModal.jsx'
@@ -165,8 +170,15 @@ export function ExamManagementView({ session, onEditExamDirectly, onUploadNewExa
                 onChange={(e) => setCreate({ ...create, description: e.target.value })}
               />
             </label>
-            <SetAccessFields value={create} onChange={(access) => setCreate({ ...create, ...access })} />
-            <button type="submit" className="btn btn-primary" disabled={busy || !create.name.trim()}>
+            <SetAccessFields
+              value={create}
+              onChange={(access) => setCreate({ ...create, ...access })}
+            />
+            <button
+              type="submit"
+              className="btn btn-primary"
+              disabled={busy || !create.name.trim()}
+            >
               Tạo bộ đề
             </button>
           </form>
@@ -189,7 +201,9 @@ export function ExamManagementView({ session, onEditExamDirectly, onUploadNewExa
                 </tr>
               ) : !sets.items.length ? (
                 <tr>
-                  <td colSpan={5}>{sets.error ? 'Chưa tải được dữ liệu.' : 'Chưa có bộ đề phù hợp.'}</td>
+                  <td colSpan={5}>
+                    {sets.error ? 'Chưa tải được dữ liệu.' : 'Chưa có bộ đề phù hợp.'}
+                  </td>
                 </tr>
               ) : (
                 sets.items.map((s) => (
@@ -213,7 +227,10 @@ export function ExamManagementView({ session, onEditExamDirectly, onUploadNewExa
                             className="btn btn-sm btn-outline"
                             disabled={busy}
                             onClick={() =>
-                              act(() => restoreAdminExamSet(token, s.examSetId), 'Đã khôi phục bộ đề.')
+                              act(
+                                () => restoreAdminExamSet(token, s.examSetId),
+                                'Đã khôi phục bộ đề.',
+                              )
                             }
                           >
                             Khôi phục
@@ -244,8 +261,9 @@ export function ExamManagementView({ session, onEditExamDirectly, onUploadNewExa
                               className="btn btn-sm btn-danger"
                               disabled={busy}
                               onClick={() => {
-                                if (window.confirm(`Xóa mềm bộ đề “${s.name}”?`))
+                                if (window.confirm(`Xóa mềm bộ đề “${s.name}”?`)) {
                                   act(() => deleteAdminExamSet(token, s.examSetId), 'Đã xóa bộ đề.')
+                                }
                               }}
                             >
                               Xóa
@@ -296,7 +314,10 @@ export function ExamManagementView({ session, onEditExamDirectly, onUploadNewExa
                   onChange={(e) => setEditing({ ...editing, description: e.target.value })}
                 />
               </label>
-              <SetAccessFields value={editing} onChange={(access) => setEditing({ ...editing, ...access })} />
+              <SetAccessFields
+                value={editing}
+                onChange={(access) => setEditing({ ...editing, ...access })}
+              />
             </div>
             <div className="admin-actions">
               <button className="btn btn-primary" disabled={busy || !editing.name.trim()}>
@@ -337,14 +358,21 @@ export function ExamManagementView({ session, onEditExamDirectly, onUploadNewExa
           </label>
           <label>
             Trạng thái
-            <select value={examQuery.status} onChange={(e) => filterExam({ status: e.target.value })}>
+            <select
+              value={examQuery.status}
+              onChange={(e) => filterExam({ status: e.target.value })}
+            >
               <option value="">Tất cả</option>
               <option value="DRAFT">Bản nháp</option>
               <option value="PUBLISHED">Đã xuất bản</option>
             </select>
           </label>
           {examQuery.examSetId && (
-            <button type="button" className="btn btn-outline" onClick={() => filterExam({ examSetId: '' })}>
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={() => filterExam({ examSetId: '' })}
+            >
               Bỏ lọc bộ đề
             </button>
           )}
@@ -376,7 +404,9 @@ export function ExamManagementView({ session, onEditExamDirectly, onUploadNewExa
                 </tr>
               ) : !exams.items.length ? (
                 <tr>
-                  <td colSpan={6}>{exams.error ? 'Chưa tải được dữ liệu.' : 'Không có đề phù hợp.'}</td>
+                  <td colSpan={6}>
+                    {exams.error ? 'Chưa tải được dữ liệu.' : 'Không có đề phù hợp.'}
+                  </td>
                 </tr>
               ) : (
                 exams.items.map((e) => (
@@ -405,7 +435,9 @@ export function ExamManagementView({ session, onEditExamDirectly, onUploadNewExa
                             type="button"
                             className="btn btn-sm btn-outline"
                             disabled={busy}
-                            onClick={() => act(() => restoreAdminExam(token, e.examId), 'Đã khôi phục đề.')}
+                            onClick={() =>
+                              act(() => restoreAdminExam(token, e.examId), 'Đã khôi phục đề.')
+                            }
                           >
                             Khôi phục
                           </button>
@@ -433,7 +465,10 @@ export function ExamManagementView({ session, onEditExamDirectly, onUploadNewExa
                               disabled={busy}
                               onClick={() =>
                                 e.status === 'PUBLISHED'
-                                  ? act(() => unpublishExam(token, e.examId), 'Đã chuyển đề về nháp.')
+                                  ? act(
+                                      () => unpublishExam(token, e.examId),
+                                      'Đã chuyển đề về nháp.',
+                                    )
                                   : check(e)
                               }
                             >
@@ -444,8 +479,9 @@ export function ExamManagementView({ session, onEditExamDirectly, onUploadNewExa
                               className="btn btn-sm btn-danger"
                               disabled={busy}
                               onClick={() => {
-                                if (window.confirm(`Xóa mềm đề “${e.title}”?`))
+                                if (window.confirm(`Xóa mềm đề “${e.title}”?`)) {
                                   act(() => deleteAdminExam(token, e.examId), 'Đã xóa đề.')
+                                }
                               }}
                             >
                               Xóa

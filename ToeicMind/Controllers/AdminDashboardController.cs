@@ -11,9 +11,11 @@ namespace ToeicMind.Controllers;
 public class AdminDashboardController : ApiControllerBase
 {
     private readonly IDashboardService _dashboard;
+
     public AdminDashboardController(IDashboardService dashboard) => _dashboard = dashboard;
 
     // Lấy toàn bộ số liệu tổng quan trong một lần gọi
     [HttpGet]
-    public async Task<IActionResult> Get([FromQuery] AdminDashboardRequestDto query) => Ok(await _dashboard.GetAsync(query));
+    public async Task<IActionResult> Get([FromQuery] AdminDashboardRequestDto query) =>
+        Ok(await _dashboard.GetAsync(query));
 }

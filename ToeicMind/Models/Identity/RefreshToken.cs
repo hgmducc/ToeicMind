@@ -8,7 +8,6 @@ namespace ToeicMind.Models.Identity;
 [Index(nameof(TokenHash), IsUnique = true, Name = "UQ_RefreshTokens_TokenHash")]
 public class RefreshToken
 {
-
     [Key]
     public long RefreshTokenId { get; set; }
 

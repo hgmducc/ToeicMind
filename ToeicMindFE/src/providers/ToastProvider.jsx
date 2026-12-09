@@ -13,11 +13,17 @@ export function ToastProvider({ children }) {
     setItems((list) => list.filter((item) => item.id !== id))
   }, [])
 
-  const toast = useCallback((message, kind = 'info', ms = 4000) => {
-    const id = ++seq.current
-    setItems((list) => [...list.slice(-2), { id, message, kind }])
-    timers.current.set(id, setTimeout(() => dismiss(id), ms))
-  }, [dismiss])
+  const toast = useCallback(
+    (message, kind = 'info', ms = 4000) => {
+      const id = ++seq.current
+      setItems((list) => [...list.slice(-2), { id, message, kind }])
+      timers.current.set(
+        id,
+        setTimeout(() => dismiss(id), ms),
+      )
+    },
+    [dismiss],
+  )
 
   useEffect(() => {
     const active = timers.current
@@ -29,7 +35,14 @@ export function ToastProvider({ children }) {
       {children}
       <div className="toast-region" aria-live="polite">
         {items.map((item) => (
-          <div key={item.id} className="toast" data-kind={item.kind} role={item.kind === 'error' ? 'alert' : 'status'}>{item.message}</div>
+          <div
+            key={item.id}
+            className="toast"
+            data-kind={item.kind}
+            role={item.kind === 'error' ? 'alert' : 'status'}
+          >
+            {item.message}
+          </div>
         ))}
       </div>
     </ToastContext.Provider>

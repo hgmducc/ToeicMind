@@ -2,7 +2,8 @@ import { GROUP_MODE, MODES, MODE_IDS } from './modeCatalog.js'
 import { idOf, shuffle } from './text.js'
 
 // Lập kế hoạch một phiên: mỗi từ được hỏi bằng 2–3 dạng câu hỏi khác nhau, chọn ngẫu nhiên.
-// Các câu hỏi chia thành "vòng" (vòng 1 = câu đầu của mọi từ, vòng 2 = câu thứ hai…) nên hai câu của cùng một từ
+// Các câu hỏi chia thành "vòng" (vòng 1 = câu đầu của mọi từ, vòng 2 = câu thứ hai…) nên hai câu
+// của cùng một từ
 // luôn cách nhau cả một vòng: đo được độ nhớ thật thay vì nhớ ngắn hạn từ câu vừa thấy.
 export const MIN_GROUP = 3
 export const MAX_GROUP = 6
@@ -45,7 +46,16 @@ function sharesWord(a, b) {
 // @param {Function} [options.countOf] số dạng của một từ (mặc định ngẫu nhiên trong perWord)
 // @param {Function} [options.allowed] (item, mode) → dạng này có được dùng cho từ này không
 // @returns {{ slots: Array, plans: Array }}
-export function planSession({ items, env, modeIds = MODE_IDS, rng = Math.random, perWord = [2, 3], levelOf = () => 0, countOf, allowed = () => true }) {
+export function planSession({
+  items,
+  env,
+  modeIds = MODE_IDS,
+  rng = Math.random,
+  perWord = [2, 3],
+  levelOf = () => 0,
+  countOf,
+  allowed = () => true,
+}) {
   const modes = [...new Set(modeIds)].filter((id) => MODES[id])
   const [min, max] = perWord
   const usable = (item, id) => allowed(item, id) && MODES[id].eligible(item, env)
@@ -55,12 +65,16 @@ export function planSession({ items, env, modeIds = MODE_IDS, rng = Math.random,
   for (const item of shuffle(items, rng)) {
     const eligible = modes.filter((id) => usable(item, id))
     if (!eligible.length) continue
-    const want = Math.min(eligible.length, countOf ? countOf(item) : min + Math.floor(rng() * (max - min + 1)))
+    const want = Math.min(
+      eligible.length,
+      countOf ? countOf(item) : min + Math.floor(rng() * (max - min + 1)),
+    )
     const level = levelOf(item)
     const pool = eligible.slice()
     const chosen = []
     while (chosen.length < want) {
-      // Cân bằng giữa các dạng trong phiên (dạng đã dùng nhiều ít được chọn lại); dạng yếu bị giảm trọng số với từ đã quen.
+      // Cân bằng giữa các dạng trong phiên (dạng đã dùng nhiều ít được chọn lại); dạng yếu bị giảm
+      // trọng số với từ đã quen.
       const weights = pool.map((id) => (MODES[id].strong(level) ? 1 : 0.25) / (1 + usage[id]) ** 2)
       const [id] = pool.splice(weightedIndex(weights, rng), 1)
       chosen.push(id)
@@ -69,7 +83,10 @@ export function planSession({ items, env, modeIds = MODE_IDS, rng = Math.random,
     plans.push({ id: idOf(item.word), item, modes: chosen, final: [] })
   }
 
-  const rounds = Array.from({ length: Math.max(0, ...plans.map((plan) => plan.modes.length)) }, () => [])
+  const rounds = Array.from(
+    { length: Math.max(0, ...plans.map((plan) => plan.modes.length)) },
+    () => [],
+  )
   for (const plan of plans) plan.modes.forEach((mode, round) => rounds[round].push({ plan, mode }))
 
   const slots = []
@@ -79,8 +96,14 @@ export function planSession({ items, env, modeIds = MODE_IDS, rng = Math.random,
     let singles = entries.filter((e) => e.mode !== GROUP_MODE)
 
     if (grouped.length && grouped.length < MIN_GROUP) {
-      // Ghép cặp cần tối thiểu 3 từ: kéo thêm từ chưa có dạng này trong vòng, hoặc đổi sang dạng khác.
-      const donors = shuffle(singles.filter((e) => !e.plan.modes.includes(GROUP_MODE) && allowed(e.plan.item, GROUP_MODE)), rng)
+      // Ghép cặp cần tối thiểu 3 từ: kéo thêm từ chưa có dạng này trong vòng, hoặc đổi sang dạng
+      // khác.
+      const donors = shuffle(
+        singles.filter(
+          (e) => !e.plan.modes.includes(GROUP_MODE) && allowed(e.plan.item, GROUP_MODE),
+        ),
+        rng,
+      )
       const need = MIN_GROUP - grouped.length
       if (donors.length >= need) {
         for (const entry of donors.slice(0, need)) {
@@ -91,7 +114,13 @@ export function planSession({ items, env, modeIds = MODE_IDS, rng = Math.random,
         singles = singles.filter((e) => e.mode !== GROUP_MODE)
       } else {
         for (const entry of grouped.splice(0)) {
-          const alternatives = shuffle(modes.filter((id) => id !== GROUP_MODE && !entry.plan.modes.includes(id) && usable(entry.plan.item, id)), rng)
+          const alternatives = shuffle(
+            modes.filter(
+              (id) =>
+                id !== GROUP_MODE && !entry.plan.modes.includes(id) && usable(entry.plan.item, id),
+            ),
+            rng,
+          )
           if (!alternatives.length) continue
           entry.mode = alternatives[0]
           entry.plan.modes[round] = alternatives[0]
@@ -103,7 +132,11 @@ export function planSession({ items, env, modeIds = MODE_IDS, rng = Math.random,
     const roundSlots = [
       ...singles.map((e) => [e]),
       ...(grouped.length ? chunkEvenly(grouped) : []),
-    ].map((chunk) => ({ mode: chunk[0].mode, items: chunk.map((e) => e.plan.item), entries: chunk }))
+    ].map((chunk) => ({
+      mode: chunk[0].mode,
+      items: chunk.map((e) => e.plan.item),
+      entries: chunk,
+    }))
 
     const ordered = shuffle(roundSlots, rng)
     const previous = slots[slots.length - 1]
@@ -117,6 +150,8 @@ export function planSession({ items, env, modeIds = MODE_IDS, rng = Math.random,
     }
   })
 
-  const finished = plans.filter((plan) => plan.final.length).map((plan) => ({ id: plan.id, item: plan.item, modes: plan.final }))
+  const finished = plans
+    .filter((plan) => plan.final.length)
+    .map((plan) => ({ id: plan.id, item: plan.item, modes: plan.final }))
   return { slots, plans: finished }
 }

@@ -16,12 +16,19 @@ public partial class LearnerService : ILearnerService
     private readonly IConfiguration _config;
     private readonly IExamContentRepository _content;
     private readonly IAccessService _access;
-    private const byte GrammarPart = 5;   // Ngữ pháp chỉ ở Part 5 (BR-06)
+    private const byte GrammarPart = 5; // Ngữ pháp chỉ ở Part 5 (BR-06)
 
     private readonly IGrammarArticleRepository _articles;
 
-    public LearnerService(IProgressRepository progress, IAttemptRepository attempts, IAttemptService attemptService, IConfiguration config,
-        IExamContentRepository content, IAccessService access, IGrammarArticleRepository articles)
+    public LearnerService(
+        IProgressRepository progress,
+        IAttemptRepository attempts,
+        IAttemptService attemptService,
+        IConfiguration config,
+        IExamContentRepository content,
+        IAccessService access,
+        IGrammarArticleRepository articles
+    )
     {
         _articles = articles;
         _access = access;
@@ -43,14 +50,21 @@ public partial class LearnerService : ILearnerService
         var (recent, _) = await _attempts.ListAsync(userId, new AttemptListRequestDto { Page = 1, PageSize = 5 });
         return new LearnerDashboardDto
         {
-            TotalAttempts = totals.TotalAttempts, SubmittedAttempts = totals.SubmittedAttempts, AnsweredQuestions = totals.AnsweredQuestions,
-            CorrectAnswers = totals.CorrectAnswers, AccuracyPercent = totals.AccuracyPercent,
-            CurrentStreak = current, LongestStreak = longest, StudiedToday = studiedToday,
-            BestTotalScaled = totals.BestTotalScaled, LastTotalScaled = totals.LastTotalScaled, SavedWordCount = totals.SavedWords,
+            TotalAttempts = totals.TotalAttempts,
+            SubmittedAttempts = totals.SubmittedAttempts,
+            AnsweredQuestions = totals.AnsweredQuestions,
+            CorrectAnswers = totals.CorrectAnswers,
+            AccuracyPercent = totals.AccuracyPercent,
+            CurrentStreak = current,
+            LongestStreak = longest,
+            StudiedToday = studiedToday,
+            BestTotalScaled = totals.BestTotalScaled,
+            LastTotalScaled = totals.LastTotalScaled,
+            SavedWordCount = totals.SavedWords,
             Parts = await _progress.GetPartProgressAsync(userId),
             StudyDays = studyDays.Where(d => d.Date >= from).ToList(),
             ScoreHistory = await _progress.GetScorePointsAsync(userId, query.ScoreLimit),
-            RecentAttempts = recent
+            RecentAttempts = recent,
         };
     }
 
@@ -73,7 +87,8 @@ public partial class LearnerService : ILearnerService
         foreach (var level in catalog.Levels.OrderBy(l => l.LevelNo))
         {
             var inside = levelRows.Where(r => r.LevelNo == level.LevelNo).ToList();
-            if (inside.Count == 0) continue;
+            if (inside.Count == 0)
+                continue;
             var card = Card($"level-{level.LevelNo}", "LEVEL", level.NameVi, inside, vip);
             card.ShortLabel = level.ShortLabel;
             dto.LevelCards.Add(card);
@@ -81,15 +96,22 @@ public partial class LearnerService : ILearnerService
 
         // Thẻ chủ điểm: các nút ở cấp cao nhất; nếu cả Part chỉ có một nút gốc thì dùng các nút con của nó.
         var roots = categories.Where(c => c.ParentCategoryId is null).OrderBy(c => c.SortOrder).ToList();
-        var nodes = roots.Count == 1 && children[roots[0].CategoryId].Any() ? children[roots[0].CategoryId].OrderBy(c => c.SortOrder).ToList() : roots;
+        var nodes =
+            roots.Count == 1 && children[roots[0].CategoryId].Any()
+                ? children[roots[0].CategoryId].OrderBy(c => c.SortOrder).ToList()
+                : roots;
         foreach (var node in nodes)
         {
             var ids = CategoryTree.Subtree(node.CategoryId, children);
             var inside = categoryRows.Where(r => ids.Contains(r.CategoryId)).ToList();
-            if (inside.Count == 0) continue;
+            if (inside.Count == 0)
+                continue;
             var card = Card($"cat-{node.CategoryId}", "CATEGORY", node.NameVi, inside, vip);
-            card.Children = children[node.CategoryId].OrderBy(c => c.SortOrder)
-                .Where(c => rows.Any(r => CategoryTree.Subtree(c.CategoryId, children).Contains(r.CategoryId))).Select(c => c.NameVi).ToList();
+            card.Children = children[node.CategoryId]
+                .OrderBy(c => c.SortOrder)
+                .Where(c => rows.Any(r => CategoryTree.Subtree(c.CategoryId, children).Contains(r.CategoryId)))
+                .Select(c => c.NameVi)
+                .ToList();
             dto.CategoryCards.Add(card);
         }
 
@@ -98,14 +120,24 @@ public partial class LearnerService : ILearnerService
         {
             var ids = CategoryTree.Subtree(node.CategoryId, children);
             var count = rows.Count(r => ids.Contains(r.CategoryId));
-            if (count == 0) return;
-            dto.Categories.Add(new BankCategoryOptionDto
-            {
-                CategoryId = node.CategoryId, ParentCategoryId = node.ParentCategoryId, Name = node.NameVi, Depth = depth, IsLeaf = node.IsLeaf, QuestionCount = count
-            });
-            foreach (var child in children[node.CategoryId].OrderBy(c => c.SortOrder)) Walk(child, depth + 1);
+            if (count == 0)
+                return;
+            dto.Categories.Add(
+                new BankCategoryOptionDto
+                {
+                    CategoryId = node.CategoryId,
+                    ParentCategoryId = node.ParentCategoryId,
+                    Name = node.NameVi,
+                    Depth = depth,
+                    IsLeaf = node.IsLeaf,
+                    QuestionCount = count,
+                }
+            );
+            foreach (var child in children[node.CategoryId].OrderBy(c => c.SortOrder))
+                Walk(child, depth + 1);
         }
-        foreach (var root in roots) Walk(root, 0);
+        foreach (var root in roots)
+            Walk(root, 0);
         return dto;
     }
 
@@ -120,25 +152,41 @@ public partial class LearnerService : ILearnerService
 
         var result = new GrammarTopicsDto();
         // Nhóm theo phân loại cha (Từ loại, Động từ, Ngữ pháp khác); chủ điểm không có cha tự thành một nhóm.
-        var groups = topics.GroupBy(t => byId[t.CategoryId].ParentCategoryId ?? t.CategoryId)
+        var groups = topics
+            .GroupBy(t => byId[t.CategoryId].ParentCategoryId ?? t.CategoryId)
             .Select(g => new { GroupId = g.Key, Topics = g.OrderBy(t => t.GrammarSortOrder).ToList() })
-            .OrderBy(g => g.Topics.Min(t => t.GrammarSortOrder)).ToList();
+            .OrderBy(g => g.Topics.Min(t => t.GrammarSortOrder))
+            .ToList();
         foreach (var group in groups)
         {
-            if (parentCategoryId is { } wanted && wanted != group.GroupId) continue;
+            if (parentCategoryId is { } wanted && wanted != group.GroupId)
+                continue;
             var node = byId.GetValueOrDefault(group.GroupId);
-            var dto = new GrammarGroupDto { CategoryId = group.GroupId, CardKey = $"cat-{group.GroupId}", Name = node?.NameVi ?? $"Nhóm {group.GroupId}" };
+            var dto = new GrammarGroupDto
+            {
+                CategoryId = group.GroupId,
+                CardKey = $"cat-{group.GroupId}",
+                Name = node?.NameVi ?? $"Nhóm {group.GroupId}",
+            };
             foreach (var topic in group.Topics)
             {
                 var inside = rows.Where(r => r.CategoryId == topic.CategoryId).ToList();
                 var card = Card($"cat-{topic.CategoryId}", "CATEGORY", byId[topic.CategoryId].NameVi, inside, vip);
-                dto.Topics.Add(new GrammarTopicDto
-                {
-                    HasArticle = withArticle.Contains(topic.CategoryId),
-                    CategoryId = topic.CategoryId, CardKey = card.CardKey, Name = card.Name, TotalQuestions = card.TotalQuestions,
-                    PracticedCount = card.PracticedCount, CorrectCount = card.CorrectCount, WrongCount = card.WrongCount, Status = card.Status,
-                    LockedCount = card.LockedCount
-                });
+                dto.Topics.Add(
+                    new GrammarTopicDto
+                    {
+                        HasArticle = withArticle.Contains(topic.CategoryId),
+                        CategoryId = topic.CategoryId,
+                        CardKey = card.CardKey,
+                        Name = card.Name,
+                        TotalQuestions = card.TotalQuestions,
+                        PracticedCount = card.PracticedCount,
+                        CorrectCount = card.CorrectCount,
+                        WrongCount = card.WrongCount,
+                        Status = card.Status,
+                        LockedCount = card.LockedCount,
+                    }
+                );
             }
             dto.TopicCount = dto.Topics.Count;
             dto.TotalQuestions = dto.Topics.Sum(t => t.TotalQuestions);
@@ -153,30 +201,49 @@ public partial class LearnerService : ILearnerService
         return result;
     }
 
-    public async Task<(AttemptDto? Result, string? Error)> StartBankAttemptAsync(int userId, StartBankAttemptRequestDto dto)
+    public async Task<(AttemptDto? Result, string? Error)> StartBankAttemptAsync(
+        int userId,
+        StartBankAttemptRequestDto dto
+    )
     {
         var scope = await ResolveScopeAsync(dto.PartNo, dto.CardKey, dto.CategoryId, dto.LevelNo);
-        if (scope is null) return (null, "BANK_CARD_INVALID");
+        if (scope is null)
+            return (null, "BANK_CARD_INVALID");
         var batch = Math.Clamp(_config.GetValue<int?>("Learning:BankBatchQuestions") ?? 20, 5, 100);
-        var (total, groupIds, vipBlocked) = await _progress.PickBankGroupsAsync(userId, scope, dto.Pick, batch, await _access.HasVipAsync(userId));
-        if (total == 0) return (null, "BANK_CARD_INVALID");
+        var (total, groupIds, vipBlocked) = await _progress.PickBankGroupsAsync(
+            userId,
+            scope,
+            dto.Pick,
+            batch,
+            await _access.HasVipAsync(userId)
+        );
+        if (total == 0)
+            return (null, "BANK_CARD_INVALID");
         // Không còn câu miễn phí nhưng còn câu VIP: báo cần nâng cấp thay vì "hết câu".
-        if (groupIds.Count == 0) return (null, vipBlocked > 0 ? "VIP_REQUIRED" : "BANK_EMPTY");
+        if (groupIds.Count == 0)
+            return (null, vipBlocked > 0 ? "VIP_REQUIRED" : "BANK_EMPTY");
         return await _attemptService.StartBankAsync(userId, groupIds);
     }
 
     public async Task<(int Cleared, string? Error)> ResetBankCardAsync(int userId, byte partNo, string cardKey)
     {
         var scope = await ResolveScopeAsync(partNo, cardKey, null, null);
-        if (scope is null) return (0, "BANK_CARD_INVALID");
+        if (scope is null)
+            return (0, "BANK_CARD_INVALID");
         return (await _progress.ResetBankAsync(userId, scope), null);
     }
 
     // Đổi khóa thẻ (level-N, cat-N, all, grammar) thành phạm vi câu hỏi; null nếu khóa không hợp lệ với Part.
-    private async Task<BankScope?> ResolveScopeAsync(byte partNo, string cardKey, int? extraCategoryId, byte? extraLevelNo)
+    private async Task<BankScope?> ResolveScopeAsync(
+        byte partNo,
+        string cardKey,
+        int? extraCategoryId,
+        byte? extraLevelNo
+    )
     {
         var match = CardKeyPattern().Match(cardKey);
-        if (!match.Success) return null;
+        if (!match.Success)
+            return null;
         var categories = (await _content.GetCatalogAsync()).Categories.Where(c => c.PartNo == partNo).ToList();
         var children = CategoryTree.ChildrenOf(categories);
 
@@ -185,24 +252,28 @@ public partial class LearnerService : ILearnerService
         var kind = match.Groups[1].Success ? match.Groups[1].Value : match.Groups[3].Value;
         if (kind == "level")
         {
-            if (!byte.TryParse(match.Groups[2].Value, out var levelNo)) return null;
+            if (!byte.TryParse(match.Groups[2].Value, out var levelNo))
+                return null;
             level = levelNo;
         }
         else if (kind == "cat")
         {
             var categoryId = int.Parse(match.Groups[2].Value);
-            if (categories.All(c => c.CategoryId != categoryId)) return null;
+            if (categories.All(c => c.CategoryId != categoryId))
+                return null;
             ids = CategoryTree.Subtree(categoryId, children);
         }
         else if (kind == "grammar")
         {
-            if (partNo != GrammarPart) return null;
+            if (partNo != GrammarPart)
+                return null;
             ids = (await _progress.GetGrammarTopicsAsync()).Select(t => t.CategoryId).ToHashSet();
         }
 
         if (extraCategoryId is { } extra)
         {
-            if (categories.All(c => c.CategoryId != extra)) return null;
+            if (categories.All(c => c.CategoryId != extra))
+                return null;
             var subtree = CategoryTree.Subtree(extra, children);
             ids = ids is null ? subtree : ids.Where(subtree.Contains).ToHashSet();
         }
@@ -214,10 +285,18 @@ public partial class LearnerService : ILearnerService
         var practiced = rows.Count(r => r.Practiced);
         return new BankCardDto
         {
-            CardKey = key, Kind = kind, Name = name, TotalQuestions = rows.Count, PracticedCount = practiced,
-            CorrectCount = rows.Count(r => r.LastCorrect == true), WrongCount = rows.Count(r => r.LastCorrect == false),
-            Status = practiced == 0 ? "NEW" : practiced < rows.Count ? "IN_PROGRESS" : "DONE",
-            LockedCount = vip ? 0 : rows.Count(r => r.VipOnly)
+            CardKey = key,
+            Kind = kind,
+            Name = name,
+            TotalQuestions = rows.Count,
+            PracticedCount = practiced,
+            CorrectCount = rows.Count(r => r.LastCorrect == true),
+            WrongCount = rows.Count(r => r.LastCorrect == false),
+            Status =
+                practiced == 0 ? "NEW"
+                : practiced < rows.Count ? "IN_PROGRESS"
+                : "DONE",
+            LockedCount = vip ? 0 : rows.Count(r => r.VipOnly),
         };
     }
 
@@ -225,7 +304,10 @@ public partial class LearnerService : ILearnerService
     private static partial Regex CardKeyPattern();
 
     // Chuỗi hiện tại: các ngày liên tiếp tính đến hôm nay, hoặc đến hôm qua nếu hôm nay chưa học (chưa mất chuỗi).
-    internal static (int Current, int Longest, bool StudiedToday) Streaks(IReadOnlyList<DateOnly> sortedDays, DateOnly today)
+    internal static (int Current, int Longest, bool StudiedToday) Streaks(
+        IReadOnlyList<DateOnly> sortedDays,
+        DateOnly today
+    )
     {
         var days = sortedDays.Distinct().Order().ToList();
         var longest = 0;
@@ -241,7 +323,11 @@ public partial class LearnerService : ILearnerService
         var studiedToday = set.Contains(today);
         var cursor = studiedToday ? today : today.AddDays(-1);
         var current = 0;
-        while (set.Contains(cursor)) { current++; cursor = cursor.AddDays(-1); }
+        while (set.Contains(cursor))
+        {
+            current++;
+            cursor = cursor.AddDays(-1);
+        }
         return (current, longest, studiedToday);
     }
 }

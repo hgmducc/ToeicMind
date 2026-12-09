@@ -7,9 +7,15 @@ export function speak(text, lang = 'en-US') {
     utterance.rate = 0.9
     speechSynthesis.cancel()
     speechSynthesis.speak(utterance)
-  } catch { /* Trình duyệt không hỗ trợ giọng đọc. */ }
+  } catch {
+    /* Trình duyệt không hỗ trợ giọng đọc. */
+  }
 }
 
 export function stopSpeaking() {
-  try { speechSynthesis.cancel() } catch { /* Bỏ qua. */ }
+  try {
+    speechSynthesis.cancel()
+  } catch {
+    /* Bỏ qua. */
+  }
 }

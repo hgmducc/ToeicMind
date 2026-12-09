@@ -67,7 +67,8 @@
 }
 
 @media (max-width: 480px) {
-  .account-form > .btn, .account-logout .btn {
+  .account-form > .btn,
+  .account-logout .btn {
     justify-self: stretch;
   }
 }
@@ -101,7 +102,8 @@
   font-weight: 600;
 }
 
-.vip-grant-actions input:disabled + *, .vip-grant-actions label:has(input:disabled) {
+.vip-grant-actions input:disabled + *,
+.vip-grant-actions label:has(input:disabled) {
   color: var(--color-muted);
 }
 

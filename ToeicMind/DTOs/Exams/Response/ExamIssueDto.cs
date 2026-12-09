@@ -1,4 +1,5 @@
 namespace ToeicMind.DTOs.Exams.Response;
+
 public class ExamIssueDto
 {
     public string Code { get; set; } = string.Empty;

@@ -1,5 +1,6 @@
 // Tiện ích văn bản cho câu hỏi từ vựng. Thuần JS, nhận rng để kiểm thử tất định được.
-export const idOf = (word) => word.vocabId ?? word.id ?? `x:${String(word.lemma || '').toLowerCase()}`
+export const idOf = (word) =>
+  word.vocabId ?? word.id ?? `x:${String(word.lemma || '').toLowerCase()}`
 
 export function shuffle(list, rng = Math.random) {
   const result = list.slice()
@@ -10,13 +11,18 @@ export function shuffle(list, rng = Math.random) {
   return result
 }
 
-export const norm = (text) => String(text || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[^\p{L}\p{N}']/gu, '')
+export const norm = (text) =>
+  String(text || '')
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/[^\p{L}\p{N}']/gu, '')
 export const escapeRegExp = (text) => String(text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 export const lettersOf = (text) => String(text || '').replace(/[^a-z]/gi, '')
 export const pronunciationOf = (word) => (word.ipaUs ? ` · /${word.ipaUs}/` : '')
 
 // Che từ cần hỏi (kể cả dạng chia như "reviewed") trong một đoạn văn.
-export const maskWord = (text, lemma) => String(text || '').replace(new RegExp(`\\b${escapeRegExp(lemma)}[a-z]*`, 'ig'), '____')
+export const maskWord = (text, lemma) =>
+  String(text || '').replace(new RegExp(`\\b${escapeRegExp(lemma)}[a-z]*`, 'ig'), '____')
 
 export function levenshtein(a, b) {
   const m = a.length
@@ -25,7 +31,11 @@ export function levenshtein(a, b) {
   for (let j = 1; j <= n; j++) table[0][j] = j
   for (let i = 1; i <= m; i++) {
     for (let j = 1; j <= n; j++) {
-      table[i][j] = Math.min(table[i - 1][j] + 1, table[i][j - 1] + 1, table[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+      table[i][j] = Math.min(
+        table[i - 1][j] + 1,
+        table[i][j - 1] + 1,
+        table[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
+      )
     }
   }
   return table[m][n]
@@ -54,7 +64,10 @@ export function pickDistractors(env, item, key, count, level, rng = Math.random)
     if (level >= 3 && key === 'lemma' && similarSpelling(other.lemma, word.lemma)) score += 3
     candidates.push({ other, score })
   }
-  return candidates.sort((a, b) => b.score - a.score).slice(0, count).map((entry) => entry.other)
+  return candidates
+    .sort((a, b) => b.score - a.score)
+    .slice(0, count)
+    .map((entry) => entry.other)
 }
 
 // Câu ví dụ có chứa từ: trả về phần trước/sau chỗ trống và dạng xuất hiện thật của từ.
@@ -90,11 +103,19 @@ export function blankOf(item) {
   if (cloze) return cloze
   const word = item.word
   return word.definitionEn
-    ? { kind: 'def', before: '', after: '', defText: maskWord(word.definitionEn, word.lemma), form: word.lemma, vi: '' }
+    ? {
+        kind: 'def',
+        before: '',
+        after: '',
+        defText: maskWord(word.definitionEn, word.lemma),
+        form: word.lemma,
+        vi: '',
+      }
     : null
 }
 
-// Câu ví dụ đầu tiên để hiện trên thẻ lật: từ ngữ cảnh của thẻ học, hoặc từ trường ví dụ của danh sách từ.
+// Câu ví dụ đầu tiên để hiện trên thẻ lật: từ ngữ cảnh của thẻ học, hoặc từ trường ví dụ của danh
+// sách từ.
 export function exampleOf(item) {
   const context = (item.contexts || []).find((c) => c.exampleEn)
   if (context) return { en: context.exampleEn, vi: context.exampleVi }

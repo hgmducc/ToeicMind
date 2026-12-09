@@ -149,7 +149,9 @@ export function ExamQuestionEditor({
                 <select
                   value={group.groupLevelNo || ''}
                   disabled={isReadOnly}
-                  onChange={(e) => handleGroupFieldChange('groupLevelNo', Number(e.target.value) || null)}
+                  onChange={(e) =>
+                    handleGroupFieldChange('groupLevelNo', Number(e.target.value) || null)
+                  }
                 >
                   <option value="">Chưa phân loại</option>
                   {[1, 2, 3, 4].map((level) => (
@@ -207,7 +209,9 @@ export function ExamQuestionEditor({
                       label={`audio chính câu ${startQ}`}
                     />
                   ) : (
-                    <span style={{ fontSize: '12px', color: 'var(--color-danger)', fontWeight: 600 }}>
+                    <span
+                      style={{ fontSize: '12px', color: 'var(--color-danger)', fontWeight: 600 }}
+                    >
                       Chưa có file audio!
                     </span>
                   )}
@@ -217,7 +221,10 @@ export function ExamQuestionEditor({
                     </span>
                   )}
                   {!isReadOnly && (
-                    <label className="btn btn-sm btn-outline" style={{ cursor: 'pointer', margin: 0 }}>
+                    <label
+                      className="btn btn-sm btn-outline"
+                      style={{ cursor: 'pointer', margin: 0 }}
+                    >
                       Chọn file audio (.mp3)
                       <input
                         type="file"
@@ -250,7 +257,11 @@ export function ExamQuestionEditor({
               ))}
               {serverImages.map((media) => (
                 <div key={media.mediaId} className="group-image-preview">
-                  <MediaPreview media={media} accessToken={accessToken} label={`ảnh câu ${startQ}`} />
+                  <MediaPreview
+                    media={media}
+                    accessToken={accessToken}
+                    label={`ảnh câu ${startQ}`}
+                  />
                 </div>
               ))}
               {!hasImages && group.partNo === 1 && (
@@ -268,7 +279,10 @@ export function ExamQuestionEditor({
                     onChange={(e) => {
                       const file = e.target.files?.[0]
                       if (file) {
-                        const newUrls = [...(group.imagePreviewUrls || []), URL.createObjectURL(file)]
+                        const newUrls = [
+                          ...(group.imagePreviewUrls || []),
+                          URL.createObjectURL(file),
+                        ]
                         const newFiles = [...(group.imageFiles || []), file]
                         onUpdateGroup({ ...group, imageFiles: newFiles, imagePreviewUrls: newUrls })
                       }
@@ -375,7 +389,10 @@ export function ExamQuestionEditor({
                         value={q.levelNo || ''}
                         disabled={isReadOnly}
                         onChange={(e) =>
-                          handleQuestionChange(qIndex, { ...q, levelNo: Number(e.target.value) || null })
+                          handleQuestionChange(qIndex, {
+                            ...q,
+                            levelNo: Number(e.target.value) || null,
+                          })
                         }
                       >
                         <option value="">Chưa phân loại</option>
@@ -391,11 +408,12 @@ export function ExamQuestionEditor({
                         className="btn btn-sm btn-danger"
                         type="button"
                         onClick={() => {
-                          if (window.confirm(`Xóa câu ${q.questionNo}?`))
+                          if (window.confirm(`Xóa câu ${q.questionNo}?`)) {
                             handleGroupFieldChange(
                               'questions',
                               group.questions.filter((_, i) => i !== qIndex),
                             )
+                          }
                         }}
                       >
                         Xóa câu
@@ -412,7 +430,9 @@ export function ExamQuestionEditor({
                     aria-label={`Nội dung câu ${q.questionNo}`}
                     value={q.questionText || ''}
                     readOnly={isReadOnly}
-                    onChange={(e) => handleQuestionChange(qIndex, { ...q, questionText: e.target.value })}
+                    onChange={(e) =>
+                      handleQuestionChange(qIndex, { ...q, questionText: e.target.value })
+                    }
                     placeholder="Nhập nội dung câu hỏi..."
                   />
                 )}
@@ -438,7 +458,9 @@ export function ExamQuestionEditor({
                         aria-label={`Câu ${q.questionNo}: phương án ${opt.optionLabel}`}
                         value={opt.optionText || ''}
                         readOnly={isReadOnly}
-                        onChange={(e) => handleOptionTextChange(qIndex, opt.optionLabel, e.target.value)}
+                        onChange={(e) =>
+                          handleOptionTextChange(qIndex, opt.optionLabel, e.target.value)
+                        }
                         placeholder={`Nội dung phương án ${opt.optionLabel}...`}
                       />
                       {opt.isCorrect && (
@@ -457,7 +479,8 @@ export function ExamQuestionEditor({
                   ))}
                 </div>
 
-                {/* Giải thích chung & Giải thích từng phương án: 2 bên cân bằng tuyệt đối, tự động khớp theo ô cao nhất */}
+                {/* Giải thích chung & Giải thích từng phương án: 2 bên cân bằng tuyệt đối, tự động
+                   khớp theo ô cao nhất */}
                 <EqualHeightRow
                   leftLabel="Lời giải thích chung:"
                   leftValue={q.explanation || ''}
@@ -466,7 +489,9 @@ export function ExamQuestionEditor({
                   rightLabel="Giải thích từng phương án:"
                   rightValue={q.optionExplanations || ''}
                   rightPlaceholder="Nhập giải thích cho các phương án..."
-                  onRightChange={(val) => handleQuestionChange(qIndex, { ...q, optionExplanations: val })}
+                  onRightChange={(val) =>
+                    handleQuestionChange(qIndex, { ...q, optionExplanations: val })
+                  }
                   isReadOnly={isReadOnly}
                 />
 

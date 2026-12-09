@@ -4,7 +4,9 @@
  */
 
 /* Thành phần nghiệp vụ chỉ dùng trong Admin. */
-.admin-section-heading, .admin-actions, .pagination {
+.admin-section-heading,
+.admin-actions,
+.pagination {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -76,7 +78,7 @@
 }
 
 .editor-fieldset:disabled {
-  opacity: .85;
+  opacity: 0.85;
 }
 
 .admin-form-grid {
@@ -108,7 +110,8 @@
   margin-top: 4px;
 }
 
-.admin-shell input[type='checkbox'], .admin-shell input[type='radio'] {
+.admin-shell input[type='checkbox'],
+.admin-shell input[type='radio'] {
   accent-color: var(--color-primary);
 }
 
@@ -198,20 +201,28 @@
 
 /* Nút: phản hồi hover/active/focus nhất quán */
 .btn {
-  transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, transform .1s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.1s ease;
 }
 
 .btn:active:not(:disabled) {
   transform: translateY(1px);
 }
 
-.btn:focus-visible, .admin-nav-item:focus-visible {
+.btn:focus-visible,
+.admin-nav-item:focus-visible {
   outline: 3px solid var(--color-focus-ring);
   outline-offset: 2px;
 }
 
 .admin-nav-item {
-  transition: background-color .15s ease, color .15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .admin-nav-item:active {
@@ -249,7 +260,9 @@
   scroll-margin-top: 90px;
 }
 
-.group-card-top, .group-card-top > div, .question-item-header > div {
+.group-card-top,
+.group-card-top > div,
+.question-item-header > div {
   flex-wrap: wrap;
 }
 
@@ -412,7 +425,7 @@
 
 .admin-shell .btn:disabled {
   cursor: not-allowed;
-  opacity: .55;
+  opacity: 0.55;
 }
 
 @media (prefers-reduced-motion: reduce) {

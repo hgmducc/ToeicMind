@@ -1,4 +1,11 @@
-import { deleteJson, getClientSession, getJson, postJson, putJson, uploadMultipart } from '../../../lib/apiClient.js'
+import {
+  deleteJson,
+  getClientSession,
+  getJson,
+  postJson,
+  putJson,
+  uploadMultipart,
+} from '../../../lib/apiClient.js'
 
 function authHeader(accessToken) {
   const token = accessToken || getClientSession()?.accessToken
@@ -8,7 +15,9 @@ function authHeader(accessToken) {
 // Chỉ gửi bốn trường quyền hợp lệ của bộ đề (FREE/VIP); thiếu thì server dùng FREE.
 function setAccess(source) {
   const out = {}
-  for (const key of ['examAccess', 'vocabAccess', 'listeningAccess', 'readingAccess']) if (source[key]) out[key] = source[key]
+  for (const key of ['examAccess', 'vocabAccess', 'listeningAccess', 'readingAccess']) {
+    if (source[key]) out[key] = source[key]
+  }
   return out
 }
 
@@ -34,9 +43,13 @@ export const getImportSource = (token, id) =>
 export function uploadSegmentMedia(token, examId, groupId, clipId, file, fileName) {
   const data = new FormData()
   data.append('file', file)
-  return uploadMultipart(`/admin/exams/${examId}/groups/${groupId}/segments/${clipId}/media?${new URLSearchParams({ fileName })}`, data, {
-    headers: authHeader(token),
-  })
+  return uploadMultipart(
+    `/admin/exams/${examId}/groups/${groupId}/segments/${clipId}/media?${new URLSearchParams({ fileName })}`,
+    data,
+    {
+      headers: authHeader(token),
+    },
+  )
 }
 
 export const saveDirection = (token, id, data) =>
@@ -79,13 +92,21 @@ export async function getAdminExamSets(
 // E08. POST /api/admin/exam-sets
 // Tạo bộ đề mới
 export async function createAdminExamSet(accessToken, { name, description, ...access }) {
-  return postJson('/admin/exam-sets', { name, description, ...setAccess(access) }, { headers: authHeader(accessToken) })
+  return postJson(
+    '/admin/exam-sets',
+    { name, description, ...setAccess(access) },
+    { headers: authHeader(accessToken) },
+  )
 }
 
 // E09. PUT /api/admin/exam-sets/{id}
 // Cập nhật bộ đề
 export async function updateAdminExamSet(accessToken, id, { name, description, ...access }) {
-  return putJson(`/admin/exam-sets/${id}`, { name, description, ...setAccess(access) }, { headers: authHeader(accessToken) })
+  return putJson(
+    `/admin/exam-sets/${id}`,
+    { name, description, ...setAccess(access) },
+    { headers: authHeader(accessToken) },
+  )
 }
 
 // E10. DELETE /api/admin/exam-sets/{id}
@@ -124,8 +145,15 @@ export async function getAdminExam(accessToken, id) {
 
 // E14. POST /api/admin/exams
 // Tạo đề thi nháp (DRAFT)
-export async function createAdminExam(accessToken, { examSetId, examCode, title, description, accessLevel }) {
-  const body = { examSetId: Number(examSetId), title: title.trim(), accessLevel: accessLevel || null }
+export async function createAdminExam(
+  accessToken,
+  { examSetId, examCode, title, description, accessLevel },
+) {
+  const body = {
+    examSetId: Number(examSetId),
+    title: title.trim(),
+    accessLevel: accessLevel || null,
+  }
   if (examCode?.trim()) body.examCode = examCode.trim()
   if (description?.trim()) body.description = description.trim()
 
@@ -134,8 +162,16 @@ export async function createAdminExam(accessToken, { examSetId, examCode, title,
 
 // E15. PUT /api/admin/exams/{id}
 // Cập nhật metadata đề thi
-export async function updateAdminExam(accessToken, id, { examSetId, examCode, title, description, accessLevel }) {
-  const body = { examSetId: Number(examSetId), title: title.trim(), accessLevel: accessLevel || null }
+export async function updateAdminExam(
+  accessToken,
+  id,
+  { examSetId, examCode, title, description, accessLevel },
+) {
+  const body = {
+    examSetId: Number(examSetId),
+    title: title.trim(),
+    accessLevel: accessLevel || null,
+  }
   if (examCode?.trim()) body.examCode = examCode.trim()
   if (description?.trim()) body.description = description.trim()
 
@@ -156,7 +192,10 @@ export async function restoreAdminExam(accessToken, id) {
 // Lấy danh sách nhóm câu hỏi của đề (kèm câu hỏi, đáp án, media)
 export async function getAdminExamGroups(accessToken, examId, partNo = null) {
   const query = partNo ? `?partNo=${partNo}` : ''
-  return getJson(`/admin/exams/${examId}/groups${query}`, { headers: authHeader(accessToken), timeoutMs: 120000 })
+  return getJson(`/admin/exams/${examId}/groups${query}`, {
+    headers: authHeader(accessToken),
+    timeoutMs: 120000,
+  })
 }
 
 // E28. POST /api/admin/exams/{examId}/groups/{groupId}/media
@@ -194,19 +233,30 @@ export async function deleteMedia(accessToken, mediaId) {
 // E32. GET /api/admin/exams/{examId}/publish-check
 // Kiểm tra các điều kiện xuất bản đề thi
 export async function checkPublishExam(accessToken, examId) {
-  return getJson(`/admin/exams/${examId}/publish-check`, { headers: authHeader(accessToken), timeoutMs: 60000 })
+  return getJson(`/admin/exams/${examId}/publish-check`, {
+    headers: authHeader(accessToken),
+    timeoutMs: 60000,
+  })
 }
 
 // E33. PUT /api/admin/exams/{examId}/status { status: 'PUBLISHED' }
 // Xuất bản đề thi (DRAFT -> PUBLISHED)
 export async function publishExam(accessToken, examId) {
-  return putJson(`/admin/exams/${examId}/status`, { status: 'PUBLISHED' }, { headers: authHeader(accessToken) })
+  return putJson(
+    `/admin/exams/${examId}/status`,
+    { status: 'PUBLISHED' },
+    { headers: authHeader(accessToken) },
+  )
 }
 
 // E34. PUT /api/admin/exams/{examId}/status { status: 'DRAFT' }
 // Đưa đề thi về bản nháp (PUBLISHED -> DRAFT)
 export async function unpublishExam(accessToken, examId) {
-  return putJson(`/admin/exams/${examId}/status`, { status: 'DRAFT' }, { headers: authHeader(accessToken) })
+  return putJson(
+    `/admin/exams/${examId}/status`,
+    { status: 'DRAFT' },
+    { headers: authHeader(accessToken) },
+  )
 }
 
 // E24. GET /api/admin/directions

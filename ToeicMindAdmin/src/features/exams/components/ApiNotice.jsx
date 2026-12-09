@@ -2,7 +2,11 @@
 export function ApiNotice({ notice }) {
   if (!notice) return null
   return (
-    <div className="admin-notice" data-kind={notice.kind} role={notice.kind === 'error' ? 'alert' : 'status'}>
+    <div
+      className="admin-notice"
+      data-kind={notice.kind}
+      role={notice.kind === 'error' ? 'alert' : 'status'}
+    >
       {notice.text}
       {!!notice.details?.length && (
         <ul>

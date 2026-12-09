@@ -16,8 +16,22 @@ const planFields = [
   { key: 'code', label: 'Mã gói * (chữ, số, _ hoặc -)', required: true, maxLength: 30 },
   { key: 'name', label: 'Tên gói *', required: true, maxLength: 100 },
   { key: 'description', label: 'Mô tả', type: 'textarea', maxLength: 500 },
-  { key: 'durationDays', label: 'Thời hạn (ngày) *', type: 'number', required: true, min: 1, max: 3660 },
-  { key: 'priceVnd', label: 'Giá (VND, tối thiểu 5.000) *', type: 'number', required: true, min: 5000, max: 100000000 },
+  {
+    key: 'durationDays',
+    label: 'Thời hạn (ngày) *',
+    type: 'number',
+    required: true,
+    min: 1,
+    max: 3660,
+  },
+  {
+    key: 'priceVnd',
+    label: 'Giá (VND, tối thiểu 5.000) *',
+    type: 'number',
+    required: true,
+    min: 5000,
+    max: 100000000,
+  },
   { key: 'sortOrder', label: 'Thứ tự hiển thị', type: 'number', min: 0, max: 1000 },
   {
     key: 'isActive',
@@ -30,7 +44,8 @@ const planFields = [
   },
 ]
 
-// Quản trị VIP: gói bán và đơn thanh toán VNPay. Quyền Miễn phí/VIP của từng bộ đề đặt ở "Bộ đề & Đề thi".
+// Quản trị VIP: gói bán và đơn thanh toán VNPay. Quyền Miễn phí/VIP của từng bộ đề đặt ở "Bộ đề &
+// Đề thi".
 export function VipView({ session }) {
   const token = session.accessToken,
     lock = useRef(false)
@@ -90,14 +105,21 @@ export function VipView({ session }) {
           <p className="eyebrow">VIP</p>
           <h2>VIP &amp; Thanh toán</h2>
           <p className="muted">
-            Quản lý gói bán và đơn VNPay. Đặt quyền Miễn phí/VIP cho từng bộ đề (đề thi, từ vựng, Nghe, Đọc) ở mục “Bộ đề &amp; Đề thi”; cấp VIP thủ công ở mục “Người dùng”.
+            Quản lý gói bán và đơn VNPay. Đặt quyền Miễn phí/VIP cho từng bộ đề (đề thi, từ vựng,
+            Nghe, Đọc) ở mục “Bộ đề &amp; Đề thi”; cấp VIP thủ công ở mục “Người dùng”.
           </p>
         </div>
         <button type="button" className="btn btn-outline" onClick={() => setReload((n) => n + 1)}>
           Tải lại
         </button>
       </div>
-      <ApiNotice notice={notice || (plans.error && errorNotice(plans.error)) || (orders.error && errorNotice(orders.error))} />
+      <ApiNotice
+        notice={
+          notice ||
+          (plans.error && errorNotice(plans.error)) ||
+          (orders.error && errorNotice(orders.error))
+        }
+      />
 
       <section className="admin-card">
         <div className="admin-card-header">
@@ -174,7 +196,10 @@ export function VipView({ session }) {
         <div className="admin-actions">
           <label>
             Trạng thái
-            <select value={query.status} onChange={(e) => setQuery((q) => ({ ...q, status: e.target.value, page: 1 }))}>
+            <select
+              value={query.status}
+              onChange={(e) => setQuery((q) => ({ ...q, status: e.target.value, page: 1 }))}
+            >
               <option value="">Tất cả</option>
               {Object.entries(ORDER_STATUS).map(([v, l]) => (
                 <option key={v} value={v}>
@@ -205,7 +230,9 @@ export function VipView({ session }) {
                 </tr>
               ) : !orders.items.length ? (
                 <tr>
-                  <td colSpan={8}>{orders.error ? 'Chưa tải được dữ liệu.' : 'Chưa có đơn thanh toán.'}</td>
+                  <td colSpan={8}>
+                    {orders.error ? 'Chưa tải được dữ liệu.' : 'Chưa có đơn thanh toán.'}
+                  </td>
                 </tr>
               ) : (
                 orders.items.map((o) => (

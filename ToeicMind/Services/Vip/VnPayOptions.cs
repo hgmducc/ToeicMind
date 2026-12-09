@@ -16,6 +16,9 @@ public class VnPayOptions
     // Thời gian giữ đơn chờ thanh toán (phút)
     public int OrderExpireMinutes { get; set; } = 15;
 
-    public bool IsConfigured => !string.IsNullOrWhiteSpace(TmnCode) && !string.IsNullOrWhiteSpace(HashSecret) &&
-                                !string.IsNullOrWhiteSpace(ReturnUrl) && !string.IsNullOrWhiteSpace(PaymentUrl);
+    public bool IsConfigured =>
+        !string.IsNullOrWhiteSpace(TmnCode)
+        && !string.IsNullOrWhiteSpace(HashSecret)
+        && !string.IsNullOrWhiteSpace(ReturnUrl)
+        && !string.IsNullOrWhiteSpace(PaymentUrl);
 }

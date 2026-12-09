@@ -28,5 +28,7 @@ public class QuestionGroup
     public List<QuestionGroupTag> Tags { get; set; } = [];
     public List<MediaFile> Media { get; set; } = [];
     public List<ListeningItem> ListeningItems { get; set; } = [];
-    [NotMapped] public bool ReplaceAudioSegments { get; set; }
+
+    [NotMapped]
+    public bool ReplaceAudioSegments { get; set; }
 }

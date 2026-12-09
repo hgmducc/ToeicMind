@@ -17,7 +17,9 @@ export function insertByPart(groups, group) {
 // Đổi chỗ nhóm với nhóm kề (step = -1 lên, 1 xuống) trong cùng Part; khác Part thì giữ nguyên.
 export function moveWithinPart(groups, index, step) {
   const target = index + step
-  if (target < 0 || target >= groups.length || groups[target].partNo !== groups[index].partNo) return groups
+  if (target < 0 || target >= groups.length || groups[target].partNo !== groups[index].partNo) {
+    return groups
+  }
   const next = [...groups]
   ;[next[index], next[target]] = [next[target], next[index]]
   return next
@@ -25,8 +27,14 @@ export function moveWithinPart(groups, index, step) {
 
 // Số nhóm/câu theo Part, bỏ nhóm không còn dùng được.
 export function partSummary(groups) {
-  return [1, 2, 3, 4, 5, 6, 7].map((partNo) => {
-    const inPart = groups.filter((g) => g.partNo === partNo && g.isAvailable !== false)
-    return { partNo, groups: inPart.length, questions: inPart.reduce((sum, g) => sum + g.questionCount, 0) }
-  }).filter((p) => p.groups > 0)
+  return [1, 2, 3, 4, 5, 6, 7]
+    .map((partNo) => {
+      const inPart = groups.filter((g) => g.partNo === partNo && g.isAvailable !== false)
+      return {
+        partNo,
+        groups: inPart.length,
+        questions: inPart.reduce((sum, g) => sum + g.questionCount, 0),
+      }
+    })
+    .filter((p) => p.groups > 0)
 }

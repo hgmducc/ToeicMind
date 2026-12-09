@@ -1,4 +1,5 @@
 namespace ToeicMind.DTOs.Exams.Response;
+
 public class QuestionDto
 {
     public List<QuestionVocabularyDto> Vocabularies { get; set; } = [];

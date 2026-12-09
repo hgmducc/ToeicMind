@@ -10,6 +10,7 @@ public class SaveLearnerProfileRequestDto : IValidatableObject
     [Range(10, 990, ErrorMessage = "Điểm mục tiêu từ 10 đến 990")]
     public short? TargetScore { get; set; }
     public DateOnly? ExamDate { get; set; }
+
     [Range(5, 600, ErrorMessage = "Số phút học mỗi ngày từ 5 đến 600")]
     public short? DailyMinutes { get; set; }
 

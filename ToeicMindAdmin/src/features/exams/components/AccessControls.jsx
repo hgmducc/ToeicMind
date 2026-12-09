@@ -1,4 +1,5 @@
-// Quyền truy cập nội dung: Miễn phí (mọi tài khoản đã đăng nhập) hoặc VIP (trả phí). Dùng chung cho bộ đề, đề và trang nhập đề.
+// Quyền truy cập nội dung: Miễn phí (mọi tài khoản đã đăng nhập) hoặc VIP (trả phí). Dùng chung cho
+// bộ đề, đề và trang nhập đề.
 export const ACCESS_LABEL = { FREE: 'Miễn phí', VIP: 'VIP' }
 
 // Quyền theo từng tính năng của một bộ đề (tách riêng để ví dụ bộ đề VIP nhưng từ vựng miễn phí).
@@ -33,7 +34,10 @@ export function SetAccessFields({ value, onChange }) {
   return SET_ACCESS_FIELDS.map(([key, label]) => (
     <label key={key}>
       {label}
-      <select value={value?.[key] || 'FREE'} onChange={(e) => onChange({ ...value, [key]: e.target.value })}>
+      <select
+        value={value?.[key] || 'FREE'}
+        onChange={(e) => onChange({ ...value, [key]: e.target.value })}
+      >
         <option value="FREE">Miễn phí</option>
         <option value="VIP">VIP (trả phí)</option>
       </select>

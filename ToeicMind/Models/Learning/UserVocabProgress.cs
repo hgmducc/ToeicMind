@@ -12,10 +12,12 @@ public class UserVocabProgress
 {
     public int UserId { get; set; }
     public int VocabId { get; set; }
+
     [MaxLength(10), Column(TypeName = "varchar(10)")]
     public string Status { get; set; } = "LEARNING";
     public short Repetitions { get; set; }
     public int IntervalDays { get; set; }
+
     [Column(TypeName = "decimal(4,2)")]
     public decimal EaseFactor { get; set; } = 2.5m;
     public short Lapses { get; set; }

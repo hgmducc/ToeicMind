@@ -5,9 +5,18 @@ namespace ToeicMind.Repositories.Exams;
 
 public interface IExamRepository
 {
-    Task<(IReadOnlyList<ExamSetSummary> Items, int TotalCount)> ListSetsAsync(ExamPageRequestDto query, bool learner, bool deleted = false);
+    Task<(IReadOnlyList<ExamSetSummary> Items, int TotalCount)> ListSetsAsync(
+        ExamPageRequestDto query,
+        bool learner,
+        bool deleted = false
+    );
     Task<ExamSetSummary?> GetSetAsync(int id, bool learner);
-    Task<(IReadOnlyList<Exam> Items, int TotalCount)> ListExamsAsync(ExamBrowseRequestDto query, bool learner, string? status = null, bool deleted = false);
+    Task<(IReadOnlyList<Exam> Items, int TotalCount)> ListExamsAsync(
+        ExamBrowseRequestDto query,
+        bool learner,
+        string? status = null,
+        bool deleted = false
+    );
     Task<Exam?> GetExamAsync(int id, bool learner);
     Task<(ExamSet? Entity, string? Error)> SaveSetAsync(ExamSet requested, bool create);
     Task<(Exam? Entity, string? Error)> SaveExamAsync(Exam requested, bool create, bool preserveCode = false);

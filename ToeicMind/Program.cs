@@ -9,26 +9,26 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using Swashbuckle.AspNetCore.SwaggerUI;
 using ToeicMind.Data;
-using ToeicMind.Repositories.Auth;
-using ToeicMind.Repositories.Exams;
 using ToeicMind.Repositories.AdminUsers;
-using ToeicMind.Repositories.Learning;
+using ToeicMind.Repositories.Auth;
 using ToeicMind.Repositories.Dashboard;
-using ToeicMind.Services.Dashboard;
+using ToeicMind.Repositories.Exams;
+using ToeicMind.Repositories.Grammar;
+using ToeicMind.Repositories.Learning;
+using ToeicMind.Repositories.Listening;
+using ToeicMind.Repositories.Vip;
+using ToeicMind.Services.AdminUsers;
 using ToeicMind.Services.Auth;
+using ToeicMind.Services.Dashboard;
+using ToeicMind.Services.Diagnostics;
 using ToeicMind.Services.Email;
 using ToeicMind.Services.Exams;
-using ToeicMind.Services.Media;
-using ToeicMind.Services.AdminUsers;
-using ToeicMind.Services.Diagnostics;
+using ToeicMind.Services.Grammar;
 using ToeicMind.Services.Json;
 using ToeicMind.Services.Learning;
-using ToeicMind.Services.Vip;
-using ToeicMind.Repositories.Vip;
-using ToeicMind.Repositories.Grammar;
-using ToeicMind.Services.Grammar;
-using ToeicMind.Repositories.Listening;
 using ToeicMind.Services.Listening;
+using ToeicMind.Services.Media;
+using ToeicMind.Services.Vip;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -49,11 +49,13 @@ if (builder.Environment.IsDevelopment())
 
 // Kết nối Database
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
+);
 
 // Đăng ký Repository & Service
 builder.Services.AddScoped<RequestTimings>();
 builder.Services.AddMemoryCache();
+
 // Nén JSON (Brotli/Gzip) để giảm dung lượng đề thi và danh sách lớn; giải nén do trình duyệt xử lý tự động.
 builder.Services.AddResponseCompression(options => options.EnableForHttps = true);
 builder.Services.AddScoped<IAuthRepository, AuthRepository>();
@@ -91,6 +93,7 @@ builder.Services.AddScoped<IReportRepository, ReportRepository>();
 builder.Services.AddScoped<IReportService, ReportService>();
 builder.Services.AddScoped<IStatsRepository, StatsRepository>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();
+
 // Cá nhân hóa và kiểm tra đầu vào (CHG-007).
 builder.Services.AddScoped<IPlacementRepository, PlacementRepository>();
 builder.Services.AddScoped<IPlacementService, PlacementService>();
@@ -105,7 +108,8 @@ builder.Services.AddScoped<IAccessService, AccessService>();
 builder.Services.AddScoped<IVipService, VipService>();
 
 // Cấu hình xác thực JWT
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+builder
+    .Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
         var key = builder.Configuration["Jwt:Key"] ?? string.Empty;
@@ -119,7 +123,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidAudience = builder.Configuration["Jwt:Audience"],
             ValidAlgorithms = [SecurityAlgorithms.HmacSha256],
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key)),
-            ClockSkew = TimeSpan.Zero
+            ClockSkew = TimeSpan.Zero,
         };
 
         options.Events = new JwtBearerEvents
@@ -136,8 +140,11 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
                 // Chỉ đọc hai cột cần kiểm tra (mỗi request có token đều chạy truy vấn này).
                 var roleClaim = context.Principal?.FindFirst(ClaimTypes.Role)?.Value;
-                var user = await db.Users.AsNoTracking().Where(u => u.UserId == userId)
-                    .Select(u => new { u.Status, u.Role }).FirstOrDefaultAsync();
+                var user = await db
+                    .Users.AsNoTracking()
+                    .Where(u => u.UserId == userId)
+                    .Select(u => new { u.Status, u.Role })
+                    .FirstOrDefaultAsync();
                 if (user is null || user.Status != UserStatus.Active || user.Role.ToString() != roleClaim)
                 {
                     context.Fail("Tài khoản không còn quyền sử dụng token");
@@ -148,13 +155,15 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                 context.HandleResponse();
                 context.Response.StatusCode = StatusCodes.Status401Unauthorized;
                 context.Response.ContentType = "application/json";
-                await context.Response.WriteAsJsonAsync(new
-                {
-                    code = "UNAUTHORIZED",
-                    message = "Cần access token hợp lệ để truy cập",
-                    traceId = context.HttpContext.TraceIdentifier
-                });
-            }
+                await context.Response.WriteAsJsonAsync(
+                    new
+                    {
+                        code = "UNAUTHORIZED",
+                        message = "Cần access token hợp lệ để truy cập",
+                        traceId = context.HttpContext.TraceIdentifier,
+                    }
+                );
+            },
         };
     });
 
@@ -168,7 +177,8 @@ builder.Services.AddCors(options =>
     {
         if (allowedOrigins.Length > 0)
         {
-            policy.WithOrigins(allowedOrigins)
+            policy
+                .WithOrigins(allowedOrigins)
                 .AllowAnyHeader()
                 .AllowAnyMethod()
                 .AllowCredentials()
@@ -176,34 +186,29 @@ builder.Services.AddCors(options =>
         }
         else
         {
-            policy.AllowAnyOrigin()
-                .AllowAnyHeader()
-                .AllowAnyMethod()
-                .WithExposedHeaders("Server-Timing", "ETag");
+            policy.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod().WithExposedHeaders("Server-Timing", "ETag");
         }
     });
 });
 
 // Controllers & chuẩn hóa phản hồi validation
-builder.Services.AddControllers()
+builder
+    .Services.AddControllers()
     .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new UtcDateTimeJsonConverter()));
 builder.Services.Configure<ApiBehaviorOptions>(options =>
 {
     options.InvalidModelStateResponseFactory = context =>
     {
-        var errors = context.ModelState
-            .Where(e => e.Value?.Errors.Count > 0)
-            .ToDictionary(
-                e => e.Key,
-                e => e.Value!.Errors.Select(m => m.ErrorMessage).ToArray()
-            );
+        var errors = context
+            .ModelState.Where(e => e.Value?.Errors.Count > 0)
+            .ToDictionary(e => e.Key, e => e.Value!.Errors.Select(m => m.ErrorMessage).ToArray());
 
         var body = new
         {
             code = "VALIDATION_ERROR",
             message = "Dữ liệu không hợp lệ",
             errors,
-            traceId = context.HttpContext.TraceIdentifier
+            traceId = context.HttpContext.TraceIdentifier,
         };
         return new BadRequestObjectResult(body);
     };
@@ -213,39 +218,40 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
 builder.Services.AddOpenApi(options =>
 {
     // Đăng ký Security Scheme HTTP Bearer vào Components
-    options.AddDocumentTransformer((document, context, cancellationToken) =>
-    {
-        document.Components ??= new OpenApiComponents();
-        var scheme = new OpenApiSecurityScheme
+    options.AddDocumentTransformer(
+        (document, context, cancellationToken) =>
         {
-            Type = SecuritySchemeType.Http,
-            Scheme = "bearer",
-            BearerFormat = "JWT",
-            Description = "Nhập JWT token (không cần gõ chữ Bearer)"
-        };
-        document.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
-        document.Components.SecuritySchemes["Bearer"] = scheme;
-        return Task.CompletedTask;
-    });
+            document.Components ??= new OpenApiComponents();
+            var scheme = new OpenApiSecurityScheme
+            {
+                Type = SecuritySchemeType.Http,
+                Scheme = "bearer",
+                BearerFormat = "JWT",
+                Description = "Nhập JWT token (không cần gõ chữ Bearer)",
+            };
+            document.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
+            document.Components.SecuritySchemes["Bearer"] = scheme;
+            return Task.CompletedTask;
+        }
+    );
 
     // Tự động gắn Security Requirement cho các endpoint yêu cầu [Authorize] (trừ [AllowAnonymous])
-    options.AddOperationTransformer((operation, context, cancellationToken) =>
-    {
-        var metadata = context.Description.ActionDescriptor.EndpointMetadata;
-        var hasAuthorize = metadata.OfType<IAuthorizeData>().Any();
-        var allowAnonymous = metadata.OfType<IAllowAnonymous>().Any();
-
-        if (hasAuthorize && !allowAnonymous)
+    options.AddOperationTransformer(
+        (operation, context, cancellationToken) =>
         {
-            var schemeRef = new OpenApiSecuritySchemeReference("Bearer", context.Document);
-            operation.Security ??= new List<OpenApiSecurityRequirement>();
-            operation.Security.Add(new OpenApiSecurityRequirement
+            var metadata = context.Description.ActionDescriptor.EndpointMetadata;
+            var hasAuthorize = metadata.OfType<IAuthorizeData>().Any();
+            var allowAnonymous = metadata.OfType<IAllowAnonymous>().Any();
+
+            if (hasAuthorize && !allowAnonymous)
             {
-                [schemeRef] = new List<string>()
-            });
+                var schemeRef = new OpenApiSecuritySchemeReference("Bearer", context.Document);
+                operation.Security ??= new List<OpenApiSecurityRequirement>();
+                operation.Security.Add(new OpenApiSecurityRequirement { [schemeRef] = new List<string>() });
+            }
+            return Task.CompletedTask;
         }
-        return Task.CompletedTask;
-    });
+    );
 });
 
 // ==========================================
@@ -260,11 +266,18 @@ var jwtAudience = app.Configuration["Jwt:Audience"];
 var expireMinutes = app.Configuration.GetValue<int>("Jwt:ExpireMinutes");
 var refreshDays = app.Configuration.GetValue<int>("Jwt:RefreshTokenDays");
 
-if (string.IsNullOrWhiteSpace(jwtKey) || Encoding.UTF8.GetByteCount(jwtKey) < 32 ||
-    string.IsNullOrWhiteSpace(jwtIssuer) || string.IsNullOrWhiteSpace(jwtAudience) ||
-    expireMinutes <= 0 || refreshDays <= 0)
+if (
+    string.IsNullOrWhiteSpace(jwtKey)
+    || Encoding.UTF8.GetByteCount(jwtKey) < 32
+    || string.IsNullOrWhiteSpace(jwtIssuer)
+    || string.IsNullOrWhiteSpace(jwtAudience)
+    || expireMinutes <= 0
+    || refreshDays <= 0
+)
 {
-    throw new InvalidOperationException("Cấu hình Jwt chưa hợp lệ. Cần Key tối thiểu 32 byte, Issuer, Audience và thời hạn dương.");
+    throw new InvalidOperationException(
+        "Cấu hình Jwt chưa hợp lệ. Cần Key tối thiểu 32 byte, Issuer, Audience và thời hạn dương."
+    );
 }
 
 app.UseExceptionHandler(errorApp =>
@@ -273,12 +286,14 @@ app.UseExceptionHandler(errorApp =>
     {
         context.Response.StatusCode = StatusCodes.Status500InternalServerError;
         context.Response.ContentType = "application/json";
-        await context.Response.WriteAsJsonAsync(new
-        {
-            code = "INTERNAL_SERVER_ERROR",
-            message = "Đã xảy ra lỗi hệ thống",
-            traceId = context.TraceIdentifier
-        });
+        await context.Response.WriteAsJsonAsync(
+            new
+            {
+                code = "INTERNAL_SERVER_ERROR",
+                message = "Đã xảy ra lỗi hệ thống",
+                traceId = context.TraceIdentifier,
+            }
+        );
     });
 });
 
@@ -296,16 +311,19 @@ app.UseResponseCompression();
 app.UseCors();
 
 // Gắn header Server-Timing (thời gian từng bước truy vấn) để biết bước nào chậm; chỉ có khi API có đo.
-app.Use(async (context, next) =>
-{
-    context.Response.OnStarting(() =>
+app.Use(
+    async (context, next) =>
     {
-        var timings = context.RequestServices.GetService<RequestTimings>();
-        if (timings is { Any: true }) context.Response.Headers["Server-Timing"] = timings.ToHeader();
-        return Task.CompletedTask;
-    });
-    await next();
-});
+        context.Response.OnStarting(() =>
+        {
+            var timings = context.RequestServices.GetService<RequestTimings>();
+            if (timings is { Any: true })
+                context.Response.Headers["Server-Timing"] = timings.ToHeader();
+            return Task.CompletedTask;
+        });
+        await next();
+    }
+);
 
 app.UseAuthentication();
 app.UseAuthorization();

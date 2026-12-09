@@ -10,6 +10,8 @@ const router = createBrowserRouter([{ path: '*', Component: App }])
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <DesktopOnly><RouterProvider router={router} /></DesktopOnly>
+    <DesktopOnly>
+      <RouterProvider router={router} />
+    </DesktopOnly>
   </StrictMode>,
 )

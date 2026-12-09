@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
+    "format": "prettier --write src tests scripts vite.config.js",
+    "format:check": "prettier --check src tests scripts vite.config.js",
     "test": "node --test",
     "check:payment": "node scripts/check-payment-setup.mjs",
     "test:ui": "node scripts/check-learner-ui.mjs && node scripts/check-vocab-ui.mjs",
@@ -23,6 +25,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
     "oxlint": "^1.89.0",
+    "prettier": "3.10.2",
     "vite": "^8.3.5"
   }
 }

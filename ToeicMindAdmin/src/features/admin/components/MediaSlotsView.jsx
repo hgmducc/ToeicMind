@@ -57,7 +57,9 @@ export function MediaSlotsView({ session }) {
         <div>
           <p className="eyebrow">MEDIA</p>
           <h2>Tải audio và hình theo vị trí</h2>
-          <p className="muted">Tên tệp (không tính đuôi) phải trùng cột “Tên tệp”. Hỗ trợ MP3, WAV, PNG, JPEG, WebP.</p>
+          <p className="muted">
+            Tên tệp (không tính đuôi) phải trùng cột “Tên tệp”. Hỗ trợ MP3, WAV, PNG, JPEG, WebP.
+          </p>
         </div>
       </div>
       <ApiNotice notice={notice} />
@@ -72,13 +74,28 @@ export function MediaSlotsView({ session }) {
               load(id)
             }}
           />
-          <button type="button" className="btn btn-outline" disabled={busy || !examId} onClick={() => load()}>
+          <button
+            type="button"
+            className="btn btn-outline"
+            disabled={busy || !examId}
+            onClick={() => load()}
+          >
             Tải lại vị trí
           </button>
           <label>
-            <input type="checkbox" checked={onlyMissing} onChange={(e) => setOnlyMissing(e.target.checked)} /> Chỉ vị trí còn thiếu
+            <input
+              type="checkbox"
+              checked={onlyMissing}
+              onChange={(e) => setOnlyMissing(e.target.checked)}
+            />{' '}
+            Chỉ vị trí còn thiếu
           </label>
-          <button type="button" className="btn btn-primary" disabled={busy || !slots.length} onClick={() => bulk.current?.click()}>
+          <button
+            type="button"
+            className="btn btn-primary"
+            disabled={busy || !slots.length}
+            onClick={() => bulk.current?.click()}
+          >
             Tải nhiều tệp (tự khớp tên)
           </button>
           {!!slots.length && (
@@ -88,8 +105,28 @@ export function MediaSlotsView({ session }) {
           )}
         </div>
         {progress && <p role="status">{progress}</p>}
-        <input ref={single} type="file" hidden onChange={(e) => { const f = e.target.files[0]; e.target.value = ''; uploadOne(f) }} />
-        <input ref={bulk} type="file" multiple hidden accept="audio/*,image/*" onChange={(e) => { const f = [...e.target.files]; e.target.value = ''; uploadMany(f) }} />
+        <input
+          ref={single}
+          type="file"
+          hidden
+          onChange={(e) => {
+            const f = e.target.files[0]
+            e.target.value = ''
+            uploadOne(f)
+          }}
+        />
+        <input
+          ref={bulk}
+          type="file"
+          multiple
+          hidden
+          accept="audio/*,image/*"
+          onChange={(e) => {
+            const f = [...e.target.files]
+            e.target.value = ''
+            uploadMany(f)
+          }}
+        />
         <div className="admin-table-wrap">
           <table className="admin-table">
             <thead>
@@ -106,7 +143,9 @@ export function MediaSlotsView({ session }) {
             <tbody>
               {!rows.length ? (
                 <tr>
-                  <td colSpan={7}>{examId ? 'Không có vị trí nào.' : 'Chọn một đề để xem các vị trí cần tệp.'}</td>
+                  <td colSpan={7}>
+                    {examId ? 'Không có vị trí nào.' : 'Chọn một đề để xem các vị trí cần tệp.'}
+                  </td>
                 </tr>
               ) : (
                 rows.map((s) => (

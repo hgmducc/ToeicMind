@@ -6,7 +6,6 @@ import AuthField from './components/AuthField.jsx'
 import useAuthForm from './hooks/useAuthForm.js'
 import { googleLogin, logout } from './services/authApi.js'
 
-
 export default function AuthPage({ onForgotPassword, onAuthSuccess, onRegisterSuccess }) {
   const isAdmin = APP_AUDIENCE === 'admin'
   const {
@@ -41,7 +40,9 @@ export default function AuthPage({ onForgotPassword, onAuthSuccess, onRegisterSu
   const mounted = useRef(true)
   useEffect(() => {
     mounted.current = true
-    return () => { mounted.current = false }
+    return () => {
+      mounted.current = false
+    }
   }, [])
 
   function handleFieldChange(e) {
@@ -54,7 +55,11 @@ export default function AuthPage({ onForgotPassword, onAuthSuccess, onRegisterSu
     if (googleInFlight.current || isSubmitting) return
     setNotice(null)
     if (typeof response?.credential !== 'string' || !response.credential.trim()) {
-      setGoogleNotice({ kind: 'error', title: 'Đăng nhập Google thất bại', message: 'Google chưa trả về thông tin xác thực. Vui lòng thử lại.' })
+      setGoogleNotice({
+        kind: 'error',
+        title: 'Đăng nhập Google thất bại',
+        message: 'Google chưa trả về thông tin xác thực. Vui lòng thử lại.',
+      })
       return
     }
     googleInFlight.current = true
@@ -73,7 +78,8 @@ export default function AuthPage({ onForgotPassword, onAuthSuccess, onRegisterSu
         setGoogleNotice({
           kind: 'error',
           title: 'Tài khoản chưa có quyền truy cập',
-          message: 'Khu vực này chỉ dành cho quản trị viên. Vui lòng sử dụng tài khoản Admin được cấp.',
+          message:
+            'Khu vực này chỉ dành cho quản trị viên. Vui lòng sử dụng tài khoản Admin được cấp.',
         })
         return
       }
@@ -98,9 +104,15 @@ export default function AuthPage({ onForgotPassword, onAuthSuccess, onRegisterSu
   return (
     <>
       <div className="auth-heading">
-        <p className="eyebrow">{isAdmin ? 'KHÔNG GIAN QUẢN TRỊ' : 'HÀNH TRÌNH CỦA BẠN BẮT ĐẦU TỪ ĐÂY'}</p>
+        <p className="eyebrow">
+          {isAdmin ? 'KHÔNG GIAN QUẢN TRỊ' : 'HÀNH TRÌNH CỦA BẠN BẮT ĐẦU TỪ ĐÂY'}
+        </p>
         <h1 className="auth-title">
-          {isAdmin ? 'Chào mừng trở lại.' : isRegister ? 'Bắt đầu hành trình mới.' : 'Chào bạn, mừng trở lại.'}
+          {isAdmin
+            ? 'Chào mừng trở lại.'
+            : isRegister
+              ? 'Bắt đầu hành trình mới.'
+              : 'Chào bạn, mừng trở lại.'}
         </h1>
         <p className="auth-description">
           {isAdmin
@@ -118,7 +130,10 @@ export default function AuthPage({ onForgotPassword, onAuthSuccess, onRegisterSu
             className="auth-tab"
             data-active={!isRegister}
             aria-pressed={!isRegister}
-            onClick={() => { setGoogleNotice(null); switchMode('login') }}
+            onClick={() => {
+              setGoogleNotice(null)
+              switchMode('login')
+            }}
             disabled={isSubmitting || isGoogleLoading}
           >
             Đăng nhập
@@ -128,7 +143,10 @@ export default function AuthPage({ onForgotPassword, onAuthSuccess, onRegisterSu
             className="auth-tab"
             data-active={isRegister}
             aria-pressed={isRegister}
-            onClick={() => { setGoogleNotice(null); switchMode('register') }}
+            onClick={() => {
+              setGoogleNotice(null)
+              switchMode('register')
+            }}
             disabled={isSubmitting || isGoogleLoading}
           >
             Đăng ký
@@ -160,7 +178,10 @@ export default function AuthPage({ onForgotPassword, onAuthSuccess, onRegisterSu
         noValidate
         onSubmit={(event) => {
           if (googleInFlight.current) event.preventDefault()
-          else { setGoogleNotice(null); void submit(event) }
+          else {
+            setGoogleNotice(null)
+            void submit(event)
+          }
         }}
         aria-label={isRegister ? 'Đăng ký tài khoản' : 'Đăng nhập tài khoản'}
         aria-busy={isSubmitting}
@@ -220,7 +241,7 @@ export default function AuthPage({ onForgotPassword, onAuthSuccess, onRegisterSu
           />
         )}
 
-        {(!isRegister && onForgotPassword) && (
+        {!isRegister && onForgotPassword && (
           <div className="forgot-link-row">
             <button
               type="button"
@@ -248,7 +269,9 @@ export default function AuthPage({ onForgotPassword, onAuthSuccess, onRegisterSu
         </button>
       </form>
 
-      <div className="auth-divider" aria-hidden="true"><span>hoặc</span></div>
+      <div className="auth-divider" aria-hidden="true">
+        <span>hoặc</span>
+      </div>
 
       <GoogleSignInButton
         key={`google-${mode}`}
@@ -274,15 +297,16 @@ export default function AuthPage({ onForgotPassword, onAuthSuccess, onRegisterSu
           <button
             className="text-button"
             type="button"
-            onClick={() => { setGoogleNotice(null); switchMode(isRegister ? 'login' : 'register') }}
+            onClick={() => {
+              setGoogleNotice(null)
+              switchMode(isRegister ? 'login' : 'register')
+            }}
             disabled={isSubmitting || isGoogleLoading}
           >
             {isRegister ? 'Đăng nhập ngay' : 'Tạo tài khoản ngay'}
           </button>
         </p>
       )}
-
-
     </>
   )
 }

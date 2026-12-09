@@ -62,10 +62,12 @@ public class AdminExamsController : ApiControllerBase
 
     // Tạo đề mới trong một giao dịch, lỗi thì không ghi gì
     [HttpPost("import"), RequestSizeLimit(MaxContentBytes)]
-    public async Task<IActionResult> Import(SaveExamContentRequestDto dto) => SaveContent(null, await _content.SavePackageAsync(null, dto, UserId));
+    public async Task<IActionResult> Import(SaveExamContentRequestDto dto) =>
+        SaveContent(null, await _content.SavePackageAsync(null, dto, UserId));
 
     [HttpPut("{id:int:min(1)}/content"), RequestSizeLimit(MaxContentBytes)]
-    public async Task<IActionResult> UpdateContent(int id, SaveExamContentRequestDto dto) => SaveContent(id, await _content.SavePackageAsync(id, dto, UserId));
+    public async Task<IActionResult> UpdateContent(int id, SaveExamContentRequestDto dto) =>
+        SaveContent(id, await _content.SavePackageAsync(id, dto, UserId));
 
     // Dữ liệu Excel đã nhập; 204 nếu chưa có
     [HttpGet("{id:int:min(1)}/import-source")]
@@ -79,8 +81,20 @@ public class AdminExamsController : ApiControllerBase
     private IActionResult SaveContent(int? examId, (ExamDto? Result, string? Error, List<ExamIssueDto> Issues) saved)
     {
         var (result, error, issues) = saved;
-        if (issues.Count > 0) return BadRequest(new { code = error, message = "Dữ liệu nhập không hợp lệ; chưa ghi dòng nào.", errors = issues });
-        if (error is not null) return Fail(error);
+        if (issues.Count > 0)
+        {
+            return BadRequest(
+                new
+                {
+                    code = error,
+                    message = "Dữ liệu nhập không hợp lệ; chưa ghi dòng nào.",
+                    errors = issues,
+                }
+            );
+        }
+
+        if (error is not null)
+            return Fail(error);
         return examId.HasValue ? Ok(result) : Created($"/api/admin/exams/{result!.ExamId}", result);
     }
 
@@ -91,7 +105,9 @@ public class AdminExamsController : ApiControllerBase
     public async Task<IActionResult> PublishCheck(int id)
     {
         var issues = await _content.ValidatePublishAsync(id);
-        return issues.Any(i => i.Code == "EXAM_NOT_FOUND") ? Fail("EXAM_NOT_FOUND") : Ok(new { isValid = issues.Count == 0, issues });
+        return issues.Any(i => i.Code == "EXAM_NOT_FOUND")
+            ? Fail("EXAM_NOT_FOUND")
+            : Ok(new { isValid = issues.Count == 0, issues });
     }
 
     [HttpPut("{id:int:min(1)}/status")]
@@ -101,10 +117,21 @@ public class AdminExamsController : ApiControllerBase
     private async Task<IActionResult> PublishAsync(int id)
     {
         var issues = await _content.PublishAsync(id);
-        if (issues.Any(i => i.Code == "EXAM_NOT_FOUND")) return Fail("EXAM_NOT_FOUND");
-        if (issues.Any(i => i.Code == "CONCURRENT_CHANGE")) return Fail("CONCURRENT_CHANGE");
-        return issues.Count == 0 ? Ok(new { examId = id, status = "PUBLISHED" })
-            : BadRequest(new { code = "EXAM_PUBLICATION_INVALID", message = "Đề chưa đủ điều kiện xuất bản", errors = issues, traceId = HttpContext.TraceIdentifier });
+        if (issues.Any(i => i.Code == "EXAM_NOT_FOUND"))
+            return Fail("EXAM_NOT_FOUND");
+        if (issues.Any(i => i.Code == "CONCURRENT_CHANGE"))
+            return Fail("CONCURRENT_CHANGE");
+        return issues.Count == 0
+            ? Ok(new { examId = id, status = "PUBLISHED" })
+            : BadRequest(
+                new
+                {
+                    code = "EXAM_PUBLICATION_INVALID",
+                    message = "Đề chưa đủ điều kiện xuất bản",
+                    errors = issues,
+                    traceId = HttpContext.TraceIdentifier,
+                }
+            );
     }
 
     private async Task<IActionResult> UnpublishAsync(int id)

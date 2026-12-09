@@ -49,7 +49,8 @@ export default function useAuthForm(isAdmin, { onSuccess } = {}) {
 
     try {
       if (mode === 'register' && !isAdmin) {
-        // Backend chỉ trả UserDto (không token). Ngay sau khi tạo, đăng nhập bằng đúng thông tin vừa nhập để vào Trang chủ;
+        // Backend chỉ trả UserDto (không token). Ngay sau khi tạo, đăng nhập bằng đúng thông tin
+        // vừa nhập để vào Trang chủ;
         // mật khẩu chỉ nằm trong biến cục bộ cho tới khi gọi login, không được lưu ở đâu.
         const { email, password } = values
         await register(values)
@@ -63,14 +64,16 @@ export default function useAuthForm(isAdmin, { onSuccess } = {}) {
           setValues((current) => ({ ...current, password: '', confirmPassword: '' }))
           onSuccess?.(result, { registered: true })
         } catch {
-          // Tài khoản đã được tạo; chỉ bước đăng nhập tự động lỗi → chuyển sang đăng nhập thủ công, giữ lại email.
+          // Tài khoản đã được tạo; chỉ bước đăng nhập tự động lỗi → chuyển sang đăng nhập thủ công,
+          // giữ lại email.
           setMode('login')
           setValues({ ...emptyValues, email })
           setErrors({})
           setNotice({
             kind: 'success',
             title: 'Đăng ký thành công!',
-            message: 'Tài khoản của bạn đã được tạo. Hãy đăng nhập bằng email và mật khẩu vừa đăng ký.',
+            message:
+              'Tài khoản của bạn đã được tạo. Hãy đăng nhập bằng email và mật khẩu vừa đăng ký.',
           })
         }
       } else {
@@ -83,7 +86,8 @@ export default function useAuthForm(isAdmin, { onSuccess } = {}) {
           setNotice({
             kind: 'error',
             title: 'Tài khoản chưa có quyền truy cập',
-            message: 'Khu vực này chỉ dành cho quản trị viên. Vui lòng sử dụng tài khoản Admin được cấp.',
+            message:
+              'Khu vực này chỉ dành cho quản trị viên. Vui lòng sử dụng tài khoản Admin được cấp.',
           })
           return
         }
@@ -108,7 +112,8 @@ export default function useAuthForm(isAdmin, { onSuccess } = {}) {
           kind: 'error',
           code: 'NO_PASSWORD_SET',
           title: 'Chưa thiết lập mật khẩu',
-          message: 'Tài khoản này được đăng ký qua Google và chưa có mật khẩu. Vui lòng chọn Đăng nhập với Google!',
+          message:
+            'Tài khoản này được đăng ký qua Google và chưa có mật khẩu. Vui lòng chọn Đăng nhập với Google!',
         })
       } else {
         setNotice({
@@ -129,5 +134,17 @@ export default function useAuthForm(isAdmin, { onSuccess } = {}) {
     setErrors({})
   }
 
-  return { clearPasswords, mode, values, errors, notice, setNotice, isSubmitting, formRef, switchMode, changeField, submit }
+  return {
+    clearPasswords,
+    mode,
+    values,
+    errors,
+    notice,
+    setNotice,
+    isSubmitting,
+    formRef,
+    switchMode,
+    changeField,
+    submit,
+  }
 }

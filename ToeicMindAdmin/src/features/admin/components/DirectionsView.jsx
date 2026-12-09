@@ -69,8 +69,16 @@ export function DirectionsView({ session }) {
   const body = (v, base) => ({
     examId: null,
     directionKind: base ? base.directionKind : v.directionKind,
-    skill: (base ? base.directionKind : v.directionKind) === 'SECTION' ? (base ? base.skill : v.skill) || null : null,
-    partNo: (base ? base.directionKind : v.directionKind) === 'PART' ? (base ? base.partNo : numberOrNull(v.partNo)) : null,
+    skill:
+      (base ? base.directionKind : v.directionKind) === 'SECTION'
+        ? (base ? base.skill : v.skill) || null
+        : null,
+    partNo:
+      (base ? base.directionKind : v.directionKind) === 'PART'
+        ? base
+          ? base.partNo
+          : numberOrNull(v.partNo)
+        : null,
     directionsEn: v.directionsEn,
     directionsVi: v.directionsVi || null,
     exampleEn: v.exampleEn || null,
@@ -79,7 +87,10 @@ export function DirectionsView({ session }) {
   async function submit(values) {
     setDialogError('')
     const editing = dialog.item
-    const out = await run(() => saveDirection(token, editing?.directionId, body(values, editing)), editing ? 'Đã lưu hướng dẫn.' : 'Đã tạo hướng dẫn.')
+    const out = await run(
+      () => saveDirection(token, editing?.directionId, body(values, editing)),
+      editing ? 'Đã lưu hướng dẫn.' : 'Đã tạo hướng dẫn.',
+    )
     if (out) {
       setDialog(null)
       refresh()
@@ -91,7 +102,9 @@ export function DirectionsView({ session }) {
         <div>
           <p className="eyebrow">HƯỚNG DẪN</p>
           <h2>Hướng dẫn trước phần thi và Part</h2>
-          <p className="muted">Bộ 9 hướng dẫn dùng chung cho mọi đề thi. Part 1 hỗ trợ cả ảnh minh họa và audio.</p>
+          <p className="muted">
+            Bộ 9 hướng dẫn dùng chung cho mọi đề thi. Part 1 hỗ trợ cả ảnh minh họa và audio.
+          </p>
         </div>
         <div className="admin-actions">
           <button
@@ -101,14 +114,22 @@ export function DirectionsView({ session }) {
             onClick={async () => {
               const out = await run(() => seedDefaultDirections(token))
               if (out) {
-                setNotice({ kind: 'success', text: `Đã nạp ${out.result.inserted} mục mới (tổng ${out.result.total} hướng dẫn mặc định).` })
+                setNotice({
+                  kind: 'success',
+                  text: `Đã nạp ${out.result.inserted} mục mới (tổng ${out.result.total} hướng dẫn mặc định).`,
+                })
                 refresh()
               }
             }}
           >
             Nạp 9 hướng dẫn mặc định
           </button>
-          <button type="button" className="btn btn-primary" disabled={busy} onClick={() => setDialog({ item: null })}>
+          <button
+            type="button"
+            className="btn btn-primary"
+            disabled={busy}
+            onClick={() => setDialog({ item: null })}
+          >
             Thêm hướng dẫn
           </button>
         </div>
@@ -119,7 +140,9 @@ export function DirectionsView({ session }) {
           ref={fileRef}
           type="file"
           accept={uploadFor?.type === 'IMAGE' ? '.png,.jpg,.jpeg,.webp' : '.mp3,.wav'}
-          aria-label={uploadFor?.type === 'IMAGE' ? 'Chọn ảnh hướng dẫn Part 1' : 'Chọn audio hướng dẫn'}
+          aria-label={
+            uploadFor?.type === 'IMAGE' ? 'Chọn ảnh hướng dẫn Part 1' : 'Chọn audio hướng dẫn'
+          }
           hidden
           onChange={async (e) => {
             const f = e.target.files[0]
@@ -127,10 +150,18 @@ export function DirectionsView({ session }) {
             if (!f || !uploadFor) return
             const image = uploadFor.type === 'IMAGE'
             if (!(image ? /\.(png|jpe?g|webp)$/i : /\.(mp3|wav)$/i).test(f.name)) {
-              setNotice({ kind: 'error', text: image ? 'Vui lòng chọn ảnh PNG, JPEG hoặc WebP.' : 'Vui lòng chọn audio MP3 hoặc WAV.' })
+              setNotice({
+                kind: 'error',
+                text: image
+                  ? 'Vui lòng chọn ảnh PNG, JPEG hoặc WebP.'
+                  : 'Vui lòng chọn audio MP3 hoặc WAV.',
+              })
               return
             }
-            const out = await run(() => uploadDirectionMedia(token, uploadFor.id, f), image ? 'Đã tải ảnh hướng dẫn Part 1.' : 'Đã tải audio cho hướng dẫn.')
+            const out = await run(
+              () => uploadDirectionMedia(token, uploadFor.id, f),
+              image ? 'Đã tải ảnh hướng dẫn Part 1.' : 'Đã tải audio cho hướng dẫn.',
+            )
             if (out) refresh()
           }}
         />
@@ -157,7 +188,11 @@ export function DirectionsView({ session }) {
               ) : (
                 items.map((d) => (
                   <tr key={d.directionId}>
-                    <td><span className="status-badge" data-status="LEARNER">Mọi đề thi</span></td>
+                    <td>
+                      <span className="status-badge" data-status="LEARNER">
+                        Mọi đề thi
+                      </span>
+                    </td>
                     <td>
                       {d.directionKind}
                       <div className="muted">
@@ -170,7 +205,11 @@ export function DirectionsView({ session }) {
                       <div className="admin-actions">
                         {(d.media || []).map((m) => (
                           <span key={m.mediaId} className="admin-actions">
-                            <button type="button" className="btn btn-sm btn-outline" onClick={() => setDialog({ preview: m })}>
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-outline"
+                              onClick={() => setDialog({ preview: m })}
+                            >
                               {m.mediaType === 'AUDIO' ? 'Nghe' : 'Xem'}
                             </button>
                             <button
@@ -179,7 +218,11 @@ export function DirectionsView({ session }) {
                               disabled={busy}
                               onClick={async () => {
                                 if (!window.confirm('Xóa tệp media này?')) return
-                                if (await run(() => deleteMedia(token, m.mediaId), 'Đã xóa media.')) refresh()
+                                if (
+                                  await run(() => deleteMedia(token, m.mediaId), 'Đã xóa media.')
+                                ) {
+                                  refresh()
+                                }
                               }}
                             >
                               Xóa {m.mediaType === 'AUDIO' ? 'audio' : 'hình'}
@@ -198,16 +241,28 @@ export function DirectionsView({ session }) {
                           Tải audio
                         </button>
                         {d.directionKind === 'PART' && d.partNo === 1 && (
-                          <button type="button" className="btn btn-sm btn-outline" disabled={busy} onClick={() => {
-                            setUploadFor({ id: d.directionId, type: 'IMAGE' })
-                            setTimeout(() => fileRef.current?.click())
-                          }}>Tải ảnh Part 1</button>
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-outline"
+                            disabled={busy}
+                            onClick={() => {
+                              setUploadFor({ id: d.directionId, type: 'IMAGE' })
+                              setTimeout(() => fileRef.current?.click())
+                            }}
+                          >
+                            Tải ảnh Part 1
+                          </button>
                         )}
                       </div>
                     </td>
                     <td>
                       <div className="admin-actions">
-                        <button type="button" className="btn btn-sm btn-outline" disabled={busy} onClick={() => setDialog({ item: d })}>
+                        <button
+                          type="button"
+                          className="btn btn-sm btn-outline"
+                          disabled={busy}
+                          onClick={() => setDialog({ item: d })}
+                        >
                           Sửa
                         </button>
                       </div>
@@ -230,10 +285,15 @@ export function DirectionsView({ session }) {
           onClose={() => setDialog(null)}
           onSubmit={submit}
         >
-          <p className="muted">Áp dụng cho mọi đề thi. Loại, kỹ năng và Part không đổi được sau khi tạo. Tải audio và ảnh sau khi lưu hướng dẫn.</p>
+          <p className="muted">
+            Áp dụng cho mọi đề thi. Loại, kỹ năng và Part không đổi được sau khi tạo. Tải audio và
+            ảnh sau khi lưu hướng dẫn.
+          </p>
         </FormDialog>
       )}
-      {dialog?.preview && <MediaPreviewDialog token={token} media={dialog.preview} onClose={() => setDialog(null)} />}
+      {dialog?.preview && (
+        <MediaPreviewDialog token={token} media={dialog.preview} onClose={() => setDialog(null)} />
+      )}
     </div>
   )
 }

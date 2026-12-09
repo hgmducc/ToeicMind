@@ -10,6 +10,7 @@ namespace ToeicMind.Controllers;
 public class AttemptsController : ApiControllerBase
 {
     private readonly IAttemptService _attempts;
+
     public AttemptsController(IAttemptService attempts) => _attempts = attempts;
 
     // Mode EXAM có đồng hồ; PRACTICE chấm ngay

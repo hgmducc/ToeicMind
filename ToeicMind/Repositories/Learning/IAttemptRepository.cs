@@ -6,6 +6,7 @@ public interface IAttemptRepository
 {
     Task<List<ScopeQuestion>> GetScopeQuestionsAsync(int examId, IReadOnlyCollection<byte> partNos);
     Task<List<ScopeQuestion>> GetQuestionsByGroupsAsync(IReadOnlyCollection<int> groupIds);
+
     // Lượt kiểm tra đầu vào mang sẵn Attempt.PlacementTestId.
     Task<Attempt> CreateAsync(Attempt attempt, IReadOnlyCollection<int> questionIds);
 
@@ -14,9 +15,11 @@ public interface IAttemptRepository
     Task<Attempt?> GetAsync(int attemptId);
     Task<List<Attempt>> GetOverdueAsync(DateTime cutoff, int limit);
     Task<List<AnswerRow>> GetAnswerRowsAsync(int attemptId);
+
     // Nhãn (A/B/C/D) của các phương án; dùng cho bảng đáp án ở trang kết quả.
     Task<Dictionary<int, string>> GetOptionLabelsAsync(IReadOnlyCollection<int> optionIds);
     Task<string?> GetExamTitleAsync(int? examId);
+
     // Tên bài kiểm tra đầu vào của một lượt PLACEMENT (theo Attempt.PlacementTestId).
     Task<string?> GetPlacementTitleAsync(int? placementTestId);
 
@@ -26,6 +29,7 @@ public interface IAttemptRepository
     Task<bool> AddDirectionSecondsAsync(int attemptId, int seconds);
 
     Task<short?> GetScaledScoreAsync(string skill, int correctCount);
+
     // Chốt lượt làm nếu còn IN_PROGRESS. Trả false khi đã có request khác chốt trước (an toàn khi nộp trùng).
     Task<bool> FinalizeAsync(int attemptId, GradedAttempt graded, IReadOnlyCollection<long> allAnswerIds);
     Task<bool> AbandonAsync(int attemptId, DateTime at);

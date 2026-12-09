@@ -16,7 +16,9 @@ function SortCard({ item, autoSpeak, onDecide }) {
   const decided = useRef(false)
   const elapsed = useElapsed()
 
-  useEffect(() => { if (autoSpeak) speak(word.lemma) }, [autoSpeak, word.lemma])
+  useEffect(() => {
+    if (autoSpeak) speak(word.lemma)
+  }, [autoSpeak, word.lemma])
 
   function flip() {
     if (recallMs.current === null) recallMs.current = elapsed()
@@ -28,8 +30,10 @@ function SortCard({ item, autoSpeak, onDecide }) {
     onDecide(known, recallMs.current ?? elapsed())
   }
   useHotkeys((event) => {
-    if (event.code === 'Space') { event.preventDefault(); flip() }
-    else if (event.key === 'ArrowLeft' || event.key === '1') decide(false)
+    if (event.code === 'Space') {
+      event.preventDefault()
+      flip()
+    } else if (event.key === 'ArrowLeft' || event.key === '1') decide(false)
     else if (event.key === 'ArrowRight' || event.key === '2') decide(true)
   })
 
@@ -37,18 +41,26 @@ function SortCard({ item, autoSpeak, onDecide }) {
     <>
       <FlipCard word={word} example={exampleOf(item)} flipped={flipped} onFlip={flip} />
       <div className="sort-actions">
-        <button type="button" className="sort-btn" data-kind="unknown" onClick={() => decide(false)}>
-          <Icon name="x" size={18} />Chưa biết<small>phím ← hoặc 1</small>
+        <button
+          type="button"
+          className="sort-btn"
+          data-kind="unknown"
+          onClick={() => decide(false)}
+        >
+          <Icon name="x" size={18} />
+          Chưa biết<small>phím ← hoặc 1</small>
         </button>
         <button type="button" className="sort-btn" data-kind="known" onClick={() => decide(true)}>
-          <Icon name="check" size={18} />Đã biết<small>phím → hoặc 2</small>
+          <Icon name="check" size={18} />
+          Đã biết<small>phím → hoặc 2</small>
         </button>
       </div>
     </>
   )
 }
 
-// Bước phân loại bắt buộc với từ mới (thẻ lật kiểu Quizlet). Xong thì gọi onDone({ [id]: { known, ms, sort } }).
+// Bước phân loại bắt buộc với từ mới (thẻ lật kiểu Quizlet). Xong thì gọi onDone({ [id]: { known,
+// ms, sort } }).
 // "Quay lại" bỏ lựa chọn của thẻ trước để chọn lại.
 export function SortDeck({ items, autoSpeak, onDone }) {
   const [decisions, setDecisions] = useState([])
@@ -56,8 +68,14 @@ export function SortDeck({ items, autoSpeak, onDone }) {
   const item = items[index]
 
   function decide(known, ms) {
-    const next = [...decisions, { id: idOf(item.word), known, ms, sort: sortWord({ known, ms, lemma: item.word.lemma }) }]
-    if (next.length >= items.length) { onDone(Object.fromEntries(next.map((d) => [d.id, d]))); return }
+    const next = [
+      ...decisions,
+      { id: idOf(item.word), known, ms, sort: sortWord({ known, ms, lemma: item.word.lemma }) },
+    ]
+    if (next.length >= items.length) {
+      onDone(Object.fromEntries(next.map((d) => [d.id, d])))
+      return
+    }
     setDecisions(next)
   }
 
@@ -66,17 +84,32 @@ export function SortDeck({ items, autoSpeak, onDone }) {
   return (
     <section className="lc-card" aria-labelledby="sort-title">
       <div className="lc-head">
-        <h2 className="lc-title" id="sort-title">Phân loại từ mới</h2>
-        <span className="muted small">Thẻ {index + 1}/{items.length}</span>
+        <h2 className="lc-title" id="sort-title">
+          Phân loại từ mới
+        </h2>
+        <span className="muted small">
+          Thẻ {index + 1}/{items.length}
+        </span>
       </div>
       <ProgressBar value={(index * 100) / items.length} label="Tiến độ phân loại" />
-      <p className="muted small lc-note">Nhớ nghĩa của từ rồi chọn. Hệ thống dựa vào lựa chọn và tốc độ nhớ của bạn để quyết định cần luyện từ này bao nhiêu.</p>
+      <p className="muted small lc-note">
+        Nhớ nghĩa của từ rồi chọn. Hệ thống dựa vào lựa chọn và tốc độ nhớ của bạn để quyết định cần
+        luyện từ này bao nhiêu.
+      </p>
       <SortCard key={index} item={item} autoSpeak={autoSpeak} onDecide={decide} />
       <div className="lc-foot">
-        <button type="button" className="btn btn-outline btn-sm" onClick={() => setDecisions(decisions.slice(0, -1))} disabled={!index}>
-          <Icon name="rotate-ccw" size={14} />Quay lại thẻ trước
+        <button
+          type="button"
+          className="btn btn-outline btn-sm"
+          onClick={() => setDecisions(decisions.slice(0, -1))}
+          disabled={!index}
+        >
+          <Icon name="rotate-ccw" size={14} />
+          Quay lại thẻ trước
         </button>
-        <span className="muted small">Space: lật thẻ · {known} đã biết · {index - known} chưa biết</span>
+        <span className="muted small">
+          Space: lật thẻ · {known} đã biết · {index - known} chưa biết
+        </span>
       </div>
     </section>
   )

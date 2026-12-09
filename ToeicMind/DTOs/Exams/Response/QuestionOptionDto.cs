@@ -1,4 +1,5 @@
 namespace ToeicMind.DTOs.Exams.Response;
+
 public class QuestionOptionDto
 {
     public int OptionId { get; set; }

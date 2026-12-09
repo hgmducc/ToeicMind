@@ -17,9 +17,9 @@
 @import './styles/shared/05-account-pages.css';
 
 @import './styles/components.css'; /* Nút, thẻ, nhãn, hộp thoại, thông báo dùng lại nhiều màn */
-@import './styles/learner.css';    /* Khung trang: thanh trên, menu, đầu trang, lưới thẻ */
-@import './styles/vocab.css';      /* Từ vựng: trang chủ, học/chơi, từ của tôi */
-@import './styles/exam.css';       /* Đề thi: danh sách đề, câu hỏi, đáp án, kết quả */
-@import './styles/study.css';      /* Không gian làm bài 2 khung (Luyện tập/Luyện thi), bài ngữ pháp */
-@import './styles/dictation.css';  /* Nghe chép */
-@import './styles/plan.css';       /* Lộ trình và kiểm tra đầu vào */
+@import './styles/learner.css'; /* Khung trang: thanh trên, menu, đầu trang, lưới thẻ */
+@import './styles/vocab.css'; /* Từ vựng: trang chủ, học/chơi, từ của tôi */
+@import './styles/exam.css'; /* Đề thi: danh sách đề, câu hỏi, đáp án, kết quả */
+@import './styles/study.css'; /* Không gian làm bài 2 khung (Luyện tập/Luyện thi), bài ngữ pháp */
+@import './styles/dictation.css'; /* Nghe chép */
+@import './styles/plan.css'; /* Lộ trình và kiểm tra đầu vào */

@@ -6,7 +6,14 @@ namespace ToeicMind.DTOs.Vip.Request;
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public class SaveVipPlanRequestDto
 {
-    [Required, MaxLength(30), RegularExpression(@"[A-Za-z0-9][A-Za-z0-9_-]*", ErrorMessage = "Mã gói chỉ gồm chữ, số, gạch dưới và gạch ngang")]
+    [
+        Required,
+        MaxLength(30),
+        RegularExpression(
+            @"[A-Za-z0-9][A-Za-z0-9_-]*",
+            ErrorMessage = "Mã gói chỉ gồm chữ, số, gạch dưới và gạch ngang"
+        )
+    ]
     public string Code { get; set; } = string.Empty;
 
     [Required, MaxLength(100)]

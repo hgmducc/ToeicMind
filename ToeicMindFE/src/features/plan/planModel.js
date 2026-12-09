@@ -1,9 +1,14 @@
-// Mô hình thuần JS của lộ trình cá nhân (không phụ thuộc React) để kiểm thử: nhãn, đích của gợi ý, kiểm tra form mục tiêu.
+// Mô hình thuần JS của lộ trình cá nhân (không phụ thuộc React) để kiểm thử: nhãn, đích của gợi ý,
+// kiểm tra form mục tiêu.
 
 export const TARGET_PRESETS = [450, 550, 650, 750, 850]
 export const DAILY_PRESETS = [15, 30, 45, 60, 90]
 
-export const SOURCE_LABEL = { PLACEMENT: 'Kiểm tra đầu vào', EXAM: 'Bài thi đủ 100 câu', PRACTICE: 'Ước tính từ luyện tập' }
+export const SOURCE_LABEL = {
+  PLACEMENT: 'Kiểm tra đầu vào',
+  EXAM: 'Bài thi đủ 100 câu',
+  PRACTICE: 'Ước tính từ luyện tập',
+}
 
 export const PART_STATUS = {
   UNTESTED: ['Chưa đủ dữ liệu', 'muted'],
@@ -26,7 +31,8 @@ export const KIND_META = {
 }
 export const kindMeta = (kind) => KIND_META[kind] || { icon: 'sparkles', label: 'Gợi ý' }
 
-// Đích của một gợi ý: điều hướng (to), bắt đầu lượt ngân hàng (bank) hoặc mở hộp mục tiêu (profile).
+// Đích của một gợi ý: điều hướng (to), bắt đầu lượt ngân hàng (bank) hoặc mở hộp mục tiêu
+// (profile).
 export function recommendationTarget(action = {}) {
   switch (action.type) {
     case 'PLACEMENT':
@@ -34,9 +40,17 @@ export function recommendationTarget(action = {}) {
     case 'PROFILE':
       return { kind: 'profile' }
     case 'BANK':
-      return { kind: 'bank', partNo: action.partNo, cardKey: action.cardKey || 'all', pick: action.pick || 'NEW' }
+      return {
+        kind: 'bank',
+        partNo: action.partNo,
+        cardKey: action.cardKey || 'all',
+        pick: action.pick || 'NEW',
+      }
     case 'VOCAB': {
-      const query = new URLSearchParams({ src: action.vocabMode === 'NEW' ? 'NEW' : 'REVIEW', n: String(Math.min(30, Math.max(3, action.count || 10))) })
+      const query = new URLSearchParams({
+        src: action.vocabMode === 'NEW' ? 'NEW' : 'REVIEW',
+        n: String(Math.min(30, Math.max(3, action.count || 10))),
+      })
       return { kind: 'link', to: `/vocab/play?${query}` }
     }
     case 'DICTATION': {
@@ -72,36 +86,56 @@ export function todayIso(now = new Date()) {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
 }
 
-// Kiểm tra form mục tiêu, trả { errors, body }. Ô trống = không đặt (null). Quy tắc khớp SaveLearnerProfileRequestDto.
-// required (thiết lập lần đầu, bắt buộc): phải có điểm mục tiêu và số phút mỗi ngày; ngày thi vẫn không bắt buộc.
-export function validateProfile({ targetScore, examDate, dailyMinutes }, today = todayIso(), { required = false } = {}) {
+// Kiểm tra form mục tiêu, trả { errors, body }. Ô trống = không đặt (null). Quy tắc khớp
+// SaveLearnerProfileRequestDto.
+// required (thiết lập lần đầu, bắt buộc): phải có điểm mục tiêu và số phút mỗi ngày; ngày thi vẫn
+// không bắt buộc.
+export function validateProfile(
+  { targetScore, examDate, dailyMinutes },
+  today = todayIso(),
+  { required = false } = {},
+) {
   const errors = {}
   const body = { targetScore: null, examDate: null, dailyMinutes: null }
   const target = String(targetScore ?? '').trim()
   if (required && !target) errors.targetScore = 'Hãy chọn hoặc nhập điểm TOEIC mục tiêu.'
-  if (required && !String(dailyMinutes ?? '').trim()) errors.dailyMinutes = 'Hãy chọn số phút học mỗi ngày.'
+  if (required && !String(dailyMinutes ?? '').trim()) {
+    errors.dailyMinutes = 'Hãy chọn số phút học mỗi ngày.'
+  }
   if (target) {
     const value = Number(target)
-    if (!Number.isInteger(value) || value < 10 || value > 990) errors.targetScore = 'Điểm mục tiêu là số nguyên từ 10 đến 990.'
-    else if (value % 5 !== 0) errors.targetScore = 'Điểm TOEIC là bội số của 5.'
-    else body.targetScore = value
+    if (!Number.isInteger(value) || value < 10 || value > 990) {
+      errors.targetScore = 'Điểm mục tiêu là số nguyên từ 10 đến 990.'
+    } else if (value % 5 !== 0) {
+      errors.targetScore = 'Điểm TOEIC là bội số của 5.'
+    } else {
+      body.targetScore = value
+    }
   }
   const date = String(examDate ?? '').trim()
   if (date) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date))) errors.examDate = 'Ngày thi không hợp lệ.'
-    else if (date < today) errors.examDate = 'Ngày thi phải từ hôm nay trở đi.'
-    else body.examDate = date
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date))) {
+      errors.examDate = 'Ngày thi không hợp lệ.'
+    } else if (date < today) {
+      errors.examDate = 'Ngày thi phải từ hôm nay trở đi.'
+    } else {
+      body.examDate = date
+    }
   }
   const daily = String(dailyMinutes ?? '').trim()
   if (daily) {
     const value = Number(daily)
-    if (!Number.isInteger(value) || value < 5 || value > 600) errors.dailyMinutes = 'Số phút mỗi ngày từ 5 đến 600.'
-    else body.dailyMinutes = value
+    if (!Number.isInteger(value) || value < 5 || value > 600) {
+      errors.dailyMinutes = 'Số phút mỗi ngày từ 5 đến 600.'
+    } else {
+      body.dailyMinutes = value
+    }
   }
   return { errors, body }
 }
 
-// Tài khoản chưa từng lưu mục tiêu (GET /me/profile trả isSet = false) phải qua bước thiết lập ban đầu.
+// Tài khoản chưa từng lưu mục tiêu (GET /me/profile trả isSet = false) phải qua bước thiết lập ban
+// đầu.
 // Lỗi tải hoặc dữ liệu lạ không chặn người học (ví dụ database chưa chạy phần CHG-007).
 export const needsOnboarding = (profile) => profile?.isSet === false
 
@@ -111,4 +145,7 @@ export function onboardingRedirect(status, pathname) {
   return status === 'required' && pathname !== ONBOARDING_PATH ? ONBOARDING_PATH : null
 }
 
-export const minutesLabel =(minutes) => (minutes >= 60 ? `${Math.floor(minutes / 60)} giờ${minutes % 60 ? ` ${minutes % 60} phút` : ''}` : `${Math.max(1, minutes || 0)} phút`)
+export const minutesLabel = (minutes) =>
+  minutes >= 60
+    ? `${Math.floor(minutes / 60)} giờ${minutes % 60 ? ` ${minutes % 60} phút` : ''}`
+    : `${Math.max(1, minutes || 0)} phút`

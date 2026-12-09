@@ -13,7 +13,8 @@
   font-size: var(--text-xs);
 }
 
-.auth-divider::before, .auth-divider::after {
+.auth-divider::before,
+.auth-divider::after {
   content: '';
   flex: 1;
   height: 1px;
@@ -71,7 +72,7 @@
 }
 
 .google-button:disabled {
-  opacity: .65;
+  opacity: 0.65;
 }
 
 .button-spinner--dark {
@@ -98,7 +99,7 @@
   width: 100%;
   max-width: 440px;
   box-shadow: 0 20px 40px color-mix(in srgb, var(--color-ink) 18%, transparent);
-  animation: modal-slide-up .25s ease-out;
+  animation: modal-slide-up 0.25s ease-out;
 }
 
 @keyframes modal-slide-up {
@@ -126,7 +127,9 @@
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: background .15s, color .15s;
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
 
 .modal-close-btn:hover {
@@ -187,7 +190,9 @@
   padding: 10px;
   cursor: pointer;
   border-radius: var(--radius-control);
-  transition: color .15s, background .15s;
+  transition:
+    color 0.15s,
+    background 0.15s;
 }
 
 .modal-skip-button:hover {

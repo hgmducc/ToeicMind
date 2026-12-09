@@ -2,17 +2,31 @@
 import { useState } from 'react'
 import { Icon } from '../../../components/ui/Icon.jsx'
 
-export default function AuthField({ name, label, icon, type = 'text', error, hint, ...inputProps }) {
+export default function AuthField({
+  name,
+  label,
+  icon,
+  type = 'text',
+  error,
+  hint,
+  ...inputProps
+}) {
   const [visible, setVisible] = useState(false)
   const isPassword = type === 'password'
   const inputId = `auth-${name}`
-  const descriptionIds = [error && `${inputId}-error`, hint && `${inputId}-hint`].filter(Boolean).join(' ')
+  const descriptionIds = [error && `${inputId}-error`, hint && `${inputId}-hint`]
+    .filter(Boolean)
+    .join(' ')
 
   return (
     <div className="field-group">
-      <label className="field-label" htmlFor={inputId}>{label}</label>
+      <label className="field-label" htmlFor={inputId}>
+        {label}
+      </label>
       <div className="field-control" data-invalid={Boolean(error)}>
-        <span className="field-icon"><Icon name={icon} /></span>
+        <span className="field-icon">
+          <Icon name={icon} />
+        </span>
         <input
           {...inputProps}
           className="field-input"
@@ -37,8 +51,16 @@ export default function AuthField({ name, label, icon, type = 'text', error, hin
           </button>
         )}
       </div>
-      {error && <p className="field-error" id={`${inputId}-error`}>{error}</p>}
-      {hint && <p className="field-hint" id={`${inputId}-hint`}>{hint}</p>}
+      {error && (
+        <p className="field-error" id={`${inputId}-error`}>
+          {error}
+        </p>
+      )}
+      {hint && (
+        <p className="field-hint" id={`${inputId}-hint`}>
+          {hint}
+        </p>
+      )}
     </div>
   )
 }

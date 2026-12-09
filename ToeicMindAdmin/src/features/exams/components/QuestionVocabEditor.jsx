@@ -37,7 +37,10 @@ export function QuestionVocabEditor({ vocabularies = [], questionNo, isReadOnly,
   function save(e) {
     e.preventDefault()
     const next = Object.fromEntries(
-      Object.entries(form).map(([key, value]) => [key, typeof value === 'string' ? value.trim() : value]),
+      Object.entries(form).map(([key, value]) => [
+        key,
+        typeof value === 'string' ? value.trim() : value,
+      ]),
     )
     if (editing === -1) onChange([...vocabularies, next])
     else onChange(vocabularies.map((v, i) => (i === editing ? next : v)))
@@ -63,7 +66,11 @@ export function QuestionVocabEditor({ vocabularies = [], questionNo, isReadOnly,
                   required={['term', 'base', 'meaning_base'].includes(field)}
                   value={form[field]}
                   maxLength={
-                    ['term', 'base', 'ipa'].includes(field) ? 100 : field.includes('meaning') ? 500 : 1000
+                    ['term', 'base', 'ipa'].includes(field)
+                      ? 100
+                      : field.includes('meaning')
+                        ? 500
+                        : 1000
                   }
                   onChange={(e) => setForm({ ...form, [field]: e.target.value })}
                 />
@@ -79,7 +86,10 @@ export function QuestionVocabEditor({ vocabularies = [], questionNo, isReadOnly,
             </label>
             <label>
               CEFR
-              <select value={form.cefr} onChange={(e) => setForm({ ...form, cefr: e.target.value })}>
+              <select
+                value={form.cefr}
+                onChange={(e) => setForm({ ...form, cefr: e.target.value })}
+              >
                 {['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map((level) => (
                   <option key={level}>{level}</option>
                 ))}
@@ -110,15 +120,20 @@ export function QuestionVocabEditor({ vocabularies = [], questionNo, isReadOnly,
                 </strong>
                 {!isReadOnly && (
                   <div className="admin-actions">
-                    <button type="button" className="btn btn-sm btn-outline" onClick={() => edit(index)}>
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-outline"
+                      onClick={() => edit(index)}
+                    >
                       Sửa từ
                     </button>
                     <button
                       type="button"
                       className="btn btn-sm btn-danger"
                       onClick={() => {
-                        if (window.confirm(`Xóa từ “${v.term}” khỏi câu ${questionNo}?`))
+                        if (window.confirm(`Xóa từ “${v.term}” khỏi câu ${questionNo}?`)) {
                           onChange(vocabularies.filter((_, i) => i !== index))
+                        }
                       }}
                     >
                       Xóa từ

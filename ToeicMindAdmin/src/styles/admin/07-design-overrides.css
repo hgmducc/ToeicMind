@@ -7,7 +7,9 @@
 Quy chuẩn thiết kế 2.0 — Calm Focus Learning (DESIGN_SYSTEM.md mục 14, áp 18/11/2026): xanh lá + Manrope, chỉ dùng token.
 Khối ghi đè đặt cuối file để không sửa rải rác các quy tắc ở trên. Vùng bấm 44px (nhỏ 36px), viền ô nhập 3:1.
 ========================================================================== */
-.admin-sidebar, .admin-sidebar-header, .admin-sidebar-footer {
+.admin-sidebar,
+.admin-sidebar-header,
+.admin-sidebar-footer {
   border-color: var(--color-border-subtle);
 }
 
@@ -19,7 +21,7 @@ Khối ghi đè đặt cuối file để không sửa rải rác các quy tắc 
   background-color: var(--color-hover);
 }
 
-.admin-nav-item[data-active="true"] {
+.admin-nav-item[data-active='true'] {
   background-color: var(--color-primary-soft);
   color: var(--color-primary-active);
 }
@@ -38,14 +40,20 @@ Khối ghi đè đặt cuối file để không sửa rải rác các quy tắc 
   min-height: var(--control-height);
   font-size: var(--text-sm);
   font-weight: 600;
-  transition: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard), transform 100ms;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    transform 100ms;
 }
 
 .btn-sm {
   min-height: var(--control-height-sm);
 }
 
-.btn-primary, .btn-danger {
+.btn-primary,
+.btn-danger {
   color: var(--color-on-primary);
 }
 
@@ -104,7 +112,8 @@ Khối ghi đè đặt cuối file để không sửa rải rác các quy tắc 
   min-height: 36px;
 }
 
-.admin-shell input[type='checkbox'], .admin-shell input[type='radio'] {
+.admin-shell input[type='checkbox'],
+.admin-shell input[type='radio'] {
   width: 18px;
   height: 18px;
 }

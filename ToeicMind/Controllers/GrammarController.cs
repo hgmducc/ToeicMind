@@ -26,5 +26,6 @@ public class GrammarController : ApiControllerBase
 
     // Article null = đang cập nhật
     [HttpGet("topics/{categoryId:int:min(1)}/article")]
-    public async Task<IActionResult> TopicArticle(int categoryId) => Respond(await _articles.GetTopicArticleAsync(categoryId));
+    public async Task<IActionResult> TopicArticle(int categoryId) =>
+        Respond(await _articles.GetTopicArticleAsync(categoryId));
 }

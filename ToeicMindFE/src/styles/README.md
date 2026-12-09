@@ -27,17 +27,17 @@ src/styles/
 
 ## Sửa nhanh
 
-| Muốn đổi | Sửa ở |
-| --- | --- |
-| Màu thương hiệu, màu chữ, nền | `shared/00-tokens.css` → `--color-primary`, `--color-ink`, `--color-canvas` … |
-| Cỡ chữ toàn hệ thống | `shared/00-tokens.css` → `--text-xs` (12px) … `--text-4xl` (36px) |
-| Khoảng cách, bo góc, bóng | `shared/00-tokens.css` → `--space-*` (bội số 4px), `--radius-*`, `--shadow-*` |
-| Chiều cao nút/ô nhập | `shared/00-tokens.css` → `--control-height` (44px), `--control-height-sm` (36px), `--input-height` |
-| Ô nhập, form đăng nhập | `shared/03-forms.css` |
-| Nút, thẻ, nhãn, thông báo dùng ở nhiều màn | `components.css` |
-| Khung trang, menu, đầu trang | `learner.css` |
-| Màn cụ thể (từ vựng, đề, nghe chép, lộ trình) | file trùng tên chức năng |
-| Màn làm bài, bài ngữ pháp | `study.css` |
+| Muốn đổi                                      | Sửa ở                                                                                              |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Màu thương hiệu, màu chữ, nền                 | `shared/00-tokens.css` → `--color-primary`, `--color-ink`, `--color-canvas` …                      |
+| Cỡ chữ toàn hệ thống                          | `shared/00-tokens.css` → `--text-xs` (12px) … `--text-4xl` (36px)                                  |
+| Khoảng cách, bo góc, bóng                     | `shared/00-tokens.css` → `--space-*` (bội số 4px), `--radius-*`, `--shadow-*`                      |
+| Chiều cao nút/ô nhập                          | `shared/00-tokens.css` → `--control-height` (44px), `--control-height-sm` (36px), `--input-height` |
+| Ô nhập, form đăng nhập                        | `shared/03-forms.css`                                                                              |
+| Nút, thẻ, nhãn, thông báo dùng ở nhiều màn    | `components.css`                                                                                   |
+| Khung trang, menu, đầu trang                  | `learner.css`                                                                                      |
+| Màn cụ thể (từ vựng, đề, nghe chép, lộ trình) | file trùng tên chức năng                                                                           |
+| Màn làm bài, bài ngữ pháp                     | `study.css`                                                                                        |
 
 Sửa file trong `shared/` thì **chép y hệt sang ToeicMindAdmin** (test `tests/styles.test.js` sẽ báo nếu hai bên lệch).
 

@@ -3,6 +3,7 @@ namespace ToeicMind.DTOs.Vip.Response;
 public class VipHistoryItemDto
 {
     public long HistoryId { get; set; }
+
     // PURCHASE, ADMIN_GRANT, ADMIN_REVOKE
     public string Kind { get; set; } = string.Empty;
     public int? Days { get; set; }

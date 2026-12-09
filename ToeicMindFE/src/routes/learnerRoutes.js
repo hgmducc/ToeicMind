@@ -28,14 +28,23 @@ export function navKeyForPath(pathname) {
   return NAV_RULES.find(([pattern]) => pattern.test(pathname))?.[1] ?? null
 }
 
-// Đường dẫn nội bộ an toàn để quay lại sau khi đăng nhập (chặn //host, URL tuyệt đối và vòng lặp về /login).
+// Đường dẫn nội bộ an toàn để quay lại sau khi đăng nhập (chặn //host, URL tuyệt đối và vòng lặp về
+// /login).
 export function safeReturnPath(value) {
-  if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return LANDING_PATH
+  if (
+    typeof value !== 'string' ||
+    !value.startsWith('/') ||
+    value.startsWith('//') ||
+    value.includes('\\')
+  ) {
+    return LANDING_PATH
+  }
   if (/^\/(login|forgot-password|registered)(\/|\?|$)/.test(value)) return LANDING_PATH
   return value
 }
 
-// Liên kết kiểu LEARNER cũ (http://host/#/vip/result?status=PAID) → đường dẫn của ứng dụng hiện tại (/vip/result?status=PAID).
+// Liên kết kiểu LEARNER cũ (http://host/#/vip/result?status=PAID) → đường dẫn của ứng dụng hiện tại
+// (/vip/result?status=PAID).
 // Chỉ áp dụng khi đang ở gốc "/" và hash là đường dẫn nội bộ an toàn.
 export function legacyHashToPath(hash, pathname = '/') {
   if (pathname !== '/' || typeof hash !== 'string' || !hash.startsWith('#/')) return null
@@ -51,7 +60,8 @@ export const paths = Object.freeze({
   vocabPlay: (query = '') => `/vocab/play${query ? `?${query}` : ''}`,
 })
 
-// Trang người học chạy toàn màn hình (không hiện thanh điều hướng): lúc làm bài, xem đáp án chi tiết và thiết lập mục tiêu ban đầu.
+// Trang người học chạy toàn màn hình (không hiện thanh điều hướng): lúc làm bài, xem đáp án chi
+// tiết và thiết lập mục tiêu ban đầu.
 export const FOCUS_ROUTES = Object.freeze([/^\/attempt\/\d+$/, /^\/review\/\d+$/, /^\/welcome$/])
 
 export const isFocusRoute = (pathname) => FOCUS_ROUTES.some((pattern) => pattern.test(pathname))

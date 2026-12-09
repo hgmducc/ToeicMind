@@ -9,8 +9,10 @@ public class PlacementTest
 {
     [Key]
     public int PlacementTestId { get; set; }
+
     [MaxLength(150)]
     public string Title { get; set; } = string.Empty;
+
     [MaxLength(1000)]
     public string? Description { get; set; }
     public int TimeLimitSeconds { get; set; }

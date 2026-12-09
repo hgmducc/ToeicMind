@@ -250,7 +250,7 @@
 .fc-word {
   font-size: var(--text-4xl);
   font-weight: 800;
-  letter-spacing: -.6px;
+  letter-spacing: -0.6px;
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
@@ -362,7 +362,7 @@
 }
 
 .sort-btn:hover {
-  filter: brightness(.97);
+  filter: brightness(0.97);
 }
 
 .sr-groups {
@@ -602,7 +602,7 @@
 }
 
 .wv-step:disabled {
-  opacity: .4;
+  opacity: 0.4;
 }
 
 .wv-hint {
@@ -739,21 +739,21 @@
   color: var(--color-muted);
   font-size: var(--text-xs);
   font-weight: 800;
-  letter-spacing: .05em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
 .vq-big {
   font-size: var(--text-4xl);
   font-weight: 800;
-  letter-spacing: -.8px;
+  letter-spacing: -0.8px;
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
 
 .vq-big--sm {
   font-size: var(--text-2xl);
-  letter-spacing: -.3px;
+  letter-spacing: -0.3px;
 }
 
 .vq-opts {
@@ -775,7 +775,9 @@
   font-size: var(--text-md);
   font-weight: 600;
   text-align: left;
-  transition: border-color .15s, background-color .15s;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
 }
 
 .vq-opt > b {
@@ -873,7 +875,11 @@
 .vq-hint {
   min-height: 26px;
   color: var(--color-primary);
-  font: 800 21px/1.2 ui-monospace, Menlo, Consolas, monospace;
+  font:
+    800 21px/1.2 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
   letter-spacing: 5px;
 }
 
@@ -885,7 +891,9 @@
 }
 
 /* Xếp chữ, điền chữ cái còn thiếu */
-.vq-slots, .vq-tiles, .vq-letters {
+.vq-slots,
+.vq-tiles,
+.vq-letters {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -948,7 +956,7 @@
 }
 
 .vq-tile:disabled {
-  opacity: .25;
+  opacity: 0.25;
   box-shadow: none;
 }
 
@@ -1093,7 +1101,7 @@
 }
 
 .vq-grade:hover:not(:disabled) {
-  filter: brightness(.96);
+  filter: brightness(0.96);
 }
 
 /* Ghép cặp */
@@ -1140,7 +1148,7 @@
 .vq-match-item[data-state='wrong'] {
   border-color: var(--color-danger-border);
   background: var(--color-danger-bg);
-  animation: vq-shake .35s;
+  animation: vq-shake 0.35s;
 }
 
 @keyframes vq-shake {
@@ -1350,7 +1358,9 @@
     font-size: var(--text-3xl);
   }
 
-  .vq-slot, .vq-tile, .vq-missing {
+  .vq-slot,
+  .vq-tile,
+  .vq-missing {
     width: 36px;
     height: 44px;
     font-size: var(--text-xl);

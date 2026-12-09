@@ -9,8 +9,16 @@ function ResultCell({ attempt }) {
   if (attempt.status === 'ABANDONED') return <Pill tone="muted">Bỏ dở</Pill>
   return (
     <span>
-      <b>{attempt.correctCount ?? '–'}/{attempt.totalQuestions}</b> câu đúng
-      {attempt.totalScaled != null && <> · <b className="ok-text">{attempt.totalScaled}</b> điểm</>}
+      <b>
+        {attempt.correctCount ?? '–'}/{attempt.totalQuestions}
+      </b>{' '}
+      câu đúng
+      {attempt.totalScaled != null && (
+        <>
+          {' '}
+          · <b className="ok-text">{attempt.totalScaled}</b> điểm
+        </>
+      )}
     </span>
   )
 }
@@ -21,19 +29,57 @@ export function AttemptTable({ items, onDelete }) {
   return (
     <div className="table-wrap">
       <table className="data-table">
-        <thead><tr><th>Bài</th><th>Chế độ</th><th>Kết quả</th><th>Thời gian</th><th><span className="sr-only">Thao tác</span></th></tr></thead>
+        <thead>
+          <tr>
+            <th>Bài</th>
+            <th>Chế độ</th>
+            <th>Kết quả</th>
+            <th>Thời gian</th>
+            <th>
+              <span className="sr-only">Thao tác</span>
+            </th>
+          </tr>
+        </thead>
         <tbody>
           {items.map((attempt) => (
             <tr key={attempt.attemptId}>
-              <td><b>{attempt.examTitle || 'Ngân hàng câu hỏi'}</b><div className="muted small">{ATTEMPT_SCOPE[attempt.scope] || attempt.scope}</div></td>
-              <td><Pill tone={attempt.mode === 'EXAM' ? undefined : 'success'}>{ATTEMPT_MODE[attempt.mode] || attempt.mode}</Pill></td>
-              <td><ResultCell attempt={attempt} /></td>
-              <td className="muted small">{formatDateTime(attempt.submittedAt || attempt.startedAt)}</td>
+              <td>
+                <b>{attempt.examTitle || 'Ngân hàng câu hỏi'}</b>
+                <div className="muted small">{ATTEMPT_SCOPE[attempt.scope] || attempt.scope}</div>
+              </td>
+              <td>
+                <Pill tone={attempt.mode === 'EXAM' ? undefined : 'success'}>
+                  {ATTEMPT_MODE[attempt.mode] || attempt.mode}
+                </Pill>
+              </td>
+              <td>
+                <ResultCell attempt={attempt} />
+              </td>
+              <td className="muted small">
+                {formatDateTime(attempt.submittedAt || attempt.startedAt)}
+              </td>
               <td className="cell-actions">
-                {attempt.status === 'IN_PROGRESS' && <Link className="btn btn-primary btn-sm" to={paths.attempt(attempt.attemptId)}>Làm tiếp</Link>}
-                {attempt.status === 'SUBMITTED' && <Link className="btn btn-outline btn-sm" to={paths.result(attempt.attemptId)}>Kết quả</Link>}
+                {attempt.status === 'IN_PROGRESS' && (
+                  <Link className="btn btn-primary btn-sm" to={paths.attempt(attempt.attemptId)}>
+                    Làm tiếp
+                  </Link>
+                )}
+                {attempt.status === 'SUBMITTED' && (
+                  <Link className="btn btn-outline btn-sm" to={paths.result(attempt.attemptId)}>
+                    Kết quả
+                  </Link>
+                )}
                 {onDelete && attempt.status !== 'IN_PROGRESS' && (
-                  <button type="button" className="icon-btn" data-tone="danger" aria-label="Xóa khỏi lịch sử" title="Xóa khỏi lịch sử" onClick={() => onDelete(attempt)}><Icon name="trash" size={16} /></button>
+                  <button
+                    type="button"
+                    className="icon-btn"
+                    data-tone="danger"
+                    aria-label="Xóa khỏi lịch sử"
+                    title="Xóa khỏi lịch sử"
+                    onClick={() => onDelete(attempt)}
+                  >
+                    <Icon name="trash" size={16} />
+                  </button>
                 )}
               </td>
             </tr>

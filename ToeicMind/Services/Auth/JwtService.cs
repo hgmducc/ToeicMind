@@ -11,6 +11,7 @@ namespace ToeicMind.Services.Auth;
 public class JwtService : IJwtService
 {
     private readonly IConfiguration _config;
+
     public JwtService(IConfiguration config) => _config = config;
 
     public (string Token, DateTime ExpiresAt) GenerateToken(Users user)
@@ -23,7 +24,7 @@ public class JwtService : IJwtService
             new(ClaimTypes.Name, user.Username),
             new(ClaimTypes.Email, user.Email),
             new(ClaimTypes.Role, user.Role.ToString()),
-            new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+            new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
         };
 
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]!));
@@ -33,7 +34,8 @@ public class JwtService : IJwtService
             claims: claims,
             notBefore: now,
             expires: expiresAt,
-            signingCredentials: new SigningCredentials(key, SecurityAlgorithms.HmacSha256));
+            signingCredentials: new SigningCredentials(key, SecurityAlgorithms.HmacSha256)
+        );
 
         return (new JwtSecurityTokenHandler().WriteToken(token), token.ValidTo);
     }
@@ -46,6 +48,5 @@ public class JwtService : IJwtService
     }
 
     // SHA-256 dạng hex khớp với cột CHAR(64); không lưu token gốc.
-    public string HashToken(string token) =>
-        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
+    public string HashToken(string token) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
 }

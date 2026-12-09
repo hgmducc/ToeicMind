@@ -53,7 +53,8 @@
   border-collapse: collapse;
 }
 
-.passage td, .passage th {
+.passage td,
+.passage th {
   padding: 4px 8px;
   border: 1px solid var(--color-border);
 }
@@ -106,7 +107,9 @@
   background: var(--color-surface);
   font-size: var(--text-sm);
   text-align: left;
-  transition: border-color .15s, background-color .15s;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
 }
 
 .option > b {
@@ -211,7 +214,8 @@
   font-size: var(--text-xs);
 }
 
-/* --- Đáp án chi tiết: 3 khối Giải thích / Phân tích các đáp án / Từ vựng (components/AnswerDetails.jsx) --- */
+/* --- Đáp án chi tiết: 3 khối Giải thích / Phân tích các đáp án / Từ vựng
+   (components/AnswerDetails.jsx) --- */
 .answer-details {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -307,7 +311,7 @@
   color: var(--color-primary);
   font-size: var(--text-xs);
   font-weight: 800;
-  letter-spacing: .02em;
+  letter-spacing: 0.02em;
 }
 
 .detail-tip {
@@ -412,7 +416,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
   background: var(--color-surface-subtle);
-  transition: border-color .15s;
+  transition: border-color 0.15s;
 }
 
 .vocab-card:hover {
@@ -586,7 +590,7 @@
   color: var(--color-muted);
   font-size: var(--text-xs);
   font-weight: 800;
-  letter-spacing: .06em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -669,7 +673,9 @@
   background: var(--color-surface);
   font-size: var(--text-sm);
   font-weight: 600;
-  transition: border-color var(--duration-fast), background-color var(--duration-fast);
+  transition:
+    border-color var(--duration-fast),
+    background-color var(--duration-fast);
 }
 
 .part-tab:hover:not([data-active='true']) {
@@ -784,19 +790,22 @@
   font-weight: 700;
 }
 
-.answer-legend[data-state='correct'], .answer-cell[data-state='correct'] {
+.answer-legend[data-state='correct'],
+.answer-cell[data-state='correct'] {
   background: var(--color-success-bg);
   border-color: var(--color-success-border);
   color: var(--color-success);
 }
 
-.answer-legend[data-state='wrong'], .answer-cell[data-state='wrong'] {
+.answer-legend[data-state='wrong'],
+.answer-cell[data-state='wrong'] {
   background: var(--color-danger-bg);
   border-color: var(--color-danger-border);
   color: var(--color-danger);
 }
 
-.answer-legend[data-state='skipped'], .answer-cell[data-state='skipped'] {
+.answer-legend[data-state='skipped'],
+.answer-cell[data-state='skipped'] {
   background: var(--color-panel);
   color: var(--color-ink);
 }
@@ -820,10 +829,13 @@
   border-radius: 8px;
   font-size: var(--text-sm);
   text-decoration: none;
-  transition: border-color .15s, box-shadow .15s;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
 }
 
-.answer-cell:hover, .answer-cell:focus-visible {
+.answer-cell:hover,
+.answer-cell:focus-visible {
   box-shadow: 0 0 0 2px var(--color-primary) inset;
   text-decoration: none;
 }

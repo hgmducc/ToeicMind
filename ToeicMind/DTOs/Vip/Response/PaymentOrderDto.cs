@@ -10,6 +10,7 @@ public class PaymentOrderDto
     public int DurationDays { get; set; }
     public int Amount { get; set; }
     public string TxnRef { get; set; } = string.Empty;
+
     // PENDING, PAID, FAILED
     public string Status { get; set; } = string.Empty;
     public string? ResponseCode { get; set; }

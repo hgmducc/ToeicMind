@@ -32,8 +32,12 @@ public class EmailService : IEmailService
         // Chế độ Testing hoặc khi chưa cấu hình mật khẩu SMTP: Log OTP ra Console/Logger để kiểm thử mượt mà
         if (_env.IsEnvironment("Testing") || string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
         {
-            _logger.LogInformation("[ToeicMind - OTP Mock] Gửi OTP đặt lại mật khẩu cho {Email}: {Otp} (Hết hạn sau {Minutes} phút)",
-                toEmail, otp, expiryMinutes);
+            _logger.LogInformation(
+                "[ToeicMind - OTP Mock] Gửi OTP đặt lại mật khẩu cho {Email}: {Otp} (Hết hạn sau {Minutes} phút)",
+                toEmail,
+                otp,
+                expiryMinutes
+            );
             return;
         }
 
@@ -45,22 +49,22 @@ public class EmailService : IEmailService
         var bodyBuilder = new BodyBuilder
         {
             HtmlBody = $"""
-            <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px;">
-                <h2 style="color: #007bff; text-align: center;">ToeicMind - Đặt lại mật khẩu</h2>
-                <p>Xin chào,</p>
-                <p>Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản liên kết với email <strong>{toEmail}</strong>.</p>
-                <p>Mã xác thực (OTP) của bạn là:</p>
-                <div style="text-align: center; margin: 24px 0;">
-                    <span style="font-size: 32px; font-weight: bold; letter-spacing: 6px; color: #d9534f; background: #f8f9fa; padding: 10px 24px; border: 1px dashed #d9534f; border-radius: 6px;">
-                        {otp}
-                    </span>
+                <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px;">
+                    <h2 style="color: #007bff; text-align: center;">ToeicMind - Đặt lại mật khẩu</h2>
+                    <p>Xin chào,</p>
+                    <p>Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản liên kết với email <strong>{toEmail}</strong>.</p>
+                    <p>Mã xác thực (OTP) của bạn là:</p>
+                    <div style="text-align: center; margin: 24px 0;">
+                        <span style="font-size: 32px; font-weight: bold; letter-spacing: 6px; color: #d9534f; background: #f8f9fa; padding: 10px 24px; border: 1px dashed #d9534f; border-radius: 6px;">
+                            {otp}
+                        </span>
+                    </div>
+                    <p>Mã này có hiệu lực trong vòng <strong>{expiryMinutes} phút</strong>. Vui lòng không chia sẻ mã này với bất kỳ ai.</p>
+                    <p>Nếu bạn không thực hiện yêu cầu này, vui lòng bỏ qua email hoặc đổi mật khẩu ngay để bảo vệ tài khoản.</p>
+                    <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 20px 0;" />
+                    <p style="font-size: 12px; color: #888; text-align: center;">Đây là email tự động, vui lòng không trả lời.</p>
                 </div>
-                <p>Mã này có hiệu lực trong vòng <strong>{expiryMinutes} phút</strong>. Vui lòng không chia sẻ mã này với bất kỳ ai.</p>
-                <p>Nếu bạn không thực hiện yêu cầu này, vui lòng bỏ qua email hoặc đổi mật khẩu ngay để bảo vệ tài khoản.</p>
-                <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 20px 0;" />
-                <p style="font-size: 12px; color: #888; text-align: center;">Đây là email tự động, vui lòng không trả lời.</p>
-            </div>
-            """
+                """,
         };
 
         message.Body = bodyBuilder.ToMessageBody();

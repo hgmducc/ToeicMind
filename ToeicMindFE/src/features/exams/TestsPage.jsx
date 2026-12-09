@@ -14,7 +14,13 @@ function ExamGrid({ setId, onPick }) {
   const { data, error, loading, reload } = useAsync(() => getExams(setId), [setId])
   if (loading) return <Loading />
   if (error) return <ErrorState error={error} onRetry={reload} />
-  if (!data.items.length) return <div className="card"><EmptyState>Bộ đề này chưa có đề xuất bản.</EmptyState></div>
+  if (!data.items.length) {
+    return (
+      <div className="card">
+        <EmptyState>Bộ đề này chưa có đề xuất bản.</EmptyState>
+      </div>
+    )
+  }
   return (
     <div className="exam-grid">
       {data.items.map((exam) => (
@@ -22,9 +28,17 @@ function ExamGrid({ setId, onPick }) {
           <h3>{exam.title}</h3>
           <p className="muted small">{exam.examCode}</p>
           {exam.description && <p className="small">{exam.description}</p>}
-          {exam.effectiveAccess === 'VIP' && <p><VipPill />{exam.isLocked && <span className="muted small"> cần nâng cấp để làm bài</span>}</p>}
+          {exam.effectiveAccess === 'VIP' && (
+            <p>
+              <VipPill />
+              {exam.isLocked && <span className="muted small"> cần nâng cấp để làm bài</span>}
+            </p>
+          )}
           <div className="exam-card-actions">
-            <button type="button" className="btn btn-primary btn-sm" onClick={() => onPick(exam)}><Icon name="play" size={14} />Chọn chế độ</button>
+            <button type="button" className="btn btn-primary btn-sm" onClick={() => onPick(exam)}>
+              <Icon name="play" size={14} />
+              Chọn chế độ
+            </button>
           </div>
         </article>
       ))}
@@ -46,16 +60,33 @@ export default function TestsPage() {
   return (
     <div className="stack">
       <PageHero icon="file" eyebrow="Đề thi TOEIC" title="Làm đề như thi thật">
-        Chọn bộ đề, chọn đề rồi chọn chế độ: <b>Luyện thi</b> (có đồng hồ, chấm khi nộp) hoặc <b>Luyện tập</b> (xem đáp án ngay).
+        Chọn bộ đề, chọn đề rồi chọn chế độ: <b>Luyện thi</b> (có đồng hồ, chấm khi nộp) hoặc{' '}
+        <b>Luyện tập</b> (xem đáp án ngay).
       </PageHero>
       {sets.length > 0 && (
         <nav className="chip-row" aria-label="Bộ đề">
-          {sets.map((set) => <ChipLink key={set.examSetId} to={`/tests?set=${set.examSetId}`} active={set.examSetId === setId}>{set.name} <span className="small">{set.publishedExamCount}</span></ChipLink>)}
+          {sets.map((set) => (
+            <ChipLink
+              key={set.examSetId}
+              to={`/tests?set=${set.examSetId}`}
+              active={set.examSetId === setId}
+            >
+              {set.name} <span className="small">{set.publishedExamCount}</span>
+            </ChipLink>
+          ))}
         </nav>
       )}
       {current?.description && <p className="muted">{current.description}</p>}
-      {!sets.length ? <div className="card"><EmptyState>Chưa có bộ đề nào được xuất bản.</EmptyState></div> : <ExamGrid setId={setId} onPick={setPicked} />}
-      {picked && <ModeDialog examId={picked.examId} title={picked.title} onClose={() => setPicked(null)} />}
+      {!sets.length ? (
+        <div className="card">
+          <EmptyState>Chưa có bộ đề nào được xuất bản.</EmptyState>
+        </div>
+      ) : (
+        <ExamGrid setId={setId} onPick={setPicked} />
+      )}
+      {picked && (
+        <ModeDialog examId={picked.examId} title={picked.title} onClose={() => setPicked(null)} />
+      )}
     </div>
   )
 }

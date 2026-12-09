@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { convertRowsToGroups, generateTest3ExamPackage, parseFolderFiles } from '../src/features/exams/utils/folderParser.js'
+import {
+  convertRowsToGroups,
+  generateTest3ExamPackage,
+  parseFolderFiles,
+} from '../src/features/exams/utils/folderParser.js'
 
 test('generateTest3ExamPackage creates full 200 questions across 103 groups matching Test 3 structure and links 1812 vocab items', async () => {
   const pkg = await generateTest3ExamPackage()
@@ -30,7 +34,11 @@ test('generateTest3ExamPackage creates full 200 questions across 103 groups matc
     // Mỗi câu hỏi có đúng 1 đáp án đúng và danh sách vocab
     for (const q of grp.questions) {
       const correctOpts = q.options.filter((o) => o.isCorrect)
-      assert.equal(correctOpts.length, 1, `Question ${q.questionNo} must have exactly one correct option`)
+      assert.equal(
+        correctOpts.length,
+        1,
+        `Question ${q.questionNo} must have exactly one correct option`,
+      )
       if (grp.partNo === 2) {
         assert.equal(q.options.length, 3, `Question ${q.questionNo} (Part 2) must have 3 options`)
       } else {
@@ -38,7 +46,10 @@ test('generateTest3ExamPackage creates full 200 questions across 103 groups matc
       }
       assert.ok(q.explanation, `Question ${q.questionNo} must have explanation`)
       assert.ok(q.optionExplanations, `Question ${q.questionNo} must have optionExplanations`)
-      assert.ok(Array.isArray(q.vocabularies), `Question ${q.questionNo} must have vocabularies array`)
+      assert.ok(
+        Array.isArray(q.vocabularies),
+        `Question ${q.questionNo} must have vocabularies array`,
+      )
       totalVocabsCalculated += q.vocabularies.length
     }
   }
@@ -63,8 +74,16 @@ test('generateTest3ExamPackage creates full 200 questions across 103 groups matc
 test('parseFolderFiles indexes media by relative path and basename', () => {
   const fakeFiles = [
     { name: 'Test_3_split.xlsx', webkitRelativePath: 'Test_3/Test_3_split.xlsx', size: 1024 },
-    { name: '1785050690589-1.png', webkitRelativePath: 'Test_3/image/1785050690589-1.png', size: 2048 },
-    { name: 'preview-1791232027252.mp3', webkitRelativePath: 'Test_3/audio/preview-1791232027252.mp3', size: 4096 },
+    {
+      name: '1785050690589-1.png',
+      webkitRelativePath: 'Test_3/image/1785050690589-1.png',
+      size: 2048,
+    },
+    {
+      name: 'preview-1791232027252.mp3',
+      webkitRelativePath: 'Test_3/audio/preview-1791232027252.mp3',
+      size: 4096,
+    },
   ]
 
   globalThis.URL.createObjectURL = () => 'blob:mock-url'
@@ -135,10 +154,22 @@ test('convertRowsToGroups links audio and image references from Excel columns', 
   ]
 
   const mediaIndex = new Map([
-    ['audio/preview-1791232027252.mp3', { file: { name: 'preview-1791232027252.mp3' }, type: 'AUDIO', previewUrl: 'blob:audio-q1' }],
-    ['image/1785050690589-1.png', { file: { name: '1785050690589-1.png' }, type: 'IMAGE', previewUrl: 'blob:img-q1' }],
-    ['audio/job-0684220d.mp3', { file: { name: 'job-0684220d.mp3' }, type: 'AUDIO', previewUrl: 'blob:audio-q62' }],
-    ['image/upload-1786196363013.jpg', { file: { name: 'upload-1786196363013.jpg' }, type: 'IMAGE', previewUrl: 'blob:img-q62' }],
+    [
+      'audio/preview-1791232027252.mp3',
+      { file: { name: 'preview-1791232027252.mp3' }, type: 'AUDIO', previewUrl: 'blob:audio-q1' },
+    ],
+    [
+      'image/1785050690589-1.png',
+      { file: { name: '1785050690589-1.png' }, type: 'IMAGE', previewUrl: 'blob:img-q1' },
+    ],
+    [
+      'audio/job-0684220d.mp3',
+      { file: { name: 'job-0684220d.mp3' }, type: 'AUDIO', previewUrl: 'blob:audio-q62' },
+    ],
+    [
+      'image/upload-1786196363013.jpg',
+      { file: { name: 'upload-1786196363013.jpg' }, type: 'IMAGE', previewUrl: 'blob:img-q62' },
+    ],
   ])
 
   const groups = convertRowsToGroups(mockRows, mediaIndex)
@@ -169,11 +200,15 @@ test('convertRowsToGroups removes blank lines from the Vietnamese translation', 
     option_d: 'D text',
     correct_answer: 'A',
     script_en: '(A) He is putting on a coat.\r\n\r\n(B) He is holding an umbrella.',
-    script_vi: '\r\n(A) Một người đàn ông đang khoác áo.\r\n\r\n  \r\n(B) Một người đàn ông đang cầm ô.  \r\n\r\n',
+    script_vi:
+      '\r\n(A) Một người đàn ông đang khoác áo.\r\n\r\n  \r\n(B) Một người đàn ông đang cầm ô.  \r\n\r\n',
   }
 
   const [group] = convertRowsToGroups([row], new Map())
-  assert.equal(group.translationVi, '(A) Một người đàn ông đang khoác áo.\n(B) Một người đàn ông đang cầm ô.')
+  assert.equal(
+    group.translationVi,
+    '(A) Một người đàn ông đang khoác áo.\n(B) Một người đàn ông đang cầm ô.',
+  )
   // Chỉ bản dịch được làm sạch; transcript giữ nguyên như file nguồn.
   assert.equal(group.transcriptEn, row.script_en)
 })
@@ -181,9 +216,21 @@ test('convertRowsToGroups removes blank lines from the Vietnamese translation', 
 test('parseFolderFiles and convertRowsToGroups correctly link audio_split segments', () => {
   const fakeFiles = [
     { name: 'Test_3_split.xlsx', webkitRelativePath: 'Test_3/Test_3_split.xlsx', size: 1024 },
-    { name: 'preview-1791232224359.mp3', webkitRelativePath: 'Test_3/audio/preview-1791232224359.mp3', size: 5000 },
-    { name: 'preview-1791232224359_s01.mp3', webkitRelativePath: 'Test_3/audio_split/preview-1791232224359/preview-1791232224359_s01.mp3', size: 1200 },
-    { name: 'preview-1791232224359_s02.mp3', webkitRelativePath: 'Test_3/audio_split/preview-1791232224359/preview-1791232224359_s02.mp3', size: 1400 },
+    {
+      name: 'preview-1791232224359.mp3',
+      webkitRelativePath: 'Test_3/audio/preview-1791232224359.mp3',
+      size: 5000,
+    },
+    {
+      name: 'preview-1791232224359_s01.mp3',
+      webkitRelativePath: 'Test_3/audio_split/preview-1791232224359/preview-1791232224359_s01.mp3',
+      size: 1200,
+    },
+    {
+      name: 'preview-1791232224359_s02.mp3',
+      webkitRelativePath: 'Test_3/audio_split/preview-1791232224359/preview-1791232224359_s02.mp3',
+      size: 1400,
+    },
   ]
 
   const parsed = parseFolderFiles(fakeFiles)
@@ -243,13 +290,61 @@ test('parseFolderFiles and convertRowsToGroups correctly link audio_split segmen
 
 test('convertRowsToGroups links vocabularies to questions by question_no', () => {
   const mockRows = [
-    { question_no: 1, part: 1, group_id: 'p1-q1', correct_answer: 'A', option_a: 'A', option_b: 'B', option_c: 'C', option_d: 'D' },
-    { question_no: 2, part: 1, group_id: 'p1-q2', correct_answer: 'B', option_a: 'A', option_b: 'B', option_c: 'C', option_d: 'D' },
+    {
+      question_no: 1,
+      part: 1,
+      group_id: 'p1-q1',
+      correct_answer: 'A',
+      option_a: 'A',
+      option_b: 'B',
+      option_c: 'C',
+      option_d: 'D',
+    },
+    {
+      question_no: 2,
+      part: 1,
+      group_id: 'p1-q2',
+      correct_answer: 'B',
+      option_a: 'A',
+      option_b: 'B',
+      option_c: 'C',
+      option_d: 'D',
+    },
   ]
   const mockVocabs = [
-    { question_no: 1, term: 'opening', base: 'open', pos: 'v', cefr: 'A1', term_meaning_vi: 'mở', ipa: 'ˈoʊpən', example_en: 'He is opening', example_vi: 'Anh ấy đang mở' },
-    { question_no: 1, term: 'drawer', base: 'drawer', pos: 'n', cefr: 'A2', term_meaning_vi: 'ngăn kéo', ipa: 'drɔːr', example_en: 'a desk drawer', example_vi: 'ngăn kéo bàn' },
-    { question_no: 2, term: 'laptop', base: 'laptop', pos: 'n', cefr: 'A1', term_meaning_vi: 'máy tính xách tay', ipa: 'ˈlæptɑːp', example_en: 'using a laptop', example_vi: 'dùng máy tính' },
+    {
+      question_no: 1,
+      term: 'opening',
+      base: 'open',
+      pos: 'v',
+      cefr: 'A1',
+      term_meaning_vi: 'mở',
+      ipa: 'ˈoʊpən',
+      example_en: 'He is opening',
+      example_vi: 'Anh ấy đang mở',
+    },
+    {
+      question_no: 1,
+      term: 'drawer',
+      base: 'drawer',
+      pos: 'n',
+      cefr: 'A2',
+      term_meaning_vi: 'ngăn kéo',
+      ipa: 'drɔːr',
+      example_en: 'a desk drawer',
+      example_vi: 'ngăn kéo bàn',
+    },
+    {
+      question_no: 2,
+      term: 'laptop',
+      base: 'laptop',
+      pos: 'n',
+      cefr: 'A1',
+      term_meaning_vi: 'máy tính xách tay',
+      ipa: 'ˈlæptɑːp',
+      example_en: 'using a laptop',
+      example_vi: 'dùng máy tính',
+    },
   ]
 
   const groups = convertRowsToGroups(mockRows, new Map(), [], mockVocabs)

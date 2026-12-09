@@ -11,6 +11,7 @@ namespace ToeicMind.Controllers;
 public class AdminExamSetsController : ApiControllerBase
 {
     private readonly IExamService _exams;
+
     public AdminExamSetsController(IExamService exams) => _exams = exams;
 
     [HttpGet]
@@ -29,11 +30,20 @@ public class AdminExamSetsController : ApiControllerBase
     public async Task<IActionResult> Delete(int id)
     {
         var error = await _exams.SetDeletedAsync(id, true);
-        if (error != "EXAM_SET_NOT_EMPTY") return Respond(error);
+        if (error != "EXAM_SET_NOT_EMPTY")
+            return Respond(error);
 
         // Kèm danh sách đề còn lại để người dùng biết cần xóa hoặc chuyển đề nào.
         var exams = await _exams.ListExamsAsync(new ExamBrowseRequestDto { ExamSetId = id }, false);
-        return Conflict(new { code = error, message = "Bộ còn đề chưa xóa. Hãy xóa hoặc chuyển đề trước.", exams, traceId = HttpContext.TraceIdentifier });
+        return Conflict(
+            new
+            {
+                code = error,
+                message = "Bộ còn đề chưa xóa. Hãy xóa hoặc chuyển đề trước.",
+                exams,
+                traceId = HttpContext.TraceIdentifier,
+            }
+        );
     }
 
     [HttpPost("{id:int:min(1)}/restore")]

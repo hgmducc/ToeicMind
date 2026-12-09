@@ -98,7 +98,18 @@ Với DTO mới (Learning, Dashboard), thời điểm UTC đọc từ SQL đư�
 
 Truy vấn chỉ để hiển thị (danh sách lớn, đọc nội dung đề) dùng truy vấn phẳng chiếu thẳng ra DTO (`AsNoTracking`, `Select`, mỗi bảng một truy vấn theo danh sách ID) như `ExamContentReader`, không nạp cả đồ thị entity bằng `Include` sâu. Entity đầy đủ chỉ dùng khi cần sửa dữ liệu.
 
-## 4. Kiểm tra và cập nhật
+## 4. Trình bày code (định dạng tự động)
+
+Cập nhật 09/12/2026: toàn bộ mã C# được định dạng bằng [CSharpier](https://csharpier.com), cài làm công cụ cục bộ trong `dotnet-tools.json`.
+
+- Định dạng: `dotnet tool restore` (lần đầu), rồi `dotnet csharpier format .` trong thư mục `ToeicMind`. Kiểm tra không sửa: `dotnet csharpier check .`.
+- Độ rộng dòng 120 ký tự (`.csharpierrc.json`). Khi dòng dài hơn, công cụ tự tách: mỗi tham số, mỗi thuộc tính trong `new X { ... }` và mỗi bước LINQ một dòng.
+- Thân `if`/`else`/`for`/`foreach`/`while` trải trên nhiều dòng phải có `{ }` (`.editorconfig` ở thư mục gốc, quy tắc IDE0011). `if (x is null) return ...;` ngắn vẫn viết không cần ngoặc, theo kiểu early return.
+- Chú thích không tự ngắt dòng: viết tối đa khoảng 120 ký tự mỗi dòng, dài hơn thì xuống dòng `//` mới.
+- Chuỗi văn bản dài (thông báo lỗi, hướng dẫn đề thi) được giữ nguyên một chuỗi, không cắt nhỏ chỉ để vừa độ rộng.
+- VS Code: cài tiện ích CSharpier (được gợi ý trong `.vscode/extensions.json`) và bật Format on Save để mỗi lần lưu tự định dạng.
+
+## 5. Kiểm tra và cập nhật
 
 - Build khi sửa code; chạy test nghiệp vụ có ý nghĩa cho rủi ro thay đổi. Test transaction/unique/FK/concurrency dùng SQL Server thật và database riêng do test tạo.
 - Không thêm test chỉ để kiểm tra cách viết `=>` hoặc phản chiếu từng dòng implementation.

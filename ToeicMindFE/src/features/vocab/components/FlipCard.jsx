@@ -8,8 +8,19 @@ export function Pronunciations({ word }) {
   return (
     <span className="fc-ipa">
       {rows.map(([label, ipa, lang]) => (
-        <button key={label} type="button" className="fc-say" data-accent={label} onClick={(event) => { event.stopPropagation(); speak(word.lemma, lang) }} aria-label={`Phát âm ${word.lemma} giọng ${label === 'US' ? 'Mỹ' : 'Anh'}`}>
-          <Icon name="volume" size={15} /><span>{ipa ? `/${ipa}/` : label}</span>
+        <button
+          key={label}
+          type="button"
+          className="fc-say"
+          data-accent={label}
+          onClick={(event) => {
+            event.stopPropagation()
+            speak(word.lemma, lang)
+          }}
+          aria-label={`Phát âm ${word.lemma} giọng ${label === 'US' ? 'Mỹ' : 'Anh'}`}
+        >
+          <Icon name="volume" size={15} />
+          <span>{ipa ? `/${ipa}/` : label}</span>
         </button>
       ))}
     </span>
@@ -21,17 +32,32 @@ export function Pronunciations({ word }) {
 export function FlipCard({ word, example, flipped, onFlip, label = 'Lật thẻ' }) {
   return (
     <div className="fc" data-flipped={flipped ? 'true' : 'false'}>
-      <button type="button" className="fc-hit" onClick={onFlip} aria-label={`${label}: ${flipped ? 'xem từ' : 'xem nghĩa'}`} aria-pressed={flipped} />
+      <button
+        type="button"
+        className="fc-hit"
+        onClick={onFlip}
+        aria-label={`${label}: ${flipped ? 'xem từ' : 'xem nghĩa'}`}
+        aria-pressed={flipped}
+      />
       {flipped ? (
         <div className="fc-face">
           <p className="fc-meaning">{word.meaningVi}</p>
-          <p className="fc-word-sm"><b>{word.lemma}</b> <span className="muted">({word.posCode})</span></p>
+          <p className="fc-word-sm">
+            <b>{word.lemma}</b> <span className="muted">({word.posCode})</span>
+          </p>
           {word.definitionEn && <p className="muted small fc-def">{word.definitionEn}</p>}
-          {example?.en && <p className="fc-example">{example.en}{example.vi && <span className="muted">{example.vi}</span>}</p>}
+          {example?.en && (
+            <p className="fc-example">
+              {example.en}
+              {example.vi && <span className="muted">{example.vi}</span>}
+            </p>
+          )}
         </div>
       ) : (
         <div className="fc-face">
-          <p className="fc-word">{word.lemma} {word.posCode && <span className="fc-pos">({word.posCode})</span>}</p>
+          <p className="fc-word">
+            {word.lemma} {word.posCode && <span className="fc-pos">({word.posCode})</span>}
+          </p>
           <Pronunciations word={word} />
           <p className="muted small fc-tap">Nhấn để xem nghĩa</p>
         </div>

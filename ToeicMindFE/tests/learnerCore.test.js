@@ -2,10 +2,26 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { formatClock, formatDue, formatSpan, isoDay, percent } from '../src/lib/format.js'
 import { withQuery } from '../src/lib/learnerHttp.js'
-import { LANDING_PATH, NAV_ITEMS, isFocusRoute, navKeyForPath, paths } from '../src/routes/learnerRoutes.js'
+import {
+  LANDING_PATH,
+  NAV_ITEMS,
+  isFocusRoute,
+  navKeyForPath,
+  paths,
+} from '../src/routes/learnerRoutes.js'
 
 test('query strings drop empty values but keep zero', () => {
-  assert.equal(withQuery('/vocab/words', { page: 1, pageSize: 30, search: '', status: undefined, mine: false, partNo: 0 }), '/vocab/words?page=1&pageSize=30&partNo=0')
+  assert.equal(
+    withQuery('/vocab/words', {
+      page: 1,
+      pageSize: 30,
+      search: '',
+      status: undefined,
+      mine: false,
+      partNo: 0,
+    }),
+    '/vocab/words?page=1&pageSize=30&partNo=0',
+  )
   assert.equal(withQuery('/me/dashboard'), '/me/dashboard')
   assert.equal(withQuery('/x', { q: 'a b&c' }), '/x?q=a+b%26c')
   assert.equal(withQuery('/x', { mine: true }), '/x?mine=true')
@@ -70,7 +86,10 @@ test('return paths after login stay inside the app and never loop back to authen
 
 test('legacy hash links of the old HTML UI open the matching route', async () => {
   const { legacyHashToPath } = await import('../src/routes/learnerRoutes.js')
-  assert.equal(legacyHashToPath('#/vip/result?status=PAID&txnRef=TM1', '/'), '/vip/result?status=PAID&txnRef=TM1')
+  assert.equal(
+    legacyHashToPath('#/vip/result?status=PAID&txnRef=TM1', '/'),
+    '/vip/result?status=PAID&txnRef=TM1',
+  )
   assert.equal(legacyHashToPath('#/vocab/learn', '/'), '/vocab/learn')
   assert.equal(legacyHashToPath('#/', '/'), null)
   assert.equal(legacyHashToPath('', '/'), null)
@@ -83,15 +102,37 @@ test('legacy hash links of the old HTML UI open the matching route', async () =>
 test('operational 503 errors keep the backend message instead of the generic one', async () => {
   const { api } = await import('../src/lib/learnerHttp.js')
   const original = globalThis.fetch
-  globalThis.fetch = async () => new Response(JSON.stringify({ code: 'PAYMENT_NOT_CONFIGURED', message: 'Cổng thanh toán VNPay chưa được cấu hình. Vui lòng thử lại sau.' }), { status: 503, headers: { 'Content-Type': 'application/json' } })
+  globalThis.fetch = async () =>
+    new Response(
+      JSON.stringify({
+        code: 'PAYMENT_NOT_CONFIGURED',
+        message: 'Cổng thanh toán VNPay chưa được cấu hình. Vui lòng thử lại sau.',
+      }),
+      { status: 503, headers: { 'Content-Type': 'application/json' } },
+    )
   try {
-    await assert.rejects(() => api.post('/vip/orders', { planCode: 'VIP_1M' }), (error) => {
-      assert.equal(error.status, 503)
-      assert.equal(error.code, 'PAYMENT_NOT_CONFIGURED')
-      assert.match(error.message, /VNPay chưa được cấu hình/)
-      return true
-    })
-    globalThis.fetch = async () => new Response(JSON.stringify({ code: 'INTERNAL_SERVER_ERROR', message: 'Đã xảy ra lỗi hệ thống' }), { status: 500, headers: { 'Content-Type': 'application/json' } })
-    await assert.rejects(() => api.get('/vip/plans'), (error) => { assert.match(error.message, /Hệ thống đang gặp sự cố/); return true })
-  } finally { globalThis.fetch = original }
+    await assert.rejects(
+      () => api.post('/vip/orders', { planCode: 'VIP_1M' }),
+      (error) => {
+        assert.equal(error.status, 503)
+        assert.equal(error.code, 'PAYMENT_NOT_CONFIGURED')
+        assert.match(error.message, /VNPay chưa được cấu hình/)
+        return true
+      },
+    )
+    globalThis.fetch = async () =>
+      new Response(
+        JSON.stringify({ code: 'INTERNAL_SERVER_ERROR', message: 'Đã xảy ra lỗi hệ thống' }),
+        { status: 500, headers: { 'Content-Type': 'application/json' } },
+      )
+    await assert.rejects(
+      () => api.get('/vip/plans'),
+      (error) => {
+        assert.match(error.message, /Hệ thống đang gặp sự cố/)
+        return true
+      },
+    )
+  } finally {
+    globalThis.fetch = original
+  }
 })

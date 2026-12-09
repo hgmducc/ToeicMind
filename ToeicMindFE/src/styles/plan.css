@@ -15,7 +15,8 @@
   background: var(--color-surface);
 }
 
-.rec-card[data-kind='PLACEMENT'], .rec-card[data-kind='PROFILE'] {
+.rec-card[data-kind='PLACEMENT'],
+.rec-card[data-kind='PROFILE'] {
   border-color: var(--color-accent-border);
   background: var(--color-hover);
 }
@@ -97,7 +98,8 @@ Số cột tự giảm theo bề rộng: 3 → 2 (thẻ Trình độ trải cả
   --plan-cols: 2;
 }
 
-.plan-overview > .card, .plan-layout .card {
+.plan-overview > .card,
+.plan-layout .card {
   margin: 0;
 }
 
@@ -229,7 +231,8 @@ Số cột tự giảm theo bề rộng: 3 → 2 (thẻ Trình độ trải cả
 }
 
 @media (max-width: 640px) {
-  .plan-overview, .plan-overview[data-count='2'] {
+  .plan-overview,
+  .plan-overview[data-count='2'] {
     --plan-cols: 1;
   }
 
@@ -242,7 +245,8 @@ Số cột tự giảm theo bề rộng: 3 → 2 (thẻ Trình độ trải cả
   }
 }
 
-.plan-score-row, .plan-goal {
+.plan-score-row,
+.plan-goal {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -267,7 +271,7 @@ Số cột tự giảm theo bề rộng: 3 → 2 (thẻ Trình độ trải cả
 
 .plan-score--sm {
   font-size: var(--text-3xl);
-  letter-spacing: -.8px;
+  letter-spacing: -0.8px;
   color: var(--color-ink);
 }
 
@@ -340,7 +344,8 @@ Số cột tự giảm theo bề rộng: 3 → 2 (thẻ Trình độ trải cả
     font-size: var(--text-4xl);
   }
 
-  .plan-score-row, .plan-goal {
+  .plan-score-row,
+  .plan-goal {
     gap: var(--space-4);
   }
 }
@@ -416,7 +421,7 @@ Số cột tự giảm theo bề rộng: 3 → 2 (thẻ Trình độ trải cả
   color: var(--color-primary);
   font-size: var(--text-xs);
   font-weight: 800;
-  letter-spacing: .06em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 

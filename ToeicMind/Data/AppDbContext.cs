@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
-using ToeicMind.Models.Exams;
 using ToeicMind.Models.Catalogs;
+using ToeicMind.Models.Exams;
 using ToeicMind.Models.Learning;
 using ToeicMind.Models.Vip;
 
@@ -9,7 +9,8 @@ namespace ToeicMind.Data;
 // Cấu trúc bảng do script SQL tạo, EF không tự tạo
 public class AppDbContext : DbContext
 {
-    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
+    public AppDbContext(DbContextOptions<AppDbContext> options)
+        : base(options) { }
 
     public DbSet<Users> Users { get; set; }
     public DbSet<RefreshToken> RefreshTokens { get; set; }

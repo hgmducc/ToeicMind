@@ -1,4 +1,5 @@
 namespace ToeicMind.DTOs.Exams.Response;
+
 public class QuestionGroupDto
 {
     public List<AudioSegmentDto> AudioSegments { get; set; } = [];

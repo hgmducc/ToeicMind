@@ -12,12 +12,20 @@ public class VnPayClient
     private const string SecureHashType = "vnp_SecureHashType";
 
     private readonly VnPayOptions _options;
+
     public VnPayClient(IOptions<VnPayOptions> options) => _options = options.Value;
 
     public bool IsConfigured => _options.IsConfigured;
 
     // VNPay yêu cầu số tiền nhân 100
-    public string BuildPaymentUrl(string txnRef, int amountVnd, string orderInfo, string ipAddress, DateTime createdUtc, DateTime expiresUtc)
+    public string BuildPaymentUrl(
+        string txnRef,
+        int amountVnd,
+        string orderInfo,
+        string ipAddress,
+        DateTime createdUtc,
+        DateTime expiresUtc
+    )
     {
         var data = new Dictionary<string, string>
         {
@@ -33,7 +41,7 @@ public class VnPayClient
             ["vnp_OrderType"] = "other",
             ["vnp_ReturnUrl"] = _options.ReturnUrl,
             ["vnp_TxnRef"] = txnRef,
-            ["vnp_ExpireDate"] = Vietnam(expiresUtc)
+            ["vnp_ExpireDate"] = Vietnam(expiresUtc),
         };
         var query = Canonical(data);
         return $"{_options.PaymentUrl}?{query}&{SecureHash}={Sign(query)}";
@@ -41,9 +49,20 @@ public class VnPayClient
 
     public bool VerifySignature(IReadOnlyDictionary<string, string> query)
     {
-        if (!_options.IsConfigured || !query.TryGetValue(SecureHash, out var received) || string.IsNullOrWhiteSpace(received)) return false;
+        if (
+            !_options.IsConfigured
+            || !query.TryGetValue(SecureHash, out var received)
+            || string.IsNullOrWhiteSpace(received)
+        )
+        {
+            return false;
+        }
+
         var expected = Encoding.ASCII.GetBytes(Sign(Canonical(query)));
-        return CryptographicOperations.FixedTimeEquals(expected, Encoding.ASCII.GetBytes(received.Trim().ToLowerInvariant()));
+        return CryptographicOperations.FixedTimeEquals(
+            expected,
+            Encoding.ASCII.GetBytes(received.Trim().ToLowerInvariant())
+        );
     }
 
     // VNPay dùng giờ Việt Nam (GMT+7), định dạng yyyyMMddHHmmss.
@@ -51,10 +70,17 @@ public class VnPayClient
 
     // Chỉ tham số vnp_* có giá trị, bỏ chữ ký, sắp theo tên (ordinal), mã hóa URL; dùng cho cả ký và query string.
     private static string Canonical(IEnumerable<KeyValuePair<string, string>> parameters) =>
-        string.Join('&', parameters
-            .Where(p => p.Key.StartsWith("vnp_", StringComparison.Ordinal) && p.Key is not SecureHash and not SecureHashType && !string.IsNullOrEmpty(p.Value))
-            .OrderBy(p => p.Key, StringComparer.Ordinal)
-            .Select(p => $"{WebUtility.UrlEncode(p.Key)}={WebUtility.UrlEncode(p.Value)}"));
+        string.Join(
+            '&',
+            parameters
+                .Where(p =>
+                    p.Key.StartsWith("vnp_", StringComparison.Ordinal)
+                    && p.Key is not SecureHash and not SecureHashType
+                    && !string.IsNullOrEmpty(p.Value)
+                )
+                .OrderBy(p => p.Key, StringComparer.Ordinal)
+                .Select(p => $"{WebUtility.UrlEncode(p.Key)}={WebUtility.UrlEncode(p.Value)}")
+        );
 
     private string Sign(string data)
     {

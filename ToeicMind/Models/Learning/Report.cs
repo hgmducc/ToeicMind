@@ -9,18 +9,23 @@ public class Report
     [Key]
     public int ReportId { get; set; }
     public int? ReporterId { get; set; }
+
     [Column(TypeName = "varchar(20)")]
     public string TargetType { get; set; } = string.Empty;
     public int? QuestionId { get; set; }
     public int? VocabId { get; set; }
     public int? ArticleId { get; set; }
     public int? ListeningItemId { get; set; }
+
     [Column(TypeName = "varchar(20)")]
     public string ErrorType { get; set; } = string.Empty;
+
     [MaxLength(1000)]
     public string? Description { get; set; }
+
     [Column(TypeName = "varchar(12)")]
     public string Status { get; set; } = ReportStatus.New;
+
     [MaxLength(1000)]
     public string? AdminNote { get; set; }
     public int? HandledBy { get; set; }

@@ -1,16 +1,28 @@
 // Chấm từng câu và đánh giá độ quen thuộc của một từ từ 2–3 câu hỏi khác dạng.
 export const MAX_LEVEL = 3
 
-// Thời gian "chậm" (ms) theo dạng bài; cộng thêm theo số chữ cái với dạng gõ/xếp chữ và nhân theo độ khó.
-export const SLOW_BASE_MS = { quiz: 7000, match: 7000, scramble: 12000, tf: 5000, fill: 12000, flash: 6000, missing: 11000 }
+// Thời gian "chậm" (ms) theo dạng bài; cộng thêm theo số chữ cái với dạng gõ/xếp chữ và nhân theo
+// độ khó.
+export const SLOW_BASE_MS = {
+  quiz: 7000,
+  match: 7000,
+  scramble: 12000,
+  tf: 5000,
+  fill: 12000,
+  flash: 6000,
+  missing: 11000,
+}
 export const PER_CHAR_MS = { scramble: 600, missing: 500, fill: 400 }
 
 export function slowLimit(mode, level, lemma) {
   const letters = String(lemma || '').replace(/[^a-z]/gi, '').length
-  return ((SLOW_BASE_MS[mode] || 8000) + (PER_CHAR_MS[mode] || 0) * letters) * (1 + 0.2 * (level || 0))
+  return (
+    ((SLOW_BASE_MS[mode] || 8000) + (PER_CHAR_MS[mode] || 0) * letters) * (1 + 0.2 * (level || 0))
+  )
 }
 
-// ok=false → wrong. Đúng nhưng quá giờ hoặc dùng gợi ý → slow; dưới nửa thời gian cho phép → fast; còn lại good.
+// ok=false → wrong. Đúng nhưng quá giờ hoặc dùng gợi ý → slow; dưới nửa thời gian cho phép → fast;
+// còn lại good.
 // `cls` có sẵn (thẻ tự chấm, ghép cặp) được giữ nguyên.
 export function classify({ ok, ms, hint, cls, mode, level, lemma }) {
   if (cls) return cls
@@ -33,7 +45,8 @@ export const FAMILIARITY = [
 
 // results: [{ cls }] của một từ trong phiên. Quy tắc:
 //  - sai hết → Chưa quen (0); sai một phần → Mới quen (1);
-//  - đúng hết: trung bình điểm (chậm 1, đúng 2, nhanh 3) ≥ 2,5 → Rất quen (3); ≥ 1,75 → Quen (2); còn lại Mới quen (1).
+// - đúng hết: trung bình điểm (chậm 1, đúng 2, nhanh 3) ≥ 2,5 → Rất quen (3); ≥ 1,75 → Quen (2);
+// còn lại Mới quen (1).
 export function evaluateWord(results) {
   const total = results.length
   if (!total) return null
@@ -58,7 +71,8 @@ export function levelFromProgress(word) {
   return Math.max(0, Math.min(MAX_LEVEL, level))
 }
 
-// Trong cùng một từ: đúng nhanh thì câu sau khó hơn, sai thì dễ hơn để vẫn đo được phần từ nhớ được.
+// Trong cùng một từ: đúng nhanh thì câu sau khó hơn, sai thì dễ hơn để vẫn đo được phần từ nhớ
+// được.
 export function adaptLevel(base, results) {
   const fast = results.filter((r) => r.cls === 'fast').length
   const wrong = results.filter((r) => r.cls === 'wrong').length
@@ -75,5 +89,7 @@ export function familiarityOfProgress(word) {
 
 export function accuracyOf(results) {
   const answered = results.length
-  return answered ? Math.round((results.filter((r) => r.cls !== 'wrong').length * 100) / answered) : 0
+  return answered
+    ? Math.round((results.filter((r) => r.cls !== 'wrong').length * 100) / answered)
+    : 0
 }

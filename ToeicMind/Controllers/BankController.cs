@@ -10,6 +10,7 @@ namespace ToeicMind.Controllers;
 public class BankController : ApiControllerBase
 {
     private readonly ILearnerService _learner;
+
     public BankController(ILearnerService learner) => _learner = learner;
 
     [AllowAnonymous, HttpGet("parts/{partNo:int:range(1,7)}/cards")]

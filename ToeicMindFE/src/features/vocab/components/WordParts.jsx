@@ -29,7 +29,8 @@ export function ResultChips({ results }) {
     <span className="tag-row">
       {results.map((result, i) => (
         <Pill key={i} tone={CLS_TONE[result.cls]} title={CLS_LABEL[result.cls]}>
-          <Icon name={CLS_ICON[result.cls]} size={12} />{MODES[result.mode]?.short || result.mode}
+          <Icon name={CLS_ICON[result.cls]} size={12} />
+          {MODES[result.mode]?.short || result.mode}
         </Pill>
       ))}
     </span>

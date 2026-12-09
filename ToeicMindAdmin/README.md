@@ -25,4 +25,6 @@ Backend HTTP mặc định ở `http://localhost:5078`. Tham khảo `.env.exampl
 - [AUTH_INTEGRATION.md](docs/AUTH_INTEGRATION.md): hợp đồng backend, cấu hình và checklist kiểm tra đăng nhập/đăng ký.
 - [AGENTS.md](AGENTS.md): chỉ dẫn làm việc với repository.
 
+Định dạng code: `npm run format` (Prettier: không dấu chấm phẩy, nháy đơn, dòng tối đa 100 ký tự; cấu hình trong `.prettierrc.json`), `npm run format:check` chỉ kiểm tra. Thân `if`/`for`/`while` trải trên nhiều dòng luôn có `{ }`; chú thích dài tự xuống dòng `//` mới vì Prettier không ngắt chú thích. Dữ liệu mẫu `src/features/exams/data/` không được định dạng (`.prettierignore`). Trong VS Code, cài tiện ích Prettier (được gợi ý trong `.vscode/extensions.json` ở thư mục gốc) và bật Format on Save.
+
 Kiểm tra bản build bằng `npm run build`; xem bản build bằng `npm run preview`. Lệnh build kiểm tra đóng gói frontend, không thay thế kiểm thử với backend thật.

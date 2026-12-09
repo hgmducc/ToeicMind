@@ -1,8 +1,17 @@
 // Ánh xạ đường dẫn URL và màn hình Admin
 export const ADMIN_ROUTES = Object.freeze({
-  dashboard: '/dashboard', exams: '/exams', upload: '/exams/new', directions: '/directions',
-  media: '/media', catalog: '/catalog', placement: '/placement-tests', grammar: '/grammar',
-  users: '/users', vip: '/vip', reports: '/reports', user_info: '/account',
+  dashboard: '/dashboard',
+  exams: '/exams',
+  upload: '/exams/new',
+  directions: '/directions',
+  media: '/media',
+  catalog: '/catalog',
+  placement: '/placement-tests',
+  grammar: '/grammar',
+  users: '/users',
+  vip: '/vip',
+  reports: '/reports',
+  user_info: '/account',
 })
 
 export function pathForView(view, examId) {

@@ -1,0 +1,6 @@
+dist/
+node_modules/
+public/
+package-lock.json
+# Dữ liệu mẫu rất lớn, không phải mã viết tay
+src/features/exams/data/

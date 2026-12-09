@@ -81,3 +81,12 @@ dotnet build ToeicMind.sln --no-restore
 ```
 
 Dự án hiện không có project kiểm thử tự động. Kiểm tra bằng build sạch (0 lỗi, 0 cảnh báo) và chạy thử API qua Swagger hoặc các file `*.http`.
+
+## Định dạng code
+
+```powershell
+dotnet tool restore
+dotnet csharpier format .
+```
+
+Mã C# được định dạng bằng CSharpier (độ rộng dòng 120, xem `.csharpierrc.json`). Chạy lệnh trên sau khi sửa code; `dotnet csharpier check .` chỉ kiểm tra, không sửa file. Quy ước chi tiết ở [TOEIC_Code_Style.md](Docs/TOEIC_Code_Style.md) mục 4.

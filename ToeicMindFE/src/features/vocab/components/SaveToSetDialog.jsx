@@ -6,7 +6,8 @@ import { useAsync } from '../../../hooks/useAsync.js'
 import { useStoredState } from '../../../hooks/useStoredState.js'
 import { createMySet, getMySets } from '../services/vocabApi.js'
 
-// Chọn bộ từ riêng để lưu từ vào (hoặc tạo bộ mới ngay tại đây). Nhớ bộ vừa chọn để lần sau chọn sẵn.
+// Chọn bộ từ riêng để lưu từ vào (hoặc tạo bộ mới ngay tại đây). Nhớ bộ vừa chọn để lần sau chọn
+// sẵn.
 // onPick({ userVocabSetId, name }) khi bấm Lưu; onClose khi hủy.
 export function SaveToSetDialog({ subtitle, onPick, onClose }) {
   const { data, error, loading, reload } = useAsync(getMySets, [])
@@ -16,12 +17,19 @@ export function SaveToSetDialog({ subtitle, onPick, onClose }) {
   const [creating, setCreating] = useState(false)
   const [message, setMessage] = useState('')
   const sets = (data || []).filter((set) => !set.isUnsorted)
-  const chosen = picked ?? (sets.some((set) => set.userVocabSetId === lastSet) ? lastSet : sets[0]?.userVocabSetId ?? null)
+  const chosen =
+    picked ??
+    (sets.some((set) => set.userVocabSetId === lastSet)
+      ? lastSet
+      : (sets[0]?.userVocabSetId ?? null))
 
   async function create(event) {
     event.preventDefault()
     const value = name.trim()
-    if (!value) { setMessage('Nhập tên bộ từ.'); return }
+    if (!value) {
+      setMessage('Nhập tên bộ từ.')
+      return
+    }
     setCreating(true)
     setMessage('')
     try {
@@ -42,32 +50,73 @@ export function SaveToSetDialog({ subtitle, onPick, onClose }) {
   }
 
   return (
-    <Dialog title="Lưu vào bộ từ của bạn" description={subtitle} size="sm" onClose={onClose} dismissible={!creating}>
-      {loading ? <Loading /> : error ? <ErrorState error={error} onRetry={reload} /> : (
+    <Dialog
+      title="Lưu vào bộ từ của bạn"
+      description={subtitle}
+      size="sm"
+      onClose={onClose}
+      dismissible={!creating}
+    >
+      {loading ? (
+        <Loading />
+      ) : error ? (
+        <ErrorState error={error} onRetry={reload} />
+      ) : (
         <>
           {sets.length > 0 ? (
             <fieldset className="set-pick">
               <legend className="group-label">Chọn bộ</legend>
               {sets.map((set) => (
                 <label key={set.userVocabSetId} className="set-pick-row">
-                  <input type="radio" name="vocab-set" checked={chosen === set.userVocabSetId} onChange={() => setPicked(set.userVocabSetId)} />
-                  <span className="spacer"><b>{set.name}</b></span>
+                  <input
+                    type="radio"
+                    name="vocab-set"
+                    checked={chosen === set.userVocabSetId}
+                    onChange={() => setPicked(set.userVocabSetId)}
+                  />
+                  <span className="spacer">
+                    <b>{set.name}</b>
+                  </span>
                   <span className="muted small">{set.wordCount} từ</span>
                 </label>
               ))}
             </fieldset>
-          ) : <p className="muted small">Bạn chưa có bộ từ nào. Tạo bộ đầu tiên để lưu từ.</p>}
+          ) : (
+            <p className="muted small">Bạn chưa có bộ từ nào. Tạo bộ đầu tiên để lưu từ.</p>
+          )}
           <form className="set-new" onSubmit={create} noValidate>
             <label className="form-field spacer">
               <span className="form-label">Hoặc tạo bộ mới</span>
-              <input className="input" maxLength={100} value={name} onChange={(event) => setName(event.target.value)} placeholder="VD: Từ khó Part 5" />
+              <input
+                className="input"
+                maxLength={100}
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                placeholder="VD: Từ khó Part 5"
+              />
             </label>
-            <button type="submit" className="btn btn-outline" disabled={creating}><Icon name="plus" size={14} />{creating ? 'Đang tạo…' : 'Tạo và lưu'}</button>
+            <button type="submit" className="btn btn-outline" disabled={creating}>
+              <Icon name="plus" size={14} />
+              {creating ? 'Đang tạo…' : 'Tạo và lưu'}
+            </button>
           </form>
-          {message && <p className="form-error" role="alert">{message}</p>}
+          {message && (
+            <p className="form-error" role="alert">
+              {message}
+            </p>
+          )}
           <div className="dialog-actions">
-            <button type="button" className="btn btn-outline" onClick={onClose} disabled={creating}>Hủy</button>
-            <button type="button" className="btn btn-primary" onClick={save} disabled={!sets.length || creating}>Lưu vào bộ này</button>
+            <button type="button" className="btn btn-outline" onClick={onClose} disabled={creating}>
+              Hủy
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={save}
+              disabled={!sets.length || creating}
+            >
+              Lưu vào bộ này
+            </button>
           </div>
         </>
       )}

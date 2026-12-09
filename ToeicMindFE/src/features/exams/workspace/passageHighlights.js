@@ -26,9 +26,14 @@ export function containsHighlight(ranges, { start, end }) {
 export function toggleHighlight(ranges, selection) {
   const { start, end } = selection
   if (containsHighlight(ranges, selection)) {
-    return ranges.flatMap(([from, to]) => from <= start && end <= to
-      ? [[from, start], [end, to]].filter(([left, right]) => left < right)
-      : [[from, to]])
+    return ranges.flatMap(([from, to]) =>
+      from <= start && end <= to
+        ? [
+            [from, start],
+            [end, to],
+          ].filter(([left, right]) => left < right)
+        : [[from, to]],
+    )
   }
 
   const merged = []

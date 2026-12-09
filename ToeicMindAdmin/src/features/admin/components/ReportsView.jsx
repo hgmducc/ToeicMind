@@ -17,7 +17,12 @@ const ERROR_TYPE = {
   OTHER: 'Khác',
 }
 const PAGE_SIZE = 10
-const TARGET = { QUESTION: 'Câu hỏi', VOCABULARY: 'Từ vựng', GRAMMAR_ARTICLE: 'Bài ngữ pháp', LISTENING_ITEM: 'Bộ clip nghe' }
+const TARGET = {
+  QUESTION: 'Câu hỏi',
+  VOCABULARY: 'Từ vựng',
+  GRAMMAR_ARTICLE: 'Bài ngữ pháp',
+  LISTENING_ITEM: 'Bộ clip nghe',
+}
 const targetId = (r) => r.questionId ?? r.vocabId ?? r.articleId ?? r.listeningItemId
 // Đường dẫn tới màn sửa nội dung bị báo (UC-26 bước 3). Từ vựng chưa có màn quản trị riêng (UC-23).
 function targetPath(r) {
@@ -33,8 +38,20 @@ function TargetCell({ report, onOpen }) {
     <>
       <div className="muted">{TARGET[report.targetType] || report.targetType}</div>
       <b>{report.targetTitle || `#${targetId(report)}`}</b>
-      {report.targetDeleted && <div><span className="status-badge" data-status="LOCKED">Nội dung đã xóa</span></div>}
-      {path && <div><button type="button" className="btn btn-sm btn-outline" onClick={() => onOpen(path)}>Mở nội dung</button></div>}
+      {report.targetDeleted && (
+        <div>
+          <span className="status-badge" data-status="LOCKED">
+            Nội dung đã xóa
+          </span>
+        </div>
+      )}
+      {path && (
+        <div>
+          <button type="button" className="btn btn-sm btn-outline" onClick={() => onOpen(path)}>
+            Mở nội dung
+          </button>
+        </div>
+      )}
     </>
   )
 }
@@ -89,7 +106,10 @@ export function ReportsView({ session }) {
         <div className="admin-actions">
           <label>
             Trạng thái
-            <select value={query.status} onChange={(e) => setQuery((q) => ({ ...q, status: e.target.value, page: 1 }))}>
+            <select
+              value={query.status}
+              onChange={(e) => setQuery((q) => ({ ...q, status: e.target.value, page: 1 }))}
+            >
               <option value="">Tất cả</option>
               {Object.entries(STATUS).map(([v, l]) => (
                 <option key={v} value={v}>
@@ -120,12 +140,16 @@ export function ReportsView({ session }) {
                 </tr>
               ) : !reports.items.length ? (
                 <tr>
-                  <td colSpan={8}>{reports.error ? 'Chưa tải được dữ liệu.' : 'Không có báo lỗi phù hợp.'}</td>
+                  <td colSpan={8}>
+                    {reports.error ? 'Chưa tải được dữ liệu.' : 'Không có báo lỗi phù hợp.'}
+                  </td>
                 </tr>
               ) : (
                 reports.items.map((r) => (
                   <tr key={r.reportId}>
-                    <td><TargetCell report={r} onOpen={navigate} /></td>
+                    <td>
+                      <TargetCell report={r} onOpen={navigate} />
+                    </td>
                     <td>{ERROR_TYPE[r.errorType] || r.errorType}</td>
                     <td>{r.description || '—'}</td>
                     <td>{r.reporterEmail || '—'}</td>
@@ -168,7 +192,10 @@ export function ReportsView({ session }) {
           submitLabel="Cập nhật"
           busy={busy}
           error={dialogError}
-          initial={{ status: editing.status === 'NEW' ? 'IN_PROGRESS' : editing.status, adminNote: editing.adminNote || '' }}
+          initial={{
+            status: editing.status === 'NEW' ? 'IN_PROGRESS' : editing.status,
+            adminNote: editing.adminNote || '',
+          }}
           fields={[
             {
               key: 'status',
@@ -185,9 +212,15 @@ export function ReportsView({ session }) {
           onClose={() => setEditing(null)}
           onSubmit={save}
         >
-          <p className="muted">{TARGET[editing.targetType]}: <b>{editing.targetTitle || `#${targetId(editing)}`}</b></p>
+          <p className="muted">
+            {TARGET[editing.targetType]}: <b>{editing.targetTitle || `#${targetId(editing)}`}</b>
+          </p>
           <p className="muted">{editing.description || 'Học viên không nhập mô tả.'}</p>
-          {editing.targetDeleted && <p className="admin-notice" data-kind="info">Nội dung đã bị xóa: đóng báo cáo (Đã xử lý hoặc Từ chối) kèm ghi chú.</p>}
+          {editing.targetDeleted && (
+            <p className="admin-notice" data-kind="info">
+              Nội dung đã bị xóa: đóng báo cáo (Đã xử lý hoặc Từ chối) kèm ghi chú.
+            </p>
+          )}
         </FormDialog>
       )}
     </div>

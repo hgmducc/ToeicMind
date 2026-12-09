@@ -7,5 +7,9 @@ public interface IDictationService
     Task<DictationTopicsDto> GetTopicsAsync(int? userId, DictationTopicsRequestDto query);
     Task<DictationItemPageDto> GetItemsAsync(int? userId, DictationItemListRequestDto query);
     Task<(DictationItemDetailDto? Result, string? Error)> GetItemAsync(int userId, int itemId);
-    Task<(DictationProgressDto? Result, string? Error)> SaveProgressAsync(int userId, int itemId, SaveDictationProgressRequestDto dto);
+    Task<(DictationProgressDto? Result, string? Error)> SaveProgressAsync(
+        int userId,
+        int itemId,
+        SaveDictationProgressRequestDto dto
+    );
 }

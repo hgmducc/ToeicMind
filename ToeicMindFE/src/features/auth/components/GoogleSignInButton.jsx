@@ -4,10 +4,19 @@ import { GoogleIcon } from '../../../components/ui/GoogleIcon.jsx'
 
 const CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim()
 
-export default function GoogleSignInButton({ isRegister, disabled, loading, highlighted, onCredential, onError }) {
+export default function GoogleSignInButton({
+  isRegister,
+  disabled,
+  loading,
+  highlighted,
+  onCredential,
+  onError,
+}) {
   const hostRef = useRef(null)
   const latest = useRef({ disabled, onCredential })
-  useLayoutEffect(() => { latest.current = { disabled, onCredential } }, [disabled, onCredential])
+  useLayoutEffect(() => {
+    latest.current = { disabled, onCredential }
+  }, [disabled, onCredential])
   const [ready, setReady] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const failure = useRef(null)
@@ -49,9 +58,14 @@ export default function GoogleSignInButton({ isRegister, disabled, loading, high
           width = nextWidth
           host.replaceChildren()
           gsi.renderButton(host, {
-            type: 'standard', theme: 'outline', size: 'large',
+            type: 'standard',
+            theme: 'outline',
+            size: 'large',
             text: isRegister ? 'signup_with' : 'signin_with',
-            shape: 'rectangular', width, locale: 'vi', logo_alignment: 'left',
+            shape: 'rectangular',
+            width,
+            locale: 'vi',
+            logo_alignment: 'left',
           })
           setReady(true)
         }
@@ -73,7 +87,11 @@ export default function GoogleSignInButton({ isRegister, disabled, loading, high
   }, [isRegister, attempt])
 
   return (
-    <div className="google-btn-wrapper" data-highlighted={highlighted || undefined} aria-busy={loading}>
+    <div
+      className="google-btn-wrapper"
+      data-highlighted={highlighted || undefined}
+      aria-busy={loading}
+    >
       <div
         ref={hostRef}
         className="google-sdk-button"
@@ -88,13 +106,23 @@ export default function GoogleSignInButton({ isRegister, disabled, loading, high
           className="google-button"
           disabled={disabled}
           onClick={() => {
-            onError(failure.current || 'Dịch vụ Google chưa sẵn sàng. Vui lòng đợi một chút rồi thử lại.')
+            onError(
+              failure.current || 'Dịch vụ Google chưa sẵn sàng. Vui lòng đợi một chút rồi thử lại.',
+            )
             setReady(false)
             setAttempt((value) => value + 1)
           }}
         >
-          {loading ? <span className="button-spinner button-spinner--dark" aria-hidden="true" /> : <GoogleIcon size={18} />}
-          {loading ? 'Đang xác thực Google…' : isRegister ? 'Đăng ký với Google' : 'Đăng nhập với Google'}
+          {loading ? (
+            <span className="button-spinner button-spinner--dark" aria-hidden="true" />
+          ) : (
+            <GoogleIcon size={18} />
+          )}
+          {loading
+            ? 'Đang xác thực Google…'
+            : isRegister
+              ? 'Đăng ký với Google'
+              : 'Đăng nhập với Google'}
         </button>
       )}
     </div>

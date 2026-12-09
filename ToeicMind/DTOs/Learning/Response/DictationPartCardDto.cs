@@ -8,6 +8,7 @@ public class DictationPartCardDto
     public int ClipCount { get; set; }
     public int PracticedItems { get; set; }
     public int NeedsPracticeItems { get; set; }
+
     // NEW, IN_PROGRESS, DONE
     public string Status { get; set; } = string.Empty;
 }

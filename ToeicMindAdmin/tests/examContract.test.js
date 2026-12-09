@@ -37,8 +37,9 @@ const row = {
 }
 function workbook(sheets) {
   const book = XLSX.utils.book_new()
-  for (const [name, data] of Object.entries(sheets))
+  for (const [name, data] of Object.entries(sheets)) {
     XLSX.utils.book_append_sheet(book, XLSX.utils.json_to_sheet(data), name)
+  }
   return new File([XLSX.write(book, { type: 'array', bookType: 'xlsx' })], 'test.xlsx')
 }
 
@@ -72,7 +73,16 @@ test('Test1 difficulty and meaning_vi map correctly without inventing levels or 
     [row],
     new Map(),
     [],
-    [{ question_no: 101, term: 'working', base: 'work', pos: 'v', cefr: 'A1', meaning_vi: 'làm việc' }],
+    [
+      {
+        question_no: 101,
+        term: 'working',
+        base: 'work',
+        pos: 'v',
+        cefr: 'A1',
+        meaning_vi: 'làm việc',
+      },
+    ],
     catalog,
   )
   assert.equal(group.questions[0].levelNo, 4)
@@ -113,18 +123,22 @@ test('Test3 base meaning remains distinct and approved PoS normalization is appl
 })
 
 test('group payload preserves question and clip IDs and excludes preview URLs and File objects', () => {
-  const [group] = convertRowsToGroups([{ ...row, question_no: 7, part: 2, group_id: 'p2-q7' }], new Map(), [
-    {
-      group_id: 'p2-q7',
-      seq: 1,
-      clip_id: 'clip',
-      kind: 'question',
-      text: 'Where?',
-      start_sec: 0,
-      end_sec: 2,
-      duration_sec: 2,
-    },
-  ])
+  const [group] = convertRowsToGroups(
+    [{ ...row, question_no: 7, part: 2, group_id: 'p2-q7' }],
+    new Map(),
+    [
+      {
+        group_id: 'p2-q7',
+        seq: 1,
+        clip_id: 'clip',
+        kind: 'question',
+        text: 'Where?',
+        start_sec: 0,
+        end_sec: 2,
+        duration_sec: 2,
+      },
+    ],
+  )
   group.groupId = 10
   group.questions[0].questionId = 20
   group.audioSegments[0].clipId = 30
@@ -189,7 +203,14 @@ test('server groups reconstruct all vocab fields, segment timing and pending loc
         questionNo: 7,
         options: [],
         vocabularies: [
-          { term: 'opened', base: 'open', pos: 'v', cefr: 'A1', meaningBase: 'mở', termMeaningVi: 'đã mở' },
+          {
+            term: 'opened',
+            base: 'open',
+            pos: 'v',
+            cefr: 'A1',
+            meaningBase: 'mở',
+            termMeaningVi: 'đã mở',
+          },
         ],
       },
     ],

@@ -19,6 +19,7 @@ public class AttemptResultDto
     public int? ListeningScaled { get; set; }
     public int? ReadingScaled { get; set; }
     public int? TotalScaled { get; set; }
+
     // Chỉ có ở bài kiểm tra đầu vào
     public LevelInfoDto? ListeningLevel { get; set; }
     public LevelInfoDto? ReadingLevel { get; set; }

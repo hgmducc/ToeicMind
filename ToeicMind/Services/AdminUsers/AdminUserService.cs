@@ -1,8 +1,8 @@
 using System.Text;
 using ToeicMind.DTOs.Users.Request;
 using ToeicMind.DTOs.Users.Response;
-using ToeicMind.Repositories.Auth;
 using ToeicMind.Repositories.AdminUsers;
+using ToeicMind.Repositories.Auth;
 
 namespace ToeicMind.Services.AdminUsers;
 
@@ -29,7 +29,7 @@ public class AdminUserService : IAdminUserService
             Items = items.Select(AdminUserMapper.ToDto).ToList(),
             TotalCount = total,
             Page = query.Page,
-            PageSize = query.PageSize
+            PageSize = query.PageSize,
         };
     }
 
@@ -42,55 +42,82 @@ public class AdminUserService : IAdminUserService
     public async Task<UserSummaryDto> GetSummaryAsync()
     {
         var (total, admins, learners, locked) = await _repo.CountAsync();
-        return new UserSummaryDto { Total = total, Admins = admins, Learners = learners, Locked = locked };
+        return new UserSummaryDto
+        {
+            Total = total,
+            Admins = admins,
+            Learners = learners,
+            Locked = locked,
+        };
     }
 
     public async Task<(AdminUserDto? User, string? Error)> CreateAsync(CreateUserRequestDto dto)
     {
-        if (IsTooLong(dto.Password)) return (null, "PASSWORD_TOO_LONG");
+        if (IsTooLong(dto.Password))
+            return (null, "PASSWORD_TOO_LONG");
 
         var email = dto.Email.Trim().ToLowerInvariant();
-        if (await _auth.ExistsByEmailAsync(email)) return (null, "EMAIL_EXISTS");
+        if (await _auth.ExistsByEmailAsync(email))
+            return (null, "EMAIL_EXISTS");
 
-        var created = await _auth.CreateUserAsync(new Users
-        {
-            Username = dto.Username.Trim(),
-            Email = email,
-            PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password),
-            Role = Enum.Parse<UserRole>(dto.Role),
-            Status = UserStatus.Active
-        });
+        var created = await _auth.CreateUserAsync(
+            new Users
+            {
+                Username = dto.Username.Trim(),
+                Email = email,
+                PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password),
+                Role = Enum.Parse<UserRole>(dto.Role),
+                Status = UserStatus.Active,
+            }
+        );
         return created is null ? (null, "EMAIL_EXISTS") : await LoadAsync(created.UserId);
     }
 
-    public async Task<(AdminUserDto? User, string? Error)> ChangeRoleAsync(int actorId, int userId, ChangeUserRoleRequestDto dto)
+    public async Task<(AdminUserDto? User, string? Error)> ChangeRoleAsync(
+        int actorId,
+        int userId,
+        ChangeUserRoleRequestDto dto
+    )
     {
-        if (actorId == userId) return (null, "CANNOT_MODIFY_SELF");
-        if (await _auth.GetByIdAsync(userId) is null) return (null, "USER_NOT_FOUND");
+        if (actorId == userId)
+            return (null, "CANNOT_MODIFY_SELF");
+        if (await _auth.GetByIdAsync(userId) is null)
+            return (null, "USER_NOT_FOUND");
 
         // 0 dòng được cập nhật khi thao tác sẽ làm hệ thống hết ADMIN đang hoạt động.
-        if (await _repo.SetRoleAsync(userId, Enum.Parse<UserRole>(dto.Role)) == 0) return (null, "LAST_ADMIN");
+        if (await _repo.SetRoleAsync(userId, Enum.Parse<UserRole>(dto.Role)) == 0)
+            return (null, "LAST_ADMIN");
 
         // Token cũ mang vai trò cũ nên bị từ chối khi xác thực; thu hồi refresh token để phiên cũ không tự làm mới.
         await _auth.RevokeAllUserRefreshTokensAsync(userId);
         return await LoadAsync(userId);
     }
 
-    public async Task<(AdminUserDto? User, string? Error)> ChangeStatusAsync(int actorId, int userId, ChangeUserStatusRequestDto dto)
+    public async Task<(AdminUserDto? User, string? Error)> ChangeStatusAsync(
+        int actorId,
+        int userId,
+        ChangeUserStatusRequestDto dto
+    )
     {
-        if (actorId == userId) return (null, "CANNOT_MODIFY_SELF");
-        if (await _auth.GetByIdAsync(userId) is null) return (null, "USER_NOT_FOUND");
+        if (actorId == userId)
+            return (null, "CANNOT_MODIFY_SELF");
+        if (await _auth.GetByIdAsync(userId) is null)
+            return (null, "USER_NOT_FOUND");
 
-        if (await _repo.SetStatusAsync(userId, dto.Status) == 0) return (null, "LAST_ADMIN");
+        if (await _repo.SetStatusAsync(userId, dto.Status) == 0)
+            return (null, "LAST_ADMIN");
 
-        // Access token của người bị khóa bị từ chối ngay (Program.cs kiểm tra Status mỗi request); thu hồi thêm refresh token.
-        if (dto.Status == UserStatus.Locked) await _auth.RevokeAllUserRefreshTokensAsync(userId);
+        // Access token của người bị khóa bị từ chối ngay (Program.cs kiểm tra Status mỗi request); thu hồi thêm refresh
+        // token.
+        if (dto.Status == UserStatus.Locked)
+            await _auth.RevokeAllUserRefreshTokensAsync(userId);
         return await LoadAsync(userId);
     }
 
     public async Task<string?> RevokeSessionsAsync(int userId)
     {
-        if (await _auth.GetByIdAsync(userId) is null) return "USER_NOT_FOUND";
+        if (await _auth.GetByIdAsync(userId) is null)
+            return "USER_NOT_FOUND";
         await _auth.RevokeAllUserRefreshTokensAsync(userId);
         return null;
     }

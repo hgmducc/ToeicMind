@@ -8,10 +8,12 @@ public interface IExamContentReader
     // Các nhóm của một đề (có thể giới hạn một Part), sắp theo GroupOrder; bỏ qua dữ liệu đã xóa mềm.
     Task<List<QuestionGroupDto>> ReadByExamAsync(int examId, byte? partNo);
 
-    // Các nhóm theo danh sách ID (ngân hàng câu hỏi, xem lại bài). includeDeleted = true vẫn trả câu đã xóa mềm để xem lại bài cũ (BR-17).
+    // Các nhóm theo danh sách ID (ngân hàng câu hỏi, xem lại bài). includeDeleted = true vẫn trả câu đã xóa mềm để xem
+    // lại bài cũ (BR-17).
     Task<List<QuestionGroupDto>> ReadByGroupIdsAsync(IReadOnlyCollection<int> groupIds, bool includeDeleted);
 
-    // Bản "vào thi" tối giản của một Part: chữ, đáp án (không có đáp án đúng/giải thích/transcript) và khóa media chưa ký. Không gồm clip cắt.
+    // Bản "vào thi" tối giản của một Part: chữ, đáp án (không có đáp án đúng/giải thích/transcript) và khóa media chưa
+    // ký. Không gồm clip cắt.
     Task<List<PlayGroupSource>> ReadPlayAsync(int examId, byte partNo);
 
     // Giống ReadPlayAsync nhưng theo danh sách nhóm (học theo ngân hàng câu hỏi, có thể thuộc nhiều đề).
@@ -29,4 +31,12 @@ public record OutlineRow(byte PartNo, GroupOutlineDto Group);
 // Media chưa ký URL, Service sẽ ký
 public record PlayGroupSource(PlayGroupDto Group, List<PlayMediaSource> Media);
 
-public record PlayMediaSource(int MediaId, int? ClipId, short ClipSeq, string MediaType, string? AltText, byte SortOrder, string StorageKey);
+public record PlayMediaSource(
+    int MediaId,
+    int? ClipId,
+    short ClipSeq,
+    string MediaType,
+    string? AltText,
+    byte SortOrder,
+    string StorageKey
+);

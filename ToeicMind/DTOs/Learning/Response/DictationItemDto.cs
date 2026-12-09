@@ -27,8 +27,10 @@ public class DictationItemDto
     public decimal? BestAccuracy { get; set; }
     public string? LastMode { get; set; }
     public DateTime? LastPracticedAt { get; set; }
+
     // NEW, NEEDS_PRACTICE, DONE
     public string Status { get; set; } = string.Empty;
+
     // true: mở nội dung sẽ nhận 402 VIP_REQUIRED
     public bool IsLocked { get; set; }
 }

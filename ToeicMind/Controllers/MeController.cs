@@ -13,7 +13,11 @@ public class MeController : ApiControllerBase
     private readonly IUserVocabularyService _vocabulary;
     private readonly IPersonalizationService _personalization;
 
-    public MeController(ILearnerService learner, IUserVocabularyService vocabulary, IPersonalizationService personalization)
+    public MeController(
+        ILearnerService learner,
+        IUserVocabularyService vocabulary,
+        IPersonalizationService personalization
+    )
     {
         _learner = learner;
         _vocabulary = vocabulary;
@@ -24,7 +28,8 @@ public class MeController : ApiControllerBase
     public async Task<IActionResult> Profile() => Ok(await _personalization.GetProfileAsync(UserId));
 
     [HttpPut("profile"), PersonalizationSchemaFilter]
-    public async Task<IActionResult> SaveProfile([FromBody] SaveLearnerProfileRequestDto dto) => Ok(await _personalization.SaveProfileAsync(UserId, dto));
+    public async Task<IActionResult> SaveProfile([FromBody] SaveLearnerProfileRequestDto dto) =>
+        Ok(await _personalization.SaveProfileAsync(UserId, dto));
 
     [HttpGet("learning-plan"), PersonalizationSchemaFilter]
     public async Task<IActionResult> LearningPlan() => Ok(await _personalization.GetPlanAsync(UserId));
@@ -47,7 +52,8 @@ public class MeController : ApiControllerBase
 
     // Xóa bộ kèm từ, giữ tiến độ ôn
     [HttpDelete("vocabulary/sets/{id:int:min(1)}")]
-    public async Task<IActionResult> DeleteVocabularySet(int id) => Respond(await _vocabulary.DeleteSetAsync(UserId, id));
+    public async Task<IActionResult> DeleteVocabularySet(int id) =>
+        Respond(await _vocabulary.DeleteSetAsync(UserId, id));
 
     [HttpGet("vocabulary")]
     public async Task<IActionResult> Vocabulary([FromQuery] UserVocabularyListRequestDto query) =>

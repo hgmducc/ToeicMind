@@ -1,5 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
-
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
@@ -54,5 +53,4 @@
     <Using Include="ToeicMind.DTOs.Auth.Response" />
     <Using Include="ToeicMind.DTOs.Users" />
   </ItemGroup>
-
 </Project>

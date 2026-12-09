@@ -1,4 +1,5 @@
 namespace ToeicMind.DTOs.Exams.Response;
+
 public class CategoryCatalogDto
 {
     public int CategoryId { get; set; }

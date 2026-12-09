@@ -32,17 +32,17 @@ src/styles/
 
 ## Sửa nhanh
 
-| Muốn đổi | Sửa ở |
-| --- | --- |
-| Màu thương hiệu, màu chữ, nền | `shared/00-tokens.css` → `--color-primary`, `--color-ink`, `--color-canvas` … |
-| Cỡ chữ toàn hệ thống | `shared/00-tokens.css` → `--text-xs` (12px) … `--text-4xl` (36px) |
-| Khoảng cách, bo góc, bóng | `shared/00-tokens.css` → `--space-*` (bội số 4px), `--radius-*`, `--shadow-*` |
-| Chiều cao nút/ô nhập | `shared/00-tokens.css` → `--control-height` (44px), `--control-height-sm` (36px), `--input-height` |
-| Ô nhập, form đăng nhập | `shared/03-forms.css` |
-| Khung trang, thanh bên | `admin/01-layout.css` |
-| Nút, bảng, hộp thoại dùng chung | `admin/04-controls.css` |
-| Một màn quản trị cụ thể | `admin/06-pages.css` (hoặc file của màn nếu đã có: 03, 08, 09) |
-| Chỉnh vùng bấm, viền, focus theo quy chuẩn | `admin/07-design-overrides.css` |
+| Muốn đổi                                   | Sửa ở                                                                                              |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| Màu thương hiệu, màu chữ, nền              | `shared/00-tokens.css` → `--color-primary`, `--color-ink`, `--color-canvas` …                      |
+| Cỡ chữ toàn hệ thống                       | `shared/00-tokens.css` → `--text-xs` (12px) … `--text-4xl` (36px)                                  |
+| Khoảng cách, bo góc, bóng                  | `shared/00-tokens.css` → `--space-*` (bội số 4px), `--radius-*`, `--shadow-*`                      |
+| Chiều cao nút/ô nhập                       | `shared/00-tokens.css` → `--control-height` (44px), `--control-height-sm` (36px), `--input-height` |
+| Ô nhập, form đăng nhập                     | `shared/03-forms.css`                                                                              |
+| Khung trang, thanh bên                     | `admin/01-layout.css`                                                                              |
+| Nút, bảng, hộp thoại dùng chung            | `admin/04-controls.css`                                                                            |
+| Một màn quản trị cụ thể                    | `admin/06-pages.css` (hoặc file của màn nếu đã có: 03, 08, 09)                                     |
+| Chỉnh vùng bấm, viền, focus theo quy chuẩn | `admin/07-design-overrides.css`                                                                    |
 
 Sửa file trong `shared/` thì **chép y hệt sang ToeicMindFE** (test `tests/styles.test.js` sẽ báo nếu hai bên lệch).
 

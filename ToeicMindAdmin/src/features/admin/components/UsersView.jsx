@@ -85,8 +85,16 @@ function UserStatsDialog({ token, user, onClose }) {
                     <td>{p.correctCount}</td>
                     <td>{p.wrongCount}</td>
                     <td>
-                      <div className="progress-bar" role="img" aria-label={`${p.practicedCount} trên ${p.totalQuestions} câu`}>
-                        <i style={{ width: `${p.totalQuestions ? Math.round((p.practicedCount * 100) / p.totalQuestions) : 0}%` }} />
+                      <div
+                        className="progress-bar"
+                        role="img"
+                        aria-label={`${p.practicedCount} trên ${p.totalQuestions} câu`}
+                      >
+                        <i
+                          style={{
+                            width: `${p.totalQuestions ? Math.round((p.practicedCount * 100) / p.totalQuestions) : 0}%`,
+                          }}
+                        />
                       </div>
                     </td>
                   </tr>
@@ -141,7 +149,13 @@ export function UsersView({ session }) {
   const token = session.accessToken,
     me = session.user,
     lock = useRef(false)
-  const [query, setQuery] = useState({ search: '', role: '', status: '', page: 1, pageSize: PAGE_SIZE })
+  const [query, setQuery] = useState({
+    search: '',
+    role: '',
+    status: '',
+    page: 1,
+    pageSize: PAGE_SIZE,
+  })
   const [reload, setReload] = useState(0),
     [busy, setBusy] = useState(false),
     [notice, setNotice] = useState(null),
@@ -199,7 +213,12 @@ export function UsersView({ session }) {
           <h2>Quản lý tài khoản</h2>
           <p className="muted">Khóa tài khoản để giữ lịch sử học tập. Không có xóa cứng.</p>
         </div>
-        <button type="button" className="btn btn-primary" disabled={busy} onClick={() => open({ type: 'create' })}>
+        <button
+          type="button"
+          className="btn btn-primary"
+          disabled={busy}
+          onClick={() => open({ type: 'create' })}
+        >
           Tạo người dùng
         </button>
       </div>
@@ -218,7 +237,12 @@ export function UsersView({ session }) {
         <div className="admin-actions">
           <label className="search-field">
             Tìm theo tên hoặc email
-            <input type="search" maxLength={100} value={query.search} onChange={(e) => filter({ search: e.target.value })} />
+            <input
+              type="search"
+              maxLength={100}
+              value={query.search}
+              onChange={(e) => filter({ search: e.target.value })}
+            />
           </label>
           <label>
             Vai trò
@@ -258,7 +282,9 @@ export function UsersView({ session }) {
                 </tr>
               ) : !users.items.length ? (
                 <tr>
-                  <td colSpan={8}>{users.error ? 'Chưa tải được dữ liệu.' : 'Không có người dùng phù hợp.'}</td>
+                  <td colSpan={8}>
+                    {users.error ? 'Chưa tải được dữ liệu.' : 'Không có người dùng phù hợp.'}
+                  </td>
                 </tr>
               ) : (
                 users.items.map((u) => {
@@ -267,7 +293,12 @@ export function UsersView({ session }) {
                     <tr key={u.userId}>
                       <td>
                         <strong>{u.username}</strong>
-                        {self && <span className="status-badge" data-status="SELF"> Bạn</span>}
+                        {self && (
+                          <span className="status-badge" data-status="SELF">
+                            {' '}
+                            Bạn
+                          </span>
+                        )}
                         <div className="muted">{u.email}</div>
                       </td>
                       <td>
@@ -285,19 +316,30 @@ export function UsersView({ session }) {
                           <span className="muted">Toàn quyền</span>
                         ) : u.isVip ? (
                           <>
-                            <span className="status-badge" data-status="VIP">VIP</span>
+                            <span className="status-badge" data-status="VIP">
+                              VIP
+                            </span>
                             <div className="muted">đến {fmt(u.vipExpiresAt)}</div>
                           </>
                         ) : (
                           '—'
                         )}
                       </td>
-                      <td>{[u.hasPassword && 'Mật khẩu', u.hasGoogle && 'Google'].filter(Boolean).join(' + ') || '—'}</td>
+                      <td>
+                        {[u.hasPassword && 'Mật khẩu', u.hasGoogle && 'Google']
+                          .filter(Boolean)
+                          .join(' + ') || '—'}
+                      </td>
                       <td>{u.activeSessionCount}</td>
                       <td>{fmt(u.createdAt)}</td>
                       <td>
                         <div className="admin-actions">
-                          <button type="button" className="btn btn-sm btn-outline" disabled={busy || self} onClick={() => open({ type: 'role', user: u })}>
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-outline"
+                            disabled={busy || self}
+                            onClick={() => open({ type: 'role', user: u })}
+                          >
                             Đổi vai trò
                           </button>
                           {u.status === 'LOCKED' ? (
@@ -305,12 +347,19 @@ export function UsersView({ session }) {
                               type="button"
                               className="btn btn-sm btn-outline"
                               disabled={busy}
-                              onClick={() => run(() => unlockAdminUser(token, u.userId), 'Đã mở khóa tài khoản.')}
+                              onClick={() =>
+                                run(() => unlockAdminUser(token, u.userId), 'Đã mở khóa tài khoản.')
+                              }
                             >
                               Mở khóa
                             </button>
                           ) : (
-                            <button type="button" className="btn btn-sm btn-danger" disabled={busy || self} onClick={() => open({ type: 'lock', user: u })}>
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-danger"
+                              disabled={busy || self}
+                              onClick={() => open({ type: 'lock', user: u })}
+                            >
                               Khóa
                             </button>
                           )}
@@ -323,11 +372,20 @@ export function UsersView({ session }) {
                             Đăng xuất thiết bị
                           </button>
                           {u.role !== 'ADMIN' && (
-                            <button type="button" className="btn btn-sm btn-outline" disabled={busy} onClick={() => open({ type: 'vip', user: u })}>
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-outline"
+                              disabled={busy}
+                              onClick={() => open({ type: 'vip', user: u })}
+                            >
                               Cấp VIP
                             </button>
                           )}
-                          <button type="button" className="btn btn-sm btn-outline" onClick={() => open({ type: 'stats', user: u })}>
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-outline"
+                            onClick={() => open({ type: 'stats', user: u })}
+                          >
                             Thống kê học
                           </button>
                         </div>
@@ -357,7 +415,13 @@ export function UsersView({ session }) {
           initial={{ role: 'LEARNER' }}
           fields={[
             ...identity,
-            { key: 'password', label: 'Mật khẩu * (6–72 ký tự)', type: 'password', required: true, maxLength: 72 },
+            {
+              key: 'password',
+              label: 'Mật khẩu * (6–72 ký tự)',
+              type: 'password',
+              required: true,
+              maxLength: 72,
+            },
             {
               key: 'role',
               label: 'Vai trò',
@@ -369,7 +433,18 @@ export function UsersView({ session }) {
             },
           ]}
           onClose={() => setDialog(null)}
-          onSubmit={(v) => run(() => createAdminUser(token, { ...v, username: v.username.trim(), email: v.email.trim() }), 'Đã tạo người dùng.', { keepDialog: false })}
+          onSubmit={(v) =>
+            run(
+              () =>
+                createAdminUser(token, {
+                  ...v,
+                  username: v.username.trim(),
+                  email: v.email.trim(),
+                }),
+              'Đã tạo người dùng.',
+              { keepDialog: false },
+            )
+          }
         />
       )}
       {['role', 'lock', 'kick'].includes(dialog?.type) &&
@@ -414,10 +489,16 @@ export function UsersView({ session }) {
           token={token}
           user={dialog.user}
           onClose={() => setDialog(null)}
-          onDone={(text) => { setDialog(null); setNotice({ kind: 'success', text }); setReload((n) => n + 1) }}
+          onDone={(text) => {
+            setDialog(null)
+            setNotice({ kind: 'success', text })
+            setReload((n) => n + 1)
+          }}
         />
       )}
-      {dialog?.type === 'stats' && <UserStatsDialog token={token} user={dialog.user} onClose={() => setDialog(null)} />}
+      {dialog?.type === 'stats' && (
+        <UserStatsDialog token={token} user={dialog.user} onClose={() => setDialog(null)} />
+      )}
     </div>
   )
 }

@@ -17,8 +17,10 @@ public class GoogleAuthService : IGoogleAuthService
     public async Task<GoogleJsonWebSignature.Payload?> ValidateTokenAsync(string idToken)
     {
         var clientId = _config["Google:ClientId"]?.Trim();
-        if (string.IsNullOrWhiteSpace(clientId) ||
-            clientId.StartsWith("YOUR_GOOGLE_CLIENT_ID", StringComparison.OrdinalIgnoreCase))
+        if (
+            string.IsNullOrWhiteSpace(clientId)
+            || clientId.StartsWith("YOUR_GOOGLE_CLIENT_ID", StringComparison.OrdinalIgnoreCase)
+        )
         {
             _logger.LogWarning("Chưa cấu hình Google Client ID; từ chối đăng nhập Google.");
             return null;

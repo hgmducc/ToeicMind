@@ -2,7 +2,8 @@ using ToeicMind.Models.Exams;
 
 namespace ToeicMind.Services.Media;
 
-// Quy tắc tên tệp media (không gồm phần mở rộng): {Mã đề}_Part{n}_{số câu}; nhóm nhiều câu là {đầu}-{cuối}, số câu 3 chữ số.
+// Quy tắc tên tệp media (không gồm phần mở rộng): {Mã đề}_Part{n}_{số câu}; nhóm nhiều câu là {đầu}-{cuối}, số câu 3
+// chữ số.
 // Ví dụ ETSTEST1_Part1_001, ETSTEST1_Part3_032-034. Audio cắt của nhóm thêm hậu tố _sNN theo thứ tự clip.
 public static class MediaFileNaming
 {
@@ -11,7 +12,11 @@ public static class MediaFileNaming
 
     public static string GroupName(string examCode, QuestionGroup group)
     {
-        var numbers = group.Questions.Where(q => !q.IsDeleted).Select(q => q.QuestionNo).DefaultIfEmpty(group.GroupOrder).ToList();
+        var numbers = group
+            .Questions.Where(q => !q.IsDeleted)
+            .Select(q => q.QuestionNo)
+            .DefaultIfEmpty(group.GroupOrder)
+            .ToList();
         return GroupName(examCode, group.PartNo, numbers.Min(), numbers.Max());
     }
 

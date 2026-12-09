@@ -109,7 +109,11 @@ export function SegmentEditor({ segments, onChange, accessToken, readOnly }) {
           {s.previewUrl ? (
             <audio controls preload="none" src={s.previewUrl} aria-label={`Clip ${s.clip_id}`} />
           ) : s.media?.[0] ? (
-            <MediaPreview media={s.media[0]} accessToken={accessToken} label={`clip ${s.clip_id}`} />
+            <MediaPreview
+              media={s.media[0]}
+              accessToken={accessToken}
+              label={`clip ${s.clip_id}`}
+            />
           ) : (
             <p className="field-error">Chưa liên kết tệp audio cắt.</p>
           )}

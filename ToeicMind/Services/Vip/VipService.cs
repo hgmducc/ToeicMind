@@ -33,30 +33,67 @@ public class VipService : IVipService
         var expires = info?.VipExpiresAt is { } e && e > DateTime.UtcNow ? e : (DateTime?)null;
         return new VipStatusDto
         {
-            IsAdmin = isAdmin, IsVip = isAdmin || expires is not null,
+            IsAdmin = isAdmin,
+            IsVip = isAdmin || expires is not null,
             ExpiresAt = expires is { } at ? VipMapper.Utc(at) : null,
-            DaysLeft = expires is { } until ? (int)Math.Ceiling((until - DateTime.UtcNow).TotalDays) : 0
+            DaysLeft = expires is { } until ? (int)Math.Ceiling((until - DateTime.UtcNow).TotalDays) : 0,
         };
     }
 
-    public async Task<(CreateOrderResultDto? Result, string? Error)> CreateOrderAsync(int userId, CreateOrderRequestDto dto, string ipAddress)
+    public async Task<(CreateOrderResultDto? Result, string? Error)> CreateOrderAsync(
+        int userId,
+        CreateOrderRequestDto dto,
+        string ipAddress
+    )
     {
-        if (!_vnpay.IsConfigured) return (null, "PAYMENT_NOT_CONFIGURED");
+        if (!_vnpay.IsConfigured)
+            return (null, "PAYMENT_NOT_CONFIGURED");
         var plan = await _repo.GetPlanByCodeAsync(dto.PlanCode.Trim());
-        if (plan is null || !plan.IsActive) return (null, "VIP_PLAN_NOT_FOUND");
+        if (plan is null || !plan.IsActive)
+            return (null, "VIP_PLAN_NOT_FOUND");
         // Admin đã có toàn quyền nên không cần mua.
-        if ((await GetStatusAsync(userId)).IsAdmin) return (null, "ADMIN_NO_PURCHASE");
+        if ((await GetStatusAsync(userId)).IsAdmin)
+            return (null, "ADMIN_NO_PURCHASE");
 
         var now = DateTime.UtcNow;
-        var order = await _repo.CreateOrderAsync(new PaymentOrder
-        {
-            UserId = userId, PlanId = plan.PlanId, PlanCode = plan.Code, PlanName = plan.Name, DurationDays = plan.DurationDays,
-            Amount = plan.PriceVnd, Provider = "VNPAY", TxnRef = NewTxnRef(now), Status = OrderStatus.Pending, IpAddress = ipAddress,
-            CreatedAt = now, UpdatedAt = now, ExpiresAt = now.AddMinutes(Math.Clamp(_options.OrderExpireMinutes, 5, 60))
-        });
+        var order = await _repo.CreateOrderAsync(
+            new PaymentOrder
+            {
+                UserId = userId,
+                PlanId = plan.PlanId,
+                PlanCode = plan.Code,
+                PlanName = plan.Name,
+                DurationDays = plan.DurationDays,
+                Amount = plan.PriceVnd,
+                Provider = "VNPAY",
+                TxnRef = NewTxnRef(now),
+                Status = OrderStatus.Pending,
+                IpAddress = ipAddress,
+                CreatedAt = now,
+                UpdatedAt = now,
+                ExpiresAt = now.AddMinutes(Math.Clamp(_options.OrderExpireMinutes, 5, 60)),
+            }
+        );
         // Nội dung gửi VNPay dùng tiếng Việt không dấu theo khuyến nghị của VNPay.
-        var url = _vnpay.BuildPaymentUrl(order.TxnRef, order.Amount, $"Thanh toan goi VIP {order.PlanCode} ma don {order.TxnRef}", ipAddress, now, order.ExpiresAt);
-        return (new CreateOrderResultDto { OrderId = order.OrderId, TxnRef = order.TxnRef, Amount = order.Amount, PaymentUrl = url, ExpiresAt = VipMapper.Utc(order.ExpiresAt) }, null);
+        var url = _vnpay.BuildPaymentUrl(
+            order.TxnRef,
+            order.Amount,
+            $"Thanh toan goi VIP {order.PlanCode} ma don {order.TxnRef}",
+            ipAddress,
+            now,
+            order.ExpiresAt
+        );
+        return (
+            new CreateOrderResultDto
+            {
+                OrderId = order.OrderId,
+                TxnRef = order.TxnRef,
+                Amount = order.Amount,
+                PaymentUrl = url,
+                ExpiresAt = VipMapper.Utc(order.ExpiresAt),
+            },
+            null
+        );
     }
 
     public async Task<OrderPageDto> ListOrdersAsync(OrderListRequestDto query, int? onlyUserId)
@@ -65,49 +102,100 @@ public class VipService : IVipService
         return new OrderPageDto
         {
             Items = items.Select(r => VipMapper.ToDto(r.Order, onlyUserId is null ? r.UserEmail : null)).ToList(),
-            TotalCount = total, Page = query.Page, PageSize = query.PageSize
+            TotalCount = total,
+            Page = query.Page,
+            PageSize = query.PageSize,
         };
     }
 
-    public async Task<(VnPayOutcome Outcome, PaymentOrderDto? Order)> ConfirmPaymentAsync(IReadOnlyDictionary<string, string> query)
+    public async Task<(VnPayOutcome Outcome, PaymentOrderDto? Order)> ConfirmPaymentAsync(
+        IReadOnlyDictionary<string, string> query
+    )
     {
-        if (!_vnpay.VerifySignature(query)) return (VnPayOutcome.InvalidSignature, null);
+        if (!_vnpay.VerifySignature(query))
+            return (VnPayOutcome.InvalidSignature, null);
         var order = query.TryGetValue("vnp_TxnRef", out var txnRef) ? await _repo.GetOrderByTxnRefAsync(txnRef) : null;
-        if (order is null) return (VnPayOutcome.OrderNotFound, null);
+        if (order is null)
+            return (VnPayOutcome.OrderNotFound, null);
         // vnp_Amount = số tiền VND nhân 100.
-        if (!query.TryGetValue("vnp_Amount", out var amount) || !long.TryParse(amount, out var paid) || paid != (long)order.Amount * 100)
+        if (
+            !query.TryGetValue("vnp_Amount", out var amount)
+            || !long.TryParse(amount, out var paid)
+            || paid != (long)order.Amount * 100
+        )
+        {
             return (VnPayOutcome.AmountMismatch, VipMapper.ToDto(order));
-        if (order.Status != OrderStatus.Pending) return (VnPayOutcome.AlreadyConfirmed, VipMapper.ToDto(order));
+        }
+
+        if (order.Status != OrderStatus.Pending)
+            return (VnPayOutcome.AlreadyConfirmed, VipMapper.ToDto(order));
 
         query.TryGetValue("vnp_ResponseCode", out var responseCode);
         query.TryGetValue("vnp_TransactionStatus", out var transactionStatus);
         var success = responseCode == "00" && transactionStatus == "00";
-        var (saved, applied) = await _repo.CompleteOrderAsync(order.OrderId, success, responseCode, Limit(query, "vnp_TransactionNo", 30),
-            Limit(query, "vnp_BankCode", 20), Limit(query, "vnp_CardType", 20), DateTime.UtcNow);
-        if (saved is null) return (VnPayOutcome.OrderNotFound, null);
-        return (!applied ? VnPayOutcome.AlreadyConfirmed : success ? VnPayOutcome.Paid : VnPayOutcome.Failed, VipMapper.ToDto(saved));
+        var (saved, applied) = await _repo.CompleteOrderAsync(
+            order.OrderId,
+            success,
+            responseCode,
+            Limit(query, "vnp_TransactionNo", 30),
+            Limit(query, "vnp_BankCode", 20),
+            Limit(query, "vnp_CardType", 20),
+            DateTime.UtcNow
+        );
+        if (saved is null)
+            return (VnPayOutcome.OrderNotFound, null);
+        return (
+            !applied ? VnPayOutcome.AlreadyConfirmed
+            : success ? VnPayOutcome.Paid
+            : VnPayOutcome.Failed,
+            VipMapper.ToDto(saved)
+        );
     }
 
     public async Task<(VipPlanDto? Result, string? Error)> SavePlanAsync(int? planId, SaveVipPlanRequestDto dto)
     {
-        var (plan, error) = await _repo.SavePlanAsync(planId, new VipPlan
-        {
-            Code = dto.Code.Trim().ToUpperInvariant(), Name = dto.Name.Trim(), Description = string.IsNullOrWhiteSpace(dto.Description) ? null : dto.Description.Trim(),
-            DurationDays = dto.DurationDays, PriceVnd = dto.PriceVnd, IsActive = dto.IsActive, SortOrder = dto.SortOrder
-        });
+        var (plan, error) = await _repo.SavePlanAsync(
+            planId,
+            new VipPlan
+            {
+                Code = dto.Code.Trim().ToUpperInvariant(),
+                Name = dto.Name.Trim(),
+                Description = string.IsNullOrWhiteSpace(dto.Description) ? null : dto.Description.Trim(),
+                DurationDays = dto.DurationDays,
+                PriceVnd = dto.PriceVnd,
+                IsActive = dto.IsActive,
+                SortOrder = dto.SortOrder,
+            }
+        );
         return error is not null ? (null, error) : (VipMapper.ToDto(plan!), null);
     }
 
-    public async Task<(AdminVipHistoryItemDto? Result, string? Error)> GrantVipAsync(int actorUserId, int userId, GrantVipRequestDto dto)
+    public async Task<(AdminVipHistoryItemDto? Result, string? Error)> GrantVipAsync(
+        int actorUserId,
+        int userId,
+        GrantVipRequestDto dto
+    )
     {
         var action = (dto.Action ?? string.Empty).Trim().ToUpperInvariant();
-        if (action is not ("GRANT" or "REVOKE")) return (null, "VIP_ACTION_INVALID");
-        if (action == "GRANT" && dto.Days is not (>= 1 and <= 3660)) return (null, "VIP_DAYS_INVALID");
+        if (action is not ("GRANT" or "REVOKE"))
+            return (null, "VIP_ACTION_INVALID");
+        if (action == "GRANT" && dto.Days is not (>= 1 and <= 3660))
+            return (null, "VIP_DAYS_INVALID");
         var reason = (dto.Reason ?? string.Empty).Trim();
-        if (reason.Length == 0) return (null, "VIP_REASON_REQUIRED");
-        if (reason.Length > 300) reason = reason[..300];
-        var (entry, error) = await _repo.AdjustVipAsync(userId, actorUserId, action == "GRANT" ? dto.Days : null, reason, DateTime.UtcNow);
-        return error is not null ? (null, error) : (ToAdminDto(new VipHistoryRow(entry!, null, null, null, null)), null);
+        if (reason.Length == 0)
+            return (null, "VIP_REASON_REQUIRED");
+        if (reason.Length > 300)
+            reason = reason[..300];
+        var (entry, error) = await _repo.AdjustVipAsync(
+            userId,
+            actorUserId,
+            action == "GRANT" ? dto.Days : null,
+            reason,
+            DateTime.UtcNow
+        );
+        return error is not null
+            ? (null, error)
+            : (ToAdminDto(new VipHistoryRow(entry!, null, null, null, null)), null);
     }
 
     public async Task<List<VipHistoryItemDto>> ListHistoryAsync(int userId) =>
@@ -125,20 +213,28 @@ public class VipService : IVipService
         return dto;
     }
 
-    private static T Fill<T>(T dto, VipHistoryRow row) where T : VipHistoryItemDto
+    private static T Fill<T>(T dto, VipHistoryRow row)
+        where T : VipHistoryItemDto
     {
         var h = row.Entry;
-        dto.HistoryId = h.HistoryId; dto.Kind = h.Kind; dto.Days = h.Days;
+        dto.HistoryId = h.HistoryId;
+        dto.Kind = h.Kind;
+        dto.Days = h.Days;
         dto.PreviousExpiresAt = h.PreviousExpiresAt is { } p ? VipMapper.Utc(p) : null;
         dto.NewExpiresAt = h.NewExpiresAt is { } n ? VipMapper.Utc(n) : null;
         dto.CreatedAt = VipMapper.Utc(h.CreatedAt);
-        dto.PlanName = row.PlanName; dto.Amount = row.Amount; dto.TxnRef = row.TxnRef;
+        dto.PlanName = row.PlanName;
+        dto.Amount = row.Amount;
+        dto.TxnRef = row.TxnRef;
         return dto;
     }
 
     // Mã đơn gửi VNPay: tiền tố + thời điểm + số ngẫu nhiên, chỉ gồm chữ số/chữ cái, duy nhất nhờ ràng buộc UNIQUE.
-    private static string NewTxnRef(DateTime utc) => $"TM{utc:yyMMddHHmmss}{RandomNumberGenerator.GetInt32(100000, 1000000)}";
+    private static string NewTxnRef(DateTime utc) =>
+        $"TM{utc:yyMMddHHmmss}{RandomNumberGenerator.GetInt32(100000, 1000000)}";
 
     private static string? Limit(IReadOnlyDictionary<string, string> query, string key, int max) =>
-        query.TryGetValue(key, out var value) && !string.IsNullOrWhiteSpace(value) ? (value.Length > max ? value[..max] : value) : null;
+        query.TryGetValue(key, out var value) && !string.IsNullOrWhiteSpace(value)
+            ? (value.Length > max ? value[..max] : value)
+            : null;
 }

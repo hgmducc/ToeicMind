@@ -1,0 +1,22 @@
+# Quy ước trình bày chung cho cả ba dự án (VS Code, Visual Studio, Rider đọc file này).
+# Định dạng tự động:
+#   - ToeicMind (C#):            dotnet csharpier format .   (độ rộng dòng trong .csharpierrc.json)
+#   - ToeicMindFE, ToeicMindAdmin: npm run format             (cấu hình trong .prettierrc.json)
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+# Hai dấu cách cuối dòng trong Markdown là xuống dòng có chủ ý.
+trim_trailing_whitespace = false
+
+[*.cs]
+indent_size = 4
+# Thân if/else/for/foreach/while trải trên nhiều dòng thì phải có ngoặc nhọn.
+csharp_prefer_braces = when_multiline:warning
+dotnet_diagnostic.IDE0011.severity = warning

@@ -1,5 +1,7 @@
-// Dựng bảng đáp án ở trang kết quả từ result.questions (đã nộp): nhóm theo Part, trạng thái từng câu và số đếm.
-// renumber: bài ngân hàng/kiểm tra đầu vào gộp câu nhiều đề nên đánh số lại 1..N theo thứ tự backend trả về.
+// Dựng bảng đáp án ở trang kết quả từ result.questions (đã nộp): nhóm theo Part, trạng thái từng
+// câu và số đếm.
+// renumber: bài ngân hàng/kiểm tra đầu vào gộp câu nhiều đề nên đánh số lại 1..N theo thứ tự
+// backend trả về.
 
 export function questionState(question) {
   if (!question.selectedOptionId) return 'skipped'
@@ -7,14 +9,19 @@ export function questionState(question) {
 }
 
 export function answerSheet(questions, renumber = false) {
-  const list = renumber ? [...(questions || [])] : [...(questions || [])].sort((a, b) => a.partNo - b.partNo || a.questionNo - b.questionNo)
+  const list = renumber
+    ? [...(questions || [])]
+    : [...(questions || [])].sort((a, b) => a.partNo - b.partNo || a.questionNo - b.questionNo)
   const counts = { all: list.length, correct: 0, wrong: 0, skipped: 0 }
   const parts = []
   list.forEach((question, index) => {
     const state = questionState(question)
     counts[state] += 1
     let part = parts[parts.length - 1]
-    if (!part || part.partNo !== question.partNo) { part = { partNo: question.partNo, items: [] }; parts.push(part) }
+    if (!part || part.partNo !== question.partNo) {
+      part = { partNo: question.partNo, items: [] }
+      parts.push(part)
+    }
     part.items.push({
       questionId: question.questionId,
       no: renumber ? index + 1 : question.questionNo,
@@ -34,9 +41,12 @@ export function matchesFilter(question, filter) {
 }
 
 // Trang Đáp án chi tiết dạng không gian học: mỗi lần một nhóm câu.
-// Trả { groups: [{ groupId, partNo, questionIds }], numbers: Map(questionId → số hiển thị), answers }.
-// answers[questionId] có dạng của màn Luyện tập ({ selected, correct, feedback }) để dùng lại QuestionCard/RevealPanels,
-// kèm review = 'correct' | 'wrong' | 'skipped'. Câu bỏ trống cũng có feedback để tô đáp án đúng và hiện giải thích.
+// Trả { groups: [{ groupId, partNo, questionIds }], numbers: Map(questionId → số hiển thị), answers
+// }.
+// answers[questionId] có dạng của màn Luyện tập ({ selected, correct, feedback }) để dùng lại
+// QuestionCard/RevealPanels,
+// kèm review = 'correct' | 'wrong' | 'skipped'. Câu bỏ trống cũng có feedback để tô đáp án đúng và
+// hiện giải thích.
 export function reviewModel(data) {
   const bank = data.scope === 'BANK' || data.scope === 'PLACEMENT'
   let n = 0
@@ -61,19 +71,25 @@ export function reviewModel(data) {
         },
       }
     }
-    return { groupId: group.groupId, partNo: group.partNo, questionIds: group.questions.map((q) => q.questionId) }
+    return {
+      groupId: group.groupId,
+      partNo: group.partNo,
+      questionIds: group.questions.map((q) => q.questionId),
+    }
   })
   return { groups, numbers, answers }
 }
 
-// Lọc ở thanh dưới: all | wrong | right | skipped | marked. Một nhóm khớp khi có ít nhất một câu khớp.
+// Lọc ở thanh dưới: all | wrong | right | skipped | marked. Một nhóm khớp khi có ít nhất một câu
+// khớp.
 const REVIEW_OF = { wrong: 'wrong', right: 'correct', skipped: 'skipped' }
 export function questionMatches(answer, questionId, filter, marks) {
   if (filter === 'all') return true
   if (filter === 'marked') return marks.has(questionId)
   return answer?.review === REVIEW_OF[filter]
 }
-export const groupMatches = (group, answers, filter, marks) => group.questionIds.some((id) => questionMatches(answers[id], id, filter, marks))
+export const groupMatches = (group, answers, filter, marks) =>
+  group.questionIds.some((id) => questionMatches(answers[id], id, filter, marks))
 
 export function reviewCounts(answers, marks) {
   const list = Object.entries(answers)

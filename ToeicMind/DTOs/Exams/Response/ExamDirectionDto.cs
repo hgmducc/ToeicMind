@@ -1,4 +1,5 @@
 namespace ToeicMind.DTOs.Exams.Response;
+
 public class ExamDirectionDto
 {
     public int DirectionId { get; set; }

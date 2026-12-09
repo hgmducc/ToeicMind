@@ -23,7 +23,8 @@ Chỉ dùng token (quy chuẩn 2.0). Trên 900px mỗi khung cuộn riêng; dư�
   color: var(--color-on-primary);
 }
 
-.study-exit, .study-top-btn {
+.study-exit,
+.study-top-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -34,7 +35,9 @@ Chỉ dùng token (quy chuẩn 2.0). Trên 900px mỗi khung cuộn riêng; dư�
   font-size: var(--text-sm);
   font-weight: 600;
   white-space: nowrap;
-  transition: background-color var(--duration-fast), color var(--duration-fast);
+  transition:
+    background-color var(--duration-fast),
+    color var(--duration-fast);
 }
 
 .study-exit {
@@ -56,7 +59,8 @@ Chỉ dùng token (quy chuẩn 2.0). Trên 900px mỗi khung cuộn riêng; dư�
   background: var(--color-hover);
 }
 
-.study-top-btn[aria-pressed='true'], .study-top-btn--primary {
+.study-top-btn[aria-pressed='true'],
+.study-top-btn--primary {
   background: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-ink);
@@ -67,7 +71,7 @@ Chỉ dùng token (quy chuẩn 2.0). Trên 900px mỗi khung cuộn riêng; dư�
 }
 
 .study-top-btn:disabled {
-  opacity: .6;
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
@@ -100,7 +104,8 @@ Chỉ dùng token (quy chuẩn 2.0). Trên 900px mỗi khung cuộn riêng; dư�
   font-variant-numeric: tabular-nums;
 }
 
-.study-stats .ok-text, .study-stats .bad-text {
+.study-stats .ok-text,
+.study-stats .bad-text {
   color: inherit;
 }
 
@@ -152,7 +157,8 @@ Chỉ dùng token (quy chuẩn 2.0). Trên 900px mỗi khung cuộn riêng; dư�
   min-height: 0;
 }
 
-.study-body > .state-box, .study-error {
+.study-body > .state-box,
+.study-error {
   margin: var(--space-6);
 }
 
@@ -188,7 +194,8 @@ Chỉ dùng token (quy chuẩn 2.0). Trên 900px mỗi khung cuộn riêng; dư�
   touch-action: none;
 }
 
-.study-divider:hover, .study-divider:focus-visible {
+.study-divider:hover,
+.study-divider:focus-visible {
   background: var(--color-primary-soft);
   color: var(--color-primary);
 }
@@ -857,7 +864,9 @@ button.audio-play:hover {
   color: var(--color-ink);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  transition: border-color var(--duration-fast), background-color var(--duration-fast);
+  transition:
+    border-color var(--duration-fast),
+    background-color var(--duration-fast);
 }
 
 .nav-cell:hover:not(:disabled) {
@@ -868,29 +877,34 @@ button.audio-play:hover {
   cursor: default;
 }
 
-.nav-cell[data-state='correct'], .nav-legend i[data-state='correct'] {
+.nav-cell[data-state='correct'],
+.nav-legend i[data-state='correct'] {
   border-color: var(--color-success-border);
   background: var(--color-success-bg);
   color: var(--color-success);
 }
 
-.nav-cell[data-state='wrong'], .nav-legend i[data-state='wrong'] {
+.nav-cell[data-state='wrong'],
+.nav-legend i[data-state='wrong'] {
   border-color: var(--color-danger-border);
   background: var(--color-danger-bg);
   color: var(--color-danger);
 }
 
-.nav-cell[data-state='selected'], .nav-legend i[data-state='selected'] {
+.nav-cell[data-state='selected'],
+.nav-legend i[data-state='selected'] {
   border-color: var(--color-primary);
   background: var(--color-primary-soft);
   color: var(--color-primary-active);
 }
 
-.nav-cell[data-marked='true'], .nav-legend i[data-state='marked'] {
+.nav-cell[data-marked='true'],
+.nav-legend i[data-state='marked'] {
   box-shadow: inset 0 0 0 2px var(--color-warning-strong);
 }
 
-.nav-cell[data-current='true'], .nav-legend i[data-state='current'] {
+.nav-cell[data-current='true'],
+.nav-legend i[data-state='current'] {
   border-color: var(--color-primary);
   background: var(--color-primary);
   color: var(--color-on-primary);
@@ -963,7 +977,8 @@ button.audio-play:hover {
     padding-inline: 10px;
   }
 
-  /* Đáp án chi tiết: hàng 1 là nút công cụ (chỉ biểu tượng) + điều hướng câu, hàng 2 là bộ lọc cuộn ngang. */
+  /* Đáp án chi tiết: hàng 1 là nút công cụ (chỉ biểu tượng) + điều hướng câu, hàng 2 là bộ lọc cuộn
+     ngang. */
   .study[data-mode='review'] .study-tools {
     display: contents;
   }
@@ -1005,7 +1020,8 @@ button.audio-play:hover {
     flex-wrap: nowrap;
   }
 
-  .study-exit, .study-top-btn {
+  .study-exit,
+  .study-top-btn {
     padding-inline: 10px;
   }
 
@@ -1145,7 +1161,7 @@ button.audio-play:hover {
 }
 
 .review-filter:disabled {
-  opacity: .45;
+  opacity: 0.45;
   cursor: default;
 }
 
@@ -1173,10 +1189,11 @@ button.audio-play:hover {
 }
 
 .nav-cell[data-dimmed] {
-  opacity: .35;
+  opacity: 0.35;
 }
 
-/* UC-18: bài học ngữ pháp duy nhất của chủ điểm — mục lục các phần và nội dung (lý thuyết, cấu trúc, ví dụ, bài tập mẫu, mẹo TOEIC). */
+/* UC-18: bài học ngữ pháp duy nhất của chủ điểm — mục lục các phần và nội dung (lý thuyết, cấu
+   trúc, ví dụ, bài tập mẫu, mẹo TOEIC). */
 .grammar-layout {
   display: grid;
   grid-template-columns: minmax(180px, 230px) minmax(0, 1fr);
@@ -1275,7 +1292,8 @@ button.audio-play:hover {
   overflow-x: auto;
 }
 
-.grammar-content td, .grammar-content th {
+.grammar-content td,
+.grammar-content th {
   padding: 4px 8px;
   border: 1px solid var(--color-border);
 }
@@ -1340,11 +1358,11 @@ button.audio-play:hover {
   background: var(--color-surface);
 }
 
-.grammar-quiz[data-state="right"] {
+.grammar-quiz[data-state='right'] {
   border-color: var(--color-success-border);
 }
 
-.grammar-quiz[data-state="wrong"] {
+.grammar-quiz[data-state='wrong'] {
   border-color: var(--color-danger-border);
 }
 
@@ -1384,7 +1402,9 @@ button.audio-play:hover {
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: border-color .15s, background-color .15s;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
 }
 
 .grammar-quiz-option:hover:not(:disabled) {
@@ -1416,33 +1436,33 @@ button.audio-play:hover {
   font-weight: 700;
 }
 
-.grammar-quiz-option[data-state="correct"] {
+.grammar-quiz-option[data-state='correct'] {
   border-color: var(--color-success-border);
   background: var(--color-success-bg);
   color: var(--color-success-strong);
   font-weight: 600;
 }
 
-.grammar-quiz-option[data-state="correct"] .grammar-quiz-letter {
+.grammar-quiz-option[data-state='correct'] .grammar-quiz-letter {
   border-color: var(--color-success);
   background: var(--color-success);
   color: var(--color-on-primary);
 }
 
-.grammar-quiz-option[data-state="wrong"] {
+.grammar-quiz-option[data-state='wrong'] {
   border-color: var(--color-danger-border);
   background: var(--color-danger-bg);
   color: var(--color-danger);
 }
 
-.grammar-quiz-option[data-state="wrong"] .grammar-quiz-letter {
+.grammar-quiz-option[data-state='wrong'] .grammar-quiz-letter {
   border-color: var(--color-danger);
   background: var(--color-danger);
   color: var(--color-on-primary);
 }
 
-.grammar-quiz-option[data-state="dim"] {
-  opacity: .6;
+.grammar-quiz-option[data-state='dim'] {
+  opacity: 0.6;
 }
 
 .grammar-quiz-feedback {
@@ -1457,11 +1477,11 @@ button.audio-play:hover {
   font-weight: 700;
 }
 
-.grammar-quiz[data-state="right"] .grammar-quiz-result {
+.grammar-quiz[data-state='right'] .grammar-quiz-result {
   color: var(--color-success-strong);
 }
 
-.grammar-quiz[data-state="wrong"] .grammar-quiz-result {
+.grammar-quiz[data-state='wrong'] .grammar-quiz-result {
   color: var(--color-danger);
 }
 

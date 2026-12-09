@@ -101,12 +101,20 @@ export function contentCounts(groups) {
   return {
     groups: groups.length,
     questions: groups.reduce((n, g) => n + g.questions.length, 0),
-    vocab: groups.reduce((n, g) => n + g.questions.reduce((m, q) => m + (q.vocabularies?.length || 0), 0), 0),
+    vocab: groups.reduce(
+      (n, g) => n + g.questions.reduce((m, q) => m + (q.vocabularies?.length || 0), 0),
+      0,
+    ),
     segments: groups.reduce((n, g) => n + (g.audioSegments?.length || 0), 0),
-    audio: groups.filter((g) => g.audioFile || g.media?.some((m) => m.mediaType === 'AUDIO')).length,
+    audio: groups.filter((g) => g.audioFile || g.media?.some((m) => m.mediaType === 'AUDIO'))
+      .length,
     images: groups.reduce(
       (n, g) =>
-        n + Math.max(g.imageFiles?.length || 0, g.media?.filter((m) => m.mediaType === 'IMAGE').length || 0),
+        n +
+        Math.max(
+          g.imageFiles?.length || 0,
+          g.media?.filter((m) => m.mediaType === 'IMAGE').length || 0,
+        ),
       0,
     ),
     clips: groups.reduce(
@@ -127,8 +135,9 @@ export function validOptionExplanations(question, partNo) {
     if (
       !new RegExp(`^\\s*${labels[i]}:\\s*\\S`).test(lines[i]) ||
       /Sai\s*\/\s*Đúng|Đúng\s*\/\s*Sai/.test(lines[i])
-    )
+    ) {
       return false
+    }
     const marks = [...lines[i].matchAll(/[-–—]\s*(Đúng|Sai)(?=[\s,.:;!?)]|$)/g)]
     if (marks.length !== 1) return false
     if (marks[0][1] === 'Đúng') correct.push(labels[i])
@@ -161,30 +170,42 @@ export function contentIssues(groups, catalog = {}) {
       !catalog.categories?.some(
         (c) => c.categoryId === Number(g.categoryId) && c.partNo === g.partNo && c.isLeaf,
       )
-    )
+    ) {
       add(`Chọn phân loại lá cho nhóm (${g.categoryCode || 'chưa có mã phân loại'}).`)
-    if (g.questions.length > PART_GROUP_LIMITS[g.partNo - 1]) add('Số câu trong nhóm vượt giới hạn của Part.')
+    }
+    if (g.questions.length > PART_GROUP_LIMITS[g.partNo - 1]) {
+      add('Số câu trong nhóm vượt giới hạn của Part.')
+    }
     if (
       g.groupLevelNo != null &&
       (!Number.isInteger(g.groupLevelNo) ||
         g.groupLevelNo < 1 ||
         g.groupLevelNo > 4 ||
         ![3, 4, 6, 7].includes(g.partNo))
-    )
+    ) {
       add('Độ khó nhóm không hợp lệ.')
+    }
     if (g.partNo < 6 && trim(g.passageHtml)) add('Bài đọc chỉ áp dụng Part 6–7.')
     if (g.partNo > 4 && trim(g.transcriptEn)) add('Transcript chỉ áp dụng Part 1–4.')
     for (const q of g.questions) {
-      if (!Number.isInteger(q.questionNo) || q.questionNo < 1 || q.questionNo > 200 || seen.has(q.questionNo))
+      if (
+        !Number.isInteger(q.questionNo) ||
+        q.questionNo < 1 ||
+        q.questionNo > 200 ||
+        seen.has(q.questionNo)
+      ) {
         add('Số câu phải từ 1–200 và không trùng.', q.questionNo)
+      }
       seen.add(q.questionNo)
-      if (q.levelNo != null && (!Number.isInteger(q.levelNo) || q.levelNo < 1 || q.levelNo > 4))
+      if (q.levelNo != null && (!Number.isInteger(q.levelNo) || q.levelNo < 1 || q.levelNo > 4)) {
         add('Level phải từ 1–4 hoặc để trống.', q.questionNo)
-      if (trim(q.optionExplanations) && !validOptionExplanations(q, g.partNo))
+      }
+      if (trim(q.optionExplanations) && !validOptionExplanations(q, g.partNo)) {
         add(
           'Giải thích phương án cần đủ nhãn theo thứ tự, đúng một dấu “— Đúng” khớp đáp án; các nhãn còn lại “— Sai”.',
           q.questionNo,
         )
+      }
       const vocabKeys = new Set()
       for (const v of q.vocabularies || []) {
         const key = `${v.base}|${v.pos}|${v.term}`.toLowerCase()
@@ -195,13 +216,14 @@ export function contentIssues(groups, catalog = {}) {
           !['n', 'v', 'adj', 'adv', 'prep', 'phr', 'phr.v'].includes(v.pos) ||
           !/^[ABC][12]$/.test(v.cefr) ||
           vocabKeys.has(key)
-        )
+        ) {
           add(
             `Từ “${v.term}”: thiếu nguyên thể/nghĩa gốc, loại từ/CEFR sai hoặc trùng từ.`,
             q.questionNo,
             'Vocab',
             v.sourceRow,
           )
+        }
         if (
           v.term?.length > 100 ||
           v.base?.length > 100 ||
@@ -209,8 +231,9 @@ export function contentIssues(groups, catalog = {}) {
           v.term_meaning_vi?.length > 500 ||
           v.example_en?.length > 1000 ||
           v.example_vi?.length > 1000
-        )
+        ) {
           add(`Từ “${v.term}” vượt giới hạn độ dài.`, q.questionNo, 'Vocab', v.sourceRow)
+        }
         vocabKeys.add(key)
       }
     }
@@ -238,13 +261,14 @@ export function contentIssues(groups, catalog = {}) {
         keys.has(s.clip_id) ||
         (role !== 'SENTENCE' && roles.has(role)) ||
         s.end_sec < s.start_sec
-      )
+      ) {
         add(
           `Audio cắt “${s.clip_id}”: thứ tự, vai trò, nội dung hoặc mốc thời gian không hợp lệ.`,
           null,
           'Audio_Segments',
           s.sourceRow,
         )
+      }
       seqs.add(s.seq)
       keys.add(s.clip_id)
       roles.add(role)
@@ -258,20 +282,35 @@ export function sourceIssues(workbook, groups) {
   const issues = [],
     numbers = new Set(groups.flatMap((g) => g.questions.map((q) => q.questionNo)))
   const keys = new Set(groups.map((g) => g.sourceGroupId))
-  for (const [i, row] of workbook.vocabRows.entries())
-    if (!numbers.has(Number(row.question_no)))
+  for (const [i, row] of workbook.vocabRows.entries()) {
+    if (!numbers.has(Number(row.question_no))) {
       issues.push({
         sheet: 'Vocab',
         row: i + 2,
         message: `Không tìm thấy câu ${row.question_no} để gắn từ vựng.`,
       })
-  for (const [i, row] of workbook.segments.entries())
-    if (!keys.has(String(row.group_id).trim().toLowerCase().replace(/^grp-/, '')))
-      issues.push({ sheet: 'Audio_Segments', row: i + 2, message: `Không tìm thấy nhóm ${row.group_id}.` })
+    }
+  }
+  for (const [i, row] of workbook.segments.entries()) {
+    if (!keys.has(String(row.group_id).trim().toLowerCase().replace(/^grp-/, ''))) {
+      issues.push({
+        sheet: 'Audio_Segments',
+        row: i + 2,
+        message: `Không tìm thấy nhóm ${row.group_id}.`,
+      })
+    }
+  }
   for (const [i, row] of workbook.rows.entries()) {
-    const group = groups.find((g) => g.questions.some((q) => q.questionNo === Number(row.question_no)))
-    if (group && group.partNo !== Number(row.part))
-      issues.push({ sheet: 'Questions', row: i + 2, message: 'Một mã nhóm đang chứa câu thuộc nhiều Part.' })
+    const group = groups.find((g) =>
+      g.questions.some((q) => q.questionNo === Number(row.question_no)),
+    )
+    if (group && group.partNo !== Number(row.part)) {
+      issues.push({
+        sheet: 'Questions',
+        row: i + 2,
+        message: 'Một mã nhóm đang chứa câu thuộc nhiều Part.',
+      })
+    }
   }
   return issues
 }

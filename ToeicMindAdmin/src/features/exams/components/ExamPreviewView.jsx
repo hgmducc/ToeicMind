@@ -62,7 +62,8 @@ export function ExamPreviewView({ accessToken, examId, onBack }) {
 
   const sectionDirection = (skill) =>
     directions.find((d) => d.directionKind === 'SECTION' && d.skill === skill)
-  const partDirection = (partNo) => directions.find((d) => d.directionKind === 'PART' && d.partNo === partNo)
+  const partDirection = (partNo) =>
+    directions.find((d) => d.directionKind === 'PART' && d.partNo === partNo)
   const totalQuestions = groups.reduce((n, g) => n + g.questions.length, 0)
   const common = { accessToken, groups, showAnswers, showTranslation }
 
@@ -72,7 +73,10 @@ export function ExamPreviewView({ accessToken, examId, onBack }) {
     <div className="exam-preview">
       <div className="admin-section-heading">
         <div>
-          <p className="eyebrow">XEM TRƯỚC · ĐỀ #{examId}{exam ? ` · ${exam.status}` : ''}</p>
+          <p className="eyebrow">
+            XEM TRƯỚC · ĐỀ #{examId}
+            {exam ? ` · ${exam.status}` : ''}
+          </p>
           <h2>{exam?.title || 'Đề thi'}</h2>
           <p className="muted">
             {exam?.examCode ? `Mã đề ${exam.examCode} · ` : ''}
@@ -88,8 +92,12 @@ export function ExamPreviewView({ accessToken, examId, onBack }) {
 
       <div className="ep-toolbar">
         <label>
-          <input type="checkbox" checked={showAnswers} onChange={(e) => setShowAnswers(e.target.checked)} /> Hiện
-          đáp án, transcript và giải thích
+          <input
+            type="checkbox"
+            checked={showAnswers}
+            onChange={(e) => setShowAnswers(e.target.checked)}
+          />{' '}
+          Hiện đáp án, transcript và giải thích
         </label>
         <label>
           <input
@@ -141,7 +149,9 @@ function DirectionBlock({ direction, accessToken, showTranslation }) {
   return (
     <div className="ep-direction">
       {direction.directionsEn && <p>{direction.directionsEn}</p>}
-      {showTranslation && direction.directionsVi && <p className="ep-vi">{direction.directionsVi}</p>}
+      {showTranslation && direction.directionsVi && (
+        <p className="ep-vi">{direction.directionsVi}</p>
+      )}
       {direction.exampleEn && (
         <p>
           <strong>Ví dụ:</strong> {direction.exampleEn}
@@ -172,7 +182,11 @@ function PartBlock({ partNo, direction, groups, accessToken, showAnswers, showTr
           ({count}/{PART_COUNTS[partNo - 1]} câu)
         </span>
       </h4>
-      <DirectionBlock direction={direction} accessToken={accessToken} showTranslation={showTranslation} />
+      <DirectionBlock
+        direction={direction}
+        accessToken={accessToken}
+        showTranslation={showTranslation}
+      />
       {partGroups.length === 0 && <p className="field-error">Part này chưa có nội dung.</p>}
       {partGroups.map((g) => (
         <GroupView
@@ -212,7 +226,11 @@ function GroupView({ group, accessToken, showAnswers, showTranslation }) {
       )}
       {images.map((m) => (
         <div className="ep-media ep-image" key={m.mediaId}>
-          <MediaPreview media={m} accessToken={accessToken} label={`hình Part ${group.partNo} câu ${first}`} />
+          <MediaPreview
+            media={m}
+            accessToken={accessToken}
+            label={`hình Part ${group.partNo} câu ${first}`}
+          />
         </div>
       ))}
       {showTranslation && group.translationVi && <p className="ep-vi">{group.translationVi}</p>}
@@ -229,7 +247,12 @@ function GroupView({ group, accessToken, showAnswers, showTranslation }) {
         </details>
       )}
       {questions.map((q) => (
-        <QuestionView key={q.questionId} question={q} partNo={group.partNo} showAnswers={showAnswers} />
+        <QuestionView
+          key={q.questionId}
+          question={q}
+          partNo={group.partNo}
+          showAnswers={showAnswers}
+        />
       ))}
     </article>
   )
@@ -247,7 +270,10 @@ function QuestionView({ question, partNo, showAnswers }) {
       </p>
       <ul className="ep-options">
         {options.map((o) => (
-          <li key={o.optionLabel} className={`ep-option${showAnswers && o.isCorrect ? ' is-correct' : ''}`}>
+          <li
+            key={o.optionLabel}
+            className={`ep-option${showAnswers && o.isCorrect ? ' is-correct' : ''}`}
+          >
             <span className="ep-option-label">({o.optionLabel})</span>
             {textVisible && <span>{o.optionText}</span>}
           </li>
@@ -261,7 +287,9 @@ function QuestionView({ question, partNo, showAnswers }) {
               <strong>Giải thích:</strong> {question.explanation}
             </p>
           )}
-          {question.optionExplanations && <pre className="ep-explain-options">{question.optionExplanations}</pre>}
+          {question.optionExplanations && (
+            <pre className="ep-explain-options">{question.optionExplanations}</pre>
+          )}
         </>
       )}
     </div>

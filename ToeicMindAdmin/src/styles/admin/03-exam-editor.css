@@ -11,11 +11,14 @@
   padding: var(--space-8) var(--space-6);
   text-align: center;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
   position: relative;
 }
 
-.folder-dropzone:hover, .folder-dropzone[data-drag-over="true"] {
+.folder-dropzone:hover,
+.folder-dropzone[data-drag-over='true'] {
   background-color: var(--color-panel);
   border-color: var(--color-primary-hover);
 }
@@ -70,7 +73,7 @@
   background-color: var(--color-panel);
 }
 
-.part-tab-btn[data-active="true"] {
+.part-tab-btn[data-active='true'] {
   background-color: var(--color-surface);
   color: var(--color-primary);
   border-color: var(--color-border);
@@ -203,7 +206,7 @@
   color: var(--color-ink);
 }
 
-.passage-mode-btn[data-active="true"] {
+.passage-mode-btn[data-active='true'] {
   background: var(--color-surface);
   color: var(--color-primary);
   box-shadow: 0 1px 4px color-mix(in srgb, var(--color-ink) 6%, transparent);
@@ -275,7 +278,8 @@
   margin-bottom: 0;
 }
 
-.passage-rendered-paper h3, .passage-rendered-paper h4 {
+.passage-rendered-paper h3,
+.passage-rendered-paper h4 {
   margin: 0 0 10px 0;
   color: var(--color-ink);
   font-weight: 800;
@@ -287,18 +291,21 @@
   margin: 12px 0;
 }
 
-.passage-rendered-paper th, .passage-rendered-paper td {
+.passage-rendered-paper th,
+.passage-rendered-paper td {
   border: 1px solid var(--color-border);
   padding: 8px 12px;
   text-align: left;
 }
 
-.passage-rendered-paper strong, .passage-rendered-paper b {
+.passage-rendered-paper strong,
+.passage-rendered-paper b {
   font-weight: 700;
   color: var(--color-ink);
 }
 
-.passage-rendered-paper ul, .passage-rendered-paper ol {
+.passage-rendered-paper ul,
+.passage-rendered-paper ol {
   margin: 0 0 12px 0;
   padding-left: 24px;
 }
@@ -380,7 +387,7 @@
   background: var(--color-surface-subtle);
 }
 
-.option-row[data-correct="true"] {
+.option-row[data-correct='true'] {
   border-color: var(--color-success);
   background-color: var(--color-success-bg);
 }
@@ -452,7 +459,9 @@
   box-sizing: border-box;
   resize: none;
   overflow-y: auto;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .equal-textarea:focus {

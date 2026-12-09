@@ -26,7 +26,8 @@ public class ExamContentService : IExamContentService
     public async Task<(IReadOnlyList<QuestionGroupDto>? Result, string? Error)> GetGroupsAsync(int examId, byte? partNo)
     {
         var exam = await _exams.GetExamAsync(examId, false);
-        if (exam is null || exam.IsDeleted) return (null, "EXAM_NOT_FOUND");
+        if (exam is null || exam.IsDeleted)
+            return (null, "EXAM_NOT_FOUND");
         // Đọc bằng truy vấn phẳng (mỗi bảng một lần) thay cho nạp cả đồ thị entity: nhanh hơn nhiều với đề 200 câu.
         return (await _reader.ReadByExamAsync(examId, partNo), null);
     }
@@ -46,73 +47,147 @@ public class ExamContentService : IExamContentService
             TranslationVi = Lines(dto.TranslationVi),
             CreatedAt = now,
             UpdatedAt = now,
-            Tags = dto.SpecialTagIds.Select(id => new QuestionGroupTag { SpecialTagId = id, PartNo = dto.PartNo }).ToList(),
+            Tags = dto
+                .SpecialTagIds.Select(id => new QuestionGroupTag { SpecialTagId = id, PartNo = dto.PartNo })
+                .ToList(),
             ReplaceAudioSegments = dto.AudioSegments is not null,
-            ListeningItems = dto.AudioSegments is not { Count: > 0 } ? [] : [new ListeningItem
-            {
-                PartNo = dto.PartNo, CreatedAt = now, UpdatedAt = now,
-                Clips = dto.AudioSegments.Select(s => new ListeningClip
-                {
-                    ClipId = s.ClipId ?? 0, PartNo = dto.PartNo, SeqNo = s.Seq, ClipKey = s.ClipKey.Trim(),
-                    ClipRole = s.Role, TranscriptEn = s.Text.Trim(), TranslationVi = Lines(s.TranslationVi),
-                    Speaker = Optional(s.Speaker), SourceAudio = Optional(s.SourceAudio), ClipAudio = Optional(s.ClipAudio),
-                    TextSource = Optional(s.TextSource), StartSec = s.StartSec, EndSec = s.EndSec, DurationSec = s.DurationSec, CreatedAt = now
-                }).ToList()
-            }],
-            Questions = dto.Questions.Select(q => new Question
-            {
-                QuestionId = q.QuestionId ?? 0,
-                ExamId = examId,
-                QuestionNo = q.QuestionNo,
-                LevelNo = q.LevelNo,
-                QuestionText = Optional(q.QuestionText),
-                Explanation = Optional(q.Explanation),
-                OptionExplanations = Optional(q.OptionExplanations),
-                CreatedAt = now,
-                UpdatedAt = now,
-                ReplaceVocabularies = q.Vocabularies is not null,
-                Vocabularies = q.Vocabularies?.Select(v => new VocabularyContext
-                {
-                    SurfaceForm = v.Term.Trim(),
-                    ContextMeaningVi = Optional(v.TermMeaningVi),
-                    ExampleEn = Optional(v.ExampleEn),
-                    ExampleVi = Optional(v.ExampleVi),
-                    Vocabulary = new Vocabulary
+            ListeningItems = dto.AudioSegments is not { Count: > 0 }
+                ? []
+                :
+                [
+                    new ListeningItem
                     {
-                        Lemma = v.Base.Trim(),
-                        PosCode = v.Pos,
-                        IpaUs = Optional(v.Ipa),
-                        CefrLevel = v.Cefr,
-                        MeaningVi = v.MeaningBase.Trim(),
-                        DefinitionEn = Optional(v.DefinitionEn),
+                        PartNo = dto.PartNo,
                         CreatedAt = now,
-                        UpdatedAt = now
-                    }
-                }).ToList() ?? [],
-                Options = q.Options.Select(o => new QuestionOption { OptionLabel = o.OptionLabel, OptionText = o.OptionText, IsCorrect = o.IsCorrect }).ToList()
-            }).ToList()
+                        UpdatedAt = now,
+                        Clips = dto
+                            .AudioSegments.Select(s => new ListeningClip
+                            {
+                                ClipId = s.ClipId ?? 0,
+                                PartNo = dto.PartNo,
+                                SeqNo = s.Seq,
+                                ClipKey = s.ClipKey.Trim(),
+                                ClipRole = s.Role,
+                                TranscriptEn = s.Text.Trim(),
+                                TranslationVi = Lines(s.TranslationVi),
+                                Speaker = Optional(s.Speaker),
+                                SourceAudio = Optional(s.SourceAudio),
+                                ClipAudio = Optional(s.ClipAudio),
+                                TextSource = Optional(s.TextSource),
+                                StartSec = s.StartSec,
+                                EndSec = s.EndSec,
+                                DurationSec = s.DurationSec,
+                                CreatedAt = now,
+                            })
+                            .ToList(),
+                    },
+                ],
+            Questions = dto
+                .Questions.Select(q => new Question
+                {
+                    QuestionId = q.QuestionId ?? 0,
+                    ExamId = examId,
+                    QuestionNo = q.QuestionNo,
+                    LevelNo = q.LevelNo,
+                    QuestionText = Optional(q.QuestionText),
+                    Explanation = Optional(q.Explanation),
+                    OptionExplanations = Optional(q.OptionExplanations),
+                    CreatedAt = now,
+                    UpdatedAt = now,
+                    ReplaceVocabularies = q.Vocabularies is not null,
+                    Vocabularies = q.Vocabularies?.Select(v => new VocabularyContext
+                        {
+                            SurfaceForm = v.Term.Trim(),
+                            ContextMeaningVi = Optional(v.TermMeaningVi),
+                            ExampleEn = Optional(v.ExampleEn),
+                            ExampleVi = Optional(v.ExampleVi),
+                            Vocabulary = new Vocabulary
+                            {
+                                Lemma = v.Base.Trim(),
+                                PosCode = v.Pos,
+                                IpaUs = Optional(v.Ipa),
+                                CefrLevel = v.Cefr,
+                                MeaningVi = v.MeaningBase.Trim(),
+                                DefinitionEn = Optional(v.DefinitionEn),
+                                CreatedAt = now,
+                                UpdatedAt = now,
+                            },
+                        })
+                        .ToList()
+                        ?? [],
+                    Options = q
+                        .Options.Select(o => new QuestionOption
+                        {
+                            OptionLabel = o.OptionLabel,
+                            OptionText = o.OptionText,
+                            IsCorrect = o.IsCorrect,
+                        })
+                        .ToList(),
+                })
+                .ToList(),
         };
     }
 
-    public async Task<(ExamDto? Result, string? Error, List<ExamIssueDto> Issues)> SavePackageAsync(int? examId, SaveExamContentRequestDto dto, int userId)
+    public async Task<(ExamDto? Result, string? Error, List<ExamIssueDto> Issues)> SavePackageAsync(
+        int? examId,
+        SaveExamContentRequestDto dto,
+        int userId
+    )
     {
         var issues = dto.Groups.SelectMany(g => ExamContentValidator.Validate(g)).ToList();
-        if (dto.Groups.Select(g => g.Questions.Count > 0 ? g.Questions.Min(q => q.QuestionNo) : g.GroupOrder).Distinct().Count() != dto.Groups.Count ||
-            dto.Groups.SelectMany(g => g.Questions).GroupBy(q => q.QuestionNo).Any(g => g.Count() > 1))
-            issues.Add(new() { Code = "QUESTION_NUMBER_DUPLICATE", Message = "Trùng số câu hoặc thứ tự nhóm trong đề." });
-        if (dto.Groups.Where(g => g.GroupId.HasValue).GroupBy(g => g.GroupId).Any(g => g.Count() > 1) ||
-            !examId.HasValue && dto.Groups.Any(g => g.GroupId.HasValue || g.Questions.Any(q => q.QuestionId.HasValue) || g.AudioSegments?.Any(s => s.ClipId.HasValue) == true))
-            issues.Add(new() { Code = "IMPORT_ID_INVALID", Message = "ID nội dung không hợp lệ cho thao tác nhập mới." });
+        if (
+            dto.Groups.Select(g => g.Questions.Count > 0 ? g.Questions.Min(q => q.QuestionNo) : g.GroupOrder)
+                .Distinct()
+                .Count() != dto.Groups.Count
+            || dto.Groups.SelectMany(g => g.Questions).GroupBy(q => q.QuestionNo).Any(g => g.Count() > 1)
+        )
+        {
+            issues.Add(
+                new() { Code = "QUESTION_NUMBER_DUPLICATE", Message = "Trùng số câu hoặc thứ tự nhóm trong đề." }
+            );
+        }
+
+        if (
+            dto.Groups.Where(g => g.GroupId.HasValue).GroupBy(g => g.GroupId).Any(g => g.Count() > 1)
+            || !examId.HasValue
+                && dto.Groups.Any(g =>
+                    g.GroupId.HasValue
+                    || g.Questions.Any(q => q.QuestionId.HasValue)
+                    || g.AudioSegments?.Any(s => s.ClipId.HasValue) == true
+                )
+        )
+        {
+            issues.Add(
+                new() { Code = "IMPORT_ID_INVALID", Message = "ID nội dung không hợp lệ cho thao tác nhập mới." }
+            );
+        }
+
         var source = dto.SourceSheets is null ? null : System.Text.Json.JsonSerializer.Serialize(dto.SourceSheets);
-        if (source?.Length > 5_000_000 || dto.SourceSheets?.Any(s => s.Value.ValueKind != System.Text.Json.JsonValueKind.Array) == true)
-            issues.Add(new() { Code = "IMPORT_SOURCE_INVALID", Message = "Các sheet nguồn phải là mảng dữ liệu, tổng tối đa 5 MB." });
-        if (issues.Count > 0) return (null, "EXAM_CONTENT_INVALID", issues);
+        if (
+            source?.Length > 5_000_000
+            || dto.SourceSheets?.Any(s => s.Value.ValueKind != System.Text.Json.JsonValueKind.Array) == true
+        )
+        {
+            issues.Add(
+                new()
+                {
+                    Code = "IMPORT_SOURCE_INVALID",
+                    Message = "Các sheet nguồn phải là mảng dữ liệu, tổng tối đa 5 MB.",
+                }
+            );
+        }
+
+        if (issues.Count > 0)
+            return (null, "EXAM_CONTENT_INVALID", issues);
         var now = DateTime.UtcNow;
         // Nhập lại vào đề đã có mà không gửi mã đề thì giữ mã hiện tại, không sinh mã ngẫu nhiên mới.
         string examCode;
-        if (!string.IsNullOrWhiteSpace(dto.ExamCode)) examCode = dto.ExamCode.Trim().ToUpperInvariant();
-        else if (examId.HasValue && await _exams.GetExamAsync(examId.Value, false) is { } existing) examCode = existing.ExamCode;
-        else examCode = $"EXAM-{Guid.NewGuid():N}"[..30];
+        if (!string.IsNullOrWhiteSpace(dto.ExamCode))
+            examCode = dto.ExamCode.Trim().ToUpperInvariant();
+        else if (examId.HasValue && await _exams.GetExamAsync(examId.Value, false) is { } existing)
+            examCode = existing.ExamCode;
+        else
+            examCode = $"EXAM-{Guid.NewGuid():N}"[..30];
         var exam = new Exam
         {
             ExamId = examId ?? 0,
@@ -124,17 +199,35 @@ public class ExamContentService : IExamContentService
             CreatedBy = userId,
             CreatedAt = now,
             UpdatedAt = now,
-            ImportSourceJson = source
+            ImportSourceJson = source,
         };
-        var groups = dto.Groups.Select(g => { var mapped = MapGroup(exam.ExamId, g); mapped.GroupId = g.GroupId ?? 0; return mapped; }).ToList();
+        var groups = dto
+            .Groups.Select(g =>
+            {
+                var mapped = MapGroup(exam.ExamId, g);
+                mapped.GroupId = g.GroupId ?? 0;
+                return mapped;
+            })
+            .ToList();
         // Repository dùng lại Vocabulary; giữ giá trị đầu vào để báo cáo các nghĩa được bảo toàn.
-        var vocabularyRows = groups.SelectMany(g => g.Questions).SelectMany(q => q.Vocabularies.Select(c =>
-            new { q.QuestionNo, Context = c, MeaningBase = c.Vocabulary.MeaningVi })).ToList();
+        var vocabularyRows = groups
+            .SelectMany(g => g.Questions)
+            .SelectMany(q =>
+                q.Vocabularies.Select(c => new
+                {
+                    q.QuestionNo,
+                    Context = c,
+                    MeaningBase = c.Vocabulary.MeaningVi,
+                })
+            )
+            .ToList();
         var (saved, error) = await _repo.SavePackageAsync(exam, groups);
-        if (saved is null) return (null, error, []);
+        if (saved is null)
+            return (null, error, []);
         // Đọc lại để có quyền làm đề thực tế (gồm quyền kế thừa từ bộ đề).
         var result = ExamMapper.ToDto(await _exams.GetExamAsync(saved.ExamId, false) ?? saved);
-        result.ImportWarnings = vocabularyRows.Where(r => r.MeaningBase != r.Context.Vocabulary.MeaningVi)
+        result.ImportWarnings = vocabularyRows
+            .Where(r => r.MeaningBase != r.Context.Vocabulary.MeaningVi)
             .Select(r => new VocabularyImportNoticeDto
             {
                 QuestionNo = r.QuestionNo,
@@ -143,8 +236,10 @@ public class ExamContentService : IExamContentService
                 Pos = r.Context.Vocabulary.PosCode,
                 ImportedMeaningBase = r.MeaningBase,
                 StoredMeaningBase = r.Context.Vocabulary.MeaningVi,
-                Message = $"Câu {r.QuestionNo}, {r.Context.SurfaceForm} ({r.Context.Vocabulary.Lemma}/{r.Context.Vocabulary.PosCode}): giữ nghĩa gốc “{r.Context.Vocabulary.MeaningVi}” thay cho “{r.MeaningBase}”. Nghĩa theo ngữ cảnh vẫn được lưu riêng."
-            }).ToList();
+                Message =
+                    $"Câu {r.QuestionNo}, {r.Context.SurfaceForm} ({r.Context.Vocabulary.Lemma}/{r.Context.Vocabulary.PosCode}): giữ nghĩa gốc “{r.Context.Vocabulary.MeaningVi}” thay cho “{r.MeaningBase}”. Nghĩa theo ngữ cảnh vẫn được lưu riêng.",
+            })
+            .ToList();
         return (result, null, []);
     }
 
@@ -153,10 +248,19 @@ public class ExamContentService : IExamContentService
     public async Task<List<ExamDirectionDto>> GetDirectionsAsync(int? examId, bool effective) =>
         (await _repo.GetDirectionsAsync(examId, effective)).Select(ExamContentMapper.ToDto).ToList();
 
-    public async Task<(ExamDirectionDto? Result, string? Error)> SaveDirectionAsync(int? id, SaveDirectionRequestDto dto)
+    public async Task<(ExamDirectionDto? Result, string? Error)> SaveDirectionAsync(
+        int? id,
+        SaveDirectionRequestDto dto
+    )
     {
-        if (dto.DirectionKind == "SECTION" && (dto.Skill is null || dto.PartNo.HasValue) ||
-            dto.DirectionKind == "PART" && (!dto.PartNo.HasValue || dto.Skill is not null)) return (null, "DIRECTION_KEY_INVALID");
+        if (
+            dto.DirectionKind == "SECTION" && (dto.Skill is null || dto.PartNo.HasValue)
+            || dto.DirectionKind == "PART" && (!dto.PartNo.HasValue || dto.Skill is not null)
+        )
+        {
+            return (null, "DIRECTION_KEY_INVALID");
+        }
+
         var now = DateTime.UtcNow;
         var direction = new ExamDirection
         {
@@ -169,7 +273,7 @@ public class ExamContentService : IExamContentService
             ExampleEn = Optional(dto.ExampleEn),
             ExampleVi = Optional(dto.ExampleVi),
             CreatedAt = now,
-            UpdatedAt = now
+            UpdatedAt = now,
         };
         var (result, error) = await _repo.SaveDirectionAsync(direction, id);
         return (result is null ? null : ExamContentMapper.ToDto(result), error);
@@ -186,26 +290,50 @@ public class ExamContentService : IExamContentService
     }
 
     public Task<List<ExamIssueDto>> PublishAsync(int examId) => _repo.PublishAsync(examId, ValidateStored);
+
     public Task<string?> UnpublishAsync(int examId) => _repo.UnpublishAsync(examId);
 
     private static List<ExamIssueDto> ValidateStored(IReadOnlyList<QuestionGroup> groups)
     {
         var issues = new List<ExamIssueDto>();
         foreach (var group in groups)
-            foreach (var question in group.Questions.Where(q => !q.IsDeleted && !string.IsNullOrWhiteSpace(q.OptionExplanations)))
+        {
+            foreach (
+                var question in group.Questions.Where(q =>
+                    !q.IsDeleted && !string.IsNullOrWhiteSpace(q.OptionExplanations)
+                )
+            )
             {
-                var options = question.Options.Select(o => new SaveQuestionOptionRequestDto
-                { OptionLabel = o.OptionLabel, OptionText = o.OptionText, IsCorrect = o.IsCorrect }).ToList();
-                if (!ExamContentValidator.ValidExplanations(question.OptionExplanations!, group.PartNo == 2 ? "ABC" : "ABCD", options))
-                    issues.Add(new()
+                var options = question
+                    .Options.Select(o => new SaveQuestionOptionRequestDto
                     {
-                        Code = "OPTION_EXPLANATIONS_INVALID",
-                        Message = $"Câu {question.QuestionNo}: nhãn giải thích không khớp đáp án.",
-                        PartNo = group.PartNo,
-                        GroupId = group.GroupId,
-                        QuestionId = question.QuestionId
-                    });
+                        OptionLabel = o.OptionLabel,
+                        OptionText = o.OptionText,
+                        IsCorrect = o.IsCorrect,
+                    })
+                    .ToList();
+                if (
+                    !ExamContentValidator.ValidExplanations(
+                        question.OptionExplanations!,
+                        group.PartNo == 2 ? "ABC" : "ABCD",
+                        options
+                    )
+                )
+                {
+                    issues.Add(
+                        new()
+                        {
+                            Code = "OPTION_EXPLANATIONS_INVALID",
+                            Message = $"Câu {question.QuestionNo}: nhãn giải thích không khớp đáp án.",
+                            PartNo = group.PartNo,
+                            GroupId = group.GroupId,
+                            QuestionId = question.QuestionId,
+                        }
+                    );
+                }
             }
+        }
+
         return issues;
     }
 
@@ -213,5 +341,12 @@ public class ExamContentService : IExamContentService
 
     // Bỏ dòng trống và khoảng trắng thừa (hay gặp từ Excel)
     private static string? Lines(string? text) =>
-        Optional(text is null ? null : string.Join('\n', text.ReplaceLineEndings("\n").Split('\n').Select(line => line.Trim()).Where(line => line.Length > 0)));
+        Optional(
+            text is null
+                ? null
+                : string.Join(
+                    '\n',
+                    text.ReplaceLineEndings("\n").Split('\n').Select(line => line.Trim()).Where(line => line.Length > 0)
+                )
+        );
 }

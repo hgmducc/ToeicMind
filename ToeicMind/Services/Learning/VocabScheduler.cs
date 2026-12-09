@@ -15,12 +15,24 @@ public static class VocabScheduler
     public const int CheckGapDays = 1;
 
     // Từ xếp Dễ: chờ kiểm tra lại, chưa tính lịch SM-2
-    public static UserVocabProgress Easy(int userId, int vocabId, DateTime now) => new()
-    {
-        UserId = userId, VocabId = vocabId, Status = "LEARNING", Repetitions = 0, IntervalDays = 0, EaseFactor = DefaultEase,
-        Lapses = 0, TotalReviews = 0, CorrectReviews = 0, LastGrade = 3, PendingChecks = EasyChecks,
-        FirstSeenAt = now, LastReviewedAt = now, NextReviewAt = now
-    };
+    public static UserVocabProgress Easy(int userId, int vocabId, DateTime now) =>
+        new()
+        {
+            UserId = userId,
+            VocabId = vocabId,
+            Status = "LEARNING",
+            Repetitions = 0,
+            IntervalDays = 0,
+            EaseFactor = DefaultEase,
+            Lapses = 0,
+            TotalReviews = 0,
+            CorrectReviews = 0,
+            LastGrade = 3,
+            PendingChecks = EasyChecks,
+            FirstSeenAt = now,
+            LastReviewedAt = now,
+            NextReviewAt = now,
+        };
 
     // Người học tự đánh dấu đã thuộc
     public static UserVocabProgress Known(UserVocabProgress? existing, int userId, int vocabId, DateTime now)
@@ -28,10 +40,20 @@ public static class VocabScheduler
         var interval = Math.Max(existing?.IntervalDays ?? 0, MasteredIntervalDays);
         return new()
         {
-            UserId = userId, VocabId = vocabId, Status = "MASTERED", Repetitions = (short)Math.Max((int)(existing?.Repetitions ?? 0), 2),
-            IntervalDays = interval, EaseFactor = existing?.EaseFactor ?? DefaultEase, Lapses = existing?.Lapses ?? 0,
-            TotalReviews = existing?.TotalReviews ?? 0, CorrectReviews = existing?.CorrectReviews ?? 0, LastGrade = 3, PendingChecks = 0,
-            FirstSeenAt = existing?.FirstSeenAt ?? now, LastReviewedAt = now, NextReviewAt = now.AddDays(interval)
+            UserId = userId,
+            VocabId = vocabId,
+            Status = "MASTERED",
+            Repetitions = (short)Math.Max((int)(existing?.Repetitions ?? 0), 2),
+            IntervalDays = interval,
+            EaseFactor = existing?.EaseFactor ?? DefaultEase,
+            Lapses = existing?.Lapses ?? 0,
+            TotalReviews = existing?.TotalReviews ?? 0,
+            CorrectReviews = existing?.CorrectReviews ?? 0,
+            LastGrade = 3,
+            PendingChecks = 0,
+            FirstSeenAt = existing?.FirstSeenAt ?? now,
+            LastReviewedAt = now,
+            NextReviewAt = now.AddDays(interval),
         };
     }
 
@@ -65,12 +87,24 @@ public static class VocabScheduler
     }
 
     // Bản sao ở đầu chu kỳ (chưa lần lặp nào), giữ thống kê và thời điểm gặp lần đầu.
-    private static UserVocabProgress Restart(UserVocabProgress p) => new()
-    {
-        UserId = p.UserId, VocabId = p.VocabId, Status = "LEARNING", Repetitions = 0, IntervalDays = 0, EaseFactor = p.EaseFactor,
-        Lapses = p.Lapses, TotalReviews = p.TotalReviews, CorrectReviews = p.CorrectReviews, LastGrade = p.LastGrade, PendingChecks = 0,
-        FirstSeenAt = p.FirstSeenAt, LastReviewedAt = p.LastReviewedAt, NextReviewAt = p.NextReviewAt
-    };
+    private static UserVocabProgress Restart(UserVocabProgress p) =>
+        new()
+        {
+            UserId = p.UserId,
+            VocabId = p.VocabId,
+            Status = "LEARNING",
+            Repetitions = 0,
+            IntervalDays = 0,
+            EaseFactor = p.EaseFactor,
+            Lapses = p.Lapses,
+            TotalReviews = p.TotalReviews,
+            CorrectReviews = p.CorrectReviews,
+            LastGrade = p.LastGrade,
+            PendingChecks = 0,
+            FirstSeenAt = p.FirstSeenAt,
+            LastReviewedAt = p.LastReviewedAt,
+            NextReviewAt = p.NextReviewAt,
+        };
 
     // existing null = từ chưa học
     public static UserVocabProgress Next(UserVocabProgress? existing, int userId, int vocabId, byte grade, DateTime now)
@@ -84,7 +118,9 @@ public static class VocabScheduler
         switch (grade)
         {
             case 0:
-                reps = 0; interval = 0; lapses++;
+                reps = 0;
+                interval = 0;
+                lapses++;
                 ease = Math.Max(MinEase, ease - 0.20m);
                 next = now.AddMinutes(AgainMinutes);
                 break;
@@ -94,11 +130,17 @@ public static class VocabScheduler
                 ease = Math.Max(MinEase, ease - 0.15m);
                 break;
             case 2:
-                interval = reps == 0 ? 1 : reps == 1 ? 3 : Math.Max(interval + 1, (int)Math.Round(interval * (double)ease));
+                interval =
+                    reps == 0 ? 1
+                    : reps == 1 ? 3
+                    : Math.Max(interval + 1, (int)Math.Round(interval * (double)ease));
                 reps++;
                 break;
             default:
-                interval = reps == 0 ? 4 : reps == 1 ? 7 : Math.Max(interval + 2, (int)Math.Round(interval * (double)ease * 1.3));
+                interval =
+                    reps == 0 ? 4
+                    : reps == 1 ? 7
+                    : Math.Max(interval + 2, (int)Math.Round(interval * (double)ease * 1.3));
                 reps++;
                 ease = Math.Min(MaxEase, ease + 0.15m);
                 break;
@@ -111,12 +153,19 @@ public static class VocabScheduler
 
         return new UserVocabProgress
         {
-            UserId = userId, VocabId = vocabId, Repetitions = reps, IntervalDays = interval, EaseFactor = ease, Lapses = lapses,
+            UserId = userId,
+            VocabId = vocabId,
+            Repetitions = reps,
+            IntervalDays = interval,
+            EaseFactor = ease,
+            Lapses = lapses,
             Status = interval >= MasteredIntervalDays ? "MASTERED" : "LEARNING",
             TotalReviews = (existing?.TotalReviews ?? 0) + 1,
             CorrectReviews = (existing?.CorrectReviews ?? 0) + (grade >= 2 ? 1 : 0),
             LastGrade = grade,
-            FirstSeenAt = existing?.FirstSeenAt ?? now, LastReviewedAt = now, NextReviewAt = next
+            FirstSeenAt = existing?.FirstSeenAt ?? now,
+            LastReviewedAt = now,
+            NextReviewAt = next,
         };
     }
 

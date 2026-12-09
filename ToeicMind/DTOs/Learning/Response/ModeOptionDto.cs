@@ -7,6 +7,7 @@ public class ModeOptionDto
     public string Name { get; set; } = string.Empty;
     public List<byte> PartNos { get; set; } = [];
     public int QuestionCount { get; set; }
+
     // null với Luyện tập
     public int? TimeLimitSeconds { get; set; }
 }

@@ -9,8 +9,10 @@ public class ExamDirection
     [Key]
     public int DirectionId { get; set; }
     public int? ExamId { get; set; }
+
     [Column(TypeName = "varchar(10)")]
     public string DirectionKind { get; set; } = string.Empty;
+
     [Column(TypeName = "varchar(10)")]
     public string? Skill { get; set; }
     public byte? PartNo { get; set; }

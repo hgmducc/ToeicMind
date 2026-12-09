@@ -24,7 +24,8 @@ public class AuthService : IAuthService
         IJwtService jwt,
         IEmailService email,
         IGoogleAuthService googleAuth,
-        IConfiguration config)
+        IConfiguration config
+    )
     {
         _repo = repo;
         _jwt = jwt;
@@ -35,10 +36,12 @@ public class AuthService : IAuthService
 
     public async Task<(UserDto? User, string? Error)> RegisterAsync(RegisterRequestDto dto)
     {
-        if (CheckNewPassword(dto.Password, dto.ConfirmPassword) is { } invalid) return (null, invalid);
+        if (CheckNewPassword(dto.Password, dto.ConfirmPassword) is { } invalid)
+            return (null, invalid);
 
         var email = dto.Email.Trim().ToLowerInvariant();
-        if (await _repo.ExistsByEmailAsync(email)) return (null, "EMAIL_EXISTS");
+        if (await _repo.ExistsByEmailAsync(email))
+            return (null, "EMAIL_EXISTS");
 
         var user = new Users
         {
@@ -46,7 +49,7 @@ public class AuthService : IAuthService
             Email = email,
             PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password),
             Role = UserRole.LEARNER,
-            Status = UserStatus.Active
+            Status = UserStatus.Active,
         };
 
         var created = await _repo.CreateUserAsync(user);
@@ -55,11 +58,14 @@ public class AuthService : IAuthService
 
     public async Task<(AuthResponseDto? Response, string? Error)> LoginAsync(LoginRequestDto dto)
     {
-        if (IsTooLong(dto.Password)) return (null, "INVALID_CREDENTIALS");
+        if (IsTooLong(dto.Password))
+            return (null, "INVALID_CREDENTIALS");
 
         var user = await _repo.GetByEmailAsync(dto.Email.Trim().ToLowerInvariant());
-        if (user is null) return (null, "INVALID_CREDENTIALS");
-        if (user.Status != UserStatus.Active) return (null, "ACCOUNT_LOCKED");
+        if (user is null)
+            return (null, "INVALID_CREDENTIALS");
+        if (user.Status != UserStatus.Active)
+            return (null, "ACCOUNT_LOCKED");
 
         // Tài khoản tạo từ Google chưa thiết lập mật khẩu
         if (string.IsNullOrEmpty(user.PasswordHash))
@@ -76,7 +82,8 @@ public class AuthService : IAuthService
     public async Task<AuthResponseDto?> RefreshAsync(string refreshToken)
     {
         var stored = await _repo.GetRefreshTokenByHashAsync(_jwt.HashToken(refreshToken));
-        if (stored is null) return null;
+        if (stored is null)
+            return null;
 
         // Token đã dùng lại: thu hồi các refresh token còn hiệu lực của người dùng.
         if (stored.RevokedAt is not null)
@@ -85,7 +92,8 @@ public class AuthService : IAuthService
             return null;
         }
 
-        if (stored.ExpiresAt <= DateTime.UtcNow) return null;
+        if (stored.ExpiresAt <= DateTime.UtcNow)
+            return null;
 
         var user = await _repo.GetByIdAsync(stored.UserId);
         if (user is null || user.Status != UserStatus.Active)
@@ -95,7 +103,8 @@ public class AuthService : IAuthService
         }
 
         var (response, token) = CreateAuthResponse(user);
-        if (await _repo.RotateRefreshTokenAsync(stored.RefreshTokenId, token)) return response;
+        if (await _repo.RotateRefreshTokenAsync(stored.RefreshTokenId, token))
+            return response;
 
         // Request khác đã dùng token trước khi transaction này lấy được khóa.
         await _repo.RevokeAllUserRefreshTokensAsync(stored.UserId);
@@ -105,7 +114,8 @@ public class AuthService : IAuthService
     public async Task LogoutAsync(string refreshToken)
     {
         var stored = await _repo.GetRefreshTokenByHashAsync(_jwt.HashToken(refreshToken));
-        if (stored is not null) await _repo.RevokeRefreshTokenAsync(stored.RefreshTokenId);
+        if (stored is not null)
+            await _repo.RevokeRefreshTokenAsync(stored.RefreshTokenId);
     }
 
     public async Task<UserDto?> GetCurrentUserAsync(int userId)
@@ -117,23 +127,29 @@ public class AuthService : IAuthService
     public async Task<(UserDto? User, string? Error)> UpdateProfileAsync(int userId, UpdateProfileRequestDto dto)
     {
         var username = (dto.Username ?? string.Empty).Trim();
-        if (username.Length == 0) return (null, "USERNAME_REQUIRED");
-        if (username.Length > 100) return (null, "USERNAME_TOO_LONG");
+        if (username.Length == 0)
+            return (null, "USERNAME_REQUIRED");
+        if (username.Length > 100)
+            return (null, "USERNAME_TOO_LONG");
 
         var user = await _repo.GetByIdAsync(userId);
-        if (user is null || user.Status != UserStatus.Active) return (null, "USER_NOT_FOUND");
+        if (user is null || user.Status != UserStatus.Active)
+            return (null, "USER_NOT_FOUND");
 
-        if (user.Username != username) await _repo.UpdateUsernameAsync(userId, username);
+        if (user.Username != username)
+            await _repo.UpdateUsernameAsync(userId, username);
         user.Username = username;
         return (UserMapper.ToDto(user), null);
     }
 
     public async Task<(bool Success, string? Error)> SetPasswordAsync(int userId, SetPasswordRequestDto dto)
     {
-        if (CheckNewPassword(dto.NewPassword, dto.ConfirmNewPassword) is { } invalid) return (false, invalid);
+        if (CheckNewPassword(dto.NewPassword, dto.ConfirmNewPassword) is { } invalid)
+            return (false, invalid);
 
         var user = await _repo.GetByIdAsync(userId);
-        if (user is null || user.Status != UserStatus.Active) return (false, "USER_NOT_FOUND");
+        if (user is null || user.Status != UserStatus.Active)
+            return (false, "USER_NOT_FOUND");
 
         // Nếu đã có mật khẩu thì phải dùng luồng đổi mật khẩu (ChangePassword) có xác nhận mật khẩu cũ
         if (!string.IsNullOrEmpty(user.PasswordHash))
@@ -145,10 +161,12 @@ public class AuthService : IAuthService
 
     public async Task<(bool Success, string? Error)> ChangePasswordAsync(int userId, ChangePasswordRequestDto dto)
     {
-        if (CheckNewPassword(dto.NewPassword, dto.ConfirmNewPassword) is { } invalid) return (false, invalid);
+        if (CheckNewPassword(dto.NewPassword, dto.ConfirmNewPassword) is { } invalid)
+            return (false, invalid);
 
         var user = await _repo.GetByIdAsync(userId);
-        if (user is null || user.Status != UserStatus.Active) return (false, "USER_NOT_FOUND");
+        if (user is null || user.Status != UserStatus.Active)
+            return (false, "USER_NOT_FOUND");
 
         if (string.IsNullOrWhiteSpace(dto.OldPassword))
         {
@@ -157,9 +175,14 @@ public class AuthService : IAuthService
         }
         else
         {
-            if (dto.OldPassword == dto.NewPassword) return (false, "SAME_AS_OLD_PASSWORD");
-            if (string.IsNullOrEmpty(user.PasswordHash) || !BCrypt.Net.BCrypt.Verify(dto.OldPassword, user.PasswordHash))
+            if (dto.OldPassword == dto.NewPassword)
+                return (false, "SAME_AS_OLD_PASSWORD");
+            if (
+                string.IsNullOrEmpty(user.PasswordHash) || !BCrypt.Net.BCrypt.Verify(dto.OldPassword, user.PasswordHash)
+            )
+            {
                 return (false, "INVALID_OLD_PASSWORD");
+            }
         }
 
         await SaveNewPasswordAsync(userId, dto.NewPassword);
@@ -172,7 +195,8 @@ public class AuthService : IAuthService
         var user = await _repo.GetByEmailAsync(normalizedEmail);
 
         // Chống lộ thông tin tài khoản (Anti-user enumeration)
-        if (user is null || user.Status != UserStatus.Active) return (true, null);
+        if (user is null || user.Status != UserStatus.Active)
+            return (true, null);
 
         var lastCreated = await _repo.GetLastOtpCreationTimeAsync(normalizedEmail);
         if (lastCreated is not null && (DateTime.UtcNow - lastCreated.Value).TotalSeconds < OtpCooldownSeconds)
@@ -187,7 +211,7 @@ public class AuthService : IAuthService
             OtpHash = _jwt.HashToken(otp),
             ExpiresAt = DateTime.UtcNow.AddMinutes(expiryMinutes),
             AttemptsCount = 0,
-            IsUsed = false
+            IsUsed = false,
         };
 
         await _repo.CreatePasswordResetOtpAsync(otpRecord);
@@ -197,15 +221,19 @@ public class AuthService : IAuthService
 
     public async Task<(bool Success, string? Error)> ResetPasswordAsync(ResetPasswordRequestDto dto)
     {
-        if (CheckNewPassword(dto.NewPassword, dto.ConfirmNewPassword) is { } invalid) return (false, invalid);
+        if (CheckNewPassword(dto.NewPassword, dto.ConfirmNewPassword) is { } invalid)
+            return (false, invalid);
 
         var normalizedEmail = dto.Email.Trim().ToLowerInvariant();
         var user = await _repo.GetByEmailAsync(normalizedEmail);
-        if (user is null || user.Status != UserStatus.Active) return (false, "USER_NOT_FOUND");
+        if (user is null || user.Status != UserStatus.Active)
+            return (false, "USER_NOT_FOUND");
 
         var activeOtp = await _repo.GetActiveOtpAsync(normalizedEmail);
-        if (activeOtp is null) return (false, "OTP_EXPIRED_OR_NOT_FOUND");
-        if (activeOtp.AttemptsCount >= MaxOtpAttempts) return (false, "OTP_MAX_ATTEMPTS_EXCEEDED");
+        if (activeOtp is null)
+            return (false, "OTP_EXPIRED_OR_NOT_FOUND");
+        if (activeOtp.AttemptsCount >= MaxOtpAttempts)
+            return (false, "OTP_MAX_ATTEMPTS_EXCEEDED");
 
         var inputHash = _jwt.HashToken(dto.Otp.Trim());
         if (inputHash != activeOtp.OtpHash)
@@ -223,10 +251,17 @@ public class AuthService : IAuthService
     public async Task<(AuthResponseDto? Response, string? Error)> GoogleLoginAsync(string idToken)
     {
         var payload = await _googleAuth.ValidateTokenAsync(idToken);
-        if (payload is null || !payload.EmailVerified ||
-            string.IsNullOrWhiteSpace(payload.Subject) || payload.Subject.Length > 100 ||
-            string.IsNullOrWhiteSpace(payload.Email) || payload.Email.Trim().Length > 255)
+        if (
+            payload is null
+            || !payload.EmailVerified
+            || string.IsNullOrWhiteSpace(payload.Subject)
+            || payload.Subject.Length > 100
+            || string.IsNullOrWhiteSpace(payload.Email)
+            || payload.Email.Trim().Length > 255
+        )
+        {
             return (null, "INVALID_GOOGLE_TOKEN");
+        }
 
         var user = await _repo.GetByGoogleIdAsync(payload.Subject);
         if (user is null)
@@ -235,8 +270,10 @@ public class AuthService : IAuthService
             user = await _repo.GetByEmailAsync(normalizedEmail);
             if (user is not null)
             {
-                if (user.Status != UserStatus.Active) return (null, "ACCOUNT_LOCKED");
-                if (!string.IsNullOrEmpty(user.GoogleId)) return (null, "INVALID_GOOGLE_TOKEN");
+                if (user.Status != UserStatus.Active)
+                    return (null, "ACCOUNT_LOCKED");
+                if (!string.IsNullOrEmpty(user.GoogleId))
+                    return (null, "INVALID_GOOGLE_TOKEN");
                 if (await _repo.LinkGoogleIdAsync(user.UserId, payload.Subject) != 1)
                     return (null, "INVALID_GOOGLE_TOKEN");
                 user.GoogleId = payload.Subject;
@@ -244,7 +281,8 @@ public class AuthService : IAuthService
             else
             {
                 var username = !string.IsNullOrWhiteSpace(payload.Name) ? payload.Name.Trim() : "Google User";
-                if (username.Length > 100) username = username[..100];
+                if (username.Length > 100)
+                    username = username[..100];
                 var newUser = new Users
                 {
                     Username = username,
@@ -252,14 +290,16 @@ public class AuthService : IAuthService
                     PasswordHash = null,
                     Role = UserRole.LEARNER,
                     Status = UserStatus.Active,
-                    GoogleId = payload.Subject
+                    GoogleId = payload.Subject,
                 };
                 user = await _repo.CreateUserAsync(newUser);
-                if (user is null) return (null, "EMAIL_EXISTS");
+                if (user is null)
+                    return (null, "EMAIL_EXISTS");
             }
         }
 
-        if (user.Status != UserStatus.Active) return (null, "ACCOUNT_LOCKED");
+        if (user.Status != UserStatus.Active)
+            return (null, "ACCOUNT_LOCKED");
 
         var (response, token) = CreateAuthResponse(user);
         await _repo.AddRefreshTokenAsync(token);
@@ -274,7 +314,7 @@ public class AuthService : IAuthService
         {
             UserId = user.UserId,
             TokenHash = tokenHash,
-            ExpiresAt = refreshExpiresAt
+            ExpiresAt = refreshExpiresAt,
         };
 
         var response = new AuthResponseDto
@@ -283,7 +323,7 @@ public class AuthService : IAuthService
             RefreshToken = refreshToken,
             ExpiresAt = expiresAt,
             RefreshExpiresAt = refreshExpiresAt,
-            User = UserMapper.ToDto(user)
+            User = UserMapper.ToDto(user),
         };
 
         return (response, token);
@@ -291,7 +331,9 @@ public class AuthService : IAuthService
 
     // Mã lỗi nếu mật khẩu mới không hợp lệ (xác nhận không khớp, quá 72 byte); null nếu hợp lệ.
     private static string? CheckNewPassword(string password, string confirm) =>
-        password != confirm ? "PASSWORD_MISMATCH" : IsTooLong(password) ? "PASSWORD_TOO_LONG" : null;
+        password != confirm ? "PASSWORD_MISMATCH"
+        : IsTooLong(password) ? "PASSWORD_TOO_LONG"
+        : null;
 
     // Lưu mật khẩu mới và đăng xuất mọi thiết bị.
     private async Task SaveNewPasswordAsync(int userId, string password)

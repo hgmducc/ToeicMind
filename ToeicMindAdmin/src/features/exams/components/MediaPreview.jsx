@@ -128,12 +128,20 @@ export function MediaPreview({ media, accessToken, label = 'Media' }) {
           <p className="field-error" role="alert">
             {state.error}
           </p>
-          <button type="button" className="btn btn-sm btn-outline" disabled={state.loading} onClick={retry}>
+          <button
+            type="button"
+            className="btn btn-sm btn-outline"
+            disabled={state.loading}
+            onClick={retry}
+          >
             {state.loading ? 'Đang tải…' : 'Thử lại'}
           </button>
         </>
       ) : (
-        <span className="media-preview-status" style={{ fontSize: '12px', color: 'var(--color-muted)' }}>
+        <span
+          className="media-preview-status"
+          style={{ fontSize: '12px', color: 'var(--color-muted)' }}
+        >
           {state.loading || visible ? `Đang tải ${label}…` : `Chuẩn bị ${label}…`}
         </span>
       )}

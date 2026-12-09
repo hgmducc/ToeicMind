@@ -6,10 +6,16 @@ export function useStoredState(key, initial) {
     try {
       const raw = window.localStorage.getItem(key)
       return raw === null ? initial : JSON.parse(raw)
-    } catch { return initial }
+    } catch {
+      return initial
+    }
   })
   useEffect(() => {
-    try { window.localStorage.setItem(key, JSON.stringify(value)) } catch { /* Storage bị chặn. */ }
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value))
+    } catch {
+      /* Storage bị chặn. */
+    }
   }, [key, value])
   return [value, setValue]
 }

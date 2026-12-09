@@ -10,6 +10,7 @@ namespace ToeicMind.Controllers;
 public class AuthController : ApiControllerBase
 {
     private readonly IAuthService _auth;
+
     public AuthController(IAuthService auth) => _auth = auth;
 
     [AllowAnonymous]
@@ -17,13 +18,14 @@ public class AuthController : ApiControllerBase
     public async Task<IActionResult> Register(RegisterRequestDto dto)
     {
         var (user, error) = await _auth.RegisterAsync(dto);
-        if (error is null) return StatusCode(StatusCodes.Status201Created, user);
+        if (error is null)
+            return StatusCode(StatusCodes.Status201Created, user);
 
         var message = error switch
         {
             "EMAIL_EXISTS" => "Email đã tồn tại",
             "PASSWORD_MISMATCH" => "Mật khẩu xác nhận không khớp",
-            _ => "Mật khẩu không được vượt quá 72 byte UTF-8"
+            _ => "Mật khẩu không được vượt quá 72 byte UTF-8",
         };
 
         var body = ErrorBody(error, message);
@@ -39,8 +41,9 @@ public class AuthController : ApiControllerBase
         {
             var message = error switch
             {
-                "NO_PASSWORD_SET" => "Tài khoản được đăng ký bằng Google và chưa thiết lập mật khẩu. Vui lòng đăng nhập bằng Google hoặc thiết lập mật khẩu.",
-                _ => "Email hoặc mật khẩu không đúng, hoặc tài khoản đã bị khóa"
+                "NO_PASSWORD_SET" =>
+                    "Tài khoản được đăng ký bằng Google và chưa thiết lập mật khẩu. Vui lòng đăng nhập bằng Google hoặc thiết lập mật khẩu.",
+                _ => "Email hoặc mật khẩu không đúng, hoặc tài khoản đã bị khóa",
             };
 
             var body = ErrorBody(error, message);
@@ -80,14 +83,15 @@ public class AuthController : ApiControllerBase
     public async Task<IActionResult> UpdateMe(UpdateProfileRequestDto dto)
     {
         var (user, error) = await _auth.UpdateProfileAsync(UserId, dto);
-        if (error is null) return Ok(user);
+        if (error is null)
+            return Ok(user);
 
         var message = error switch
         {
             "USERNAME_REQUIRED" => "Tên hiển thị không được để trống",
             "USERNAME_TOO_LONG" => "Tên hiển thị không được vượt quá 100 ký tự",
             "USER_NOT_FOUND" => "Người dùng không tồn tại hoặc tài khoản đã bị khóa",
-            _ => "Không thể cập nhật hồ sơ"
+            _ => "Không thể cập nhật hồ sơ",
         };
 
         var body = ErrorBody(error, message);
@@ -99,7 +103,14 @@ public class AuthController : ApiControllerBase
     {
         var (success, error) = await _auth.SetPasswordAsync(UserId, dto);
         if (success)
-            return Ok(new { message = "Thiết lập mật khẩu thành công. Các phiên đăng nhập trên thiết bị khác đã được đăng xuất." });
+        {
+            return Ok(
+                new
+                {
+                    message = "Thiết lập mật khẩu thành công. Các phiên đăng nhập trên thiết bị khác đã được đăng xuất.",
+                }
+            );
+        }
 
         var message = error switch
         {
@@ -107,7 +118,7 @@ public class AuthController : ApiControllerBase
             "PASSWORD_MISMATCH" => "Mật khẩu xác nhận không khớp",
             "PASSWORD_TOO_LONG" => "Mật khẩu không được vượt quá 72 byte UTF-8",
             "USER_NOT_FOUND" => "Người dùng không tồn tại hoặc tài khoản đã bị khóa",
-            _ => "Không thể thiết lập mật khẩu"
+            _ => "Không thể thiết lập mật khẩu",
         };
 
         var body = ErrorBody(error, message);
@@ -119,7 +130,11 @@ public class AuthController : ApiControllerBase
     {
         var (success, error) = await _auth.ChangePasswordAsync(UserId, dto);
         if (success)
-            return Ok(new { message = "Đổi mật khẩu thành công. Các phiên đăng nhập trên thiết bị khác đã được đăng xuất." });
+        {
+            return Ok(
+                new { message = "Đổi mật khẩu thành công. Các phiên đăng nhập trên thiết bị khác đã được đăng xuất." }
+            );
+        }
 
         var message = error switch
         {
@@ -128,7 +143,7 @@ public class AuthController : ApiControllerBase
             "OLD_PASSWORD_REQUIRED" => "Vui lòng nhập mật khẩu cũ để xác thực",
             "PASSWORD_MISMATCH" => "Mật khẩu xác nhận không khớp",
             "PASSWORD_TOO_LONG" => "Mật khẩu không được vượt quá 72 byte UTF-8",
-            _ => "Yêu cầu đổi mật khẩu không hợp lệ"
+            _ => "Yêu cầu đổi mật khẩu không hợp lệ",
         };
 
         var body = ErrorBody(error, message);
@@ -141,12 +156,20 @@ public class AuthController : ApiControllerBase
     {
         var (success, error) = await _auth.ForgotPasswordAsync(dto.Email);
         if (success)
-            return Ok(new { code = "OTP_SENT", message = "Nếu email hợp lệ, mã OTP xác thực đã được gửi đến hộp thư của bạn." });
+        {
+            return Ok(
+                new
+                {
+                    code = "OTP_SENT",
+                    message = "Nếu email hợp lệ, mã OTP xác thực đã được gửi đến hộp thư của bạn.",
+                }
+            );
+        }
 
         var message = error switch
         {
             "OTP_COOLDOWN" => "Vui lòng đợi 60 giây trước khi yêu cầu gửi lại mã OTP mới",
-            _ => "Không thể gửi mã OTP. Vui lòng thử lại sau"
+            _ => "Không thể gửi mã OTP. Vui lòng thử lại sau",
         };
 
         var body = ErrorBody(error, message);
@@ -164,11 +187,12 @@ public class AuthController : ApiControllerBase
         var message = error switch
         {
             "OTP_EXPIRED_OR_NOT_FOUND" => "Mã OTP không tồn tại hoặc đã hết hạn",
-            "OTP_MAX_ATTEMPTS_EXCEEDED" => "Bạn đã nhập sai mã OTP quá số lần cho phép (5 lần). Vui lòng yêu cầu mã OTP mới",
+            "OTP_MAX_ATTEMPTS_EXCEEDED" =>
+                "Bạn đã nhập sai mã OTP quá số lần cho phép (5 lần). Vui lòng yêu cầu mã OTP mới",
             "INVALID_OTP" => "Mã OTP không chính xác",
             "PASSWORD_MISMATCH" => "Mật khẩu xác nhận không khớp",
             "PASSWORD_TOO_LONG" => "Mật khẩu không được vượt quá 72 byte UTF-8",
-            _ => "Yêu cầu đặt lại mật khẩu không hợp lệ"
+            _ => "Yêu cầu đặt lại mật khẩu không hợp lệ",
         };
 
         return BadRequest(ErrorBody(error, message));
@@ -179,18 +203,20 @@ public class AuthController : ApiControllerBase
     public async Task<IActionResult> GoogleLogin(GoogleLoginRequestDto dto)
     {
         var (response, error) = await _auth.GoogleLoginAsync(dto.IdToken);
-        if (error is null) return Ok(response);
+        if (error is null)
+            return Ok(response);
 
         var message = error switch
         {
             "ACCOUNT_LOCKED" => "Tài khoản của bạn đã bị khóa",
             "EMAIL_EXISTS" => "Không thể hoàn tất đăng ký với tài khoản Google này",
-            _ => "Xác thực tài khoản Google không thành công hoặc token đã hết hạn"
+            _ => "Xác thực tài khoản Google không thành công hoặc token đã hết hạn",
         };
 
         return Unauthorized(ErrorBody(error, message));
     }
 
-    // Thông báo của auth theo từng luồng (cùng một mã có thể có thông báo khác nhau tùy luồng) nên không dùng bảng ApiErrors; chỉ dùng chung dạng JSON lỗi.
+    // Thông báo của auth theo từng luồng (cùng một mã có thể có thông báo khác nhau tùy luồng) nên không dùng bảng
+    // ApiErrors; chỉ dùng chung dạng JSON lỗi.
     private object ErrorBody(string? code, string message) => ApiErrors.Body(HttpContext, code, message);
 }

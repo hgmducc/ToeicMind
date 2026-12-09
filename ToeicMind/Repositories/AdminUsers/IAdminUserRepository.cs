@@ -4,7 +4,13 @@ namespace ToeicMind.Repositories.AdminUsers;
 public interface IAdminUserRepository
 {
     // Danh sách có lọc, mới nhất trước; trả kèm tổng số bản ghi khớp bộ lọc.
-    Task<(List<UserWithSessions> Items, int TotalCount)> ListAsync(string? search, UserRole? role, string? status, int page, int pageSize);
+    Task<(List<UserWithSessions> Items, int TotalCount)> ListAsync(
+        string? search,
+        UserRole? role,
+        string? status,
+        int page,
+        int pageSize
+    );
 
     // Một người dùng kèm số phiên đang mở.
     Task<UserWithSessions?> GetAsync(int userId);

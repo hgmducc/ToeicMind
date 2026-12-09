@@ -31,16 +31,35 @@ export function Dialog({ title, description, onClose, children, size = 'md', dis
       data-size={size}
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
-      onCancel={(event) => { event.preventDefault(); if (dismissible) onClose?.() }}
-      onClick={(event) => { if (dismissible && event.target === event.currentTarget) onClose?.() }}
+      onCancel={(event) => {
+        event.preventDefault()
+        if (dismissible) onClose?.()
+      }}
+      onClick={(event) => {
+        if (dismissible && event.target === event.currentTarget) onClose?.()
+      }}
     >
       <div className="dialog-body">
         <header className="dialog-head">
           <div>
-            <h2 className="dialog-title" id={titleId}>{title}</h2>
-            {description && <p className="dialog-desc" id={descriptionId}>{description}</p>}
+            <h2 className="dialog-title" id={titleId}>
+              {title}
+            </h2>
+            {description && (
+              <p className="dialog-desc" id={descriptionId}>
+                {description}
+              </p>
+            )}
           </div>
-          <button type="button" className="icon-btn" aria-label="Đóng" onClick={onClose} disabled={!dismissible}><Icon name="x" size={18} /></button>
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label="Đóng"
+            onClick={onClose}
+            disabled={!dismissible}
+          >
+            <Icon name="x" size={18} />
+          </button>
         </header>
         {children}
       </div>

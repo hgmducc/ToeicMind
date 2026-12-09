@@ -15,13 +15,13 @@
 @import './styles/shared/04-google-modal.css';
 @import './styles/shared/05-account-pages.css';
 
-@import './styles/admin/01-layout.css';            /* Khung trang, thanh bên, vùng nội dung */
-@import './styles/admin/02-dashboard-kpi.css';     /* Ô số liệu trang Tổng quan */
-@import './styles/admin/03-exam-editor.css';       /* Tải lên & biên soạn đề */
-@import './styles/admin/04-controls.css';          /* Nút, hộp thoại, bảng, thanh thao tác */
-@import './styles/admin/05-admin-components.css';  /* Thành phần nghiệp vụ dùng lại */
-@import './styles/admin/06-pages.css';             /* Người dùng, báo lỗi, Tổng quan, VIP */
-@import './styles/admin/07-design-overrides.css';  /* Ghi đè theo quy chuẩn thiết kế 2.0 */
-@import './styles/admin/08-account-vip.css';       /* Tài khoản Admin, hộp thoại VIP */
-@import './styles/admin/09-grammar-preview.css';   /* Bài ngữ pháp trong khung soạn */
-@import './styles/placement.css';                  /* Kiểm tra đầu vào */
+@import './styles/admin/01-layout.css'; /* Khung trang, thanh bên, vùng nội dung */
+@import './styles/admin/02-dashboard-kpi.css'; /* Ô số liệu trang Tổng quan */
+@import './styles/admin/03-exam-editor.css'; /* Tải lên & biên soạn đề */
+@import './styles/admin/04-controls.css'; /* Nút, hộp thoại, bảng, thanh thao tác */
+@import './styles/admin/05-admin-components.css'; /* Thành phần nghiệp vụ dùng lại */
+@import './styles/admin/06-pages.css'; /* Người dùng, báo lỗi, Tổng quan, VIP */
+@import './styles/admin/07-design-overrides.css'; /* Ghi đè theo quy chuẩn thiết kế 2.0 */
+@import './styles/admin/08-account-vip.css'; /* Tài khoản Admin, hộp thoại VIP */
+@import './styles/admin/09-grammar-preview.css'; /* Bài ngữ pháp trong khung soạn */
+@import './styles/placement.css'; /* Kiểm tra đầu vào */

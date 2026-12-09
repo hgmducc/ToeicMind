@@ -1,27 +1,73 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readLastBank, saveLastBank } from '../src/features/bank/bankSession.js'
-import { MODE_OF, alignWords, flipAccuracy, normWord, pickHidden, sentenceAccuracy, wordsOf } from '../src/features/dictation/dictationText.js'
-import { positionKey, readExamOptions, readPosition, writeExamOptions, writePosition } from '../src/features/exams/examOptions.js'
+import {
+  MODE_OF,
+  alignWords,
+  flipAccuracy,
+  normWord,
+  pickHidden,
+  sentenceAccuracy,
+  wordsOf,
+} from '../src/features/dictation/dictationText.js'
+import {
+  positionKey,
+  readExamOptions,
+  readPosition,
+  writeExamOptions,
+  writePosition,
+} from '../src/features/exams/examOptions.js'
 
 const fakeStorage = () => {
   const values = new Map()
-  return { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, String(value)), removeItem: (key) => values.delete(key), values }
+  return {
+    getItem: (key) => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, String(value)),
+    removeItem: (key) => values.delete(key),
+    values,
+  }
 }
 
 test('dictation words are compared without case, punctuation or curly quotes', () => {
   assert.equal(normWord('Hello,'), 'hello')
   assert.equal(normWord('don’t'), "don't")
-  assert.deepEqual(wordsOf('  When is   the next  meeting? '), ['When', 'is', 'the', 'next', 'meeting?'])
+  assert.deepEqual(wordsOf('  When is   the next  meeting? '), [
+    'When',
+    'is',
+    'the',
+    'next',
+    'meeting?',
+  ])
   assert.deepEqual(wordsOf(''), [])
 })
 
 test('alignment marks the reference words found in order and tolerates insertions and omissions', () => {
   const reference = 'the next meeting is on monday'.split(' ')
   assert.deepEqual(alignWords(reference, reference), [true, true, true, true, true, true])
-  assert.deepEqual(alignWords(reference, 'the meeting is monday'.split(' ')), [true, false, true, true, false, true])
-  assert.deepEqual(alignWords(reference, 'wrong words only'.split(' ')), [false, false, false, false, false, false])
-  assert.deepEqual(alignWords(reference, ['extra', ...reference]), [true, true, true, true, true, true])
+  assert.deepEqual(alignWords(reference, 'the meeting is monday'.split(' ')), [
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+  ])
+  assert.deepEqual(alignWords(reference, 'wrong words only'.split(' ')), [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+  ])
+  assert.deepEqual(alignWords(reference, ['extra', ...reference]), [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+  ])
 })
 
 test('sentence accuracy is the share of reference words typed in order', () => {
@@ -35,13 +81,19 @@ test('sentence accuracy is the share of reference words typed in order', () => {
 test('hidden words are stable per clip, respect the percentage and prefer words of three or more letters', () => {
   const words = wordsOf('When is the next meeting scheduled for Monday morning')
   const first = pickHidden(words, 11, 50)
-  assert.deepEqual([...first].sort(), [...pickHidden(words, 11, 50)].sort(), 'cùng clip cho cùng kết quả')
+  assert.deepEqual(
+    [...first].sort(),
+    [...pickHidden(words, 11, 50)].sort(),
+    'cùng clip cho cùng kết quả',
+  )
   assert.notDeepEqual([...first].sort(), [...pickHidden(words, 12, 50)].sort())
   assert.equal(pickHidden(words, 11, 100).size, words.length)
   for (const percent of [30, 50, 70]) {
     const hidden = pickHidden(words, 5, percent)
     assert.ok(hidden.size >= 1)
-    for (const index of hidden) assert.ok(normWord(words[index]).length >= 3, `${words[index]} quá ngắn để ẩn`)
+    for (const index of hidden) {
+      assert.ok(normWord(words[index]).length >= 3, `${words[index]} quá ngắn để ẩn`)
+    }
   }
   assert.equal(pickHidden(['a', 'b'], 1, 30).size, 1, 'luôn ẩn ít nhất một từ')
 })
@@ -59,13 +111,39 @@ test('dictation modes map to what the backend stores, and flip mode scores by wo
 
 test('exam options default to on, persist, and survive broken storage', () => {
   const storage = fakeStorage()
-  assert.deepEqual(readExamOptions(storage), { autoDirections: true, autoNext: true, skipDirections: false })
+  assert.deepEqual(readExamOptions(storage), {
+    autoDirections: true,
+    autoNext: true,
+    skipDirections: false,
+  })
   writeExamOptions({ autoDirections: false, autoNext: true }, storage)
-  assert.deepEqual(readExamOptions(storage), { autoDirections: false, autoNext: true, skipDirections: false })
+  assert.deepEqual(readExamOptions(storage), {
+    autoDirections: false,
+    autoNext: true,
+    skipDirections: false,
+  })
   storage.setItem('toeicmind_fe_exam_options', '{broken')
-  assert.deepEqual(readExamOptions(storage), { autoDirections: true, autoNext: true, skipDirections: false })
-  const blocked = { getItem() { throw new Error('blocked') }, setItem() { throw new Error('blocked') }, removeItem() { throw new Error('blocked') } }
-  assert.deepEqual(readExamOptions(blocked), { autoDirections: true, autoNext: true, skipDirections: false })
+  assert.deepEqual(readExamOptions(storage), {
+    autoDirections: true,
+    autoNext: true,
+    skipDirections: false,
+  })
+  const blocked = {
+    getItem() {
+      throw new Error('blocked')
+    },
+    setItem() {
+      throw new Error('blocked')
+    },
+    removeItem() {
+      throw new Error('blocked')
+    },
+  }
+  assert.deepEqual(readExamOptions(blocked), {
+    autoDirections: true,
+    autoNext: true,
+    skipDirections: false,
+  })
   assert.doesNotThrow(() => writeExamOptions({ autoDirections: true, autoNext: true }, blocked))
 })
 

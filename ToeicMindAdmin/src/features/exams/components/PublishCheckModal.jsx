@@ -30,7 +30,9 @@ export function PublishCheckModal({
       }}
     >
       <div className="modal-header">
-        <h2 id="publish-modal-title">{isValid ? 'Đề đủ điều kiện xuất bản' : 'Kết quả kiểm tra xuất bản'}</h2>
+        <h2 id="publish-modal-title">
+          {isValid ? 'Đề đủ điều kiện xuất bản' : 'Kết quả kiểm tra xuất bản'}
+        </h2>
         <button
           type="button"
           className="modal-close-btn"

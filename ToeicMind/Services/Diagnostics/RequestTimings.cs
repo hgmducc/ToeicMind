@@ -14,19 +14,31 @@ public class RequestTimings
     public async Task<T> MeasureAsync<T>(string name, Func<Task<T>> step)
     {
         var start = Stopwatch.GetTimestamp();
-        try { return await step(); }
-        finally { _steps.Add((name, Stopwatch.GetElapsedTime(start).TotalMilliseconds)); }
+        try
+        {
+            return await step();
+        }
+        finally
+        {
+            _steps.Add((name, Stopwatch.GetElapsedTime(start).TotalMilliseconds));
+        }
     }
 
     public T Measure<T>(string name, Func<T> step)
     {
         var start = Stopwatch.GetTimestamp();
-        try { return step(); }
-        finally { _steps.Add((name, Stopwatch.GetElapsedTime(start).TotalMilliseconds)); }
+        try
+        {
+            return step();
+        }
+        finally
+        {
+            _steps.Add((name, Stopwatch.GetElapsedTime(start).TotalMilliseconds));
+        }
     }
 
     public void Note(string name) => _steps.Add((name, 0));
 
-    public string ToHeader() => string.Join(", ",
-        _steps.Select(s => $"{s.Name};dur={s.Ms.ToString("0.0", CultureInfo.InvariantCulture)}"));
+    public string ToHeader() =>
+        string.Join(", ", _steps.Select(s => $"{s.Name};dur={s.Ms.ToString("0.0", CultureInfo.InvariantCulture)}"));
 }

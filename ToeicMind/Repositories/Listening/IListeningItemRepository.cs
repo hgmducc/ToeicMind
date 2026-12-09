@@ -16,7 +16,15 @@ public interface IListeningItemRepository
     Task<bool> SetDeletedAsync(int itemId, bool deleted);
     Task<short> NextSeqAsync(int itemId);
     Task<(int? ClipId, string? Error)> AddClipAsync(ListeningClip clip);
-    Task<string?> UpdateClipAsync(int itemId, int clipId, short seqNo, string role, string transcriptEn, string? translationVi, string? speaker);
+    Task<string?> UpdateClipAsync(
+        int itemId,
+        int clipId,
+        short seqNo,
+        string role,
+        string transcriptEn,
+        string? translationVi,
+        string? speaker
+    );
     Task<bool> DeleteClipAsync(int itemId, int clipId);
     Task<string?> SaveClipAudioAsync(MediaFile media);
     Task<bool> IsMediaKeyRegisteredAsync(string key);

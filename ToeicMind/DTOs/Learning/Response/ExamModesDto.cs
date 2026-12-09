@@ -6,6 +6,7 @@ public class ExamModesDto
     public string ExamCode { get; set; } = string.Empty;
     public string Title { get; set; } = string.Empty;
     public int ExamSetId { get; set; }
+
     // FREE hoặc VIP
     public string Access { get; set; } = "FREE";
     public int TotalQuestions { get; set; }

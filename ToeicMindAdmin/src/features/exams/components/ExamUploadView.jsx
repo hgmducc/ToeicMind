@@ -39,8 +39,7 @@ import { ExamPreviewView } from './ExamPreviewView.jsx'
 import { PublishCheckModal } from './PublishCheckModal.jsx'
 import { DirectionsEditor } from './DirectionsEditor.jsx'
 
-
-  // Khóa ghép nhóm: tập số câu của nhóm (duy nhất trong đề)
+// Khóa ghép nhóm: tập số câu của nhóm (duy nhất trong đề)
 const questionKey = (group) =>
   (group.questions || [])
     .map((q) => Number(q.questionNo))
@@ -57,7 +56,10 @@ const hasPendingMedia = (group) =>
 function mergeLocalMedia(serverGroups, localGroups) {
   const byKey = new Map(localGroups.map((l) => [questionKey(l), l]))
   return serverGroups.map((s) =>
-    fromServerGroup(s, byKey.get(questionKey(s)) || localGroups.find((l) => l.groupOrder === s.groupOrder)),
+    fromServerGroup(
+      s,
+      byKey.get(questionKey(s)) || localGroups.find((l) => l.groupOrder === s.groupOrder),
+    ),
   )
 }
 
@@ -76,7 +78,7 @@ function buildMediaJobs(token, { examId, examCode }, groups) {
   for (const g of groups) {
     const label = `nhóm câu ${g.groupOrder}`
     const fileName = groupMediaName(examCode, g)
-    if (g.audioFile)
+    if (g.audioFile) {
       jobs.push({
         label: `Audio ${label}`,
         run: () => uploadGroupMedia(token, examId, g.groupId, g.audioFile, { fileName }),
@@ -84,20 +86,34 @@ function buildMediaJobs(token, { examId, examCode }, groups) {
           g.audioFile = null
         },
       })
-    for (const s of g.audioSegments || [])
-      if (s.audioFile)
+    }
+    for (const s of g.audioSegments || []) {
+      if (s.audioFile) {
         jobs.push({
           label: `Clip ${s.clip_id} (${label})`,
           run: () =>
-            uploadSegmentMedia(token, examId, g.groupId, s.clipId, s.audioFile, `${fileName}_s${String(s.seq).padStart(2, '0')}`),
+            uploadSegmentMedia(
+              token,
+              examId,
+              g.groupId,
+              s.clipId,
+              s.audioFile,
+              `${fileName}_s${String(s.seq).padStart(2, '0')}`,
+            ),
           done: () => {
             s.audioFile = null
           },
         })
-    for (const [i, file] of (g.imageFiles || []).entries())
+      }
+    }
+    for (const [i, file] of (g.imageFiles || []).entries()) {
       jobs.push({
         label: `Ảnh ${file.name} (${label})`,
-        run: () => uploadGroupMedia(token, examId, g.groupId, file, { fileName, sortOrder: Math.min(i + 1, 255) }),
+        run: () =>
+          uploadGroupMedia(token, examId, g.groupId, file, {
+            fileName,
+            sortOrder: Math.min(i + 1, 255),
+          }),
         done: () => {
           const index = g.imageFiles.indexOf(file)
           if (index >= 0) {
@@ -106,6 +122,7 @@ function buildMediaJobs(token, { examId, examCode }, groups) {
           }
         },
       })
+    }
   }
   return jobs
 }
@@ -121,7 +138,13 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
   const [catalog, setCatalog] = useState({}),
     [sets, setSets] = useState([]),
     [groups, setGroups] = useState([])
-  const [meta, setMeta] = useState({ examSetId: '', examCode: '', title: '', description: '', accessLevel: '' })
+  const [meta, setMeta] = useState({
+    examSetId: '',
+    examCode: '',
+    title: '',
+    description: '',
+    accessLevel: '',
+  })
   const currentSet = sets.find((s) => String(s.examSetId) === String(meta.examSetId))
   const [savedExam, setSavedExam] = useState(null),
     [sourceErrors, setSourceErrors] = useState([]),
@@ -176,13 +199,15 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
     }
   }, [examId, retry])
   useEffect(() => {
-    for (const g of groups)
+    for (const g of groups) {
       for (const url of [
         g.audioPreviewUrl,
         ...(g.imagePreviewUrls || []),
         ...(g.audioSegments || []).map((s) => s.previewUrl),
-      ])
+      ]) {
         if (url?.startsWith('blob:')) resources.current.add(url)
+      }
+    }
   }, [groups])
   useEffect(() => {
     const urls = resources.current
@@ -222,7 +247,9 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
       ])
       .filter(Boolean),
   )
-  const unusedFiles = savedExam ? [] : (folder?.mediaFiles || []).filter((m) => !linkedFiles.has(m.file))
+  const unusedFiles = savedExam
+    ? []
+    : (folder?.mediaFiles || []).filter((m) => !linkedFiles.has(m.file))
   const lastPage = Math.max(1, Math.ceil(filtered.length / 5)),
     currentPage = Math.min(page, lastPage)
 
@@ -235,10 +262,11 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
     let nextFolder
     try {
       nextFolder = parseFolderFiles(files)
-      if (nextFolder.excelFiles.length > 1)
+      if (nextFolder.excelFiles.length > 1) {
         throw new Error(
           'Thư mục có nhiều file Excel. Hãy giữ một file chính hoặc dùng “Chọn Excel và media”.',
         )
+      }
       const nextWorkbook = await parseExcelQuestions(nextFolder.excelFile)
       const nextGroups = convertRowsToGroups(
         nextWorkbook.rows,
@@ -257,7 +285,10 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
       setIssuesVisible(true)
       contentDirty.current = true
       markDirty()
-      setMeta((m) => ({ ...m, title: m.title || nextFolder.excelFile.name.replace(/\.[^.]+$/, '') }))
+      setMeta((m) => ({
+        ...m,
+        title: m.title || nextFolder.excelFile.name.replace(/\.[^.]+$/, ''),
+      }))
       setNotice({
         kind: 'info',
         text: `Đã đọc ${nextWorkbook.rows.length} câu và ${Object.keys(nextWorkbook.sourceSheets).length} sheet. Dữ liệu đang ở bước xem trước, chưa lưu lên hệ thống.`,
@@ -288,7 +319,9 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
     const used = new Set(groups.flatMap((g) => g.questions.map((q) => q.questionNo)))
     const first = PART_STARTS[activePart - 1],
       end = first + PART_COUNTS[activePart - 1]
-    const questionNo = Array.from({ length: end - first }, (_, i) => i + first).find((n) => !used.has(n))
+    const questionNo = Array.from({ length: end - first }, (_, i) => i + first).find(
+      (n) => !used.has(n),
+    )
     if (!questionNo) {
       setNotice({ kind: 'error', text: 'Part này đã đủ số câu. Hãy sửa nhóm đang có.' })
       return
@@ -330,7 +363,10 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
     busyRef.current = true
     setBusy(true)
     try {
-      const created = await createAdminExamSet(tokenRef.current, { name: newSet.trim(), description: null })
+      const created = await createAdminExamSet(tokenRef.current, {
+        name: newSet.trim(),
+        description: null,
+      })
       setSets((all) => [...all, created])
       updateMeta('examSetId', created.examSetId)
       setNewSet('')
@@ -398,7 +434,11 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
           failures.push({
             message: `${job.label}: ${err.message}${err.code ? ` (${err.code})` : ''}`,
           })
-          if (err?.status === 401 || err?.code === 'UNAUTHORIZED' || err?.code === 'INVALID_REFRESH_TOKEN') {
+          if (
+            err?.status === 401 ||
+            err?.code === 'UNAUTHORIZED' ||
+            err?.code === 'INVALID_REFRESH_TOKEN'
+          ) {
             break
           }
         }
@@ -408,10 +448,17 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
       stored = mergeLocalMedia(await getAdminExamGroups(token, exam.examId), stored)
       const listening = stored.filter((g) => g.partNo <= 4)
       const missingAudio = listening.filter((g) => !g.media?.some((m) => m.mediaType === 'AUDIO'))
-      const missingImage = stored.filter((g) => g.partNo === 1 && !g.media?.some((m) => m.mediaType === 'IMAGE'))
+      const missingImage = stored.filter(
+        (g) => g.partNo === 1 && !g.media?.some((m) => m.mediaType === 'IMAGE'),
+      )
       const problems = [
         ...(countMismatch
-          ? [{ message: 'Số liệu đọc lại từ máy chủ lệch bản xem trước. Nội dung đã lưu; hãy kiểm tra lại nhóm câu.' }]
+          ? [
+              {
+                message:
+                  'Số liệu đọc lại từ máy chủ lệch bản xem trước. Nội dung đã lưu; hãy kiểm tra lại nhóm câu.',
+              },
+            ]
           : []),
         ...failures,
         ...unmatched.map((l) => ({
@@ -503,13 +550,17 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
       (g) =>
         g.groupId === issue.groupId ||
         g.questions.some(
-          (q) => (q.questionId === issue.questionId && issue.questionId) || q.questionNo === issue.questionNo,
+          (q) =>
+            (q.questionId === issue.questionId && issue.questionId) ||
+            q.questionNo === issue.questionNo,
         ),
     )
     const part = issue.partNo || group?.partNo
     if (!part) return
     setActivePart(part)
-    const index = groups.filter((g) => g.partNo === part).findIndex((g) => g.tempId === group?.tempId)
+    const index = groups
+      .filter((g) => g.partNo === part)
+      .findIndex((g) => g.tempId === group?.tempId)
     setPage(index < 0 ? 1 : Math.floor(index / 5) + 1)
     setTimeout(
       () =>
@@ -521,7 +572,7 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
   }
 
   if (loading) return <p role="status">Đang tải danh mục và nội dung đề…</p>
-  if (!catalog.parts)
+  if (!catalog.parts) {
     return (
       <>
         <ApiNotice notice={notice} />
@@ -530,9 +581,17 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
         </button>
       </>
     )
+  }
   // Trang xem trước dùng dữ liệu đã lưu, nên chỉ mở khi không còn thay đổi chưa lưu
-  if (previewing && savedExam)
-    return <ExamPreviewView accessToken={accessToken} examId={savedExam.examId} onBack={() => setPreviewing(false)} />
+  if (previewing && savedExam) {
+    return (
+      <ExamPreviewView
+        accessToken={accessToken}
+        examId={savedExam.examId}
+        onBack={() => setPreviewing(false)}
+      />
+    )
+  }
   return (
     <div className="exam-upload-page">
       <div className="admin-section-heading">
@@ -548,12 +607,19 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
             type="button"
             className="btn btn-outline"
             disabled={busy || !savedExam || dirty}
-            title={!savedExam || dirty ? 'Lưu nội dung trước khi xem trước' : 'Xem đề như bài thi thật'}
+            title={
+              !savedExam || dirty ? 'Lưu nội dung trước khi xem trước' : 'Xem đề như bài thi thật'
+            }
             onClick={() => setPreviewing(true)}
           >
             Xem trước đề
           </button>
-          <button type="button" className="btn btn-outline" disabled={busy} onClick={onNavigateToExams}>
+          <button
+            type="button"
+            className="btn btn-outline"
+            disabled={busy}
+            onClick={onNavigateToExams}
+          >
             Danh sách đề
           </button>
         </div>
@@ -604,14 +670,22 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
           >
             <h3>Thả thư mục chứa Excel, audio và ảnh vào đây</h3>
             <p>
-              Đọc Questions, Vocab, Audio_Segments và giữ đủ các sheet nguồn. Có thể chọn riêng Excel để kiểm
-              tra nội dung trước.
+              Đọc Questions, Vocab, Audio_Segments và giữ đủ các sheet nguồn. Có thể chọn riêng
+              Excel để kiểm tra nội dung trước.
             </p>
             <div className="admin-actions">
-              <button type="button" className="btn btn-primary" onClick={() => folderRef.current.click()}>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => folderRef.current.click()}
+              >
                 Chọn thư mục bộ đề
               </button>
-              <button type="button" className="btn btn-outline" onClick={() => fileRef.current.click()}>
+              <button
+                type="button"
+                className="btn btn-outline"
+                onClick={() => fileRef.current.click()}
+              >
                 Chọn Excel và media
               </button>
             </div>
@@ -656,8 +730,8 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
           </div>
           {counts.clips < counts.segments && (
             <p className="field-error">
-              Còn {counts.segments - counts.clips} phân đoạn chưa có tệp. Mở Audio cắt của nhóm để chọn tệp
-              còn thiếu.
+              Còn {counts.segments - counts.clips} phân đoạn chưa có tệp. Mở Audio cắt của nhóm để
+              chọn tệp còn thiếu.
             </p>
           )}
           {!!unusedFiles.length && (
@@ -712,8 +786,13 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
             </label>
             <label>
               Quyền truy cập đề
-              <select value={meta.accessLevel || ''} onChange={(e) => updateMeta('accessLevel', e.target.value)}>
-                <option value="">Theo bộ đề{currentSet ? ` (${ACCESS_LABEL[currentSet.examAccess] || ''})` : ''}</option>
+              <select
+                value={meta.accessLevel || ''}
+                onChange={(e) => updateMeta('accessLevel', e.target.value)}
+              >
+                <option value="">
+                  Theo bộ đề{currentSet ? ` (${ACCESS_LABEL[currentSet.examAccess] || ''})` : ''}
+                </option>
                 <option value="FREE">Miễn phí — mọi tài khoản đã đăng nhập</option>
                 <option value="VIP">VIP — trả phí để mở khóa</option>
               </select>
@@ -733,7 +812,11 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
               <>
                 <label>
                   Tạo bộ đề mới
-                  <input value={newSet} maxLength={200} onChange={(e) => setNewSet(e.target.value)} />
+                  <input
+                    value={newSet}
+                    maxLength={200}
+                    onChange={(e) => setNewSet(e.target.value)}
+                  />
                 </label>
                 <button
                   type="button"
@@ -755,7 +838,11 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
       </fieldset>
       {!!inputIssues.length && (
         <section className="admin-card">
-          <button type="button" className="text-button" onClick={() => setIssuesVisible(!issuesVisible)}>
+          <button
+            type="button"
+            className="text-button"
+            onClick={() => setIssuesVisible(!issuesVisible)}
+          >
             {inputIssues.length} lỗi dữ liệu cần sửa {issuesVisible ? '▲' : '▼'}
           </button>
           {issuesVisible && (
@@ -770,7 +857,11 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
                     </strong>
                     : {issue.message}
                   </span>
-                  <button type="button" className="btn btn-sm btn-outline" onClick={() => jump(issue)}>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-outline"
+                    onClick={() => jump(issue)}
+                  >
                     Đến lỗi
                   </button>
                 </div>
@@ -796,8 +887,10 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
             >
               Part {i + 1}
               <span>
-                {groups.filter((g) => g.partNo === i + 1).reduce((n, g) => n + g.questions.length, 0)}/
-                {standard}
+                {groups
+                  .filter((g) => g.partNo === i + 1)
+                  .reduce((n, g) => n + g.questions.length, 0)}
+                /{standard}
               </span>
             </button>
           ))}
@@ -849,7 +942,11 @@ export function ExamUploadView({ session, examId, onDirtyChange, onNavigateToExa
         </div>
       </section>
       {savedExam && (
-        <DirectionsEditor accessToken={accessToken} examId={savedExam.examId} readOnly={readOnly || busy} />
+        <DirectionsEditor
+          accessToken={accessToken}
+          examId={savedExam.examId}
+          readOnly={readOnly || busy}
+        />
       )}
       <div className="editor-sticky-bar">
         <span role="status">

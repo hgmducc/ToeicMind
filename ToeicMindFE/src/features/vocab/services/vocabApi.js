@@ -6,13 +6,17 @@ export const getVocabSetExams = (examSetId) => api.get(`/vocab/sets/${examSetId}
 export const getVocabWords = (query) => api.get('/vocab/words', query)
 export const getStudySession = (query) => api.get('/vocab/study', query)
 // grade: 0 Quên, 1 Khó, 2 Nhớ, 3 Dễ — máy chủ tính lịch ôn kế tiếp (SM-2 cải biên).
-// kind EASY: từ mới được xếp Dễ ở bước phân loại → máy chủ hẹn 2 lượt kiểm tra lại. Từ đang chờ kiểm tra được máy chủ tự chấm như lượt kiểm tra.
-export const reviewVocab = (vocabId, grade, kind = 'REVIEW') => api.post(`/vocab/${vocabId}/review`, kind === 'REVIEW' ? { grade } : { grade, kind })
+// kind EASY: từ mới được xếp Dễ ở bước phân loại → máy chủ hẹn 2 lượt kiểm tra lại. Từ đang chờ
+// kiểm tra được máy chủ tự chấm như lượt kiểm tra.
+export const reviewVocab = (vocabId, grade, kind = 'REVIEW') =>
+  api.post(`/vocab/${vocabId}/review`, kind === 'REVIEW' ? { grade } : { grade, kind })
 
 // Người học tự đánh dấu đã thuộc (bỏ đánh dấu = reviewVocab(id, 0): từ về lại Đang học).
-export const markVocabKnown = (vocabId) => api.post(`/vocab/${vocabId}/review`, { grade: 3, kind: 'KNOWN' })
+export const markVocabKnown = (vocabId) =>
+  api.post(`/vocab/${vocabId}/review`, { grade: 3, kind: 'KNOWN' })
 
-// Bộ từ riêng của người học. Id 0 = nhóm "Từ đã lưu trước đây" (từ lưu trước khi có bộ riêng, không đổi tên/xóa được).
+// Bộ từ riêng của người học. Id 0 = nhóm "Từ đã lưu trước đây" (từ lưu trước khi có bộ riêng, không
+// đổi tên/xóa được).
 export const getMySets = () => api.get('/me/vocabulary/sets')
 export const createMySet = (name) => api.post('/me/vocabulary/sets', { name })
 export const renameMySet = (id, name) => api.put(`/me/vocabulary/sets/${id}`, { name })

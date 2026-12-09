@@ -26,4 +26,6 @@ Backend HTTP mặc định ở `http://localhost:5078`. Tham khảo `.env.exampl
 - [LEARNER_INTEGRATION.md](docs/LEARNER_INTEGRATION.md): trang và API của giao diện người học, luồng học từ vựng 2–3 dạng câu hỏi, **hướng dẫn test thanh toán VNPay**, bằng chứng kiểm tra và hạn chế.
 - [AGENTS.md](AGENTS.md): chỉ dẫn làm việc với repository.
 
+Định dạng code: `npm run format` (Prettier: không dấu chấm phẩy, nháy đơn, dòng tối đa 100 ký tự; cấu hình trong `.prettierrc.json`), `npm run format:check` chỉ kiểm tra. Thân `if`/`for`/`while` trải trên nhiều dòng luôn có `{ }`; chú thích dài tự xuống dòng `//` mới vì Prettier không ngắt chú thích. Trong VS Code, cài tiện ích Prettier (được gợi ý trong `.vscode/extensions.json` ở thư mục gốc) và bật Format on Save.
+
 Lệnh kiểm tra: `npm test` (đơn vị), `npm run lint`, `npm run build`, `npm run check:payment` (cấu hình thanh toán VNPay, không in bí mật) và `npm run test:ui` (Chromium + backend giả; cần Playwright, xem LEARNER_INTEGRATION.md mục 5). Xem bản build bằng `npm run preview`. Lệnh build kiểm tra đóng gói frontend, không thay thế kiểm thử với backend thật.

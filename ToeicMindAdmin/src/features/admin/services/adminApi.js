@@ -15,13 +15,18 @@ const qs = (params) => {
 
 /* Người dùng */
 export const getAdminUsers = (token, { page = 1, pageSize = 10, search, role, status } = {}) =>
-  getJson(`/admin/users${qs({ page, pageSize, search: search?.trim(), role, status })}`, auth(token))
+  getJson(
+    `/admin/users${qs({ page, pageSize, search: search?.trim(), role, status })}`,
+    auth(token),
+  )
 export const getAdminUsersSummary = (token) => getJson('/admin/users/summary', auth(token))
 export const createAdminUser = (token, body) => postJson('/admin/users', body, auth(token))
 export const changeAdminUserRole = (token, id, role) =>
   putJson(`/admin/users/${id}/role`, { role }, auth(token))
-export const lockAdminUser = (token, id) => putJson(`/admin/users/${id}/status`, { status: 'LOCKED' }, auth(token))
-export const unlockAdminUser = (token, id) => putJson(`/admin/users/${id}/status`, { status: 'ACTIVE' }, auth(token))
+export const lockAdminUser = (token, id) =>
+  putJson(`/admin/users/${id}/status`, { status: 'LOCKED' }, auth(token))
+export const unlockAdminUser = (token, id) =>
+  putJson(`/admin/users/${id}/status`, { status: 'ACTIVE' }, auth(token))
 export const revokeAdminUserSessions = (token, id) =>
   postJson(`/admin/users/${id}/revoke-sessions`, {}, auth(token))
 export const getAdminUserStats = (token, id) => getJson(`/admin/users/${id}/stats`, auth(token))
@@ -35,12 +40,14 @@ export const getAdminDashboard = (token, { days = 30, limit = 5, minAnswers = 5 
 /* Báo lỗi */
 export const getAdminReports = (token, { page = 1, pageSize = 10, status } = {}) =>
   getJson(`/admin/reports${qs({ page, pageSize, status })}`, auth(token))
-export const updateAdminReport = (token, id, body) => putJson(`/admin/reports/${id}`, body, auth(token))
+export const updateAdminReport = (token, id, body) =>
+  putJson(`/admin/reports/${id}`, body, auth(token))
 
 /* Media theo vị trí */
 import { uploadMultipart } from '../../../lib/apiClient.js'
 
-export const getMediaSlots = (token, examId) => getJson(`/admin/exams/${examId}/media-slots`, auth(token))
+export const getMediaSlots = (token, examId) =>
+  getJson(`/admin/exams/${examId}/media-slots`, auth(token))
 
 // uploadPath do backend trả về có thể bắt đầu bằng /api; apiClient đã có sẵn tiền tố đó.
 export function uploadToSlot(token, slot, file) {
@@ -55,32 +62,60 @@ export function uploadToSlot(token, slot, file) {
 /* VIP: gói bán, đơn thanh toán, cấp/thu hồi thủ công */
 export const getVipPlans = (token) => getJson('/admin/vip/plans', auth(token))
 export const createVipPlan = (token, body) => postJson('/admin/vip/plans', body, auth(token))
-export const updateVipPlan = (token, id, body) => putJson(`/admin/vip/plans/${id}`, body, auth(token))
+export const updateVipPlan = (token, id, body) =>
+  putJson(`/admin/vip/plans/${id}`, body, auth(token))
 export const getVipOrders = (token, { page = 1, pageSize = 10, status } = {}) =>
   getJson(`/admin/vip/orders${qs({ page, pageSize, status })}`, auth(token))
-// Cộng thêm ngày (action GRANT, nối tiếp hạn hiện tại) hoặc thu hồi (REVOKE); bắt buộc lý do. Ghi vào lịch sử VIP, không tạo đơn thanh toán.
+// Cộng thêm ngày (action GRANT, nối tiếp hạn hiện tại) hoặc thu hồi (REVOKE); bắt buộc lý do. Ghi
+// vào lịch sử VIP, không tạo đơn thanh toán.
 export const adjustUserVip = (token, userId, { action, days, reason }) =>
-  putJson(`/admin/vip/users/${userId}`, action === 'GRANT' ? { action, days, reason } : { action, reason }, auth(token))
-// Lịch sử VIP của một người dùng (mua gói, được tặng, bị thu hồi) kèm lý do và quản trị viên thực hiện.
-export const getUserVipHistory = (token, userId) => getJson(`/admin/vip/users/${userId}/history`, auth(token))
+  putJson(
+    `/admin/vip/users/${userId}`,
+    action === 'GRANT' ? { action, days, reason } : { action, reason },
+    auth(token),
+  )
+// Lịch sử VIP của một người dùng (mua gói, được tặng, bị thu hồi) kèm lý do và quản trị viên thực
+// hiện.
+export const getUserVipHistory = (token, userId) =>
+  getJson(`/admin/vip/users/${userId}/history`, auth(token))
 
 /* Kiểm tra đầu vào (CHG-007): ghép bài từ nhóm câu của đề đã xuất bản, bật một bài cho người học */
 export const getPlacementTests = (token) => getJson('/admin/placement-tests', auth(token))
 export const getPlacementTest = (token, id) => getJson(`/admin/placement-tests/${id}`, auth(token))
 export const savePlacementTest = (token, id, body) =>
-  id ? putJson(`/admin/placement-tests/${id}`, body, auth(token)) : postJson('/admin/placement-tests', body, auth(token))
-export const deletePlacementTest = (token, id) => deleteJson(`/admin/placement-tests/${id}`, auth(token))
-export const getPlacementCandidates = (token, { page = 1, pageSize = 10, partNo, examId, levelNo, categoryId, search } = {}) =>
-  getJson(`/admin/placement-tests/candidates${qs({ page, pageSize, partNo, examId, levelNo, categoryId, search: search?.trim() })}`, auth(token))
-export const generatePlacement = (token, body) => postJson('/admin/placement-tests/generate', body, auth(token))
+  id
+    ? putJson(`/admin/placement-tests/${id}`, body, auth(token))
+    : postJson('/admin/placement-tests', body, auth(token))
+export const deletePlacementTest = (token, id) =>
+  deleteJson(`/admin/placement-tests/${id}`, auth(token))
+export const getPlacementCandidates = (
+  token,
+  { page = 1, pageSize = 10, partNo, examId, levelNo, categoryId, search } = {},
+) =>
+  getJson(
+    `/admin/placement-tests/candidates${qs({ page, pageSize, partNo, examId, levelNo, categoryId, search: search?.trim() })}`,
+    auth(token),
+  )
+export const generatePlacement = (token, body) =>
+  postJson('/admin/placement-tests/generate', body, auth(token))
 
 /* Bài ngữ pháp (UC-25): 15 chủ điểm cố định của Part 5, nhiều bài mỗi chủ điểm, xóa mềm/khôi phục */
 export const getGrammarTopics = (token) => getJson('/admin/grammar-articles/topics', auth(token))
-export const getGrammarArticles = (token, { page = 1, pageSize = 10, categoryId, search, isDeleted } = {}) =>
-  getJson(`/admin/grammar-articles${qs({ page, pageSize, categoryId, search: search?.trim(), isDeleted: isDeleted || undefined })}`, auth(token))
-export const getGrammarArticle = (token, id) => getJson(`/admin/grammar-articles/${id}`, auth(token))
+export const getGrammarArticles = (
+  token,
+  { page = 1, pageSize = 10, categoryId, search, isDeleted } = {},
+) =>
+  getJson(
+    `/admin/grammar-articles${qs({ page, pageSize, categoryId, search: search?.trim(), isDeleted: isDeleted || undefined })}`,
+    auth(token),
+  )
+export const getGrammarArticle = (token, id) =>
+  getJson(`/admin/grammar-articles/${id}`, auth(token))
 export const saveGrammarArticle = (token, id, body) =>
-  id ? putJson(`/admin/grammar-articles/${id}`, body, auth(token)) : postJson('/admin/grammar-articles', body, auth(token))
-export const deleteGrammarArticle = (token, id) => deleteJson(`/admin/grammar-articles/${id}`, auth(token))
-export const restoreGrammarArticle = (token, id) => postJson(`/admin/grammar-articles/${id}/restore`, {}, auth(token))
-
+  id
+    ? putJson(`/admin/grammar-articles/${id}`, body, auth(token))
+    : postJson('/admin/grammar-articles', body, auth(token))
+export const deleteGrammarArticle = (token, id) =>
+  deleteJson(`/admin/grammar-articles/${id}`, auth(token))
+export const restoreGrammarArticle = (token, id) =>
+  postJson(`/admin/grammar-articles/${id}/restore`, {}, auth(token))

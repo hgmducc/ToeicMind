@@ -8,13 +8,15 @@ import { onboardingRedirect } from '../features/plan/planModel.js'
 import { useProfileGate } from '../features/plan/useProfileGate.js'
 import { safeReturnPath } from './learnerRoutes.js'
 
-// Trang chọn cách học cũ: nay mở thẳng lượt học (tùy chọn nằm trong hộp thoại của lượt học), giữ nguyên phạm vi trên URL.
+// Trang chọn cách học cũ: nay mở thẳng lượt học (tùy chọn nằm trong hộp thoại của lượt học), giữ
+// nguyên phạm vi trên URL.
 function VocabLearnRedirect() {
   const { search } = useLocation()
   return <Navigate replace to={`/vocab/play${search}`} />
 }
 
-// Mỗi nhóm trang tải theo nhu cầu để bản đầu nhẹ; trang làm bài, nghe chép và từ vựng chỉ tải khi mở.
+// Mỗi nhóm trang tải theo nhu cầu để bản đầu nhẹ; trang làm bài, nghe chép và từ vựng chỉ tải khi
+// mở.
 const TestsPage = lazy(() => import('../features/exams/TestsPage.jsx'))
 const AttemptPage = lazy(() => import('../features/exams/AttemptPage.jsx'))
 const ResultPage = lazy(() => import('../features/exams/ResultPage.jsx'))
@@ -34,20 +36,32 @@ const VipResultPage = lazy(() => import('../features/vip/VipResultPage.jsx'))
 const PlanPage = lazy(() => import('../features/plan/PlanPage.jsx'))
 const PlacementPage = lazy(() => import('../features/plan/PlacementPage.jsx'))
 
-// Vừa đăng nhập xong vẫn đang ở /login: chuyển tới trang người dùng định mở (state.from) hoặc trang chủ.
+// Vừa đăng nhập xong vẫn đang ở /login: chuyển tới trang người dùng định mở (state.from) hoặc trang
+// chủ.
 function AfterLogin() {
   const { state } = useLocation()
   return <Navigate to={safeReturnPath(state?.from)} replace />
 }
 
-export default function LearnerRoutes({ session, onLogout, onUpdateUser, onReplaceSession, onSetPassword, onSessionExpired }) {
-  // Tài khoản chưa đặt mục tiêu (mới đăng ký/đăng nhập lần đầu) phải thiết lập ở /welcome trước khi dùng các trang khác.
+export default function LearnerRoutes({
+  session,
+  onLogout,
+  onUpdateUser,
+  onReplaceSession,
+  onSetPassword,
+  onSessionExpired,
+}) {
+  // Tài khoản chưa đặt mục tiêu (mới đăng ký/đăng nhập lần đầu) phải thiết lập ở /welcome trước khi
+  // dùng các trang khác.
   const gate = useProfileGate(session.user?.userId)
   const location = useLocation()
   if (gate.status === 'loading') return <Loading label="Đang tải hồ sơ học tập…" />
   const redirect = onboardingRedirect(gate.status, location.pathname)
   if (redirect) {
-    const from = location.pathname === '/login' ? location.state?.from : `${location.pathname}${location.search}`
+    const from =
+      location.pathname === '/login'
+        ? location.state?.from
+        : `${location.pathname}${location.search}`
     return <Navigate to={redirect} replace state={{ from }} />
   }
 
@@ -55,7 +69,17 @@ export default function LearnerRoutes({ session, onLogout, onUpdateUser, onRepla
     <Suspense fallback={<Loading />}>
       <Routes>
         <Route path="/" element={<HomePage session={session} />} />
-        <Route path="/welcome" element={<WelcomePage session={session} required={gate.status === 'required'} onProfileSaved={gate.markSet} onLogout={onLogout} />} />
+        <Route
+          path="/welcome"
+          element={
+            <WelcomePage
+              session={session}
+              required={gate.status === 'required'}
+              onProfileSaved={gate.markSet}
+              onLogout={onLogout}
+            />
+          }
+        />
         {/* Đã đăng nhập thì các đường dẫn xác thực không còn ý nghĩa. */}
         <Route path="/login" element={<AfterLogin />} />
         <Route path="/forgot-password" element={<Navigate to="/" replace />} />
@@ -87,7 +111,16 @@ export default function LearnerRoutes({ session, onLogout, onUpdateUser, onRepla
         <Route path="/vip/result" element={<VipResultPage />} />
         <Route
           path="/account"
-          element={<UserInfoPage session={session} onLogout={onLogout} onUpdateUser={onUpdateUser} onReplaceSession={onReplaceSession} onSetPassword={onSetPassword} onSessionExpired={onSessionExpired} />}
+          element={
+            <UserInfoPage
+              session={session}
+              onLogout={onLogout}
+              onUpdateUser={onUpdateUser}
+              onReplaceSession={onReplaceSession}
+              onSetPassword={onSetPassword}
+              onSessionExpired={onSessionExpired}
+            />
+          }
         />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

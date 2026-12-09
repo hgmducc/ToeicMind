@@ -11,6 +11,7 @@ namespace ToeicMind.Controllers;
 public class AdminGrammarArticlesController : ApiControllerBase
 {
     private readonly IGrammarArticleService _articles;
+
     public AdminGrammarArticlesController(IGrammarArticleService articles) => _articles = articles;
 
     // ArticleId null = chủ điểm chưa có bài
@@ -18,7 +19,8 @@ public class AdminGrammarArticlesController : ApiControllerBase
     public async Task<IActionResult> Topics() => Ok(await _articles.GetTopicsAsync());
 
     [HttpGet]
-    public async Task<IActionResult> List([FromQuery] GrammarArticleListRequestDto query) => Ok(await _articles.ListAsync(query));
+    public async Task<IActionResult> List([FromQuery] GrammarArticleListRequestDto query) =>
+        Ok(await _articles.ListAsync(query));
 
     [HttpGet("{id:int:min(1)}")]
     public async Task<IActionResult> Get(int id) => Respond(await _articles.GetAsync(id, true));
@@ -28,7 +30,8 @@ public class AdminGrammarArticlesController : ApiControllerBase
         Respond(await _articles.SaveAsync(null, dto), StatusCodes.Status201Created);
 
     [HttpPut("{id:int:min(1)}")]
-    public async Task<IActionResult> Update(int id, SaveGrammarArticleRequestDto dto) => Respond(await _articles.SaveAsync(id, dto));
+    public async Task<IActionResult> Update(int id, SaveGrammarArticleRequestDto dto) =>
+        Respond(await _articles.SaveAsync(id, dto));
 
     [HttpDelete("{id:int:min(1)}")]
     public async Task<IActionResult> Delete(int id) => Respond(await _articles.SetDeletedAsync(id, true));

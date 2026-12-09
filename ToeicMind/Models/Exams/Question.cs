@@ -25,5 +25,7 @@ public class Question
     public QuestionGroup Group { get; set; } = null!;
     public List<QuestionOption> Options { get; set; } = [];
     public List<VocabularyContext> Vocabularies { get; set; } = [];
-    [NotMapped] public bool ReplaceVocabularies { get; set; }
+
+    [NotMapped]
+    public bool ReplaceVocabularies { get; set; }
 }

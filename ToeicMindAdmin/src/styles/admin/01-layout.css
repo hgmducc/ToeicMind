@@ -25,7 +25,9 @@
   height: 100dvh;
   z-index: 20;
   flex-shrink: 0;
-  transition: width 0.2s ease, transform 0.2s ease;
+  transition:
+    width 0.2s ease,
+    transform 0.2s ease;
 }
 
 .admin-sidebar-header {
@@ -67,14 +69,14 @@
   color: var(--color-ink);
 }
 
-.admin-nav-item[data-active="true"] {
+.admin-nav-item[data-active='true'] {
   background-color: var(--color-panel);
   color: var(--color-primary);
   font-weight: 700;
 }
 
-.admin-nav-item[data-active="true"]::before {
-  content: "";
+.admin-nav-item[data-active='true']::before {
+  content: '';
   position: absolute;
   left: 0;
   top: 8px;

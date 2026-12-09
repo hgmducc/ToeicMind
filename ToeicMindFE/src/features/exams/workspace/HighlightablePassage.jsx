@@ -2,7 +2,13 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useStoredState } from '../../../hooks/useStoredState.js'
 import { sanitizeHtml } from '../../../lib/sanitize.js'
-import { containsHighlight, getPassageSelection, passageVersion, renderHighlights, toggleHighlight } from './passageHighlights.js'
+import {
+  containsHighlight,
+  getPassageSelection,
+  passageVersion,
+  renderHighlights,
+  toggleHighlight,
+} from './passageHighlights.js'
 
 const EMPTY = []
 
@@ -36,10 +42,23 @@ export function HighlightablePassage({ html, storageKey }) {
         return
       }
 
-      const top = Math.max(0, pane?.getBoundingClientRect().top ?? 0, header?.getBoundingClientRect().bottom ?? 0)
-      const bottom = Math.min(window.innerHeight, pane?.getBoundingClientRect().bottom ?? window.innerHeight, footer?.getBoundingClientRect().top ?? window.innerHeight)
-      const line = Array.from(selection.range.getClientRects()).filter((rect) => rect.width && rect.bottom > top && rect.top < bottom).at(-1)
-      if (!line) { setTarget(null); return }
+      const top = Math.max(
+        0,
+        pane?.getBoundingClientRect().top ?? 0,
+        header?.getBoundingClientRect().bottom ?? 0,
+      )
+      const bottom = Math.min(
+        window.innerHeight,
+        pane?.getBoundingClientRect().bottom ?? window.innerHeight,
+        footer?.getBoundingClientRect().top ?? window.innerHeight,
+      )
+      const line = Array.from(selection.range.getClientRects())
+        .filter((rect) => rect.width && rect.bottom > top && rect.top < bottom)
+        .at(-1)
+      if (!line) {
+        setTarget(null)
+        return
+      }
 
       const buttonRoom = (action.current?.offsetHeight || 44) + 8
       const above = line.bottom + buttonRoom > bottom && line.top - buttonRoom >= top
@@ -88,16 +107,33 @@ export function HighlightablePassage({ html, storageKey }) {
 
   return (
     <div className="study-passage-highlight" onKeyDown={onKeyDown}>
-      <p id={hintId} className="study-passage-highlight-hint muted small">Bôi chọn chữ để tô sáng hoặc bỏ tô.</p>
-      <div ref={passage} className="passage study-passage" lang="en" tabIndex={0} aria-describedby={hintId}
-        dangerouslySetInnerHTML={content} />
+      <p id={hintId} className="study-passage-highlight-hint muted small">
+        Bôi chọn chữ để tô sáng hoặc bỏ tô.
+      </p>
+      <div
+        ref={passage}
+        className="passage study-passage"
+        lang="en"
+        tabIndex={0}
+        aria-describedby={hintId}
+        dangerouslySetInnerHTML={content}
+      />
       {target && (
-        <button ref={action} type="button" className="btn btn-primary study-passage-highlight-action" data-above={target.above}
-          style={{ top: target.y }} onPointerDown={(event) => event.preventDefault()} onClick={applyHighlight}>
+        <button
+          ref={action}
+          type="button"
+          className="btn btn-primary study-passage-highlight-action"
+          data-above={target.above}
+          style={{ top: target.y }}
+          onPointerDown={(event) => event.preventDefault()}
+          onClick={applyHighlight}
+        >
           {remove ? 'Bỏ tô sáng' : 'Tô sáng'}
         </button>
       )}
-      <span className="sr-only" role="status">{message}</span>
+      <span className="sr-only" role="status">
+        {message}
+      </span>
     </div>
   )
 }

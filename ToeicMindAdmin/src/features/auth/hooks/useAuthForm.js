@@ -57,7 +57,8 @@ export default function useAuthForm(isAdmin, { onSuccess, onRegisterSuccess } = 
           setNotice({
             kind: 'success',
             title: 'Tạo tài khoản thành công!',
-            message: 'Bạn đã sẵn sàng bắt đầu hành trình cùng ToeicMind. Hãy đăng nhập bằng tài khoản vừa tạo.',
+            message:
+              'Bạn đã sẵn sàng bắt đầu hành trình cùng ToeicMind. Hãy đăng nhập bằng tài khoản vừa tạo.',
           })
         }
       } else {
@@ -70,7 +71,8 @@ export default function useAuthForm(isAdmin, { onSuccess, onRegisterSuccess } = 
           setNotice({
             kind: 'error',
             title: 'Tài khoản chưa có quyền truy cập',
-            message: 'Khu vực này chỉ dành cho quản trị viên. Vui lòng sử dụng tài khoản Admin được cấp.',
+            message:
+              'Khu vực này chỉ dành cho quản trị viên. Vui lòng sử dụng tài khoản Admin được cấp.',
           })
           return
         }
@@ -95,7 +97,8 @@ export default function useAuthForm(isAdmin, { onSuccess, onRegisterSuccess } = 
           kind: 'error',
           code: 'NO_PASSWORD_SET',
           title: 'Chưa thiết lập mật khẩu',
-          message: 'Tài khoản này được đăng ký qua Google và chưa có mật khẩu. Vui lòng chọn Đăng nhập với Google!',
+          message:
+            'Tài khoản này được đăng ký qua Google và chưa có mật khẩu. Vui lòng chọn Đăng nhập với Google!',
         })
       } else {
         setNotice({
@@ -116,5 +119,17 @@ export default function useAuthForm(isAdmin, { onSuccess, onRegisterSuccess } = 
     setErrors({})
   }
 
-  return { clearPasswords, mode, values, errors, notice, setNotice, isSubmitting, formRef, switchMode, changeField, submit }
+  return {
+    clearPasswords,
+    mode,
+    values,
+    errors,
+    notice,
+    setNotice,
+    isSubmitting,
+    formRef,
+    switchMode,
+    changeField,
+    submit,
+  }
 }

@@ -1,4 +1,5 @@
 namespace ToeicMind.DTOs.Exams.Response;
+
 public class LevelCatalogDto
 {
     public byte LevelNo { get; set; }

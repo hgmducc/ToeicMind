@@ -3,9 +3,19 @@ import { Icon } from '../../../components/ui/Icon.jsx'
 import DOMPurify from 'dompurify'
 import { ARTICLE_BLOCKS } from '../utils/grammarArticle.js'
 
-// variant 'article': soạn bài ngữ pháp (UC-25) — bỏ mẫu bài đọc TOEIC, thêm tiêu đề phần/mục và các khối cấu trúc, ví dụ, bài tập mẫu, mẹo TOEIC.
-// onRequestExercise(insert): bài ngữ pháp mở form soạn bài tập rồi gọi insert(html) để chèn đúng vị trí con trỏ đã lưu.
-export function PassageEditor({ value = '', onChange, isReadOnly = false, partNo = 7, variant = 'passage', label, onRequestExercise }) {
+// variant 'article': soạn bài ngữ pháp (UC-25) — bỏ mẫu bài đọc TOEIC, thêm tiêu đề phần/mục và các
+// khối cấu trúc, ví dụ, bài tập mẫu, mẹo TOEIC.
+// onRequestExercise(insert): bài ngữ pháp mở form soạn bài tập rồi gọi insert(html) để chèn đúng vị
+// trí con trỏ đã lưu.
+export function PassageEditor({
+  value = '',
+  onChange,
+  isReadOnly = false,
+  partNo = 7,
+  variant = 'passage',
+  label,
+  onRequestExercise,
+}) {
   const article = variant === 'article'
   const areaLabel = label || `Bài đọc Part ${partNo}`
   // 'visual' (render HTML tương tác) hoặc 'html' (mã nguồn raw HTML)
@@ -30,15 +40,31 @@ export function PassageEditor({ value = '', onChange, isReadOnly = false, partNo
     onChange(newHtml)
   }
 
-  // Lưu vị trí con trỏ trong khung soạn trước khi mở hộp thoại (mở hộp thoại làm mất vùng chọn), chèn lại đúng chỗ sau đó.
+  // Lưu vị trí con trỏ trong khung soạn trước khi mở hộp thoại (mở hộp thoại làm mất vùng chọn),
+  // chèn lại đúng chỗ sau đó.
   function requestExercise() {
     const selection = window.getSelection()
     const editor = contentEditableRef.current
-    const saved = editor && selection?.rangeCount && editor.contains(selection.getRangeAt(0).commonAncestorContainer) ? selection.getRangeAt(0).cloneRange() : null
+    const saved =
+      editor &&
+      selection?.rangeCount &&
+      editor.contains(selection.getRangeAt(0).commonAncestorContainer)
+        ? selection.getRangeAt(0).cloneRange()
+        : null
     onRequestExercise((html) => {
-      if (mode === 'html' || !editor) { onChange(`${value || ''}${html}`); return }
+      if (mode === 'html' || !editor) {
+        onChange(`${value || ''}${html}`)
+        return
+      }
       editor.focus()
-      const range = saved || (() => { const r = document.createRange(); r.selectNodeContents(editor); r.collapse(false); return r })()
+      const range =
+        saved ||
+        (() => {
+          const r = document.createRange()
+          r.selectNodeContents(editor)
+          r.collapse(false)
+          return r
+        })()
       selection.removeAllRanges()
       selection.addRange(range)
       executeCommand('insertHTML', html)
@@ -105,7 +131,9 @@ export function PassageEditor({ value = '', onChange, isReadOnly = false, partNo
           </div>
 
           {mode === 'visual' && !isReadOnly && (
-            <span className="passage-hint-badge">✓ Bạn có thể click chuột vào bài đọc để sửa trực tiếp</span>
+            <span className="passage-hint-badge">
+              ✓ Bạn có thể click chuột vào bài đọc để sửa trực tiếp
+            </span>
           )}
         </div>
 
@@ -148,14 +176,72 @@ export function PassageEditor({ value = '', onChange, isReadOnly = false, partNo
             )}
             {article ? (
               <>
-                <button type="button" className="format-tool-btn" onClick={() => executeCommand('formatBlock', '<h2>')} title="Tiêu đề phần (hiện trong mục lục của người học)">Phần (H2)</button>
-                <button type="button" className="format-tool-btn" onClick={() => executeCommand('formatBlock', '<h3>')} title="Tiêu đề mục nhỏ">Mục (H3)</button>
-                <button type="button" className="format-tool-btn" onClick={() => executeCommand('formatBlock', '<p>')} title="Đoạn văn thường">Đoạn văn</button>
-                <button type="button" className="format-tool-btn" onClick={() => executeCommand('insertOrderedList')} title="Danh sách đánh số">1. Danh sách</button>
-                <button type="button" className="format-tool-btn format-tool-btn--accent" onClick={() => executeCommand('insertHTML', ARTICLE_BLOCKS.structure)} title="Chèn khung công thức/cấu trúc">+ Cấu trúc</button>
-                <button type="button" className="format-tool-btn format-tool-btn--accent" onClick={() => executeCommand('insertHTML', ARTICLE_BLOCKS.example)} title="Chèn ví dụ mẫu có dịch nghĩa">+ Ví dụ</button>
-                {onRequestExercise && <button type="button" className="format-tool-btn format-tool-btn--accent" onClick={requestExercise} title="Soạn câu “Thử ngay”: người học bấm chọn đáp án và xem giải thích ngay">+ Bài tập</button>}
-                <button type="button" className="format-tool-btn format-tool-btn--accent" onClick={() => executeCommand('insertHTML', ARTICLE_BLOCKS.tip)} title="Chèn khung mẹo làm bài TOEIC">+ Mẹo TOEIC</button>
+                <button
+                  type="button"
+                  className="format-tool-btn"
+                  onClick={() => executeCommand('formatBlock', '<h2>')}
+                  title="Tiêu đề phần (hiện trong mục lục của người học)"
+                >
+                  Phần (H2)
+                </button>
+                <button
+                  type="button"
+                  className="format-tool-btn"
+                  onClick={() => executeCommand('formatBlock', '<h3>')}
+                  title="Tiêu đề mục nhỏ"
+                >
+                  Mục (H3)
+                </button>
+                <button
+                  type="button"
+                  className="format-tool-btn"
+                  onClick={() => executeCommand('formatBlock', '<p>')}
+                  title="Đoạn văn thường"
+                >
+                  Đoạn văn
+                </button>
+                <button
+                  type="button"
+                  className="format-tool-btn"
+                  onClick={() => executeCommand('insertOrderedList')}
+                  title="Danh sách đánh số"
+                >
+                  1. Danh sách
+                </button>
+                <button
+                  type="button"
+                  className="format-tool-btn format-tool-btn--accent"
+                  onClick={() => executeCommand('insertHTML', ARTICLE_BLOCKS.structure)}
+                  title="Chèn khung công thức/cấu trúc"
+                >
+                  + Cấu trúc
+                </button>
+                <button
+                  type="button"
+                  className="format-tool-btn format-tool-btn--accent"
+                  onClick={() => executeCommand('insertHTML', ARTICLE_BLOCKS.example)}
+                  title="Chèn ví dụ mẫu có dịch nghĩa"
+                >
+                  + Ví dụ
+                </button>
+                {onRequestExercise && (
+                  <button
+                    type="button"
+                    className="format-tool-btn format-tool-btn--accent"
+                    onClick={requestExercise}
+                    title="Soạn câu “Thử ngay”: người học bấm chọn đáp án và xem giải thích ngay"
+                  >
+                    + Bài tập
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="format-tool-btn format-tool-btn--accent"
+                  onClick={() => executeCommand('insertHTML', ARTICLE_BLOCKS.tip)}
+                  title="Chèn khung mẹo làm bài TOEIC"
+                >
+                  + Mẹo TOEIC
+                </button>
               </>
             ) : (
               <>
@@ -197,10 +283,20 @@ export function PassageEditor({ value = '', onChange, isReadOnly = false, partNo
             e.preventDefault()
             if (isReadOnly) return
             const html = e.clipboardData.getData('text/html')
-            if (html) executeCommand('insertHTML', DOMPurify.sanitize(html, { USE_PROFILES: { html: true } }))
-            else executeCommand('insertText', e.clipboardData.getData('text/plain'))
+            if (html) {
+              executeCommand(
+                'insertHTML',
+                DOMPurify.sanitize(html, { USE_PROFILES: { html: true } }),
+              )
+            } else {
+              executeCommand('insertText', e.clipboardData.getData('text/plain'))
+            }
           }}
-          placeholder={article ? 'Nhập hoặc dán nội dung bài học tại đây...' : 'Nhập hoặc dán nội dung đoạn văn bài đọc tại đây...'}
+          placeholder={
+            article
+              ? 'Nhập hoặc dán nội dung bài học tại đây...'
+              : 'Nhập hoặc dán nội dung đoạn văn bài đọc tại đây...'
+          }
         />
       )}
 

@@ -21,10 +21,9 @@ import {
 const root = path.resolve(import.meta.dirname, '..'),
   backend = path.resolve(root, '../ToeicMindBE/ToeicMind')
 const runtime = JSON.parse(
-  (await fs.readFile(path.join(backend, 'artifacts/admin-audit-runtime/runtime.json'), 'utf8')).replace(
-    /^\uFEFF/,
-    '',
-  ),
+  (
+    await fs.readFile(path.join(backend, 'artifacts/admin-audit-runtime/runtime.json'), 'utf8')
+  ).replace(/^\uFEFF/, ''),
 )
 assert.match(runtime.database, /^ToeicMind_AdminAudit_[a-f0-9]{32}$/)
 const base = process.env.ADMIN_UI_URL || 'http://127.0.0.1:5174'
@@ -92,7 +91,9 @@ try {
   for (const name of ['Test_1', 'Test_3']) {
     const dir = path.join(backend, 'Hướng dẫn', name)
     const xlsx = (await fs.readdir(dir)).find((f) => f.endsWith('.xlsx'))
-    const workbook = await parseExcelQuestions(new File([await fs.readFile(path.join(dir, xlsx))], xlsx))
+    const workbook = await parseExcelQuestions(
+      new File([await fs.readFile(path.join(dir, xlsx))], xlsx),
+    )
     async function filesIn(folder) {
       const out = []
       for (const item of await fs.readdir(folder, { withFileTypes: true })) {
@@ -162,11 +163,12 @@ try {
         dimensions.scroll <= dimensions.width + 1,
         `${name} overflow at ${width}: ${JSON.stringify(dimensions)}`,
       )
-      if (width === 320)
+      if (width === 320) {
         await page.screenshot({
           path: path.join(root, `artifacts/admin-audit/${name}-mobile.png`),
           fullPage: false,
         })
+      }
     }
     await page.screenshot({
       path: path.join(root, `artifacts/admin-audit/${name}-wide.png`),
@@ -195,8 +197,9 @@ try {
     [q1.image, imageName],
     [q1.audio, audioName],
     [clip.clip_audio, clipName],
-  ])
+  ]) {
     await fs.copyFile(path.join(originalDir, source), path.join(fixture, name))
+  }
   const wb = XLSX.utils.book_new()
   const data = {
     Questions: [
@@ -216,7 +219,8 @@ try {
         script_en: 'A synthetic transcript.',
         script_vi: 'Bản dịch kiểm thử.',
         explanation: 'Synthetic explanation.',
-        option_explanations: 'A: A person — Đúng.\nB: An object — Sai.\nC: A place — Sai.\nD: A room — Sai.',
+        option_explanations:
+          'A: A person — Đúng.\nB: An object — Sai.\nC: A place — Sai.\nD: A room — Sai.',
       },
     ],
     Vocab: [
@@ -253,16 +257,22 @@ try {
     Dict: [{ field: 'cat', value: 'single_person' }],
     Media: [{ type: 'image', path: imageName }],
   }
-  for (const [name, rows] of Object.entries(data))
+  for (const [name, rows] of Object.entries(data)) {
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), name)
-  await fs.writeFile(path.join(fixture, 'audit.xlsx'), XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' }))
+  }
+  await fs.writeFile(
+    path.join(fixture, 'audit.xlsx'),
+    XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' }),
+  )
   await page.getByRole('button', { name: /^Tải lên & Biên soạn/ }).click()
   await page.getByLabel('Thư mục bộ đề', { exact: true }).setInputFiles(fixture)
   await page.getByText('Đã đọc 1 câu và 5 sheet.', { exact: false }).waitFor()
   await page.getByLabel('Tạo bộ đề mới', { exact: true }).fill('Audit set')
   await page.getByRole('button', { name: 'Tạo bộ đề', exact: true }).click()
   await page.getByRole('button', { name: 'Lưu nội dung và media', exact: true }).click()
-  await page.getByText('Nội dung và các tệp được chọn đã lưu.', { exact: false }).waitFor({ timeout: 120000 })
+  await page
+    .getByText('Nội dung và các tệp được chọn đã lưu.', { exact: false })
+    .waitFor({ timeout: 120000 })
   const saved = (await api('/admin/exams')).data.items[0]
   const stored = (await api(`/admin/exams/${saved.examId}/groups`)).data
   assert.equal(stored.length, 1)
@@ -309,7 +319,9 @@ try {
   await page.keyboard.press('Escape')
   await page.locator('dialog[open]').waitFor({ state: 'hidden' })
   results.checks.push('Real publish-check lists missing content; dialog keyboard Escape works')
-  await page.getByLabel('Lời giải thích chung:', { exact: true }).fill('Updated explanation from browser')
+  await page
+    .getByLabel('Lời giải thích chung:', { exact: true })
+    .fill('Updated explanation from browser')
   await page.locator('.question-vocab-box > summary').click()
   await page.getByRole('button', { name: 'Sửa từ', exact: true }).click()
   await page.getByLabel('Nghĩa trong ngữ cảnh', { exact: true }).fill('nghĩa đã sửa qua giao diện')
@@ -340,12 +352,15 @@ try {
     .locator('details[open]')
     .getByRole('button', { name: 'Tạo bản riêng', exact: true })
     .click()
-  await directions.getByLabel('Hướng dẫn tiếng Anh *', { exact: true }).fill('Audit directions override')
+  await directions
+    .getByLabel('Hướng dẫn tiếng Anh *', { exact: true })
+    .fill('Audit directions override')
   await directions.getByRole('button', { name: 'Lưu bản riêng', exact: true }).click()
   await directions.getByText('Đã cập nhật hướng dẫn.', { exact: true }).waitFor()
   assert.equal(
-    (await api(`/admin/directions?examId=${saved.examId}&effective=true`)).data.find((d) => d.partNo === 1)
-      .examId,
+    (await api(`/admin/directions?examId=${saved.examId}&effective=true`)).data.find(
+      (d) => d.partNo === 1,
+    ).examId,
     saved.examId,
   )
   page.once('dialog', (d) => d.accept())
@@ -355,8 +370,9 @@ try {
     .click()
   await directions.getByText('Part 1 · Mặc định', { exact: true }).waitFor()
   assert.equal(
-    (await api(`/admin/directions?examId=${saved.examId}&effective=true`)).data.find((d) => d.partNo === 1)
-      .examId,
+    (await api(`/admin/directions?examId=${saved.examId}&effective=true`)).data.find(
+      (d) => d.partNo === 1,
+    ).examId,
     null,
   )
   results.checks.push('Real directions override create and soft-delete restores effective default')
@@ -367,7 +383,10 @@ try {
   await page.getByRole('button', { name: 'Tạo bộ đề', exact: true }).click()
   const setRow = page.locator('tr').filter({ hasText: 'Audit CRUD set' })
   await setRow.getByRole('button', { name: 'Sửa bộ đề', exact: true }).click()
-  await page.locator('.edit-set-form').getByLabel('Tên bộ đề *', { exact: true }).fill('Audit CRUD renamed')
+  await page
+    .locator('.edit-set-form')
+    .getByLabel('Tên bộ đề *', { exact: true })
+    .fill('Audit CRUD renamed')
   await page.getByRole('button', { name: 'Lưu bộ đề', exact: true }).click()
   const renamed = page.locator('tr').filter({ hasText: 'Audit CRUD renamed' })
   await renamed.waitFor()
@@ -394,18 +413,24 @@ try {
   await page.locator('tr').filter({ hasText: 'Audit metadata renamed' }).waitFor()
   results.checks.push('Real UI set create/edit/delete/restore and exam delete/restore')
 
-  for (let i = 1; i <= 21; i++)
+  for (let i = 1; i <= 21; i++) {
     assert.equal(
       (
         await api('/admin/exams', {
           method: 'POST',
-          body: JSON.stringify({ examSetId: saved.examSetId, title: `Paging ${String(i).padStart(2, '0')}` }),
+          body: JSON.stringify({
+            examSetId: saved.examSetId,
+            title: `Paging ${String(i).padStart(2, '0')}`,
+          }),
         })
       ).status,
       201,
     )
+  }
   await page.getByRole('button', { name: 'Tải lại', exact: true }).click()
-  const examSection = page.locator('section').filter({ has: page.getByRole('heading', { name: /^Đề thi/ }) })
+  const examSection = page
+    .locator('section')
+    .filter({ has: page.getByRole('heading', { name: /^Đề thi/ }) })
   await examSection.getByText('Trang 1/2 · 22 kết quả', { exact: true }).waitFor()
   await examSection.getByRole('button', { name: 'Sau', exact: true }).click()
   await examSection.getByText('Trang 2/2 · 22 kết quả', { exact: true }).waitFor()
@@ -420,7 +445,9 @@ try {
   }
   await page.keyboard.press('Escape')
   assert.equal(
-    await page.getByRole('button', { name: 'Mở menu điều hướng', exact: true }).getAttribute('aria-expanded'),
+    await page
+      .getByRole('button', { name: 'Mở menu điều hướng', exact: true })
+      .getAttribute('aria-expanded'),
     'false',
   )
   await page.setViewportSize({ width: 1440, height: 1000 })
@@ -438,7 +465,9 @@ try {
   await page.waitForFunction(() =>
     [...document.querySelectorAll('.kpi-value')].every((e) => e.textContent !== '—'),
   )
-  results.checks.push('Mock 503: dashboard shows an error and no fabricated KPIs; retry reloads real totals')
+  results.checks.push(
+    'Mock 503: dashboard shows an error and no fabricated KPIs; retry reloads real totals',
+  )
 
   await page.getByRole('button', { name: /^Tải lên & Biên soạn/ }).click()
   const bad = XLSX.utils.book_new()
@@ -454,23 +483,33 @@ try {
   let clipAttempts = 0,
     importRequests = 0
   const countImports = (request) => {
-    if (new URL(request.url()).pathname === '/api/admin/exams/import' && request.method() === 'POST')
+    if (
+      new URL(request.url()).pathname === '/api/admin/exams/import' &&
+      request.method() === 'POST'
+    ) {
       importRequests++
+    }
   }
   page.on('request', countImports)
   await page.route('**/segments/*/media', async (route) => {
     clipAttempts++
-    if (clipAttempts === 1) return route.fulfill({ status: 503, json: { code: 'STORAGE_UNAVAILABLE' } })
+    if (clipAttempts === 1) {
+      return route.fulfill({ status: 503, json: { code: 'STORAGE_UNAVAILABLE' } })
+    }
     return route.continue()
   })
-  await page.getByRole('button', { name: 'Lưu nội dung và media', exact: true }).evaluate((button) => {
-    button.click()
-    button.click()
-  })
+  await page
+    .getByRole('button', { name: 'Lưu nội dung và media', exact: true })
+    .evaluate((button) => {
+      button.click()
+      button.click()
+    })
   await page.getByText('1 tệp chưa tải được', { exact: false }).waitFor({ timeout: 120000 })
   assert.equal(importRequests, 1)
   await page.getByRole('button', { name: 'Lưu nội dung và media', exact: true }).click()
-  await page.getByText('Nội dung và các tệp được chọn đã lưu.', { exact: false }).waitFor({ timeout: 120000 })
+  await page
+    .getByText('Nội dung và các tệp được chọn đã lưu.', { exact: false })
+    .waitFor({ timeout: 120000 })
   assert.equal(clipAttempts, 2)
   assert.equal(importRequests, 1)
   await page.unroute('**/segments/*/media')
@@ -483,7 +522,10 @@ try {
     'Both real workbooks parsed with exact question/vocab/segment counts and all source sheets',
   )
   results.checks.push('No horizontal overflow at 320/375/760/1024/1440; no browser runtime errors')
-  await fs.writeFile(path.join(root, 'artifacts/admin-audit/results.json'), JSON.stringify(results, null, 2))
+  await fs.writeFile(
+    path.join(root, 'artifacts/admin-audit/results.json'),
+    JSON.stringify(results, null, 2),
+  )
   console.log(
     JSON.stringify(
       {
@@ -507,10 +549,17 @@ try {
     message: error.message,
     notices: page ? await page.locator('.admin-notice').allTextContents() : [],
   }
-  if (page)
-    await page.screenshot({ path: path.join(root, 'artifacts/admin-audit/failure.png'), fullPage: false })
+  if (page) {
+    await page.screenshot({
+      path: path.join(root, 'artifacts/admin-audit/failure.png'),
+      fullPage: false,
+    })
+  }
   throw error
 } finally {
-  await fs.writeFile(path.join(root, 'artifacts/admin-audit/results.json'), JSON.stringify(results, null, 2))
+  await fs.writeFile(
+    path.join(root, 'artifacts/admin-audit/results.json'),
+    JSON.stringify(results, null, 2),
+  )
   await browser.close()
 }

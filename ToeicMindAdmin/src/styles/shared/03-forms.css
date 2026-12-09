@@ -54,7 +54,9 @@
   color: var(--color-muted);
   font-size: var(--text-xs);
   font-weight: 700;
-  transition: background .18s, color .18s;
+  transition:
+    background 0.18s,
+    color 0.18s;
 }
 
 .auth-tab[data-active='true'] {
@@ -64,7 +66,7 @@
 }
 
 .auth-tab:disabled {
-  opacity: .65;
+  opacity: 0.65;
 }
 
 .auth-form {
@@ -102,7 +104,9 @@
   border-radius: var(--radius-control);
   outline: none;
   font-size: var(--text-sm);
-  transition: border-color .15s, box-shadow .15s;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
 }
 
 .field-input::placeholder {
@@ -185,7 +189,10 @@
   font-size: var(--text-sm);
   font-weight: 700;
   margin-top: 5px;
-  transition: background .18s, box-shadow .18s, transform .18s;
+  transition:
+    background 0.18s,
+    box-shadow 0.18s,
+    transform 0.18s;
 }
 
 .submit-button:hover:not(:disabled) {
@@ -199,7 +206,7 @@
 }
 
 .submit-button:disabled {
-  opacity: .65;
+  opacity: 0.65;
 }
 
 .button-spinner {
@@ -208,7 +215,7 @@
   border: 2px solid color-mix(in srgb, var(--color-on-primary) 33%, transparent);
   border-top-color: white;
   border-radius: 50%;
-  animation: spin .7s linear infinite;
+  animation: spin 0.7s linear infinite;
 }
 
 @keyframes spin {
@@ -244,7 +251,7 @@
 }
 
 .text-button:disabled {
-  opacity: .5;
+  opacity: 0.5;
 }
 
 .form-notice {

@@ -2,10 +2,23 @@
 const TIME_ZONE = 'Asia/Ho_Chi_Minh'
 
 export const PART_NAMES = {
-  1: 'Mô tả tranh', 2: 'Hỏi – đáp', 3: 'Hội thoại', 4: 'Bài nói ngắn', 5: 'Điền câu', 6: 'Điền đoạn văn', 7: 'Đọc hiểu',
+  1: 'Mô tả tranh',
+  2: 'Hỏi – đáp',
+  3: 'Hội thoại',
+  4: 'Bài nói ngắn',
+  5: 'Điền câu',
+  6: 'Điền đoạn văn',
+  7: 'Đọc hiểu',
 }
 export const ATTEMPT_MODE = { EXAM: 'Luyện thi', PRACTICE: 'Luyện tập' }
-export const ATTEMPT_SCOPE = { FULL: 'Full đề', LISTENING: 'Listening', READING: 'Reading', PART: 'Theo Part', BANK: 'Ngân hàng câu hỏi', PLACEMENT: 'Kiểm tra đầu vào' }
+export const ATTEMPT_SCOPE = {
+  FULL: 'Full đề',
+  LISTENING: 'Listening',
+  READING: 'Reading',
+  PART: 'Theo Part',
+  BANK: 'Ngân hàng câu hỏi',
+  PLACEMENT: 'Kiểm tra đầu vào',
+}
 
 export const percent = (part, total) => (total ? Math.round((part * 100) / total) : 0)
 
@@ -22,7 +35,13 @@ export function formatClock(seconds) {
 export function formatDateTime(value) {
   if (!value || !Number.isFinite(Date.parse(value))) return ''
   return new Date(value).toLocaleString('vi-VN', {
-    hour12: false, day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: TIME_ZONE,
+    hour12: false,
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: TIME_ZONE,
   })
 }
 
@@ -31,7 +50,8 @@ export function formatDate(value) {
   return new Date(value).toLocaleDateString('vi-VN', { timeZone: TIME_ZONE })
 }
 
-export const formatMoney = (value) => `${new Intl.NumberFormat('vi-VN').format(Number(value) || 0)} ₫`
+export const formatMoney = (value) =>
+  `${new Intl.NumberFormat('vi-VN').format(Number(value) || 0)} ₫`
 
 // 'YYYY-MM-DD' theo giờ máy người dùng (dùng cho lịch học).
 export function isoDay(date) {

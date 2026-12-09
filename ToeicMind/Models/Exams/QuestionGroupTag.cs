@@ -10,6 +10,7 @@ public class QuestionGroupTag
     public int GroupId { get; set; }
     public int SpecialTagId { get; set; }
     public byte PartNo { get; set; }
+
     [ForeignKey(nameof(GroupId)), DeleteBehavior(DeleteBehavior.NoAction)]
     public QuestionGroup Group { get; set; } = null!;
 }

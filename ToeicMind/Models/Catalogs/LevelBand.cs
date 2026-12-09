@@ -8,8 +8,10 @@ public class LevelBand
 {
     [Key, DatabaseGenerated(DatabaseGeneratedOption.None)]
     public byte LevelNo { get; set; }
+
     [MaxLength(50)]
     public string NameVi { get; set; } = string.Empty;
+
     [MaxLength(20)]
     public string ShortLabel { get; set; } = string.Empty;
 }

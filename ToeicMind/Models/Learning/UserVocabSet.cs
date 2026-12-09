@@ -11,6 +11,7 @@ public class UserVocabSet
     [Key]
     public int UserVocabSetId { get; set; }
     public int UserId { get; set; }
+
     [MaxLength(100)]
     public string Name { get; set; } = string.Empty;
     public DateTime CreatedAt { get; set; }

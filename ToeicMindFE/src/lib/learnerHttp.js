@@ -1,7 +1,8 @@
 import { deleteJson, getClientSession, getJson, postJson, putJson } from './apiClient.js'
 
 // Tầng HTTP của khu vực người học: tự gắn Bearer của phiên hiện tại. Việc làm mới token khi gặp 401
-// do apiClient xử lý (một lượt refresh dùng chung); ở đây chỉ bổ sung query string và thông báo VIP.
+// do apiClient xử lý (một lượt refresh dùng chung); ở đây chỉ bổ sung query string và thông báo
+// VIP.
 const vipListeners = new Set()
 
 export function onVipRequired(listener) {
@@ -21,16 +22,24 @@ export function withQuery(path, query) {
 
 function authOptions(options = {}) {
   const token = getClientSession()?.accessToken
-  return { ...options, headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), ...options.headers } }
+  return {
+    ...options,
+    headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), ...options.headers },
+  }
 }
 
 async function call(run) {
   try {
     return await run()
   } catch (error) {
-    if (error?.status === 402 && error.code === 'VIP_REQUIRED') for (const listener of vipListeners) listener(error)
-    // 503 kèm mã vận hành (PAYMENT_NOT_CONFIGURED, VOCAB_SCHEMA_MISSING…): hiện thông điệp cụ thể của backend thay cho câu chung chung.
-    if (error?.status === 503 && typeof error.raw?.message === 'string' && error.raw.message) error.message = error.raw.message
+    if (error?.status === 402 && error.code === 'VIP_REQUIRED') {
+      for (const listener of vipListeners) listener(error)
+    }
+    // 503 kèm mã vận hành (PAYMENT_NOT_CONFIGURED, VOCAB_SCHEMA_MISSING…): hiện thông điệp cụ thể
+    // của backend thay cho câu chung chung.
+    if (error?.status === 503 && typeof error.raw?.message === 'string' && error.raw.message) {
+      error.message = error.raw.message
+    }
     throw error
   }
 }

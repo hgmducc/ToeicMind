@@ -4,7 +4,8 @@ namespace ToeicMind.Repositories.Learning;
 
 public interface IDictationRepository
 {
-    // Các bộ clip luyện được (chưa xóa, thuộc đề chưa xóa, có ít nhất một clip; chỉ đề PUBLISHED nếu bật Learning:StudyContentOnlyPublished) khớp bộ lọc, kèm tiến độ của người dùng.
+    // Các bộ clip luyện được (chưa xóa, thuộc đề chưa xóa, có ít nhất một clip; chỉ đề PUBLISHED nếu bật
+    // Learning:StudyContentOnlyPublished) khớp bộ lọc, kèm tiến độ của người dùng.
     // userId null = khách: không có tiến độ.
     Task<List<DictationItemRow>> GetItemsAsync(int? userId, DictationFilter filter);
 

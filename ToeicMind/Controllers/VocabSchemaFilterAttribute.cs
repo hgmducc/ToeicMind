@@ -10,8 +10,11 @@ public sealed class VocabSchemaFilterAttribute : ExceptionFilterAttribute
 {
     public override void OnException(ExceptionContext context)
     {
-        var sql = context.Exception as SqlException ?? (context.Exception as DbUpdateException)?.InnerException as SqlException;
-        if (sql is not { Number: 207 or 208 }) return;
+        var sql =
+            context.Exception as SqlException
+            ?? (context.Exception as DbUpdateException)?.InnerException as SqlException;
+        if (sql is not { Number: 207 or 208 })
+            return;
         context.Result = ApiErrors.Result(context.HttpContext, "VOCAB_SCHEMA_MISSING");
         context.ExceptionHandled = true;
     }

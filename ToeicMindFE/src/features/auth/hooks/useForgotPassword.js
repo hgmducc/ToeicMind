@@ -108,7 +108,11 @@ export default function useForgotPassword() {
     setNotice(null)
     try {
       await forgotPassword(email)
-      setNotice({ kind: 'success', title: 'Đã gửi lại mã OTP!', message: 'Kiểm tra hộp thư của bạn.' })
+      setNotice({
+        kind: 'success',
+        title: 'Đã gửi lại mã OTP!',
+        message: 'Kiểm tra hộp thư của bạn.',
+      })
     } catch (err) {
       setNotice({ kind: 'error', title: 'Không thể gửi lại', message: err.message })
     } finally {

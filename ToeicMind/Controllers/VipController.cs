@@ -12,6 +12,7 @@ namespace ToeicMind.Controllers;
 public class VipController : ApiControllerBase
 {
     private readonly IVipService _vip;
+
     public VipController(IVipService vip) => _vip = vip;
 
     [AllowAnonymous, HttpGet("plans")]
@@ -29,7 +30,8 @@ public class VipController : ApiControllerBase
         Respond(await _vip.CreateOrderAsync(UserId, dto, ClientIp()), StatusCodes.Status201Created);
 
     [HttpGet("orders")]
-    public async Task<IActionResult> MyOrders([FromQuery] OrderListRequestDto query) => Ok(await _vip.ListOrdersAsync(query, UserId));
+    public async Task<IActionResult> MyOrders([FromQuery] OrderListRequestDto query) =>
+        Ok(await _vip.ListOrdersAsync(query, UserId));
 
     // VNPay trả trình duyệt về đây; chốt đơn rồi chuyển về frontend
     [AllowAnonymous, HttpGet("vnpay-return")]
@@ -40,12 +42,16 @@ public class VipController : ApiControllerBase
         {
             VnPayOutcome.Paid or VnPayOutcome.Failed or VnPayOutcome.AlreadyConfirmed => order!.Status,
             VnPayOutcome.OrderNotFound => "NOT_FOUND",
-            _ => "INVALID"
+            _ => "INVALID",
         };
         var target = _vip.FrontendResultUrl;
-        if (string.IsNullOrWhiteSpace(target)) return Ok(new { status, order });
+        if (string.IsNullOrWhiteSpace(target))
+            return Ok(new { status, order });
         var separator = target.Contains('?') ? '&' : '?';
-        return Redirect($"{target}{separator}status={status}" + (order is null ? "" : $"&txnRef={Uri.EscapeDataString(order.TxnRef)}"));
+        return Redirect(
+            $"{target}{separator}status={status}"
+                + (order is null ? "" : $"&txnRef={Uri.EscapeDataString(order.TxnRef)}")
+        );
     }
 
     // VNPay gọi server-to-server, phản hồi { RspCode, Message }
@@ -59,7 +65,7 @@ public class VipController : ApiControllerBase
             VnPayOutcome.AlreadyConfirmed => ("02", "Order already confirmed"),
             VnPayOutcome.OrderNotFound => ("01", "Order not found"),
             VnPayOutcome.AmountMismatch => ("04", "Invalid amount"),
-            _ => ("97", "Invalid signature")
+            _ => ("97", "Invalid signature"),
         };
         // Từ điển giữ nguyên tên khóa (RspCode/Message) mà VNPay yêu cầu, không bị đổi sang camelCase.
         return Ok(new Dictionary<string, string> { ["RspCode"] = code, ["Message"] = message });
@@ -71,7 +77,8 @@ public class VipController : ApiControllerBase
     private string ClientIp()
     {
         var ip = HttpContext.Connection.RemoteIpAddress;
-        if (ip is null || IPAddress.IsLoopback(ip)) return "127.0.0.1";
+        if (ip is null || IPAddress.IsLoopback(ip))
+            return "127.0.0.1";
         return ip.IsIPv4MappedToIPv6 ? ip.MapToIPv4().ToString() : ip.ToString();
     }
 }
