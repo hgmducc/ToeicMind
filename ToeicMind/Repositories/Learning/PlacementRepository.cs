@@ -3,6 +3,7 @@ using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using ToeicMind.Data;
 using ToeicMind.Models.Exams;
+using ToeicMind.Repositories.Exams;
 
 namespace ToeicMind.Repositories.Learning;
 
@@ -24,6 +25,12 @@ public partial class PlacementRepository : IPlacementRepository
                 && !g.Exam.ExamSet.IsDeleted
                 && g.Questions.Any(q => !q.IsDeleted)
             );
+
+    // CHG-015: khi chọn nhóm cho bài kiểm tra (không lọc theo đề) chỉ hiện một nhóm đại diện mỗi họ nội dung.
+    private IQueryable<QuestionGroup> Pickable(int? examId) =>
+        examId is { } id
+            ? CandidateGroups().Where(g => g.ExamId == id)
+            : ContentFamily.Representatives(CandidateGroups());
 
     private IQueryable<PlacementGroupDto> Describe(IQueryable<QuestionGroup> groups) =>
         groups.Select(g => new PlacementGroupDto
@@ -134,11 +141,9 @@ public partial class PlacementRepository : IPlacementRepository
         IReadOnlyCollection<int>? categoryIds
     )
     {
-        var groups = CandidateGroups();
+        var groups = Pickable(query.ExamId);
         if (query.PartNo is { } partNo)
             groups = groups.Where(g => g.PartNo == partNo);
-        if (query.ExamId is { } examId)
-            groups = groups.Where(g => g.ExamId == examId);
         if (query.LevelNo is { } level)
         {
             groups = groups.Where(g =>
@@ -176,10 +181,7 @@ public partial class PlacementRepository : IPlacementRepository
 
     public Task<List<PlacementPoolRow>> GetPoolAsync(int? examId)
     {
-        var groups = CandidateGroups();
-        if (examId is { } id)
-            groups = groups.Where(g => g.ExamId == id);
-        return groups
+        return Pickable(examId)
             .Select(g => new PlacementPoolRow(
                 g.GroupId,
                 g.ExamId,

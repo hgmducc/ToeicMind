@@ -173,10 +173,11 @@ Admin có thêm `isDeleted` boolean, mặc định `false`: `false` chỉ lấy 
 | E33 | POST | `/api/admin/exams/{examId}/publish` | Kiểm tra và xuất bản đề để Người học nhìn thấy | ADMIN | 200 `{ examId, status }` |
 | E34 | POST | `/api/admin/exams/{examId}/unpublish` | Ngừng xuất bản và đưa đề về trạng thái Nháp | ADMIN | 200 `{ examId, status }` |
 | E35 | POST | `/api/admin/exams/import` | Nhập toàn bộ nội dung nháp trong một transaction | ADMIN | 201 ExamDto |
-| E36 | PUT | `/api/admin/exams/{examId}/content` | Lưu toàn bộ nội dung, giữ ID câu/clip và xóa mềm phần bỏ | ADMIN | 200 ExamDto |
+| E36 | PUT | `/api/admin/exams/{examId}/content` | Lưu toàn bộ nội dung, giữ ID câu/clip và xóa mềm phần bỏ; đồng bộ nhóm liên kết ở đề khác (CHG-015) | ADMIN | 200 ExamDto (+ `linkedUpdates`) |
 | E37 | GET | `/api/admin/exams/{examId}/import-source` | Đọc lại toàn bộ sheet nguồn để đối soát | ADMIN | 200 object hoặc 204 |
 | E38 | POST | `/api/admin/exams/{examId}/groups/{groupId}/segments/{clipId}/media` | Tải audio cắt vào slot clip riêng | ADMIN | 201 MediaFileDto |
 | E39 | POST | `/api/admin/directions/seed` | Thêm các hướng dẫn mặc định còn thiếu, giữ bản đang có | ADMIN | 200 `{ inserted, total, directions }` |
+| E40 | GET | `/api/admin/exams/{id}/edit-info` | Số lượt làm (đang làm/đã nộp) và số nhóm liên kết, để cảnh báo trước khi sửa (CHG-015) | ADMIN | 200 `ExamEditInfoDto` |
 
 ### 2.3. Người học làm bài và thống kê Admin — 34 thao tác (CHG-003)
 
@@ -766,17 +767,17 @@ Có thể bỏ `examCode` hoặc gửi null để server sinh mã bắt đầu b
 
 ### E15. PUT /api/admin/exams/{id}
 
-Body cùng cấu trúc E14. Gửi đủ `examSetId` và `title`. Bỏ `examCode`/gửi null giữ mã hiện có. Có thể chuyển bộ bằng cách thay `examSetId` khi trạng thái/lịch sử cho phép.
+Body cùng cấu trúc E14. Gửi đủ `examSetId` và `title`. Bỏ `examCode`/gửi null giữ mã hiện có. Có thể chuyển bộ bằng cách thay `examSetId`.
 
 | Thay đổi | Điều kiện |
 |---|---|
 | Tên, mô tả | Cho phép khi đề hoạt động, kể cả đã xuất bản hoặc có lượt làm |
-| Mã đề, bộ đề | Đề phải Nháp và chưa có lịch sử |
-| Nhóm, câu, đáp án, media, hướng dẫn riêng | Dùng các endpoint chuyên biệt, đề phải Nháp và chưa có lịch sử |
+| Mã đề, bộ đề | Cho phép, kể cả đề đã xuất bản hoặc có lượt làm (CHG-015 bỏ khóa Q05) |
+| Nhóm, câu, đáp án, media | Dùng các endpoint chuyên biệt; đề đang xuất bản chỉ lưu được khi không phát sinh lỗi xuất bản mới (`EXAM_PUBLISHED_INVALID`) |
 
 **Thành công:** `200 OK`, `ExamDto`. Không thay trạng thái xuất bản bằng PUT metadata.
 
-**Lỗi:** `400 VALIDATION_ERROR`; `404 EXAM_NOT_FOUND`, `EXAM_SET_NOT_FOUND`; `409 EXAM_DELETED`, `EXAM_SET_DELETED`, `EXAM_MUST_BE_DRAFT`, `EXAM_CONTENT_LOCKED`, `EXAM_CODE_EXISTS`, `EXAM_TITLE_EXISTS`, `CONCURRENT_CHANGE`; `401`, `403`.
+**Lỗi:** `400 VALIDATION_ERROR`; `404 EXAM_NOT_FOUND`, `EXAM_SET_NOT_FOUND`; `409 EXAM_DELETED`, `EXAM_SET_DELETED`, `EXAM_CODE_EXISTS`, `EXAM_TITLE_EXISTS`, `CONCURRENT_CHANGE`; `401`, `403`.
 
 ### E16. DELETE /api/admin/exams/{id}
 
@@ -794,7 +795,7 @@ Không body. **Thành công:** `200 OK`, `ExamDto`. Bộ cha phải đang hoạt
 
 ## 8. Quản trị nhóm, câu hỏi và đáp án
 
-Các endpoint mục này yêu cầu ADMIN. Đọc có thể dùng cho đề Nháp hoặc đã xuất bản chưa xóa. Ghi nội dung chỉ khi đề Nháp, bộ hoạt động và chưa có lịch sử. Lịch sử bao gồm lượt làm tham chiếu đề và câu của đề đã xuất hiện trong bài `BANK`, kể cả lượt BANK không có `ExamId`.
+Các endpoint mục này yêu cầu ADMIN. Đọc có thể dùng cho đề Nháp hoặc đã xuất bản chưa xóa. Từ CHG-015 (10/12/2026), ghi nội dung được cả khi đề đã xuất bản hoặc đã có lịch sử (lượt làm tham chiếu đề, hoặc câu của đề đã xuất hiện trong bài `BANK`). Đề đang xuất bản chỉ lưu được khi không phát sinh lỗi xuất bản mới (`409 EXAM_PUBLISHED_INVALID`). Đề đã có lịch sử khi lưu cả đề (E36) không khớp nhóm theo vị trí: nhóm thay là dòng mới, nhóm cũ xóa mềm. Liên kết bản gốc/bản sao giữa các đề và các trường `originGroupId`, `detachOrigin`, `linkedGroups`, `linkedUpdates`: xem [CONTENT_FAMILY_2026-12-10.md](CONTENT_FAMILY_2026-12-10.md).
 
 ### 8.1. Request ghi nhóm — SaveGroupRequestDto
 
@@ -951,7 +952,7 @@ Ví dụ khóa SECTION mặc định: `examId: null`, `directionKind: "SECTION"`
 
 **Thành công:** `201 Created`, `ExamDirectionDto`. Bộ seed đã có 9 mục mặc định; muốn sửa mục đó phải dùng PUT với ID lấy từ E24, không POST trùng khóa.
 
-**Lỗi:** `400 VALIDATION_ERROR`, `DIRECTION_KEY_INVALID`; `404 EXAM_NOT_FOUND`; `409 EXAM_MUST_BE_DRAFT`, `EXAM_CONTENT_LOCKED`, `EXAM_CONTENT_CONFLICT`, `CONCURRENT_CHANGE`; `401`, `403`.
+**Lỗi:** `400 VALIDATION_ERROR`, `DIRECTION_KEY_INVALID`; `404 EXAM_NOT_FOUND`; `409 EXAM_CONTENT_CONFLICT`, `CONCURRENT_CHANGE`; `401`, `403`.
 
 ### E26. PUT /api/admin/directions/{id}
 
@@ -1005,7 +1006,7 @@ Tên field file phải là **`file`**. `altText`, `sortOrder` nằm trong query,
 
 **Thành công:** `201 Created`, `MediaFileDto`; gọi E30 để lấy URL xem trước. Không có URL phát vĩnh viễn trong response upload.
 
-**Lỗi:** `400 VALIDATION_ERROR`, `MEDIA_INVALID`, `MEDIA_TYPE_INVALID`, `AUDIO_NOT_ALLOWED`; `404 GROUP_NOT_FOUND`, `EXAM_NOT_FOUND`; `409 EXAM_CONTENT_LOCKED`, `EXAM_MUST_BE_DRAFT`, `EXAM_CONTENT_CONFLICT`, `CONCURRENT_CHANGE`; `413 MEDIA_TOO_LARGE`; `503 STORAGE_UNAVAILABLE`; `401`, `403`. Request vượt trần multipart cũng có thể bị web server từ chối 413 trước khi tạo JSON nghiệp vụ.
+**Lỗi:** `400 VALIDATION_ERROR`, `MEDIA_INVALID`, `MEDIA_TYPE_INVALID`, `AUDIO_NOT_ALLOWED`; `404 GROUP_NOT_FOUND`, `EXAM_NOT_FOUND`; `409 EXAM_PUBLISHED_INVALID`, `EXAM_CONTENT_CONFLICT`, `CONCURRENT_CHANGE`; `413 MEDIA_TOO_LARGE`; `503 STORAGE_UNAVAILABLE`; `401`, `403`. Request vượt trần multipart cũng có thể bị web server từ chối 413 trước khi tạo JSON nghiệp vụ.
 
 ### E29. POST /api/admin/directions/{id}/media
 
@@ -1031,7 +1032,7 @@ Client GET trực tiếp `url` trước `expiresAt`; không gắn Bearer ToeicMi
 
 **Thành công:** `204 No Content`, xóa mềm media. Đề chứa media phải Nháp, chưa có lịch sử; hướng dẫn mặc định luôn được sửa. Gọi lại media đã xóa trả 404.
 
-**Lỗi:** `404 MEDIA_NOT_FOUND`, `EXAM_NOT_FOUND`; `409 EXAM_CONTENT_LOCKED`, `EXAM_MUST_BE_DRAFT`, `CONCURRENT_CHANGE`; `401`, `403`.
+**Lỗi:** `404 MEDIA_NOT_FOUND`, `EXAM_NOT_FOUND`; `409 EXAM_PUBLISHED_INVALID`, `CONCURRENT_CHANGE`; `401`, `403`.
 
 <a id="publication"></a>
 
@@ -1151,8 +1152,8 @@ Lỗi nghiệp vụ thông thường:
 
 ```json
 {
-  "code": "EXAM_CONTENT_LOCKED",
-  "message": "Đề đã có lượt làm. Nội dung, đáp án và cấu trúc được khóa; chỉnh sửa lớn cần tạo đề mới.",
+  "code": "EXAM_SET_NOT_EMPTY",
+  "message": "Bộ đề còn đề chưa xóa. Hãy xóa hoặc chuyển các đề trước.",
   "traceId": "<trace-id>"
 }
 ```
@@ -1206,8 +1207,8 @@ Response `403` của middleware hiện có thể không có JSON. `404` không k
 | 409 | `EXAM_CODE_EXISTS`, `EXAM_TITLE_EXISTS` | Mã/tên trùng một đề chưa xóa trong cùng bộ |
 | 409 | `EXAM_SET_NOT_EMPTY` | Xóa/chuyển hết đề chưa xóa trước khi xóa bộ |
 | 409 | `EXAM_SET_DELETED`, `EXAM_DELETED` | Khôi phục bộ/đề trước khi ghi |
-| 409 | `EXAM_MUST_BE_DRAFT` | Unpublish trước khi đổi nội dung/mã/bộ; vẫn phải thỏa khóa lịch sử |
-| 409 | `EXAM_CONTENT_LOCKED` | Đã có lịch sử, giữ nội dung cũ; tạo đề mới cho thay đổi lớn |
+| 409 | `EXAM_PUBLISHED_INVALID` | Thay đổi làm một đề đang xuất bản (chính đề này hoặc đề có nhóm liên kết) phát sinh lỗi xuất bản mới; bổ sung phần thiếu, bấm "Tách liên kết" hoặc đưa đề về Nháp. Đã bỏ `EXAM_MUST_BE_DRAFT` và `EXAM_CONTENT_LOCKED` (CHG-015) |
+| 400 | `ORIGIN_GROUP_INVALID` | `originGroupId` không tồn tại hoặc khác Part với nhóm đang lưu |
 | 409 | `DEFAULT_DIRECTION_DELETE_NOT_ALLOWED` | Không được xóa mục mặc định; sửa tại chỗ khi chưa bị khóa |
 | 409 | `EXAM_CONTENT_CONFLICT` | Trùng thứ tự nhóm, số câu, phương án hoặc khóa hướng dẫn; tải lại và kiểm tra trùng |
 | 409 | `GROUP_PART_IMMUTABLE` | Không đổi Part của nhóm có sẵn |
@@ -1388,7 +1389,7 @@ Không thêm `Content-Type: application/json` hoặc tự điền `multipart/for
 ### 13.6. Lưu ý cho frontend
 
 - Cho chọn phân loại từ E01 theo đúng Part và `isLeaf`. Không nhầm `categoryId`, `groupId`, `questionId`, `mediaId` hoặc mã đề dạng string.
-- Nút sửa nội dung phụ thuộc trạng thái Nháp và khóa lịch sử; `ExamDto` hiện chưa có trường `hasAttempts/canEditContent`. Backend là nơi chốt quyền ghi; xử lý `EXAM_CONTENT_LOCKED` khi nhận 409.
+- Đề nào cũng sửa được (CHG-015). Gọi E40 để biết số lượt đang làm dở và hỏi lại trước khi lưu; xử lý `EXAM_PUBLISHED_INVALID` khi nhận 409 (danh sách lỗi nằm trong `issues`).
 - PUT nhóm là cập nhật aggregate: luôn giữ ID và toàn bộ câu/phương án cần giữ; không gửi lại nguyên response có các trường chỉ đọc.
 - GET đề Người học không trả đáp án/nội dung. Không dùng endpoint Admin để thay API player cho Người học.
 - Response upload chưa có URL. Lấy URL qua E30 và quản lý `expiresAt`; không coi storage key là URL.

@@ -157,6 +157,16 @@ test('reviewModel: trạng thái, số câu, đáp án đúng cả khi bỏ tr�
   assert.equal(answers[22].correct, false)
 })
 
+test('reviewModel: báo đáp án đã sửa sau khi làm bài (CHG-015)', () => {
+  const data = reviewData()
+  data.groups[1].questions[0].answerChanged = true
+  const { answers } = reviewModel(data)
+  assert.equal(answers[21].feedback.answerChanged, true)
+  assert.equal(answers[22].feedback.answerChanged, false)
+  // Đúng/Sai vẫn theo kết quả lúc chấm
+  assert.equal(answers[21].review, 'correct')
+})
+
 test('reviewModel: ngân hàng đánh số lại 1..N', () => {
   assert.deepEqual([...reviewModel(reviewData('BANK')).numbers.values()], [1, 2, 3])
 })

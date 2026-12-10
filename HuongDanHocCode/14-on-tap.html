@@ -224,7 +224,7 @@
           'Kiểm tra lớp 1 tại trình duyệt (báo sheet + dòng) → <code>POST /api/admin/exams/import</code> (hoặc <code>PUT …/content</code>) → kiểm tra lớp 2 <code>ExamContentValidator</code>; lỗi → 400, chưa ghi gì.',
           'Lưu trong transaction Serializable; nhập lại thì <code>ExamNaturalKeyMatcher</code> giữ ID cũ để không mất media.',
           'Tải từng file media: tên đúng quy tắc <code>{Mã đề}_Part{n}_{số câu}</code>, kiểm magic bytes, ghi R2 rồi ghi bảng MediaFile.',
-          '<code>GET …/publish-check</code> (sp_ValidateExam) → <code>PUT …/status PUBLISHED</code> (sp_PublishExam). Đề đã có lượt làm → nội dung bị khóa (<code>EXAM_CONTENT_LOCKED</code>).',
+          '<code>GET …/publish-check</code> (sp_ValidateExam) → <code>PUT …/status PUBLISHED</code> (sp_PublishExam). Đề đang xuất bản hoặc đã có lượt làm vẫn sửa được; đề đang xuất bản phải vẫn đủ điều kiện (<code>EXAM_PUBLISHED_INVALID</code>) (CHG-015).',
         ]],
         ['l14-f7', 'Kiểm tra đầu vào → lộ trình', '08-ngan-hang-dau-vao-lo-trinh.html#dau-vao', [
           'Tài khoản chưa có mục tiêu bị đưa về <code>/welcome</code> (<code>GET /api/me/profile</code> → isSet = false); lưu bằng <code>PUT /api/me/profile</code> (điểm 10–990, bội số 5).',

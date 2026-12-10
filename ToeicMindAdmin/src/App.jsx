@@ -8,6 +8,7 @@ import {
   useLocation,
   useNavigate,
   useParams,
+  useSearchParams,
 } from 'react-router-dom'
 import { AuthLayout } from './components/auth/AuthLayout.jsx'
 import { APP_AUDIENCE } from './config/app.js'
@@ -52,11 +53,15 @@ function loadSavedSession() {
 
 function RoutedExamUpload({ session, onDirtyChange, onNavigateToExams }) {
   const { examId } = useParams()
+  // ?source=bank: mở sẵn tab “Lấy từ ngân hàng câu hỏi”
+  const [searchParams] = useSearchParams()
+  const source = searchParams.get('source') === 'bank' ? 'bank' : 'excel'
   return (
     <ExamUploadView
-      key={examId || 'new'}
+      key={`${examId || 'new'}-${source}`}
       session={session}
       examId={examId}
+      initialSource={source}
       onDirtyChange={onDirtyChange}
       onNavigateToExams={onNavigateToExams}
     />
@@ -208,10 +213,10 @@ export default function App() {
     persist(next)
   }
 
-  function navigateToView(nextView, exam = null) {
+  function navigateToView(nextView, exam = null, search = '') {
     if (editorDirty && !window.confirm('Đề thi còn thay đổi chưa lưu. Rời trình biên soạn?')) return
     setEditorDirty(false)
-    routerNavigate(pathForView(nextView, exam?.examId))
+    routerNavigate(pathForView(nextView, exam?.examId) + search)
   }
 
   if (restoring) {
@@ -283,6 +288,7 @@ export default function App() {
                 session={session}
                 onEditExamDirectly={(exam) => navigateToView('upload', exam)}
                 onUploadNewExam={() => navigateToView('upload')}
+                onComposeFromBank={() => navigateToView('upload', null, '?source=bank')}
               />
             }
           />

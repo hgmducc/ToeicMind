@@ -95,7 +95,7 @@
           <div class="tab-list"><button>Khóa ngoại kép</button><button>Unique có điều kiện</button><button>Xóa mềm + trigger</button></div>
           <div class="tab-panel">
             <p>Khóa ngoại trỏ tới <b>2 cột</b> cùng lúc, nên không chỉ “đáp án có tồn tại” mà còn “đáp án <b>thuộc đúng câu này</b>”.</p>
-            <script type="text/x-code" data-lang="sql" data-src="ToeicMind/Docs/DATABASE/01_schema.sql:744">
+            <script type="text/x-code" data-lang="sql" data-src="ToeicMind/Docs/DATABASE/01_schema.sql:755">
               ALTER TABLE dbo.AttemptAnswer ADD CONSTRAINT FK_AttemptAnswer_Option
                   FOREIGN KEY (SelectedOptionId, QuestionId) REFERENCES dbo.QuestionOption (OptionId, QuestionId);
               ALTER TABLE dbo.Media ADD CONSTRAINT FK_Media_Group
@@ -105,7 +105,7 @@
           </div>
           <div class="tab-panel" hidden>
             <p>Unique thường sẽ chặn luôn cả dòng đã xóa mềm. Thêm <code>WHERE</code> để chỉ xét dòng còn sống:</p>
-            <script type="text/x-code" data-lang="sql" data-src="ToeicMind/Docs/DATABASE/01_schema.sql:798">
+            <script type="text/x-code" data-lang="sql" data-src="ToeicMind/Docs/DATABASE/01_schema.sql:809">
               CREATE UNIQUE INDEX UX_ExamSet_Name ON dbo.ExamSet(Name) WHERE IsDeleted = 0;
               CREATE UNIQUE INDEX UX_QuestionOption_Correct ON dbo.QuestionOption (QuestionId) WHERE IsCorrect = 1;   -- tối đa 1 đáp án đúng
               CREATE UNIQUE INDEX UX_Media_GroupAudio ON dbo.Media (GroupId)
@@ -263,6 +263,7 @@
         ['CHG-011 · 04/12/2026', '43 → 38 bảng', 'Bỏ 5 bảng không dùng và đang trống: PartOfSpeech, VocabTopic, VocabularyRelation, VocabularyGroup, VocabularyGroupItem. Backend không đọc/ghi các bảng này (không có trong AppDbContext). Script nâng cấp dừng với lỗi 51004 nếu còn dữ liệu.'],
         ['CHG-012 · 05/12/2026', '38 → 35 bảng', 'Gộp 3 bảng quan hệ 1–1: PlacementAttempt → cột Attempt.PlacementTestId; LearnerProfile → Users.TargetScore/ExamDate/DailyMinutes/ProfileUpdatedAt; GrammarTopic → QuestionCategory.GrammarSortOrder. Thêm CHECK mới (vd. TargetScore 10–990, bội số 5).'],
         ['CHG-013 · 05/12/2026', '35 bảng, 344 → 332 cột', 'Bỏ 12 cột trống không dùng: PartSetting.AudioPlayLimit, Exam.IsPublic, Media.MimeType/FileSizeBytes, Question.QuestionTextVi, QuestionOption.OptionNoteVi, GrammarArticle.SortOrder, ListeningItem.ExternalKey/SourceKind, ListeningClip.ExternalId, AttemptAnswer.DisplayedAt, UserVocabulary.SourceClipId. Còn 63 khóa ngoại.'],
+        ['CHG-015 · 10/12/2026', '35 bảng, 332 → 333 cột', 'Thêm QuestionGroup.OriginGroupId: nhóm chép từ ngân hàng nhớ nhóm gốc. Kèm CK_QuestionGroup_Origin (không trỏ về chính nó), FK_QuestionGroup_Origin (OriginGroupId, PartNo) → QuestionGroup (cùng Part) và IX_QuestionGroup_Origin. Dùng để ngân hàng/luyện tập chỉ lấy một nhóm mỗi họ, ghi tiến độ vào câu gốc và đồng bộ khi sửa.'],
       ]
       const hist = document.getElementById('hist')
       const drawH = () => {

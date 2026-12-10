@@ -140,6 +140,15 @@ export function QuestionCard({
             <Icon name={REVIEW_STATUS[status][2]} size={13} />
             {REVIEW_STATUS[status][0]}
           </Pill>
+          {feedback?.answerChanged && (
+            <Pill
+              tone="warning"
+              title="Kết quả Đúng/Sai giữ theo đáp án lúc bạn làm bài; đáp án tô màu bên dưới là đáp án hiện tại."
+            >
+              <Icon name="info" size={13} />
+              Đáp án đã được sửa sau khi bạn làm bài
+            </Pill>
+          )}
         </p>
       )}
       <header className="study-q-head">

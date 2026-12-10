@@ -1,6 +1,10 @@
+using System.Net;
+using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
 using ToeicMind.Data;
+using ToeicMind.DTOs.Exams.Request;
 using ToeicMind.DTOs.Exams.Response;
+using ToeicMind.Models.Exams;
 using ToeicMind.Services.Diagnostics;
 
 namespace ToeicMind.Repositories.Exams;
@@ -34,10 +38,55 @@ public class ExamContentReader : IExamContentReader
                     PassageHtml = g.PassageHtml,
                     TranscriptEn = g.TranscriptEn,
                     TranslationVi = g.TranslationVi,
+                    OriginGroupId = g.OriginGroupId,
                 })
                 .ToListAsync()
         );
+        await FillLinksAsync(examId, groups);
         return await FillAsync(groups, false);
+    }
+
+    // CHG-015: các nhóm cùng họ đang dùng ở đề khác, để admin thấy sửa nhóm này sẽ cập nhật theo những đâu.
+    private async Task FillLinksAsync(int examId, List<QuestionGroupDto> groups)
+    {
+        var roots = groups.Select(g => g.OriginGroupId ?? g.GroupId).Distinct().ToList();
+        if (roots.Count == 0)
+            return;
+        var links = await _db
+            .QuestionGroups.AsNoTracking()
+            .Where(m =>
+                m.ExamId != examId
+                && !m.IsDeleted
+                && !m.Exam.IsDeleted
+                && !m.Exam.ExamSet.IsDeleted
+                && (roots.Contains(m.GroupId) || (m.OriginGroupId != null && roots.Contains(m.OriginGroupId.Value)))
+            )
+            .Select(m => new
+            {
+                Root = m.OriginGroupId ?? m.GroupId,
+                Dto = new LinkedGroupDto
+                {
+                    GroupId = m.GroupId,
+                    ExamId = m.ExamId,
+                    ExamCode = m.Exam.ExamCode,
+                    ExamTitle = m.Exam.Title,
+                    ExamStatus = m.Exam.Status,
+                    FirstQuestionNo = m.Questions.Where(q => !q.IsDeleted).Min(q => (short?)q.QuestionNo)
+                        ?? m.GroupOrder,
+                    LastQuestionNo = m.Questions.Where(q => !q.IsDeleted).Max(q => (short?)q.QuestionNo)
+                        ?? m.GroupOrder,
+                    IsOrigin = m.OriginGroupId == null,
+                },
+            })
+            .ToListAsync();
+        var byRoot = links.ToLookup(l => l.Root, l => l.Dto);
+        foreach (var group in groups)
+        {
+            group.LinkedGroups = byRoot[group.OriginGroupId ?? group.GroupId]
+                .OrderBy(l => l.ExamCode)
+                .ThenBy(l => l.FirstQuestionNo)
+                .ToList();
+        }
     }
 
     public async Task<List<QuestionGroupDto>> ReadByGroupIdsAsync(
@@ -65,10 +114,221 @@ public class ExamContentReader : IExamContentReader
                     PassageHtml = g.PassageHtml,
                     TranscriptEn = g.TranscriptEn,
                     TranslationVi = g.TranslationVi,
+                    OriginGroupId = g.OriginGroupId,
                 })
                 .ToListAsync()
         );
         return await FillAsync(groups, includeDeleted);
+    }
+
+    // Nhóm còn dùng được trong ngân hàng: chưa xóa, đề và bộ đề chưa xóa; tùy chọn chỉ đề đã xuất bản, theo bộ đề/đề.
+    private IQueryable<QuestionGroup> BankPool(
+        byte? partNo,
+        bool publishedOnly,
+        int? examSetId = null,
+        int? examId = null
+    )
+    {
+        var groups = _db
+            .QuestionGroups.AsNoTracking()
+            .Where(g => !g.IsDeleted && !g.Exam.IsDeleted && !g.Exam.ExamSet.IsDeleted);
+        if (partNo.HasValue)
+            groups = groups.Where(g => g.PartNo == partNo);
+        if (publishedOnly)
+            groups = groups.Where(g => g.Exam.Status == "PUBLISHED");
+        if (examSetId.HasValue)
+            groups = groups.Where(g => g.Exam.ExamSetId == examSetId);
+        if (examId.HasValue)
+            groups = groups.Where(g => g.ExamId == examId);
+        return groups;
+    }
+
+    // Bỏ nhóm thuộc họ nội dung đã có mặt trong đề đang soạn (kể cả chính các nhóm của đề đó): mỗi đề dùng một họ một lần.
+    private IQueryable<QuestionGroup> NotInExam(IQueryable<QuestionGroup> groups, int? examId)
+    {
+        if (!examId.HasValue)
+            return groups;
+        var present = _db.QuestionGroups.Where(m => m.ExamId == examId && !m.IsDeleted);
+        return groups.Where(g =>
+            !present.Any(m =>
+                m.GroupId == (g.OriginGroupId ?? g.GroupId) || m.OriginGroupId == (g.OriginGroupId ?? g.GroupId)
+            )
+        );
+    }
+
+    public async Task<List<QuestionBankSourceDto>> ReadBankSourcesAsync(QuestionBankSourceRequestDto query)
+    {
+        var pool = BankPool(query.PartNo, query.PublishedOnly);
+        var originals = ContentFamily.Representatives(pool).Select(g => g.GroupId);
+        var setOriginals = ContentFamily.SetRepresentatives(pool).Select(g => g.GroupId);
+        var rows = await NotInExam(pool, query.ExcludeExamId)
+            .GroupBy(g => new
+            {
+                g.Exam.ExamSetId,
+                SetName = g.Exam.ExamSet.Name,
+                g.ExamId,
+                g.Exam.ExamCode,
+                g.Exam.Title,
+                g.Exam.Status,
+            })
+            .Select(x => new QuestionBankSourceDto
+            {
+                ExamSetId = x.Key.ExamSetId,
+                ExamSetName = x.Key.SetName,
+                ExamId = x.Key.ExamId,
+                ExamCode = x.Key.ExamCode,
+                ExamTitle = x.Key.Title,
+                ExamStatus = x.Key.Status,
+                GroupCount = x.Count(),
+                QuestionCount = x.Sum(g => g.Questions.Count(q => !q.IsDeleted)),
+                OriginalGroupCount = x.Count(g => originals.Contains(g.GroupId)),
+                OriginalQuestionCount = x.Where(g => originals.Contains(g.GroupId))
+                    .Sum(g => g.Questions.Count(q => !q.IsDeleted)),
+                SetGroupCount = x.Count(g => setOriginals.Contains(g.GroupId)),
+                SetQuestionCount = x.Where(g => setOriginals.Contains(g.GroupId))
+                    .Sum(g => g.Questions.Count(q => !q.IsDeleted)),
+            })
+            .ToListAsync();
+        return rows.OrderBy(s => s.ExamSetName).ThenBy(s => s.ExamCode).ToList();
+    }
+
+    public async Task<ExamPageDto<QuestionBankGroupDto>> ReadBankAsync(QuestionBankRequestDto query)
+    {
+        var partNo = query.PartNo!.Value;
+        // CHG-015: mỗi họ nội dung chỉ hiện một nhóm (bản gốc, hoặc bản sao thay khi đề gốc bị gỡ/xóa), trong phạm vi
+        // bộ đề/đề đang lọc.
+        var groups = NotInExam(
+            ContentFamily.Representatives(BankPool(partNo, query.PublishedOnly, query.ExamSetId, query.ExamId)),
+            query.ExcludeExamId
+        );
+        // Chọn phân loại cha thì lấy cả các phân loại lá bên dưới
+        if (query.CategoryId.HasValue)
+        {
+            groups = groups.Where(g =>
+                g.CategoryId == query.CategoryId
+                || _db.QuestionCategories.Any(c =>
+                    c.CategoryId == g.CategoryId && c.ParentCategoryId == query.CategoryId
+                )
+            );
+        }
+        if (query.LevelNo.HasValue)
+        {
+            groups = groups.Where(g =>
+                g.GroupLevelNo == query.LevelNo
+                || (g.GroupLevelNo == null && g.Questions.Any(q => !q.IsDeleted && q.LevelNo == query.LevelNo))
+            );
+        }
+        if (query.QuestionCount.HasValue)
+            groups = groups.Where(g => g.Questions.Count(q => !q.IsDeleted) == query.QuestionCount);
+        if (!string.IsNullOrWhiteSpace(query.Search))
+        {
+            var search = query.Search.Trim();
+            groups = groups.Where(g =>
+                g.Exam.ExamCode.Contains(search)
+                || g.Exam.Title.Contains(search)
+                || (g.PassageHtml != null && g.PassageHtml.Contains(search))
+                || (g.TranscriptEn != null && g.TranscriptEn.Contains(search))
+                || g.Questions.Any(q => !q.IsDeleted && q.QuestionText != null && q.QuestionText.Contains(search))
+            );
+        }
+
+        var total = await groups.CountAsync();
+        var rows = await groups
+            .OrderBy(g => g.ExamId)
+            .ThenBy(g => g.GroupOrder)
+            .Skip((query.Page - 1) * query.PageSize)
+            .Take(query.PageSize)
+            .Select(g => new
+            {
+                g.GroupId,
+                g.Exam.ExamSetId,
+                SetName = g.Exam.ExamSet.Name,
+                g.ExamId,
+                g.Exam.ExamCode,
+                g.Exam.Title,
+                g.Exam.Status,
+                g.GroupOrder,
+                g.CategoryId,
+                g.GroupLevelNo,
+                // Chỉ lấy đoạn đầu để xem nhanh; tránh kéo cả bài đọc dài khi đọc nguyên một Part
+                Passage = g.PassageHtml == null ? null : g.PassageHtml.Substring(0, 600),
+                Transcript = g.TranscriptEn == null ? null : g.TranscriptEn.Substring(0, 300),
+            })
+            .ToListAsync();
+        var ids = rows.Select(r => r.GroupId).ToList();
+        var questions = (
+            await _db
+                .Questions.AsNoTracking()
+                .Where(q => ids.Contains(q.GroupId) && !q.IsDeleted)
+                .OrderBy(q => q.QuestionNo)
+                .Select(q => new
+                {
+                    q.GroupId,
+                    q.QuestionNo,
+                    q.LevelNo,
+                    Text = q.QuestionText == null ? null : q.QuestionText.Substring(0, 300),
+                })
+                .ToListAsync()
+        ).ToLookup(q => q.GroupId);
+        var media = (
+            await _db
+                .Media.AsNoTracking()
+                .Where(m => !m.IsDeleted && m.GroupId != null && ids.Contains(m.GroupId.Value))
+                .Select(m => new { GroupId = m.GroupId!.Value, m.MediaType })
+                .ToListAsync()
+        ).ToLookup(m => m.GroupId, m => m.MediaType);
+        var clips = (
+            await _db
+                .ListeningClips.AsNoTracking()
+                .Where(c =>
+                    !c.IsDeleted && !c.Item.IsDeleted && c.Item.GroupId != null && ids.Contains(c.Item.GroupId.Value)
+                )
+                .Select(c => new { GroupId = c.Item.GroupId!.Value, HasAudio = c.Media.Any(m => !m.IsDeleted) })
+                .ToListAsync()
+        ).ToLookup(c => c.GroupId, c => c.HasAudio);
+
+        return new()
+        {
+            Items = rows.Select(r =>
+                {
+                    var groupQuestions = questions[r.GroupId].ToList();
+                    return new QuestionBankGroupDto
+                    {
+                        GroupId = r.GroupId,
+                        ExamSetId = r.ExamSetId,
+                        ExamSetName = r.SetName,
+                        ExamId = r.ExamId,
+                        ExamCode = r.ExamCode,
+                        ExamTitle = r.Title,
+                        ExamStatus = r.Status,
+                        PartNo = partNo,
+                        GroupOrder = r.GroupOrder,
+                        QuestionNos = groupQuestions.Select(q => q.QuestionNo).ToList(),
+                        CategoryId = r.CategoryId,
+                        GroupLevelNo = r.GroupLevelNo,
+                        LevelNo = groupQuestions.Select(q => q.LevelNo).FirstOrDefault(l => l.HasValue),
+                        Preview = PlainText(r.Passage ?? groupQuestions.FirstOrDefault()?.Text ?? r.Transcript),
+                        HasAudio = media[r.GroupId].Contains("AUDIO"),
+                        ImageCount = media[r.GroupId].Count(t => t == "IMAGE"),
+                        ClipCount = clips[r.GroupId].Count(),
+                        ClipAudioCount = clips[r.GroupId].Count(hasAudio => hasAudio),
+                    };
+                })
+                .ToList(),
+            TotalCount = total,
+            Page = query.Page,
+            PageSize = query.PageSize,
+        };
+    }
+
+    // Bỏ thẻ HTML và khoảng trắng thừa, cắt ngắn thành một dòng xem trước
+    private static string PlainText(string? html)
+    {
+        if (string.IsNullOrWhiteSpace(html))
+            return string.Empty;
+        var text = WebUtility.HtmlDecode(Regex.Replace(html, "<[^>]*>?", " "));
+        text = Regex.Replace(text, @"\s+", " ").Trim();
+        return text.Length > 200 ? text[..200].TrimEnd() + "…" : text;
     }
 
     public async Task<List<PlayGroupSource>> ReadPlayAsync(int examId, byte partNo)

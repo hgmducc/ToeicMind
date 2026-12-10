@@ -71,7 +71,7 @@ MVP mở các Level và chủ điểm, không triển khai khóa PRO. Kiểm tra
 
 | Mã | Quy tắc nghiệm thu | Nguồn |
 |---|---|---|
-| R01 | Đề được xuất bản phải có đủ 7 Part, số câu lần lượt **6, 25, 39, 30, 30, 16, 54**; đề Nháp được phép thiếu nội dung | BR-08, 20; DB mục 7.3 |
+| R01 | Đề được xuất bản phải có đủ 7 Part, số câu lần lượt **6, 25, 39, 30, 30, 16, 54**; đề Nháp được phép thiếu nội dung. **Sửa theo CHG-014 (10/12/2026):** lưu đề (import/content) phải đủ 200 câu, đúng cỡ nhóm, có phương án và đáp án đúng; chỉ media, bản dịch, độ khó, giải thích được thiếu ở Nháp | BR-08, 20; DB mục 7.3; CHG-014 |
 | R02 | Part của câu lấy từ `QuestionGroup.PartNo`; dữ liệu dùng chung chỉ lưu cấp nhóm; giữ nguyên nhóm khi chọn câu | DB-DEC-01, 09; BR-19, 21 |
 | R03 | Part 2 có 3 đáp án, Part khác có 4; mỗi câu đúng một đáp án đúng khi xuất bản; đáp án chọn thuộc đúng câu | BR-08, 23 |
 | R04 | `EXAM`: làm theo thứ tự, không quay lại, Listening tự chuyển theo audio, giới hạn phát theo cấu hình; chỉ xem tổng kết sau nộp | DEC-002; BR-09, 10, 28 |
@@ -124,7 +124,7 @@ Các đề xuất dưới đây phục vụ lập kế hoạch, **không phải 
 | Q02 | UC-04 cho tiếp tục khi mất mạng nhưng bỏ dở khi đóng tab; server không thể phân biệt chắc chắn chỉ qua sự kiện trình duyệt | Chính sách heartbeat, thời gian chờ kết nối lại, thoát chủ động, khởi động lại server, hết giờ khi không có client; ngưỡng thời gian được ghi rõ | P00-02 → P08-03 |
 | Q03 | 31 bảng chưa mô tả đủ trạng thái vận hành: vị trí đang làm, nhóm đã khóa, hướng dẫn đang mở, mốc giờ từng phần, trạng thái audio/số lần phát | ADR mô hình lưu trạng thái bền vững; nếu cần thêm cột/bảng thì cập nhật thiết kế và script phiên bản tiếp theo trước khi triển khai | P00-03 → P06-01, P08 |
 | Q04 | BR-05 diễn đạt luyện lẻ Part không quy đổi, UC-05 A5 cho quy đổi khi chọn đủ kỹ năng; chưa rõ `TotalScaled` nếu chỉ có một kỹ năng | Bảng quyết định: phủ cấu trúc chuẩn được quy đổi theo UC-05 A5; đề xuất tổng chỉ có khi đủ cả hai kỹ năng; ghi rõ trường NULL trong API/test | P00-02 → P06-03 |
-| Q05 | ĐÃ CHỐT 30/10/2026: chỉ sửa metadata sau lịch sử; nội dung/đáp án/cấu trúc/media/hướng dẫn đã dùng bị khóa, kể cả BANK | Đã triển khai guard nguyên transaction; sửa lớn tạo đề mới, không tự thêm snapshot. Test 78/78 qua, hợp đồng TOEIC_Exam_Content_API.md | P03-04 đã thực hiện; P06 tiếp tục bảo vệ khi tạo lượt |
+| Q05 | ĐỔI 10/12/2026 (CHG-015, thay quyết định 30/10/2026): đề đã có lượt làm và đề đang xuất bản **vẫn sửa được**; đề đang xuất bản chỉ lưu khi vẫn đủ điều kiện xuất bản; có lượt đang làm dở thì chỉ cảnh báo | Bỏ `EXAM_MUST_BE_DRAFT`/`EXAM_CONTENT_LOCKED`. Đề có lượt làm: nhóm bị thay là dòng mới, nhóm cũ xóa mềm để bài cũ vẫn trỏ đúng câu; điểm cũ giữ nguyên, xem lại báo `answerChanged`. Chi tiết [CONTENT_FAMILY_2026-12-10.md](CONTENT_FAMILY_2026-12-10.md) | P03-04, P06 |
 | Q06 | UC mục 8.2 nói `UserListeningProgress` ghi từ MVP, nhưng các UC MVP không chọn `ListeningItem`; BA-11 chỉ ghi khi luyện clip V2 | Đề xuất MVP chỉ ghi `StudyDay` và tiến độ câu; `UserListeningProgress` ghi từ UC-27 ở V2; xác nhận và đồng bộ câu mô tả trong nguồn | P00-02 → P06-03 |
 | Q07 | DB mục 2 còn câu mô tả chưa luyện suy từ `AttemptAnswer`, nhưng thiết kế cuối dùng `UserQuestionProgress` để hỗ trợ reset | Áp dụng DEC-007/DB-DEC-16: đếm qua `UserQuestionProgress`; không tái tạo tiến độ đã xóa từ lịch sử; ghi nhận chỗ mô tả cũ cần đồng bộ | P07-01 |
 | Q08 | DB mục 10.1 gọi lệch cỡ nhóm là cảnh báo; UC-21 bước 3 yêu cầu kiểm tra cỡ nhóm | Chốt mức lỗi/cảnh báo; đề xuất chặn nhập nhóm sai cỡ theo UC-20/21; đối chiếu cả `sp_PublishExam` để đường nhập form và Excel nhất quán | P00-02 → P03-04, P05-01 |
@@ -243,9 +243,9 @@ Giới hạn audio được thực hiện bằng quyền phát theo lượt thi,
 - Import gồm hai bước: kiểm tra không ghi dữ liệu nghiệp vụ → người quản trị xác nhận đúng bản file và lựa chọn xử lý xung đột → ghi trong một transaction. Kiểm tra lại các điều kiện có thể thay đổi trước lúc ghi.
 - Báo cáo gồm sheet/dòng/cột, mã lỗi, lỗi chặn hay cảnh báo, số câu/nhóm và xung đột nghĩa từ. File kiểm tra và file xác nhận phải có định danh/hash đối chiếu, tránh nhập một file khác với bản đã kiểm tra.
 - Mở nhóm khi `cat` khác rỗng; dữ liệu nhóm chỉ ở dòng đầu. Part 1/2/5 mỗi nhóm một câu; Part 3/4 ba câu, Part 6 bốn câu, Part 7 từ hai đến năm câu theo UC-20/21 và quyết định Q08.
-- Thay nội dung đề Nháp khi nhập lại phải giữ chính sách xóa mềm và mọi FK lịch sử; không dùng DELETE hàng loạt để vượt trigger. Đề Nháp từng được làm vẫn phải tuân Q05.
+- Thay nội dung đề Nháp khi nhập lại phải giữ chính sách xóa mềm và mọi FK lịch sử; không dùng DELETE hàng loạt để vượt trigger. Đề từng được làm không khớp nhóm theo vị trí: nhóm thay là dòng mới, nhóm cũ xóa mềm (Q05 sau CHG-015).
 - Gộp từ theo `(Lemma, PosCode)`; xung đột nghĩa là cảnh báo cần lựa chọn rõ ràng, không âm thầm ghi đè từ điển. Nơi xuất hiện và ví dụ ghi ở `VocabularyContext`.
-- Tách lỗi do database ép và lỗi đầy đủ nội dung lúc xuất bản. `sp_PublishExam` là điểm kiểm tra cuối, trả đủ vấn đề; các API sửa nội dung không được làm đề `PUBLISHED` mất hợp lệ ngoài chính sách Q05.
+- Tách lỗi do database ép và lỗi đầy đủ nội dung lúc xuất bản. `sp_PublishExam` là điểm kiểm tra cuối, trả đủ vấn đề; các API sửa nội dung không được làm đề `PUBLISHED` phát sinh lỗi xuất bản mới (`EXAM_PUBLISHED_INVALID`), kể cả khi thay đổi đến từ nhóm liên kết ở đề khác (CHG-015).
 
 ## 8. Yêu cầu phi chức năng đề xuất cho MVP
 
@@ -458,7 +458,7 @@ Vai trò cần được phân công: người dùng chốt nghiệp vụ/nghiệ
 |---|---|---|
 | Thiếu SQL/CSV/Excel/media thật | Không thể xác nhận schema, điểm và import đúng nguồn | P00-01 lập inventory; dùng fixture có nhãn cho phần độc lập; chỉ nghiệm thu dữ liệu thật khi có nguồn |
 | Đồng hồ và trạng thái server chưa có mô hình đầy đủ | Sai hạn giờ, mất vị trí hoặc nộp nhiều lần | Chốt Q01–03 trước phần lõi; lưu bền vững, worker phục hồi, test bằng giờ điều khiển được |
-| Sửa đáp án/nội dung làm biến đổi lịch sử | Kết quả và xem lại không nhất quán | Q05 trước API sửa đề có lượt làm; nếu cần versioning/snapshot thì có thay đổi dữ liệu được ghi nhận |
+| Sửa đáp án/nội dung làm biến đổi lịch sử | Kết quả và xem lại không nhất quán | CHG-015: giữ dòng cũ khi thay nhóm ở đề có lượt làm, điểm cũ giữ nguyên, xem lại báo đáp án đã sửa; cảnh báo lượt đang làm dở trước khi lưu |
 | Import lớn, lỗi giữa chừng, file ngoài transaction | Dữ liệu/file dở dang hoặc ghi đè nghĩa từ | Preview/xác nhận đúng file, transaction, vùng lưu tạm và dọn file; không overwrite xung đột ngầm |
 | Tăng scope sang clip/PRO/AI | Trễ MVP | Giữ bảng phạm vi; thay đổi qua nhật ký và ước lượng lại, clip đầu V2 |
 | SQL giả lập khác SQL Server | CHECK/trigger/procedure không chạy như thiết kế | G01/G05/G08 kiểm tra trên SQL Server thật và tài khoản ứng dụng thực |
@@ -504,6 +504,35 @@ Quy tắc bảo trì: cập nhật task ở mục 9 và nhật ký ở mục 15 
 File này là điểm vào chuẩn hiện tại. Khi nâng phiên bản kế hoạch, ghi tài liệu thay thế và cập nhật đường dẫn trong `AGENTS.md` để các công việc sau không đọc nhầm bản cũ.
 
 ## 15. Trạng thái tổng thể, nhật ký và việc tiếp theo
+
+### Vá lỗ hổng Microsoft.Bcl.Cryptography — NFR-02, 10/12/2026
+
+`dotnet run` báo NU1903: gói `Microsoft.Bcl.Cryptography` 10.0.2 dính GHSA-jhxf-6qff-p2jg (từ chối dịch vụ, công bố 10/12/2026). Gói này không được gọi trực tiếp; nó đến từ JwtBearer → `Microsoft.IdentityModel.Tokens` 8.19.2. Đã ghim bản vá 10.0.16 trong `ToeicMind.csproj`. Kiểm chứng: `dotnet list package --vulnerable --include-transitive` không còn gói nào; build ra thư mục riêng đạt, 0 warning. Cùng advisory còn có runtime .NET ≤ 10.0.15; máy phát triển đang cài 10.0.15, cần cài .NET 10.0.16 (việc của máy, không nằm trong mã).
+
+### Liên kết câu hỏi giữa các đề, tiến độ theo câu gốc, mở khóa sửa đề — CHG-015 / P03 / P06 / P07, 10/12/2026
+
+Theo quyết định người dùng ("oke chốt các phương án 1-4, hoàn thiện chúng"):
+
+- Lấy câu từ ngân hàng thì giữ bản sao trong đề mới và nhớ nhóm gốc. Thêm cột `QuestionGroup.OriginGroupId` (35 bảng, 333 cột).
+- Ngân hàng, luyện theo Part, nghe chép và kiểm tra đầu vào chỉ dùng một nhóm đại diện mỗi họ. Đề gốc bị gỡ hoặc xóa thì bản sao lên thay.
+- Tiến độ học ghi vào câu gốc.
+- Sửa bản gốc hoặc bản sao thì các bên còn lại cập nhật theo, cả media. Có nút "Tách liên kết".
+- Bỏ khóa Q05: đề đang xuất bản và đề đã có lượt làm đều sửa được. Đề đang xuất bản chỉ lưu khi vẫn đủ điều kiện; lượt đang làm dở chỉ cảnh báo.
+- Thêm API `GET /api/admin/exams/{id}/edit-info`.
+
+Kiểm chứng:
+
+- Backend format và build đạt.
+- Kiểm thử tích hợp trên database thử riêng `ToeicDb_Scratch_CHG015` đạt 33/33.
+- Admin: lint, 84/84 test, build đạt. FE học viên: lint, 100/100 test, build đạt.
+
+Chưa làm: áp `01_schema.sql` vào `ToeicDb_test_v1` (chờ người dùng đồng ý; sau đó khởi động lại API), thử chép media thật trên R2, mở trình duyệt. Trạng thái REVIEW. Chi tiết: [CONTENT_FAMILY_2026-12-10.md](CONTENT_FAMILY_2026-12-10.md).
+
+### Cấu trúc đề, chặn lưu đề thiếu, tạo đề từ ngân hàng câu hỏi — CHG-014 / P03 / P05, 10/12/2026
+
+Theo yêu cầu người dùng: hiện cấu trúc đề để sửa, làm lại phần tải đề với thông báo lỗi rõ ràng, không cho lưu hoặc thao tác khi đề chưa đủ câu hoặc sai cấu trúc, và thêm cách tạo đề bằng cách lấy câu từ ngân hàng trong database, lấy cả cụm với Part 3/4/6/7. Đổi quy tắc R01: lưu đề Nháp phải đủ cấu trúc. Thêm 3 API: `GET /api/admin/question-bank`, `GET /api/admin/question-bank/groups`, `POST …/groups/{groupId}/media/copy`. Không đổi database.
+
+Kiểm chứng: backend format + build đạt; Admin 80/80 test, format, lint, build đạt; chạy chỉ-đọc trên `ToeicDb_test_v1` đúng như mong đợi. Chưa lưu thật đề ghép, chưa chép media thật trên R2, chưa mở trình duyệt. Trạng thái REVIEW. Tiếp theo: thử tạo một đề từ ngân hàng trên database thử và kiểm tra media đã chép. Chi tiết và hạn chế: [EXAM_STRUCTURE_BANK_2026-12-10.md](EXAM_STRUCTURE_BANK_2026-12-10.md).
 
 ### Bỏ 12 cột không dùng, 344 → 332 cột — CHG-013, 05/12/2026
 

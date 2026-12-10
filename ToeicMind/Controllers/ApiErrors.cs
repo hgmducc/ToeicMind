@@ -29,6 +29,14 @@ internal static class ApiErrors
         ["GRAMMAR_TOPIC_NOT_FOUND"] = (NotFound, "Không tìm thấy chủ điểm ngữ pháp"),
         ["LISTENING_ITEM_NOT_FOUND"] = (NotFound, "Không tìm thấy bộ clip sưu tầm"),
         ["CLIP_NOT_FOUND"] = (NotFound, "Không tìm thấy clip"),
+        ["SOURCE_MEDIA_MISSING"] = (
+            NotFound,
+            "Tệp media của nhóm nguồn không còn trên kho lưu trữ; hãy chọn tệp từ máy để tải lên"
+        ),
+        ["SOURCE_GROUP_NOT_FOUND"] = (
+            NotFound,
+            "Không tìm thấy nhóm câu nguồn trong ngân hàng (nhóm hoặc đề nguồn đã bị xóa)"
+        ),
         ["DICTATION_ITEM_NOT_FOUND"] = (NotFound, "Không tìm thấy bộ clip nghe chép"),
         ["USER_NOT_FOUND"] = (NotFound, "Không tìm thấy người dùng"),
         ["PLACEMENT_TEST_NOT_FOUND"] = (NotFound, "Không tìm thấy bài kiểm tra đầu vào"),
@@ -36,6 +44,10 @@ internal static class ApiErrors
         // Dữ liệu gửi lên không hợp lệ (400)
         ["CATEGORY_MUST_BE_ACTIVE_LEAF"] = (BadRequest, "Phân loại phải là nút lá đang hoạt động của đúng Part"),
         ["SPECIAL_TAG_INVALID"] = (BadRequest, "Cờ đặc biệt không thuộc đúng Part"),
+        ["SOURCE_GROUP_PART_MISMATCH"] = (
+            BadRequest,
+            "Nhóm nguồn và nhóm đích phải cùng Part và cùng số câu mới chép được media"
+        ),
         ["QUESTION_NOT_IN_GROUP"] = (BadRequest, "ID câu hỏi không thuộc nhóm đang sửa"),
         ["OPTION_REMOVAL_NOT_ALLOWED"] = (BadRequest, "Phương án đã lưu phải sửa tại chỗ, không xóa riêng lẻ"),
         ["DIRECTION_KEY_INVALID"] = (
@@ -133,13 +145,14 @@ internal static class ApiErrors
         ),
         ["EXAM_SET_DELETED"] = (StatusCodes.Status409Conflict, "Cần khôi phục bộ đề trước khi thực hiện thao tác"),
         ["EXAM_DELETED"] = (StatusCodes.Status409Conflict, "Cần khôi phục đề trước khi chỉnh sửa"),
-        ["EXAM_MUST_BE_DRAFT"] = (
+        // CHG-015: đề đã có lượt làm hoặc đang xuất bản vẫn sửa được, nhưng đề đang xuất bản phải luôn đủ điều kiện.
+        ["EXAM_PUBLISHED_INVALID"] = (
             StatusCodes.Status409Conflict,
-            "Cần chuyển đề về Nháp trước khi chỉnh sửa nội dung, mã hoặc bộ đề"
+            "Thay đổi làm đề đang xuất bản không còn đủ điều kiện xuất bản. Bổ sung phần còn thiếu trong cùng lần sửa hoặc chuyển đề về Nháp."
         ),
-        ["EXAM_CONTENT_LOCKED"] = (
-            StatusCodes.Status409Conflict,
-            "Đề đã có lượt làm. Nội dung, đáp án và cấu trúc được khóa; chỉnh sửa lớn cần tạo đề mới."
+        ["ORIGIN_GROUP_INVALID"] = (
+            StatusCodes.Status400BadRequest,
+            "Nhóm nguồn trong ngân hàng không tồn tại hoặc khác Part với nhóm đang lưu"
         ),
         ["EXAM_CONTENT_CONFLICT"] = (
             StatusCodes.Status409Conflict,

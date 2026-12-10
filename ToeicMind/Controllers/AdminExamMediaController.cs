@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using ToeicMind.DTOs.Exams.Request;
 using ToeicMind.Services.Media;
 
 namespace ToeicMind.Controllers;
@@ -71,6 +72,15 @@ public class AdminExamMediaController : ApiControllerBase
             ),
             StatusCodes.Status201Created
         );
+
+    // Nhóm lấy từ ngân hàng câu hỏi: chép audio, ảnh và audio cắt của nhóm nguồn thay cho việc tải tệp lên lại
+    [HttpPost("api/admin/exams/{examId:int:min(1)}/groups/{groupId:int:min(1)}/media/copy")]
+    public async Task<IActionResult> CopyGroup(
+        int examId,
+        int groupId,
+        CopyGroupMediaRequestDto dto,
+        CancellationToken cancellationToken
+    ) => Respond(await _media.CopyFromGroupAsync(examId, groupId, dto.SourceGroupId!.Value, cancellationToken));
 
     [HttpPost("api/admin/directions/{id:int:min(1)}/media")]
     [

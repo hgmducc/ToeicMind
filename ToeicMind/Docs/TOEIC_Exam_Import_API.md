@@ -2,6 +2,8 @@
 
 Cập nhật 13/11/2026: bốn endpoint dưới đây tiếp tục được dùng cho Excel/media. Hai route `POST /api/admin/exams/import-v1` và `PUT /api/admin/exams/{examId}/import-v1` đã gỡ cùng mapper/DTO riêng; CRUD nhóm đơn lẻ cũng đã gỡ khỏi HTTP API. Repository lưu/xóa nhóm vẫn được transaction cả gói sử dụng. Xem [báo cáo dọn API](API_CLEANUP_2026-11-13.md). Các số liệu OpenAPI cuối tài liệu là lịch sử; binary hiện tại có 98 operation.
 
+Cập nhật 10/12/2026 (CHG-014): POST import và PUT content từ chối lưu khi đề chưa đủ 200 câu hoặc sai cấu trúc. Trường hợp này trả 400 cùng danh sách lỗi và không ghi dòng nào. Câu "Nháp được thiếu câu" ở các tài liệu cũ không còn đúng. Có thêm API ngân hàng câu hỏi và API chép media từ nhóm nguồn; xem [EXAM_STRUCTURE_BANK_2026-12-10.md](EXAM_STRUCTURE_BANK_2026-12-10.md).
+
 Nguồn SQL duy nhất vẫn là `../DATABASE`. Các bảng Vocabulary, VocabularyContext, ListeningItem, ListeningClip đã có; không tạo bộ schema thứ hai. Chỉ thêm `Exam.ImportSourceJson` và metadata clip vào `01_schema.sql` với guard COL_LENGTH. Đã áp dụng cập nhật schema trên ToeicDb trong lượt kiểm tra; sự cố chuyển database và kết quả kiểm tra được ghi rõ ở [báo cáo Admin](../../ToeicMindAdmin%20-%20Copy/docs/ADMIN_AUDIT.md).
 
 ## API và quyền

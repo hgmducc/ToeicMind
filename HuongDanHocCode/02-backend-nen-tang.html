@@ -108,7 +108,7 @@
           </div>
           <div class="tab-panel" hidden>
             <p><b>Việc:</b> nói chuyện với CSDL bằng EF Core (LINQ). Không biết gì về HTTP.</p>
-            <script type="text/x-code" data-lang="cs" data-src="ToeicMind/Repositories/Learning/AttemptRepository.cs:212">
+            <script type="text/x-code" data-lang="cs" data-src="ToeicMind/Repositories/Learning/AttemptRepository.cs:213">
               await using var transaction = await _db.Database.BeginTransactionAsync();
               // Điều kiện Status = IN_PROGRESS làm việc chốt là nguyên tử
               var changed = await _db.Attempts
@@ -129,7 +129,7 @@
 
       <section class="sec" id="loi">
         <h2>4. Mã lỗi → HTTP status</h2>
-        <p>Service trả <b>mã lỗi dạng chữ</b> (vd. <code>ATTEMPT_NOT_FOUND</code>). <a class="src" data-src="ToeicMind/Controllers/ApiErrors.cs:197">ApiErrors.Result</a> tra bảng ra status + câu tiếng Việt. Mọi lỗi có cùng một hình dạng:</p>
+        <p>Service trả <b>mã lỗi dạng chữ</b> (vd. <code>ATTEMPT_NOT_FOUND</code>). <a class="src" data-src="ToeicMind/Controllers/ApiErrors.cs:210">ApiErrors.Result</a> tra bảng ra status + câu tiếng Việt. Mọi lỗi có cùng một hình dạng:</p>
         <script type="text/x-code" data-lang="js" data-cap="Thân phản hồi lỗi">
           { "code": "ATTEMPT_NOT_FOUND", "message": "Không tìm thấy lượt làm bài", "traceId": "0HN8…:00000002" }
         </script>

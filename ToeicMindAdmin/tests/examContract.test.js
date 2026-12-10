@@ -47,7 +47,12 @@ test('Excel requires Questions and never substitutes sample content', async () =
   await assert.rejects(parseExcelQuestions(null), /Chưa chọn file/)
   await assert.rejects(
     parseExcelQuestions(workbook({ Other: [{ question_no: 1 }] })),
-    /Thiếu sheet Questions/,
+    /không có sheet “Questions”. Các sheet đang có: Other/,
+  )
+  // Thiếu cột bắt buộc: báo đúng tên cột còn thiếu
+  await assert.rejects(
+    parseExcelQuestions(workbook({ Questions: [{ question_no: 1, part: 1 }] })),
+    /thiếu cột bắt buộc: correct_answer, option_a, option_b, option_c/,
   )
 })
 

@@ -45,6 +45,7 @@
           <div class="log" id="bk-log"></div>
         </div>
         <div class="callout mem"><b class="title">Ghi nhớ</b>Lượt BANK: <code>ExamId = NULL</code>, <code>Mode = PRACTICE</code>, mỗi lượt ~<b>20 câu</b> (<code>Learning:BankBatchQuestions</code>, 5–100), lấy <b>trọn nhóm</b> câu (Part 3 không bị cắt giữa hội thoại). Không quy đổi điểm TOEIC. Trạng thái thẻ: <span class="chip">NEW</span> chưa làm câu nào · <span class="chip chip-info">IN_PROGRESS</span> · <span class="chip chip-ok">DONE</span> làm hết. Tiến độ từng câu lưu ở <code>UserQuestionProgress</code>.</div>
+        <div class="callout qa"><b class="title">Câu chép giữa các đề không bị đếm hai lần (CHG-015)</b>Admin lấy nhóm từ ngân hàng sang đề mới thì đề mới giữ bản sao (<code>QuestionGroup.OriginGroupId</code> trỏ về nhóm gốc). Ngân hàng chỉ lấy <b>một nhóm mỗi họ</b>: nhóm gốc nếu đề gốc đang xuất bản, không thì bản sao chép sớm nhất lên thay (<code>ContentFamily.Representatives</code>). Làm câu ở bản sao (kể cả trong đề thi) thì tiến độ ghi vào <b>câu gốc cùng vị trí</b> (<code>ContentFamily.WithProgressKey</code>), nên thẻ không “quên” câu đã làm khi đổi nhóm đại diện. <a class="src" data-src="ToeicMind/Repositories/Exams/ContentFamily.cs:37"></a></div>
         <p class="small"><a class="src" data-src="ToeicMind/Services/Learning/LearnerService.cs:73">GetBankCardsAsync</a> · <a class="src" data-src="ToeicMind/Services/Learning/LearnerService.cs:204">StartBankAttemptAsync</a> · <a class="src" data-src="ToeicMindFE/src/features/bank/useStartBank.js:7"></a></p>
       </section>
 

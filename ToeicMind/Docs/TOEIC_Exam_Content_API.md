@@ -29,7 +29,9 @@ Toàn bộ thao tác dưới đây cần JWT ADMIN, trừ `GET /api/exam-catalog
 | DELETE | `/api/admin/media/{id}` | Xóa mềm metadata, giữ object R2 |
 | GET | `/api/admin/exams/{examId}/publish-check` | Dry-run, trả isValid và toàn bộ issues; không ghi dữ liệu |
 | POST | `/api/admin/exams/{examId}/publish` | Kiểm tra và xuất bản nguyên giao dịch; 200 hoặc 400 kèm issues |
-| POST | `/api/admin/exams/{examId}/unpublish` | Chuyển về DRAFT; không mở khóa nếu đã có lịch sử |
+| POST | `/api/admin/exams/{examId}/unpublish` | Chuyển về DRAFT |
+| POST | `/api/admin/exams/{examId}/groups/{groupId}/media/copy` | Thêm ngày 10/12/2026 (CHG-014): chép media của nhóm nguồn cùng Part và cùng số câu trên R2; xem [EXAM_STRUCTURE_BANK_2026-12-10.md](EXAM_STRUCTURE_BANK_2026-12-10.md) |
+| GET | `/api/admin/exams/{id}/edit-info` | Thêm ngày 10/12/2026 (CHG-015): `hasHistory`, `inProgressAttempts`, `submittedAttempts`, `linkedGroupCount` để cảnh báo trước khi sửa; xem [CONTENT_FAMILY_2026-12-10.md](CONTENT_FAMILY_2026-12-10.md) |
 
 Cộng với đợt đầu: **34 operation trên 23 path đề thi**. Có request mẫu trong `ToeicMind.Exams.http`; có thể chọn file upload trực tiếp trên Swagger.
 
@@ -45,15 +47,18 @@ Mỗi câu có `questionId` (chỉ khi sửa câu đã có trong chính nhóm), 
 - PUT là thay thế danh sách câu của nhóm: ID có trong request được sửa, không có ID là thêm; các câu cũ không còn trong request được xóa mềm. Nếu muốn giữ ID phải gửi lại questionId. Không đổi Part của nhóm đã tạo. Thứ tự nhóm và số câu trùng trong nội dung chưa xóa trả 409. Giữ filtered unique `(ExamId, GroupOrder) WHERE IsDeleted=0` của script gốc; nhóm xóa mềm giải phóng thứ tự đó.
 - PassageHtml chỉ Part 6/7 và qua HtmlSanitizer; giữ bảng, đoạn và `<hr>`, loại script/event/URL nguy hiểm. Transcript chỉ Part 1–4; GroupLevel chỉ Part 3/4/6/7; TranslationVi ở mọi Part. Cờ phải thuộc đúng Part.
 
-## 3. Khóa nội dung và xuất bản
+## 3. Sửa nội dung và xuất bản
 
-Nội dung chỉ sửa khi đề DRAFT và chưa có lịch sử. Khóa được kiểm tra **trong transaction Serializable**, gồm cả `Attempt.ExamId` và câu được tham chiếu từ `AttemptAnswer` của BANK. Ẩn lịch sử không mở khóa. Mã/bộ cũng bị khóa sau lịch sử; tên/mô tả vẫn sửa được. Sửa lớn tạo đề mới; không tự tạo snapshot/phiên bản mới trong đợt này.
+**Đổi ngày 10/12/2026 (CHG-015):** bỏ khóa nội dung theo lịch sử (Q05 cũ) và bỏ yêu cầu đề phải Nháp. Đã bỏ hai mã `EXAM_MUST_BE_DRAFT` và `EXAM_CONTENT_LOCKED`.
 
-Hướng dẫn mặc định chỉ bị khóa nếu có đề có lịch sử thực sự dùng mục mặc định đó. Đề có bản ghi đè không khóa bản mặc định tương ứng. Hướng dẫn riêng, media của nhóm và media hướng dẫn cũng chịu cùng kiểm tra lịch sử. Quyền đổi trạng thái DRAFT/PUBLISHED không thay thế khóa nội dung.
+- Đề đã xuất bản hoặc đã có lượt làm vẫn sửa được nội dung, đáp án, media, mã đề và bộ đề.
+- Đề đang xuất bản chỉ lưu khi không phát sinh lỗi xuất bản mới; nếu có thì trả `409 EXAM_PUBLISHED_INVALID` kèm danh sách lỗi và không ghi dòng nào. Lưu cả đề bỏ qua lỗi về media (`AUDIO_REQUIRED`, `IMAGE_REQUIRED`), vì media được tải sau; thao tác lẻ (sửa/xóa một nhóm, xóa media) kiểm tra mọi lỗi.
+- Đề đã có lịch sử (`fn_ExamHasHistory`: `Attempt.ExamId` hoặc câu nằm trong `AttemptAnswer` của BANK) khi lưu cả đề không khớp nhóm theo vị trí: nhóm thay là dòng mới, nhóm cũ xóa mềm, để bài làm cũ vẫn trỏ đúng câu. Điểm cũ giữ nguyên; trang xem lại trả `answerChanged` khi đáp án đúng đã đổi.
+- Nhóm lấy từ ngân hàng được liên kết với nhóm gốc: sửa bên nào thì các bên còn lại cập nhật theo. Xem [CONTENT_FAMILY_2026-12-10.md](CONTENT_FAMILY_2026-12-10.md).
 
 `sp_ValidateExam` trả từng vấn đề theo Code/Message/PartNo/GroupId/QuestionId: số câu chuẩn 6/25/39/30/30/16/54, cỡ/thứ tự/phạm vi nhóm, số câu đúng Part, loại lá, bản dịch, transcript/audio Listening, hình Part 1 hoặc cờ chart_or_table, passage/độ khó nhóm, level/giải thích/OptionExplanations, đủ phương án có nội dung và đúng một phương án đúng, 9 hướng dẫn hiệu lực.
 
-Tầng ứng dụng kiểm tra nhãn OptionExplanations nguyên khối. Khi publish, transaction giữ khóa đọc nội dung tới lúc `sp_PublishExam` chốt trạng thái; cả lỗi ứng dụng và SQL được trả cùng báo cáo. Chuyển về Nháp trước khi sửa đề xuất bản; đề có lịch sử vẫn khóa sau khi về Nháp. Kiểm tra xuất bản dựa vào metadata media đã đăng ký qua upload, không quét lại toàn bucket R2.
+Tầng ứng dụng kiểm tra nhãn OptionExplanations nguyên khối. Khi publish, transaction giữ khóa đọc nội dung tới lúc `sp_PublishExam` chốt trạng thái; cả lỗi ứng dụng và SQL được trả cùng báo cáo. Kiểm tra xuất bản dựa vào metadata media đã đăng ký qua upload, không quét lại toàn bucket R2.
 
 ## 4. Media R2
 

@@ -192,26 +192,7 @@ public class ExamRepository : IExamRepository
                 return (null, "EXAM_DELETED");
             if (!create && preserveCode)
                 requested.ExamCode = entity.ExamCode;
-            if (
-                !create
-                && (entity.ExamSetId != requested.ExamSetId || entity.ExamCode != requested.ExamCode)
-                && await _db
-                    .Database.SqlQuery<int>($"SELECT CONVERT(int,dbo.fn_ExamHasHistory({entity.ExamId})) AS Value")
-                    .SingleAsync() == 1
-            )
-            {
-                return (null, "EXAM_CONTENT_LOCKED");
-            }
-
-            if (
-                !create
-                && entity.Status == "PUBLISHED"
-                && (entity.ExamSetId != requested.ExamSetId || entity.ExamCode != requested.ExamCode)
-            )
-            {
-                return (null, "EXAM_MUST_BE_DRAFT");
-            }
-
+            // CHG-015: đổi mã/bộ đề được cả khi đề đã có lượt làm hoặc đang xuất bản (lượt làm gắn theo ExamId).
             var parent = await _db.ExamSets.AsNoTracking().FirstOrDefaultAsync(s => s.ExamSetId == requested.ExamSetId);
             if (parent is null)
                 return (null, "EXAM_SET_NOT_FOUND");

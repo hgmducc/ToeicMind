@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using ToeicMind.Data;
 using ToeicMind.DTOs.Exams.Response;
 using ToeicMind.Models.Catalogs;
+using ToeicMind.Repositories.Exams;
 
 namespace ToeicMind.Repositories.Learning;
 
@@ -269,7 +270,16 @@ public class AttemptRepository : IAttemptRepository
     {
         if (results.Count == 0)
             return;
-        var latest = results.GroupBy(r => r.Key).ToDictionary(g => g.Key, g => g.Last().Value);
+        // CHG-015: câu của bản sao ghi tiến độ vào câu cùng vị trí ở nhóm gốc, để mọi đề dùng chung nội dung chung tiến
+        // độ.
+        var answered = results.Select(r => r.Key).Distinct().ToList();
+        var keys = await ContentFamily
+            .WithProgressKey(_db, _db.Questions.AsNoTracking().Where(q => answered.Contains(q.QuestionId)))
+            .Select(q => new { q.QuestionId, q.ProgressKey })
+            .ToDictionaryAsync(q => q.QuestionId, q => q.ProgressKey);
+        var latest = results
+            .GroupBy(r => keys.GetValueOrDefault(r.Key, r.Key))
+            .ToDictionary(g => g.Key, g => g.Last().Value);
         var ids = latest.Keys.ToList();
         var existing = (
             await _db.UserQuestionProgress.Where(p => p.UserId == userId && ids.Contains(p.QuestionId)).ToListAsync()

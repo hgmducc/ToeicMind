@@ -91,6 +91,30 @@ Kiểm chứng 05/12/2026 trên `localhost\SQLEXPRESS`:
 
 Backup trước khi áp dụng: `C:\Program Files\Microsoft SQL Server\MSSQL17.SQLEXPRESS\MSSQL\Backup\ToeicDb_test_v1_truoc_CHG-013_2026-12-05.bak`. Các database tạm dùng để kiểm thử đã xóa. Như CHG-011/012, `TOEIC_DatabaseDesign_v1.3.md` và `TOEIC_UseCase_Spec_v1.3.md` là bản đặc tả gốc nên chưa sửa theo CHG-013.
 
+**Cập nhật 10/12/2026 — CHG-015 (liên kết bản gốc/bản sao của nhóm câu, 35 bảng, 332 → 333 cột):** người dùng chốt: lấy nhóm từ ngân hàng sang đề mới thì giữ bản sao và nhớ nhóm gốc; ngân hàng và tiến độ chỉ dùng bản gốc; sửa một bên thì các bên kia cập nhật theo. Các thay đổi trong database:
+
+- Thêm cột `QuestionGroup.OriginGroupId INT NULL` (NULL = nhóm gốc).
+- `CK_QuestionGroup_Origin`: không trỏ về chính nó.
+- `FK_QuestionGroup_Origin (OriginGroupId, PartNo) → QuestionGroup (GroupId, PartNo)`: nhóm gốc phải cùng Part.
+- `IX_QuestionGroup_Origin`, có điều kiện `OriginGroupId IS NOT NULL`.
+
+Nghiệp vụ và API: [CONTENT_FAMILY_2026-12-10.md](CONTENT_FAMILY_2026-12-10.md).
+
+- `01_schema.sql`: CREATE TABLE `QuestionGroup` có cột và CHECK mới; phần cập nhật tại chỗ thêm cột/CHECK/FK/index khi còn thiếu (chạy lại không lỗi). Database nâng cấp có cột này ở cuối bảng.
+- `02_views_procs_triggers.sql`, `03_seed.sql`: không đổi.
+- Backend đọc cột này ngay (ngân hàng, tiến độ, lưu đề), nên **phải chạy `01` mới trước khi chạy backend mới**.
+
+Kiểm chứng 10/12/2026 trên `localhost\SQLEXPRESS`:
+
+| Kiểm tra | Kết quả |
+|---|---|
+| Tạo mới: database trống → `01 → 02 → 03` | Đạt. 35 bảng, 333 cột, 64 FK, 94 CHECK, 11 trigger |
+| Nâng cấp: database dựng bằng `01` cũ (bản commit gần nhất, 332 cột) → `01 → 02 → 03` mới, chạy 2 lần | Đạt. 35 bảng, 333 cột, 64 FK, 94 CHECK, 11 trigger, giống bản tạo mới; FK được tin cậy (`is_not_trusted = 0`) |
+| Backend chạy trên database tạo mới (33 kiểm tra tích hợp của CHG-015) | Đạt 33/33 |
+| **Áp dụng vào `ToeicDb_test_v1`** | **Chưa làm**, chờ người dùng đồng ý |
+
+Database thử dùng cho bước nâng cấp đã xóa. Như CHG-011/012/013, `TOEIC_DatabaseDesign_v1.3.md` là bản đặc tả gốc nên chưa sửa theo CHG-015; quyết định nghiệp vụ ghi ở DEC-038 của `TOEIC_UseCase_Spec_v1.3.md`.
+
 ## Các file được sửa
 
 CHG-003/CHG-005 cũng đã hợp nhất đầy đủ vào `01_schema.sql`: bảng `UserVocabProgress` ở A7.2, cột `StudyDay.VocabReviewCount` ở baseline và phần ALTER có guard, hai FK ở phần B, các index ở C2/C3. Đã bổ sung 10 index còn thiếu so với script hiệu năng: khác cột INCLUDE, bộ lọc hoặc thứ tự khóa nên không được coi là tương đương chỉ vì trùng cột đầu. Riêng index theo `QuestionGroupTag.GroupId` đã được PK clustered `(GroupId, SpecialTagId)` bao phủ đủ, không tạo thêm bản trùng. Index cũ giữ nguyên; chỉ tạo index còn thiếu theo tên, không DROP hoặc rebuild index dữ liệu hiện có.

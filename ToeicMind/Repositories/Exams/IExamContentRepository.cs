@@ -6,10 +6,12 @@ namespace ToeicMind.Repositories.Exams;
 public interface IExamContentRepository
 {
     Task<ExamCatalogDto> GetCatalogAsync();
-    Task<(Exam? Result, string? Error)> SavePackageAsync(Exam requested, List<QuestionGroup> groups);
+    Task<PackageSaveResult> SavePackageAsync(Exam requested, List<QuestionGroup> groups);
     Task<string?> GetImportSourceAsync(int examId);
     Task<ListeningClip?> GetClipAsync(int examId, int groupId, int clipId);
     Task<bool> HasAttemptsAsync(int examId);
+    Task<ExamEditInfoDto?> GetEditInfoAsync(int examId);
+    Task<List<QuestionGroup>> GetLinkedGroupsAsync(int groupId);
     Task<List<QuestionGroup>> GetGroupsAsync(int examId, byte? partNo);
     Task<QuestionGroup?> GetGroupAsync(int examId, int groupId);
     Task<(QuestionGroup? Result, string? Error)> SaveGroupAsync(QuestionGroup requested, int? groupId);
@@ -20,6 +22,12 @@ public interface IExamContentRepository
     Task<MediaFile?> GetMediaAsync(int id);
     Task<bool> IsMediaKeyRegisteredAsync(string key);
     Task<(MediaFile? Result, string? Error)> SaveMediaAsync(MediaFile requested, int? examId);
+    Task<QuestionGroup?> GetSourceGroupAsync(int groupId);
+    Task<(List<MediaFile>? Result, string? Error)> ReplaceGroupMediaAsync(
+        int examId,
+        int groupId,
+        List<MediaFile> media
+    );
     Task<string?> DeleteMediaAsync(int id);
     Task<List<ExamIssueDto>> ValidatePublishAsync(int examId);
     Task<List<ExamIssueDto>> PublishAsync(int examId, Func<IReadOnlyList<QuestionGroup>, List<ExamIssueDto>> validate);

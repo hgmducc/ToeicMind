@@ -1077,6 +1077,9 @@ button.audio-play:hover {
 
 /* Đáp án chi tiết (không gian học, chế độ xem lại) */
 .study-q-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
   margin: 0 0 var(--space-2);
 }
 

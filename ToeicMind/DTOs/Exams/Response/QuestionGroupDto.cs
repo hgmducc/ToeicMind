@@ -12,6 +12,10 @@ public class QuestionGroupDto
     public string? PassageHtml { get; set; }
     public string? TranscriptEn { get; set; }
     public string? TranslationVi { get; set; }
+
+    // CHG-015: nhóm gốc (null = bản gốc) và các nhóm cùng họ đang dùng ở đề khác (chỉ trả cho màn sửa đề của admin)
+    public int? OriginGroupId { get; set; }
+    public List<LinkedGroupDto> LinkedGroups { get; set; } = [];
     public List<int> SpecialTagIds { get; set; } = [];
     public List<QuestionDto> Questions { get; set; } = [];
     public List<MediaFileDto> Media { get; set; } = [];

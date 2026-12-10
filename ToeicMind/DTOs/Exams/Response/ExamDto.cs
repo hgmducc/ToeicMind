@@ -24,4 +24,8 @@ public class ExamDto
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<VocabularyImportNoticeDto>? ImportWarnings { get; set; }
+
+    // CHG-015: nhóm cùng họ ở đề khác đã được cập nhật theo khi lưu nội dung
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<LinkedUpdateDto>? LinkedUpdates { get; set; }
 }

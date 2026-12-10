@@ -37,6 +37,11 @@ export function saveExamContent(accessToken, examId, data) {
     : postJson('/admin/exams/import', data, options)
 }
 
+// GET /api/admin/exams/{id}/edit-info
+// Số lượt làm bài (đang làm/đã nộp) và số nhóm liên kết với đề khác, để cảnh báo trước khi lưu
+export const getExamEditInfo = (token, id) =>
+  getJson(`/admin/exams/${id}/edit-info`, { headers: authHeader(token) })
+
 export const getImportSource = (token, id) =>
   getJson(`/admin/exams/${id}/import-source`, { headers: authHeader(token), timeoutMs: 120000 })
 
@@ -256,6 +261,95 @@ export async function unpublishExam(accessToken, examId) {
     `/admin/exams/${examId}/status`,
     { status: 'DRAFT' },
     { headers: authHeader(accessToken) },
+  )
+}
+
+// GET /api/admin/question-bank
+// Ngân hàng câu hỏi để tạo đề: mỗi dòng là một nhóm (cụm Part 3, 4, 6, 7 đi nguyên cụm)
+export function getQuestionBank(
+  accessToken,
+  {
+    partNo,
+    categoryId,
+    levelNo,
+    questionCount,
+    examSetId,
+    examId,
+    excludeExamId,
+    publishedOnly = true,
+    search = '',
+    page = 1,
+    pageSize = 20,
+  },
+) {
+  const query = new URLSearchParams({
+    partNo: String(partNo),
+    publishedOnly: String(publishedOnly),
+    page: String(page),
+    pageSize: String(pageSize),
+  })
+  for (const [key, value] of Object.entries({
+    categoryId,
+    levelNo,
+    questionCount,
+    examSetId,
+    examId,
+    excludeExamId,
+  })) {
+    if (value) query.set(key, String(value))
+  }
+  if (search?.trim()) query.set('search', search.trim())
+  return getJson(`/admin/question-bank?${query}`, {
+    headers: authHeader(accessToken),
+    timeoutMs: 60000,
+  })
+}
+
+// GET /api/admin/question-bank/sources
+// Bộ đề/đề đang có nhóm câu trong ngân hàng (theo Part nếu có), kèm số nhóm và số câu, cho ô lọc
+export function getQuestionBankSources(
+  accessToken,
+  { partNo, excludeExamId, publishedOnly = true } = {},
+) {
+  const query = new URLSearchParams({ publishedOnly: String(publishedOnly) })
+  if (partNo) query.set('partNo', String(partNo))
+  if (excludeExamId) query.set('excludeExamId', String(excludeExamId))
+  return getJson(`/admin/question-bank/sources?${query}`, { headers: authHeader(accessToken) })
+}
+
+// Toàn bộ ứng viên của một Part (dùng cho tự động lấy đủ đề)
+export async function getAllQuestionBank(accessToken, filter) {
+  const items = []
+  for (let page = 1; ; page++) {
+    const result = await getQuestionBank(accessToken, { ...filter, page, pageSize: 500 })
+    items.push(...result.items)
+    if (items.length >= result.totalCount || !result.items.length) return items
+  }
+}
+
+// GET /api/admin/question-bank/groups?ids=…
+// Nội dung đầy đủ của các nhóm đã chọn; tối đa 200 nhóm mỗi lần gọi
+export async function getQuestionBankGroups(accessToken, ids) {
+  const groups = []
+  for (let i = 0; i < ids.length; i += 200) {
+    const query = new URLSearchParams(ids.slice(i, i + 200).map((id) => ['ids', String(id)]))
+    groups.push(
+      ...(await getJson(`/admin/question-bank/groups?${query}`, {
+        headers: authHeader(accessToken),
+        timeoutMs: 120000,
+      })),
+    )
+  }
+  return groups
+}
+
+// POST /api/admin/exams/{examId}/groups/{groupId}/media/copy
+// Chép audio, ảnh, audio cắt của nhóm nguồn trong ngân hàng sang nhóm của đề đang soạn
+export function copyGroupMedia(accessToken, examId, groupId, sourceGroupId) {
+  return postJson(
+    `/admin/exams/${examId}/groups/${groupId}/media/copy`,
+    { sourceGroupId },
+    { headers: authHeader(accessToken), timeoutMs: 120000 },
   )
 }
 

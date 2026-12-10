@@ -11,6 +11,24 @@ export const lines = (value) =>
     .filter(Boolean)
     .join('\n')
 const nullableNumber = (value) => (value == null || value === '' ? null : Number(value))
+// Cột bắt buộc của sheet Questions (mỗi mục: tên chuẩn, các tên cũ còn chấp nhận)
+const REQUIRED_COLUMNS = [
+  ['question_no', 'questionno', 'qno'],
+  ['part'],
+  ['correct_answer', 'correctanswer'],
+  ['option_a'],
+  ['option_b'],
+  ['option_c'],
+]
+const rowQuestionNo = (row) => Number(row.question_no || row.QuestionNo || row.qNo)
+const rowPart = (row) => Number(row.part || row.Part)
+const validRow = (row) =>
+  Number.isInteger(rowQuestionNo(row)) &&
+  rowQuestionNo(row) >= 1 &&
+  rowQuestionNo(row) <= 200 &&
+  Number.isInteger(rowPart(row)) &&
+  rowPart(row) >= 1 &&
+  rowPart(row) <= 7
 const escapeHtml = (value) =>
   text(value).replace(
     /[&<>"']/g,
@@ -106,8 +124,18 @@ export async function parseExcelQuestions(file) {
     []
   const rows = findSheet(['questions'])
   if (!rows.length) {
+    const hasSheet = workbook.SheetNames.some((n) => n.trim().toLowerCase() === 'questions')
     throw new Error(
-      'Thiếu sheet Questions hoặc sheet không có dữ liệu. Không nạp dữ liệu mẫu thay thế.',
+      hasSheet
+        ? `File “${file.name}”: sheet Questions không có dòng dữ liệu nào. Mỗi câu hỏi là một dòng, dòng 1 là tên cột.`
+        : `File “${file.name}” không có sheet “Questions”. Các sheet đang có: ${workbook.SheetNames.join(', ') || '(không có)'}. Bấm “Tải mẫu Excel” để xem đúng cấu trúc.`,
+    )
+  }
+  const columns = new Set(rows.flatMap((r) => Object.keys(r).map((k) => k.trim().toLowerCase())))
+  const missingColumns = REQUIRED_COLUMNS.filter((names) => !names.some((n) => columns.has(n)))
+  if (missingColumns.length) {
+    throw new Error(
+      `Sheet Questions thiếu cột bắt buộc: ${missingColumns.map((n) => n[0]).join(', ')}. Tên cột phải nằm ở dòng 1, đúng chính tả như file mẫu.`,
     )
   }
   return {
@@ -151,8 +179,10 @@ export function convertRowsToGroups(
     })
   }
   for (const [rowIndex, row] of rows.entries()) {
-    const questionNo = Number(row.question_no || row.QuestionNo || row.qNo),
-      partNo = Number(row.part || row.Part)
+    // Dòng sai số câu/Part được báo ở rowIssues, không tạo nhóm “NaN”
+    if (!validRow(row)) continue
+    const questionNo = rowQuestionNo(row),
+      partNo = rowPart(row)
     const key = groupKey(row.group_id || row.GroupId || `p${partNo}-q${questionNo}`)
     if (!groups.has(key)) {
       groups.set(key, {
@@ -286,6 +316,74 @@ export function convertRowsToGroups(
   return [...groups.values()]
     .map((g) => ({ ...g, audioSegments: g.audioSegments.sort((a, b) => a.seq - b.seq) }))
     .sort((a, b) => a.partNo - b.partNo || a.groupOrder - b.groupOrder)
+}
+
+// Lỗi theo từng dòng của sheet Questions, kèm số dòng Excel (dòng 1 là tên cột) và cách sửa.
+// mediaIndex có tệp thì kiểm tra thêm tên tệp audio/ảnh khai báo trong dòng (chỉ cảnh báo).
+// Thiếu câu, trùng số câu, câu sai Part, thiếu phương án/đáp án do structureIssues báo (cũng kèm dòng).
+export function rowIssues(rows = [], mediaIndex = new Map()) {
+  const issues = [],
+    warnings = []
+  const match = (ref) => mediaIndex.get(normalizePath(ref)) || mediaIndex.get(basename(ref))
+  for (const [i, row] of rows.entries()) {
+    const at = { kind: 'source', sheet: 'Questions', row: i + 2 }
+    const raw = row.question_no ?? row.QuestionNo ?? row.qNo
+    const no = rowQuestionNo(row),
+      part = rowPart(row)
+    const add = (message, hint) =>
+      issues.push({ ...at, message, hint, questionNo: no || undefined, partNo: part || undefined })
+    if (!Number.isInteger(no) || no < 1 || no > 200) {
+      add(
+        `Cột question_no phải là số nguyên 1–200 (đang là “${text(raw) || 'trống'}”).`,
+        'Sửa số câu ở dòng này; dòng chưa sửa sẽ không được đọc.',
+      )
+      continue
+    }
+    if (!Number.isInteger(part) || part < 1 || part > 7) {
+      add(
+        `Câu ${no}: cột part phải là số 1–7 (đang là “${text(row.part ?? row.Part) || 'trống'}”).`,
+        'Sửa Part ở dòng này; dòng chưa sửa sẽ không được đọc.',
+      )
+      continue
+    }
+    const answer = text(row.correct_answer || row.CorrectAnswer).toUpperCase()
+    const labels = part === 2 ? 'ABC' : 'ABCD'
+    // Đáp án trống do structureIssues báo “chưa chọn đáp án đúng”; ở đây chỉ báo giá trị sai
+    if (answer && (answer.length !== 1 || !labels.includes(answer))) {
+      add(
+        `Câu ${no}: cột correct_answer phải là ${[...labels].join(', ')} (đang là “${answer || 'trống'}”).`,
+        part === 2 ? 'Part 2 chỉ có 3 phương án A–C.' : 'Ghi một chữ cái của đáp án đúng.',
+      )
+    }
+    if (mediaIndex.size) {
+      const audio = text(row.audio)
+      if (audio && !match(audio)) {
+        warnings.push({
+          ...at,
+          kind: 'media',
+          partNo: part,
+          questionNo: no,
+          message: `Câu ${no}: không tìm thấy tệp audio “${audio}” trong thư mục đã chọn.`,
+          hint: 'Kiểm tra tên tệp (không phân biệt hoa thường) hoặc chọn tệp trong nhóm sau.',
+        })
+      }
+      for (const image of text(row.image)
+        .split(/[;|\n]/)
+        .filter(Boolean)) {
+        if (!match(image)) {
+          warnings.push({
+            ...at,
+            kind: 'media',
+            partNo: part,
+            questionNo: no,
+            message: `Câu ${no}: không tìm thấy tệp ảnh “${image}” trong thư mục đã chọn.`,
+            hint: 'Kiểm tra tên tệp hoặc chọn ảnh trong nhóm sau.',
+          })
+        }
+      }
+    }
+  }
+  return { issues, warnings }
 }
 
 export async function downloadExcelTemplate() {

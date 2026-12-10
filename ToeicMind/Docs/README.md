@@ -20,6 +20,8 @@ Thư mục này giữ tài liệu đang dùng, bằng chứng triển khai và b
 - `TOEIC_Learner_API.md`: API người học và thống kê Admin.
 - `TOEIC_Performance_Exam_Loading.md`: thiết kế tối ưu tải đề.
 - `PERSONALIZATION_2026-11-17.md`: kiểm tra đầu vào, mục tiêu và lộ trình gợi ý bài học (CHG-007).
+- `EXAM_STRUCTURE_BANK_2026-12-10.md`: cấu trúc đề, chặn lưu đề thiếu, tạo đề từ ngân hàng câu hỏi (CHG-014).
+- `CONTENT_FAMILY_2026-12-10.md`: liên kết câu hỏi giữa các đề (bản gốc/bản sao), tiến độ theo câu gốc, mở khóa sửa đề đã xuất bản/đã có lượt làm (CHG-015).
 
 ## Bằng chứng thay đổi còn được tham chiếu
 
@@ -43,6 +45,7 @@ Mọi thay đổi đã được hợp nhất vào [DATABASE/01_schema.sql](DATAB
 - CHG-011: bỏ 5 bảng không dùng (phần H), còn 38 bảng.
 - CHG-012: gộp 3 bảng quan hệ 1–1 (phần I): `PlacementAttempt` → `Attempt.PlacementTestId`, `LearnerProfile` → 4 cột mục tiêu trong `Users`, `GrammarTopic` → `QuestionCategory.GrammarSortOrder` + `GrammarArticle.CategoryId`. Còn 35 bảng. Chi tiết: [TOEIC_Database_Scripts.md](TOEIC_Database_Scripts.md).
 - CHG-013: bỏ 12 cột không dùng (phần J), vẫn 35 bảng, còn 332 cột: `PartSetting.AudioPlayLimit`, `Exam.IsPublic`, `Media.MimeType/FileSizeBytes`, `Question.QuestionTextVi`, `QuestionOption.OptionNoteVi`, `GrammarArticle.SortOrder`, `ListeningItem.ExternalKey/SourceKind`, `ListeningClip.ExternalId`, `AttemptAnswer.DisplayedAt`, `UserVocabulary.SourceClipId`. Chi tiết: [TOEIC_Database_Scripts.md](TOEIC_Database_Scripts.md).
+- CHG-015: thêm cột `QuestionGroup.OriginGroupId` (nhóm gốc của bản sao), `CK_QuestionGroup_Origin`, `FK_QuestionGroup_Origin`, `IX_QuestionGroup_Origin`; 35 bảng, 333 cột.
 
 Ba file migration/index rời đã được xóa sau kiểm chứng SQL Server; bản sao phục hồi từng nằm trong `artifacts/chg006-sql-merge/` và `artifacts/chg003-chg005-sql-merge/` (đã xóa ngày 04/12/2026 khi dọn dự án, không còn bản khác). Khi triển khai dùng đủ bộ bốn file trong `DATABASE`, database đã có chạy `01 → 02 → 03` và bỏ `00`.
 

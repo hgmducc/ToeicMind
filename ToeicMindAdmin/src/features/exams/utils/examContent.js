@@ -3,10 +3,21 @@ export const PART_COUNTS = [6, 25, 39, 30, 30, 16, 54]
 export const PART_STARTS = [1, 7, 32, 71, 101, 131, 147]
 export const PART_GROUP_LIMITS = [1, 1, 3, 3, 1, 4, 5]
 const trim = (value) => value?.trim?.() || ''
+const POS_CODES = ['n', 'v', 'adj', 'adv', 'prep', 'phr', 'phr.v']
+
+// Liên kết nội dung (CHG-015): nhóm mới lấy từ ngân hàng gửi nhóm nguồn để máy chủ nối vào họ của nhóm gốc;
+// nhóm đã lưu giữ nguyên liên kết, trừ khi người soạn bấm “Tách liên kết”.
+function linkPayload(group) {
+  if (group.detachOrigin) return { detachOrigin: true }
+  return !group.groupId && group.bankSource?.groupId
+    ? { originGroupId: group.bankSource.groupId }
+    : {}
+}
 
 export function groupPayload(group) {
   return {
     ...(group.groupId ? { groupId: group.groupId } : {}),
+    ...linkPayload(group),
     partNo: group.partNo,
     groupOrder: group.groupOrder,
     categoryId: Number(group.categoryId),
@@ -62,6 +73,8 @@ export function fromServerGroup(group, local) {
   return {
     ...group,
     sourceGroupId: local?.sourceGroupId,
+    // Nhóm lấy từ ngân hàng: giữ nguồn tới khi đã chép xong media sang đề mới
+    bankSource: local?.bankSource || null,
     tempId: local?.tempId || `saved-${group.groupId}`,
     audioPreviewUrl: local?.audioPreviewUrl || null,
     audioFile: local?.audioFile || null,
@@ -95,6 +108,48 @@ export function fromServerGroup(group, local) {
       })),
     })),
   }
+}
+
+const rangeText = (first, last) => (first === last ? `${first}` : `${first}–${last}`)
+
+// Mô tả liên kết của nhóm cho thẻ trên màn biên soạn: nhóm mới từ ngân hàng sẽ nối với nhóm nguồn khi lưu;
+// nhóm đã lưu liệt kê các nhóm cùng nội dung ở đề khác (linkedGroups từ máy chủ).
+export function linkSummary(group) {
+  if (group.detachOrigin) {
+    return {
+      pending: true,
+      label: 'Sẽ tách liên kết khi lưu',
+      title: 'Sau khi lưu, nhóm này là nội dung riêng của đề; sửa ở đây không còn đổi đề khác.',
+    }
+  }
+  if (!group.groupId && group.bankSource?.groupId) {
+    const nos = group.bankSource.originalNos || []
+    const where = `${group.bankSource.examCode || 'nhóm nguồn'} câu ${rangeText(nos[0], nos.at(-1))}`
+    return {
+      label: `Liên kết với ${where}`,
+      title: `Khi lưu, nhóm này dùng chung nội dung với ${where}: sửa một bên thì bên kia cập nhật theo.`,
+    }
+  }
+  const linked = group.linkedGroups || []
+  if (!linked.length) return null
+  const list = linked.map(
+    (l) =>
+      `${l.examCode} câu ${rangeText(l.firstQuestionNo, l.lastQuestionNo)}${l.isOrigin ? ' (gốc)' : ''}${l.examStatus === 'PUBLISHED' ? '' : ' (nháp)'}`,
+  )
+  return {
+    label:
+      linked.length === 1
+        ? `Liên kết với ${list[0]}`
+        : `Liên kết với ${linked.length} nhóm ở đề khác`,
+    title: `Dùng chung nội dung với: ${list.join('; ')}. Sửa ở đây thì các nhóm này cập nhật theo khi lưu.`,
+  }
+}
+
+// Dòng báo các nhóm ở đề khác đã được cập nhật theo sau khi lưu (linkedUpdates của API lưu nội dung)
+export function linkedUpdateDetails(updates = []) {
+  return updates.map((u) => ({
+    message: `Đã cập nhật theo ở đề ${u.examCode}${u.examTitle && u.examTitle !== u.examCode ? ` (${u.examTitle})` : ''}: câu ${u.questionRanges.join(', ')}.`,
+  }))
 }
 
 export function contentCounts(groups) {
@@ -149,15 +204,21 @@ export function validOptionExplanations(question, partNo) {
   )
 }
 
+// Lỗi dữ liệu của từng nhóm (phân loại, độ khó, giải thích, từ vựng, audio cắt). Thiếu câu, trùng số câu,
+// thiếu phương án/đáp án do structureIssues (examStructure.js) báo.
 export function contentIssues(groups, catalog = {}) {
-  const issues = [],
-    seen = new Set()
+  const issues = []
   for (const g of groups) {
-    const add = (message, questionNo, sheet = 'Questions', row) =>
+    const numbers = g.questions.map((q) => q.questionNo).sort((a, b) => a - b)
+    const where = `Part ${g.partNo} · ${numbers.length > 1 ? `câu ${numbers[0]}–${numbers.at(-1)}` : `câu ${numbers[0] ?? g.groupOrder}`}`
+    const add = (message, questionNo, sheet = 'Questions', row, hint) =>
       issues.push({
+        kind: 'content',
         message,
+        hint,
         partNo: g.partNo,
         questionNo: questionNo || g.groupOrder,
+        groupTempId: g.tempId,
         sheet,
         row:
           row ||
@@ -171,10 +232,24 @@ export function contentIssues(groups, catalog = {}) {
         (c) => c.categoryId === Number(g.categoryId) && c.partNo === g.partNo && c.isLeaf,
       )
     ) {
-      add(`Chọn phân loại lá cho nhóm (${g.categoryCode || 'chưa có mã phân loại'}).`)
+      add(
+        `${where}: chưa chọn phân loại.`,
+        null,
+        'Questions',
+        undefined,
+        g.categoryCode
+          ? `Mã “${g.categoryCode}”${g.categoryParentCode ? ` (nhóm “${g.categoryParentCode}”)` : ''} ở cột cat không có trong danh mục lá của Part ${g.partNo}. Chọn phân loại trong nhóm hoặc sửa cột cat/cat_group.`
+          : 'Chọn phân loại trong nhóm, hoặc điền cột cat (và cat_group) trong Excel.',
+      )
     }
     if (g.questions.length > PART_GROUP_LIMITS[g.partNo - 1]) {
-      add('Số câu trong nhóm vượt giới hạn của Part.')
+      add(
+        `${where}: nhóm có ${g.questions.length} câu, vượt tối đa ${PART_GROUP_LIMITS[g.partNo - 1]} câu của Part ${g.partNo}.`,
+        null,
+        'Questions',
+        undefined,
+        'Kiểm tra cột group_id: các câu cùng group_id được ghép chung một nhóm.',
+      )
     }
     if (
       g.groupLevelNo != null &&
@@ -183,45 +258,69 @@ export function contentIssues(groups, catalog = {}) {
         g.groupLevelNo > 4 ||
         ![3, 4, 6, 7].includes(g.partNo))
     ) {
-      add('Độ khó nhóm không hợp lệ.')
+      add(
+        `${where}: độ khó nhóm “${g.groupLevelNo}” không hợp lệ.`,
+        null,
+        'Questions',
+        undefined,
+        'group_level chỉ dùng cho Part 3, 4, 6, 7 và nhận giá trị 1–4.',
+      )
     }
-    if (g.partNo < 6 && trim(g.passageHtml)) add('Bài đọc chỉ áp dụng Part 6–7.')
-    if (g.partNo > 4 && trim(g.transcriptEn)) add('Transcript chỉ áp dụng Part 1–4.')
+    if (g.partNo < 6 && trim(g.passageHtml)) {
+      add(
+        `${where}: bài đọc chỉ áp dụng Part 6–7.`,
+        null,
+        'Questions',
+        undefined,
+        'Xóa cột passage_html của nhóm này.',
+      )
+    }
+    if (g.partNo > 4 && trim(g.transcriptEn)) {
+      add(
+        `${where}: transcript chỉ áp dụng Part 1–4.`,
+        null,
+        'Questions',
+        undefined,
+        'Xóa cột script_en của nhóm này.',
+      )
+    }
     for (const q of g.questions) {
-      if (
-        !Number.isInteger(q.questionNo) ||
-        q.questionNo < 1 ||
-        q.questionNo > 200 ||
-        seen.has(q.questionNo)
-      ) {
-        add('Số câu phải từ 1–200 và không trùng.', q.questionNo)
-      }
-      seen.add(q.questionNo)
       if (q.levelNo != null && (!Number.isInteger(q.levelNo) || q.levelNo < 1 || q.levelNo > 4)) {
-        add('Level phải từ 1–4 hoặc để trống.', q.questionNo)
+        add(
+          `Câu ${q.questionNo}: level “${q.levelNo}” không hợp lệ.`,
+          q.questionNo,
+          'Questions',
+          undefined,
+          'Cột level nhận 1–4 hoặc để trống.',
+        )
       }
       if (trim(q.optionExplanations) && !validOptionExplanations(q, g.partNo)) {
         add(
-          'Giải thích phương án cần đủ nhãn theo thứ tự, đúng một dấu “— Đúng” khớp đáp án; các nhãn còn lại “— Sai”.',
+          `Câu ${q.questionNo}: giải thích phương án không khớp đáp án.`,
           q.questionNo,
+          'Questions',
+          undefined,
+          `Mỗi dòng một nhãn theo thứ tự (${g.partNo === 2 ? 'A, B, C' : 'A, B, C, D'}), dạng “A: … — Sai”; đúng một dòng “— Đúng” và trùng đáp án đúng.`,
         )
       }
       const vocabKeys = new Set()
       for (const v of q.vocabularies || []) {
         const key = `${v.base}|${v.pos}|${v.term}`.toLowerCase()
-        if (
-          !trim(v.term) ||
-          !trim(v.base) ||
-          !trim(v.meaning_base) ||
-          !['n', 'v', 'adj', 'adv', 'prep', 'phr', 'phr.v'].includes(v.pos) ||
-          !/^[ABC][12]$/.test(v.cefr) ||
-          vocabKeys.has(key)
-        ) {
+        const problems = [
+          !trim(v.term) && 'thiếu term',
+          !trim(v.base) && 'thiếu base (nguyên thể)',
+          !trim(v.meaning_base) && 'thiếu meaning_base (nghĩa gốc)',
+          !POS_CODES.includes(v.pos) && `pos “${v.pos || 'trống'}” không hợp lệ`,
+          !/^[ABC][12]$/.test(v.cefr) && `cefr “${v.cefr || 'trống'}” không hợp lệ`,
+          vocabKeys.has(key) && 'trùng từ trong cùng câu',
+        ].filter(Boolean)
+        if (problems.length) {
           add(
-            `Từ “${v.term}”: thiếu nguyên thể/nghĩa gốc, loại từ/CEFR sai hoặc trùng từ.`,
+            `Câu ${q.questionNo}, từ “${v.term || '?'}”: ${problems.join('; ')}.`,
             q.questionNo,
             'Vocab',
             v.sourceRow,
+            `pos nhận ${POS_CODES.join(', ')}; cefr nhận A1–C2.`,
           )
         }
         if (
@@ -263,10 +362,11 @@ export function contentIssues(groups, catalog = {}) {
         s.end_sec < s.start_sec
       ) {
         add(
-          `Audio cắt “${s.clip_id}”: thứ tự, vai trò, nội dung hoặc mốc thời gian không hợp lệ.`,
+          `${where}, audio cắt “${s.clip_id || '?'}”: thứ tự, vai trò, nội dung hoặc mốc thời gian không hợp lệ.`,
           null,
           'Audio_Segments',
           s.sourceRow,
+          `Vai trò hợp lệ của Part ${g.partNo}: ${allowed.join(', ') || 'không có audio cắt'}; seq không trùng, end_sec ≥ start_sec.`,
         )
       }
       seqs.add(s.seq)

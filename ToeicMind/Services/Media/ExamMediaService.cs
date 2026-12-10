@@ -97,13 +97,10 @@ public class ExamMediaService : IExamMediaService
         Exam? exam = null;
         if (examId.HasValue)
         {
+            // CHG-015: đề đã có lượt làm hoặc đang xuất bản vẫn tải media được (thay tệp cũ cùng loại).
             exam = await _exams.GetExamAsync(examId.Value, false);
             if (exam is null || exam.IsDeleted)
                 return (null, "EXAM_NOT_FOUND");
-            if (await _repo.HasAttemptsAsync(examId.Value))
-                return (null, "EXAM_CONTENT_LOCKED");
-            if (exam.Status != "DRAFT")
-                return (null, "EXAM_MUST_BE_DRAFT");
         }
         string slug;
         if (group is not null)
@@ -146,7 +143,17 @@ public class ExamMediaService : IExamMediaService
                 examId
             );
             saved = error is null;
-            return (result is null ? null : ExamContentMapper.ToDto(result), error);
+            if (result is null)
+                return (null, error);
+            var dto = ExamContentMapper.ToDto(result);
+            // Nhóm có liên kết với nhóm ở đề khác: chép tệp vừa tải sang các nhóm đó (lỗi từng nhóm không hủy tệp chính).
+            if (group is not null)
+            {
+                var (copies, errors) = await MirrorAsync(group, clip, key, extension, result, cancellationToken);
+                dto.LinkedCopies = copies;
+                dto.LinkedErrors = errors.Count > 0 ? errors : null;
+            }
+            return (dto, null);
         }
         catch (Exception ex) when (IsStorageFailure(ex, cancellationToken))
         {
@@ -173,6 +180,144 @@ public class ExamMediaService : IExamMediaService
                 catch
                 {
                     _logger.LogError("R2 cleanup pending for unconfirmed upload {StorageKey}", key);
+                }
+            }
+        }
+    }
+
+    // Chép audio chính, ảnh và audio cắt của nhóm nguồn (ngân hàng câu hỏi) sang nhóm của đề đang soạn: sao chép tệp
+    // ngay trong R2 sang khóa mới theo tên của đề đích, rồi thay toàn bộ media của nhóm đích trong một giao dịch.
+    // Nhóm nguồn có thể thuộc đề bất kỳ (kể cả đã xuất bản); chỉ đọc, không sửa nhóm nguồn.
+    public async Task<(List<MediaFileDto>? Result, string? Error)> CopyFromGroupAsync(
+        int examId,
+        int groupId,
+        int sourceGroupId,
+        CancellationToken cancellationToken
+    )
+    {
+        var exam = await _exams.GetExamAsync(examId, false);
+        if (exam is null || exam.IsDeleted)
+            return (null, "EXAM_NOT_FOUND");
+        var group = await _repo.GetGroupAsync(examId, groupId);
+        if (group is null)
+            return (null, "GROUP_NOT_FOUND");
+        var source = await _repo.GetSourceGroupAsync(sourceGroupId);
+        if (source is null || source.GroupId == groupId)
+            return (null, "SOURCE_GROUP_NOT_FOUND");
+        if (
+            source.PartNo != group.PartNo
+            || source.Questions.Count(q => !q.IsDeleted) != group.Questions.Count(q => !q.IsDeleted)
+        )
+        {
+            return (null, "SOURCE_GROUP_PART_MISMATCH");
+        }
+
+        var now = DateTime.UtcNow;
+        var name = MediaFileNaming.GroupName(exam.ExamCode, group);
+        var prefix = $"exams/{examId}/p{group.PartNo}/{group.GroupOrder:D3}";
+        string Key(string folder, string slug, string sourceKey) =>
+            $"{folder}/{slug}-{Guid.NewGuid():N}{Path.GetExtension(sourceKey).ToLowerInvariant()}";
+        var plan = source
+            .Media.Where(m => !m.IsDeleted && m.ClipId == null)
+            .Select(m =>
+                (
+                    m.StorageKey,
+                    Target: new MediaFile
+                    {
+                        GroupId = groupId,
+                        PartNo = group.PartNo,
+                        MediaType = m.MediaType,
+                        StorageKey = Key(prefix, name, m.StorageKey),
+                        AltText = m.AltText,
+                        SortOrder = m.SortOrder,
+                        CreatedAt = now,
+                    }
+                )
+            )
+            .ToList();
+        // Audio cắt khớp theo thứ tự clip (seq) giữa nhóm nguồn và nhóm đích
+        var targetClips = group
+            .ListeningItems.Where(i => !i.IsDeleted)
+            .SelectMany(i => i.Clips)
+            .Where(c => !c.IsDeleted)
+            .GroupBy(c => c.SeqNo)
+            .ToDictionary(g => g.Key, g => g.First());
+        foreach (
+            var clip in source.ListeningItems.Where(i => !i.IsDeleted).SelectMany(i => i.Clips).Where(c => !c.IsDeleted)
+        )
+        {
+            var media = clip.Media.FirstOrDefault(m => !m.IsDeleted);
+            if (media is null || !targetClips.TryGetValue(clip.SeqNo, out var target))
+                continue;
+            plan.Add(
+                (
+                    media.StorageKey,
+                    new MediaFile
+                    {
+                        ClipId = target.ClipId,
+                        MediaType = "AUDIO",
+                        StorageKey = Key(
+                            $"{prefix}/clips/{target.ClipId}",
+                            MediaFileNaming.ClipName(name, target.SeqNo),
+                            media.StorageKey
+                        ),
+                        SortOrder = 1,
+                        CreatedAt = now,
+                    }
+                )
+            );
+        }
+        // Không có media nguồn vẫn chạy bước thay để xóa media cũ: nhóm mới có thể được khớp lại vào nhóm đã xóa ở
+        // cùng vị trí (ExamNaturalKeyMatcher) và còn giữ audio/ảnh của nhóm cũ.
+        var copied = new List<string>();
+        var saved = false;
+        try
+        {
+            foreach (var (sourceKey, target) in plan)
+            {
+                await _storage.CopyAsync(sourceKey, target.StorageKey, cancellationToken);
+                copied.Add(target.StorageKey);
+            }
+            var (result, error) = await _repo.ReplaceGroupMediaAsync(
+                examId,
+                groupId,
+                plan.Select(p => p.Target).ToList()
+            );
+            saved = error is null;
+            return (result?.Select(ExamContentMapper.ToDto).ToList(), error);
+        }
+        catch (AmazonServiceException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound)
+        {
+            _logger.LogError(ex, "R2 copy source missing for group {SourceGroupId}", sourceGroupId);
+            return (null, "SOURCE_MEDIA_MISSING");
+        }
+        catch (Exception ex) when (ex is AmazonServiceException || IsStorageFailure(ex, cancellationToken))
+        {
+            _logger.LogError(
+                ex,
+                "R2 copy failed for group {SourceGroupId} → {GroupId}: {ErrorType} {ErrorCode}",
+                sourceGroupId,
+                groupId,
+                ex.GetType().Name,
+                (ex as AmazonServiceException)?.ErrorCode
+            );
+            return (null, "STORAGE_UNAVAILABLE");
+        }
+        finally
+        {
+            if (!saved)
+            {
+                foreach (var key in copied)
+                {
+                    try
+                    {
+                        if (!await _repo.IsMediaKeyRegisteredAsync(key))
+                            await _storage.DeleteUncommittedAsync(key, CancellationToken.None);
+                    }
+                    catch
+                    {
+                        _logger.LogError("R2 cleanup pending for unconfirmed copy {StorageKey}", key);
+                    }
                 }
             }
         }
@@ -269,4 +414,90 @@ public class ExamMediaService : IExamMediaService
         || (ex is OperationCanceledException && !cancellationToken.IsCancellationRequested);
 
     public Task<string?> DeleteAsync(int id) => _repo.DeleteMediaAsync(id);
+
+    // CHG-015: chép tệp vừa tải của nhóm (hoặc audio cắt theo thứ tự clip) sang các nhóm cùng họ ở đề khác, đặt tên
+    // theo mã đề và số câu của nhóm đích. Tệp cũ cùng loại của nhóm đích được thay như khi tải trực tiếp.
+    private async Task<(int Copies, List<string> Errors)> MirrorAsync(
+        QuestionGroup group,
+        ListeningClip? clip,
+        string sourceKey,
+        string extension,
+        MediaFile source,
+        CancellationToken cancellationToken
+    )
+    {
+        var errors = new List<string>();
+        var copies = 0;
+        foreach (var target in await _repo.GetLinkedGroupsAsync(group.GroupId))
+        {
+            var label = $"đề {target.Exam.ExamCode}";
+            int? clipId = null;
+            var name = MediaFileNaming.GroupName(target.Exam.ExamCode, target);
+            var prefix = $"exams/{target.ExamId}/p{target.PartNo}/{target.GroupOrder:D3}";
+            if (clip is not null)
+            {
+                var targetClip = target
+                    .ListeningItems.Where(i => !i.IsDeleted)
+                    .SelectMany(i => i.Clips)
+                    .FirstOrDefault(c => !c.IsDeleted && c.SeqNo == clip.SeqNo);
+                if (targetClip is null)
+                {
+                    errors.Add($"{label}: chưa có clip thứ {clip.SeqNo}, lưu nội dung trước rồi tải lại.");
+                    continue;
+                }
+                clipId = targetClip.ClipId;
+                name = MediaFileNaming.ClipName(name, targetClip.SeqNo);
+                prefix += $"/clips/{clipId}";
+            }
+            var key = $"{prefix}/{name}-{Guid.NewGuid():N}{extension}";
+            var saved = false;
+            try
+            {
+                await _storage.CopyAsync(sourceKey, key, cancellationToken);
+                var (_, error) = await _repo.SaveMediaAsync(
+                    new MediaFile
+                    {
+                        GroupId = clipId.HasValue ? null : target.GroupId,
+                        ClipId = clipId,
+                        PartNo = clipId.HasValue ? null : target.PartNo,
+                        MediaType = source.MediaType,
+                        StorageKey = key,
+                        AltText = source.AltText,
+                        SortOrder = source.SortOrder,
+                        CreatedAt = DateTime.UtcNow,
+                    },
+                    target.ExamId
+                );
+                saved = error is null;
+                if (saved)
+                    copies++;
+                else
+                    errors.Add($"{label}: {ApiErrorText(error!)}");
+            }
+            catch (Exception ex) when (ex is AmazonServiceException || IsStorageFailure(ex, cancellationToken))
+            {
+                _logger.LogError(ex, "R2 mirror failed {SourceKey} → {StorageKey}", sourceKey, key);
+                errors.Add($"{label}: chưa chép được tệp (kho lưu trữ lỗi), tải lại để thử lại.");
+            }
+            finally
+            {
+                if (!saved)
+                {
+                    try
+                    {
+                        if (!await _repo.IsMediaKeyRegisteredAsync(key))
+                            await _storage.DeleteUncommittedAsync(key, CancellationToken.None);
+                    }
+                    catch
+                    {
+                        _logger.LogError("R2 cleanup pending for unconfirmed mirror {StorageKey}", key);
+                    }
+                }
+            }
+        }
+        return (copies, errors);
+    }
+
+    private static string ApiErrorText(string code) =>
+        code == "EXAM_PUBLISHED_INVALID" ? "đề đang xuất bản sẽ thiếu điều kiện xuất bản" : code;
 }

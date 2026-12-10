@@ -216,6 +216,7 @@ Các UC dưới đây đã chạy trong sản phẩm. Đặc tả đầy đủ (
 | DEC-035 | Danh sách bộ đề, đề, chế độ đề, thẻ ngân hàng, chủ điểm, bộ clip, tổng quan từ vựng, gói VIP xem được khi chưa đăng nhập; nội dung và ghi tiến độ cần đăng nhập. Danh sách từ (`/api/vocab/words`) và đọc bài ngữ pháp vẫn cần đăng nhập | FR-G01 · tối ưu API 13/11/2026 |
 | DEC-036 | **Phiên làm bài.** (a) **Luyện thi** (mọi lượt `Mode = EXAM`): thoát bài là kết thúc phiên, nộp và chấm điểm ngay với đáp án hiện có; hết giờ thì tự nộp và có điểm. Không còn trạng thái "tạm rời". (b) **Luyện tập** (Luyện tập theo đề và ngân hàng): lượt dở được lưu; mỗi người học chỉ có **một lượt dở cho mỗi bài**; khi bắt đầu bài đang có lượt dở, hệ thống hỏi "Làm tiếp" hoặc "Làm lại từ đầu" để lịch sử không tích lũy nhiều lượt "Đang làm". Thay ASM-02 | BR-46, BR-47, UC-03, UC-04, UC-05, UC-06, UC-38 · người dùng 25/11/2026 (đóng ISSUE-036) |
 | DEC-037 | Access token hết hạn sau **15 phút** (`Jwt:ExpireMinutes = 15`); refresh token giữ 7 ngày; client tự làm mới token | UC-02 · người dùng 25/11/2026 (đóng ISSUE-037) |
+| DEC-038 | **Liên kết nội dung giữa các đề và mở khóa sửa đề.** (a) Lấy nhóm từ ngân hàng thì đề mới giữ bản sao và nhớ nhóm gốc (`QuestionGroup.OriginGroupId`). (b) Ngân hàng, luyện theo Part, nghe chép, kiểm tra đầu vào chỉ dùng một nhóm mỗi họ: nhóm gốc, hoặc bản sao lên thay khi đề gốc bị gỡ/xóa. (c) Tiến độ học ghi vào câu gốc. (d) Sửa bản gốc hoặc bản sao thì các bên còn lại cập nhật theo; có "Tách liên kết". (e) Đề đã xuất bản hoặc đã có lượt làm vẫn sửa được; đề đang xuất bản chỉ lưu khi vẫn đủ điều kiện xuất bản; lượt đang làm dở chỉ được cảnh báo. Thay quyết định khóa nội dung ngày 30/10/2026 | UC-06, UC-19, UC-20, UC-21 · người dùng 10/12/2026 (CHG-015) |
 
 ### 3.2. Giả định tạm (ASM)
 
@@ -700,8 +701,9 @@ Cột "Trạng thái v1.4" ghi kết quả đối chiếu mã ngày 25/11/2026. 
 
 **Alternative Flow**
 - A1: Xem danh sách, tìm kiếm, lọc theo trạng thái.
-- A2: Sửa tên/mô tả đề. Đề đã có lượt làm (kể cả câu được dùng trong BANK) khóa nội dung/cấu trúc/đáp án/media/hướng dẫn đã dùng; chỉnh sửa lớn tạo đề mới. Mã/bộ không đổi sau lịch sử (người dùng chốt 30/10/2026).
-- A3: Chuyển đề về Nháp để chỉnh sửa lớn.
+- A2: Sửa tên, mô tả, mã đề, bộ đề và nội dung đề. **v1.4 (DEC-038, 10/12/2026):** đề đã xuất bản hoặc đã có lượt làm vẫn sửa được. Đề đang xuất bản chỉ lưu khi vẫn đủ điều kiện xuất bản. Có lượt đang làm dở thì hệ thống cảnh báo trước khi lưu. Bài đã nộp giữ nguyên điểm; xem lại báo nếu đáp án đã được sửa. Thay quy tắc khóa nội dung ngày 30/10/2026.
+- A3: Chuyển đề về Nháp nếu muốn sửa dở dang mà chưa đủ điều kiện xuất bản.
+- A5: Nhóm lấy từ ngân hàng liên kết với nhóm gốc ở đề khác: sửa một bên thì các bên kia cập nhật theo. Muốn sửa riêng, Admin bấm "Tách liên kết" (DEC-038).
 - A4: **Xóa mềm** đề (không bao giờ xóa thật); khôi phục đề đã xóa mềm.
 
 **Exception Flow**

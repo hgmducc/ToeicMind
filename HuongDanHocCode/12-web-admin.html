@@ -53,7 +53,7 @@
             <tr><td>Media, Dict</td><td>tham khảo</td><td>danh sách file, từ điển mã phân loại</td></tr>
           </tbody>
         </table></div>
-        <p class="small">Câu cùng <code>group_id</code> gộp thành một <b>nhóm</b> (<code>QuestionGroup</code>); không có <code>group_id</code> thì mỗi câu là một nhóm <code>p{part}-q{số câu}</code>. Mã phân loại <code>cat</code> (+ <code>cat_group</code>) được đổi thành <code>categoryId</code> lá theo danh mục tải từ máy chủ. File media khớp theo đường dẫn, hoặc theo tên file nếu tên đó là duy nhất trong thư mục. <a class="src" data-src="ToeicMindAdmin/src/features/exams/utils/folderParser.js:125"></a></p>
+        <p class="small">Câu cùng <code>group_id</code> gộp thành một <b>nhóm</b> (<code>QuestionGroup</code>); không có <code>group_id</code> thì mỗi câu là một nhóm <code>p{part}-q{số câu}</code>. Mã phân loại <code>cat</code> (+ <code>cat_group</code>) được đổi thành <code>categoryId</code> lá theo danh mục tải từ máy chủ. File media khớp theo đường dẫn, hoặc theo tên file nếu tên đó là duy nhất trong thư mục. <a class="src" data-src="ToeicMindAdmin/src/features/exams/utils/folderParser.js:153"></a></p>
         <div class="sim">
           <div class="sim-title">Câu số mấy thuộc Part nào? (đề chuẩn 200 câu)</div>
           <div class="form-row"><label>Số câu (1–200)<input type="number" id="pf-no" min="1" max="200" value="45" style="width:110px" /></label></div>
@@ -120,17 +120,18 @@
             <tr><td>Kích thước 1 byte – 50 MB, sortOrder ≥ 1</td><td><code>MEDIA_INVALID</code></td></tr>
             <tr><td>Magic bytes khớp đuôi: MP3 (<code>ID3</code> / <code>FF Ex</code>), WAV (<code>RIFF…WAVE</code>), PNG (<code>89 50 4E 47…</code>), JPEG (<code>FF D8 FF</code> + <code>FF D9</code> ở cuối), WebP (<code>RIFF…WEBP</code>)</td><td><code>MEDIA_TYPE_INVALID</code></td></tr>
             <tr><td>Audio ≤ 25 MB, ảnh ≤ 10 MB (<code>Media:MaxAudioBytes</code>, <code>Media:MaxImageBytes</code>)</td><td><code>MEDIA_TOO_LARGE</code> 413</td></tr>
-            <tr><td>Audio chỉ cho Part 1–4; đề chưa có lượt làm; đề đang Nháp</td><td><code>AUDIO_NOT_ALLOWED</code>, <code>EXAM_CONTENT_LOCKED</code>, <code>EXAM_MUST_BE_DRAFT</code></td></tr>
+            <tr><td>Audio chỉ cho Part 1–4 (từ CHG-015 không còn chặn vì đề đã xuất bản hay đã có lượt làm)</td><td><code>AUDIO_NOT_ALLOWED</code></td></tr>
             <tr><td>Tên file đúng quy tắc</td><td><code>MEDIA_FILE_NAME_INVALID</code></td></tr>
             <tr><td>Ghi R2 với khóa <code>exams/{examId}/p{part}/{groupOrder:D3}[/clips/{clipId}]/{tên}-{guid}{đuôi}</code>, rồi ghi bảng <code>MediaFile</code></td><td><code>STORAGE_UNAVAILABLE</code> 503</td></tr>
             <tr><td>Ghi CSDL hỏng → xóa object vừa đưa lên R2 (trừ khi khóa đã có trong CSDL)</td><td>tránh file “mồ côi”</td></tr>
+            <tr><td>Nhóm có liên kết với nhóm ở đề khác (CHG-015) → chép object trong R2 sang từng nhóm liên kết (<code>MirrorAsync</code>)</td><td>trả <code>linkedCopies</code>, <code>linkedErrors</code>; lỗi ở nhóm liên kết không hủy tệp chính</td></tr>
           </tbody>
         </table></div>
-        <p class="small">Người học không bao giờ thấy khóa R2: API trả <b>link ký sẵn</b> sống 10 phút (<code>R2:SignedUrlMinutes</code>; <code>SignReadAsync</code> chỉ nhận 1–60 phút). <a class="src" data-src="ToeicMind/Services/Media/ExamMediaService.cs:34"></a> · <a class="src" data-src="ToeicMind/Services/Media/R2MediaStorage.cs:83"></a> · <a class="src" data-src="ToeicMind/Services/Media/MediaFileNaming.cs:10"></a></p>
+        <p class="small">Người học không bao giờ thấy khóa R2: API trả <b>link ký sẵn</b> sống 10 phút (<code>R2:SignedUrlMinutes</code>; <code>SignReadAsync</code> chỉ nhận 1–60 phút). <a class="src" data-src="ToeicMind/Services/Media/ExamMediaService.cs:34"></a> · <a class="src" data-src="ToeicMind/Services/Media/R2MediaStorage.cs:99"></a> · <a class="src" data-src="ToeicMind/Services/Media/MediaFileNaming.cs:10"></a></p>
       </section>
 
       <section class="sec" id="xuat-ban">
-        <h2>5. Xuất bản và khóa nội dung</h2>
+        <h2>5. Xuất bản và sửa đề đã có người làm</h2>
         <div class="grid-2">
           <div class="card"><h4>Kiểm tra trước (chỉ đọc)</h4><p class="small"><code>GET /api/admin/exams/{id}/publish-check</code> → <code>EXEC sp_ValidateExam</code> → <code>{ isValid, issues[] }</code>. Ví dụ mã lỗi: <code>PART_QUESTION_COUNT</code>, <code>AUDIO_REQUIRED</code>, <code>IMAGE_REQUIRED</code>, <code>TRANSCRIPT_REQUIRED</code>, <code>PASSAGE_REQUIRED</code>, <code>OPTIONS_INVALID</code>, <code>CATEGORY_NOT_LEAF</code>, <code>DIRECTIONS_INCOMPLETE</code>…</p></div>
           <div class="card"><h4>Xuất bản</h4><p class="small"><code>PUT /api/admin/exams/{id}/status { status: "PUBLISHED" }</code>: trong transaction <b>Serializable</b> chạy <code>sp_ValidateExam</code> + kiểm tra C#, rồi <code>sp_PublishExam</code> (tự kiểm lần nữa rồi <code>UPDATE Status = 'PUBLISHED'</code>). Lỗi deadlock 1205 → <code>CONCURRENT_CHANGE</code>. Còn lỗi → 400 <code>EXAM_PUBLICATION_INVALID</code>.</p></div>
@@ -157,7 +158,8 @@
                   THEN 1 ELSE 0 END;     -- có lượt làm, hoặc câu của đề đã được trả lời ở lượt khác (vd. ngân hàng)
           END;
         </script>
-        <div class="callout qa"><b class="title">Vì sao khóa?</b>Điểm đã chấm dựa trên đáp án lúc làm. Sửa đáp án sau đó làm điểm cũ “sai” mà không ai biết. Muốn sửa lớn thì tạo đề mới.</div>
+        <div class="callout qa"><b class="title">Trước đây khóa, nay mở (CHG-015, 10/12/2026)</b>Trước 10/12/2026, đề đã có người làm bị khóa hẳn nội dung (<code>EXAM_CONTENT_LOCKED</code>), đề đang xuất bản phải về Nháp mới sửa (<code>EXAM_MUST_BE_DRAFT</code>). Người dùng chốt mở khóa, nhưng giữ 3 điều để không làm hỏng dữ liệu cũ: (1) đề đang xuất bản chỉ lưu khi vẫn đủ điều kiện xuất bản, nếu không thì <code>409 EXAM_PUBLISHED_INVALID</code>; (2) đề đã có lượt làm thì nhóm bị thay là <b>dòng mới</b>, nhóm cũ xóa mềm, nên bài cũ vẫn trỏ đúng câu đã làm; (3) điểm cũ giữ nguyên, trang xem lại báo “Đáp án đã được sửa sau khi bạn làm bài” (<code>answerChanged</code>). <code>fn_ExamHasHistory</code> nay chỉ dùng để quyết định có khớp nhóm theo vị trí hay không.</div>
+        <div class="card"><h4>Bản gốc và bản sao liên kết với nhau (CHG-015)</h4><p class="small">Lấy nhóm từ ngân hàng sang đề mới thì đề mới giữ <b>bản sao</b>, cột <code>QuestionGroup.OriginGroupId</code> trỏ về nhóm gốc đầu tiên. Lưu đề thì <code>SyncFamiliesAsync</code> chép thay đổi sang mọi nhóm cùng họ ở đề khác (đánh lại số câu trong chữ). Ngân hàng, luyện theo Part, nghe chép chỉ lấy một nhóm mỗi họ (<code>ContentFamily.Representatives</code>); tiến độ học ghi vào câu gốc (<code>WithProgressKey</code>). Nút “Tách liên kết” gửi <code>detachOrigin</code>; tách nhóm gốc thì bản sao chép sớm nhất lên làm gốc. <a class="src" data-src="ToeicMind/Repositories/Exams/ExamContentRepository/ExamContentRepository.Family.cs:165"></a> · <a class="src" data-src="ToeicMind/Repositories/Exams/ContentFamily.cs:12"></a> · <a class="src" data-src="ToeicMind/Services/Media/ExamMediaService.cs:420"></a></p></div>
       </section>
 
       <section class="sec" id="quan-ly">
@@ -210,14 +212,14 @@
         { id: 'r2', k: 'ext', name: 'Cloudflare R2' },
       ],
       steps: [
-        { f: 'ad', t: 'ad', l: 'Chọn / kéo thả thư mục', n: '<code>parseFolderFiles</code> tách file Excel và media (mp3, wav, png, jpg), lập chỉ mục theo đường dẫn và tên file.', s: ['ToeicMindAdmin/src/features/exams/utils/folderParser.js:20'] },
-        { f: 'ad', t: 'xl', l: "parseExcelQuestions → import('xlsx')", n: 'File ≤ 20 MB; bắt buộc có sheet Questions; đọc thêm Vocab, Audio_Segments.', s: ['ToeicMindAdmin/src/features/exams/utils/folderParser.js:93'] },
+        { f: 'ad', t: 'ad', l: 'Chọn / kéo thả thư mục', n: '<code>parseFolderFiles</code> tách file Excel và media (mp3, wav, png, jpg), lập chỉ mục theo đường dẫn và tên file.', s: ['ToeicMindAdmin/src/features/exams/utils/folderParser.js:38'] },
+        { f: 'ad', t: 'xl', l: "parseExcelQuestions → import('xlsx')", n: 'File ≤ 20 MB; bắt buộc có sheet Questions; đọc thêm Vocab, Audio_Segments.', s: ['ToeicMindAdmin/src/features/exams/utils/folderParser.js:111'] },
         { f: 'xl', t: 'ad', l: 'rows[] mỗi sheet', r: true },
-        { f: 'ad', t: 'ad', l: 'convertRowsToGroups', n: 'Gộp câu theo group_id, đổi mã phân loại → categoryId, gắn file audio/ảnh/clip.', s: ['ToeicMindAdmin/src/features/exams/utils/folderParser.js:125'] },
-        { f: 'ad', t: 'ad', l: 'Kiểm tra lớp 1: contentIssues + sourceIssues', n: 'Báo lỗi theo sheet + số dòng. Còn lỗi → không cho lưu.', s: ['ToeicMindAdmin/src/features/exams/utils/examContent.js:152'] },
+        { f: 'ad', t: 'ad', l: 'convertRowsToGroups', n: 'Gộp câu theo group_id, đổi mã phân loại → categoryId, gắn file audio/ảnh/clip.', s: ['ToeicMindAdmin/src/features/exams/utils/folderParser.js:153'] },
+        { f: 'ad', t: 'ad', l: 'Kiểm tra lớp 1: contentIssues + sourceIssues', n: 'Báo lỗi theo sheet + số dòng. Còn lỗi → không cho lưu.', s: ['ToeicMindAdmin/src/features/exams/utils/examContent.js:209'] },
         { f: 'ad', t: 'api', l: 'POST /admin/exams/import  (hoặc PUT /admin/exams/{id}/content)', n: 'Gửi JSON cả đề: thông tin đề + groups[] (groupPayload) + các sheet gốc (để mở lại sau).' },
-        { f: 'api', t: 'api', l: 'Kiểm tra lớp 2: ExamContentValidator', n: 'Có lỗi → 400 <code>EXAM_CONTENT_INVALID</code> + errors[], chưa ghi gì.', s: ['ToeicMind/Services/Exams/ExamContentService.cs:131'] },
-        { f: 'api', t: 'db', l: 'Transaction Serializable: khớp khóa tự nhiên + lưu', n: 'Đề có lượt làm → <code>EXAM_CONTENT_LOCKED</code>; đề không ở Nháp → <code>EXAM_MUST_BE_DRAFT</code>. Từ vựng dùng lại theo Lemma.', s: ['ToeicMind/Repositories/Exams/ExamContentRepository/ExamContentRepository.Package.cs:11'] },
+        { f: 'api', t: 'api', l: 'Kiểm tra lớp 2: ExamContentValidator', n: 'Có lỗi → 400 <code>EXAM_CONTENT_INVALID</code> + errors[], chưa ghi gì.', s: ['ToeicMind/Services/Exams/ExamContentService.cs:143'] },
+        { f: 'api', t: 'db', l: 'Transaction Serializable: khớp khóa tự nhiên + lưu', n: 'Đề chưa có lượt làm thì khớp nhóm theo vị trí (giữ ID); đã có lượt làm thì nhóm thay là dòng mới. Đồng bộ nhóm liên kết ở đề khác (CHG-015); đề đang xuất bản phát sinh lỗi mới → <code>EXAM_PUBLISHED_INVALID</code>. Từ vựng dùng lại theo Lemma.', s: ['ToeicMind/Repositories/Exams/ExamContentRepository/ExamContentRepository.Package.cs:12'] },
         { f: 'api', t: 'ad', l: '201 ExamDto (+ importWarnings)', r: true },
         { f: 'ad', t: 'api', l: 'GET /admin/exams/{id}/groups', n: 'Đọc lại để lấy groupId/clipId thật và so số lượng nhóm/câu/từ/clip với dữ liệu gửi đi.' },
         { f: 'ad', t: 'api', l: 'POST …/groups/{gid}/media?fileName=…  (từng file)', n: 'Lần lượt từng audio nhóm, clip cắt (_s01, _s02…) và ảnh; lỗi file nào ghi lại file đó, chạy tiếp.' },
@@ -350,14 +352,16 @@
         const st = $('lk-st').value, h = $('lk-h').value === '1', act = $('lk-act').value
         let r
         if (act === 'content' || act === 'media') {
-          r = h ? ['bad', '409 EXAM_CONTENT_LOCKED', 'fn_ExamHasHistory = 1: đã có lượt làm → khóa vĩnh viễn nội dung, đáp án, cấu trúc. Sửa lớn = tạo đề mới.']
-            : st !== 'DRAFT' ? ['bad', '409 EXAM_MUST_BE_DRAFT', 'Đề đang PUBLISHED: chuyển về Nháp trước rồi mới sửa (để người học không thấy đề đang sửa dở).']
-            : ['ok', '200 OK', act === 'media' ? 'Tải media được.' : 'Lưu được (transaction Serializable, khớp khóa tự nhiên).']
+          const base = act === 'media' ? 'Tải media được; nhóm có liên kết thì tệp được chép sang nhóm liên kết.' : 'Lưu được trong transaction Serializable; nhóm có liên kết ở đề khác được cập nhật theo.'
+          const history = h ? (act === 'media' ? ' Đã có lượt làm không cản tải media.' : ' Đã có lượt làm (fn_ExamHasHistory = 1): không khớp nhóm theo vị trí, nhóm bị thay là dòng mới, nhóm cũ xóa mềm; điểm cũ giữ nguyên. Có lượt đang làm dở thì trang Admin hỏi lại trước khi lưu.') : ' Chưa có lượt làm: khớp nhóm theo vị trí, giữ ID và media.'
+          r = st === 'PUBLISHED'
+            ? ['warn', '200 OK hoặc 409 EXAM_PUBLISHED_INVALID', `Đề đang xuất bản sửa thẳng được, học viên thấy ngay; thay đổi làm đề phát sinh lỗi xuất bản mới thì bị chặn, không ghi dòng nào. ${base}${history}`]
+            : ['ok', '200 OK', base + history]
         } else if (act === 'publish') {
           r = st === 'PUBLISHED' ? ['ok', '200 (đã xuất bản)', 'sp_PublishExam kiểm tra lại rồi UPDATE Status = PUBLISHED (giữ nguyên).']
             : ['ok', '200 hoặc 400 EXAM_PUBLICATION_INVALID', 'Chạy sp_ValidateExam + kiểm tra C#; đủ điều kiện mới đổi sang PUBLISHED. Có lượt làm không cản xuất bản.']
         } else {
-          r = ['ok', '200 OK', `UPDATE Status = 'DRAFT' (UnpublishAsync).${h ? ' Nhưng vì đã có lượt làm, về Nháp vẫn KHÔNG sửa được nội dung.' : ' Sau đó sửa nội dung được.'}`]
+          r = ['ok', '200 OK', "UPDATE Status = 'DRAFT' (UnpublishAsync). Không cần về Nháp mới sửa được; về Nháp chỉ để sửa dở dang khi đề chưa đủ điều kiện. Nhóm của đề này mất vai trò đại diện trong ngân hàng, bản sao ở đề khác (nếu có) lên thay."]
         }
         $('lk-out').innerHTML = `<span class="chip chip-${r[0]}">${r[1]}</span> ${r[2]}`
       }

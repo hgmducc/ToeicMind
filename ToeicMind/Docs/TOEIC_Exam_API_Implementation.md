@@ -16,7 +16,7 @@ P03-02/03/04 đã có API quản trị và kiểm thử, xem [hợp đồng nộ
 | 2 | P01-03, P03-02; UC-20 | Nhóm/câu/đáp án theo 7 Part, cho Nháp thiếu nội dung, giải thích nguyên khối; danh mục và kiểm tra lá/Part/cờ | REVIEW — API đã triển khai |
 | 3 | P03-03; UC-22 | Upload R2, hướng dẫn mặc định/riêng/hiệu lực, URL ký và bù trừ khi ghi DB thất bại | REVIEW — SDK R2 thật đã upload/tải URL ký/dọn object thử; chưa nhập media Test_3 |
 | 4 | P05-01/02/03; UC-21 | Chuẩn hóa bản sao Test_3; preview/xác nhận hash, import transaction, giữ nghĩa từ đã có | Chưa có API import; chờ file người dùng sửa để tiếp tục parser/import và nghiệm thu dữ liệu thật |
-| 5 | P03-04; UC-19 | Kiểm tra/xuất bản qua procedure, trả toàn bộ lỗi, khóa nội dung theo lịch sử | REVIEW — đã xuất bản thử đề tổng hợp 200 câu/103 nhóm; chưa nhập/xuất bản Test_3 thật |
+| 5 | P03-04; UC-19 | Kiểm tra/xuất bản qua procedure, trả toàn bộ lỗi; từ CHG-015 không còn khóa nội dung theo lịch sử | REVIEW — đã xuất bản thử đề tổng hợp 200 câu/103 nhóm; chưa nhập/xuất bản Test_3 thật |
 
 Đợt 1 cung cấp **thông tin đề**, chưa phải nội dung câu hỏi hay API bắt đầu bài làm. Không có API đặt `Status=PUBLISHED` để bỏ qua kiểm tra xuất bản. Luồng bài làm/chấm điểm thuộc P06/P08.
 
@@ -35,7 +35,7 @@ P03-02/03/04 đã có API quản trị và kiểm thử, xem [hợp đồng nộ
 | Mã | Quyết định người dùng | Trạng thái |
 |---|---|---|
 | EXAM-Q01 | Mã đề nhập hoặc tự sinh; chuẩn hóa metadata trên bản sao, Test_3 làm chuẩn; nghĩa gốc lấy riêng từ meaning_base | Đã chốt; không dùng nghĩa Test_1 để lấp nghĩa gốc |
-| Q05 | Chỉ sửa metadata sau khi có lượt làm; khóa cấu trúc/câu/đáp án/media/hướng dẫn riêng đã dùng; sửa lớn tạo đề mới. Hướng dẫn mặc định luôn được sửa | Đã triển khai, bao gồm lịch sử BANK |
+| Q05 | Đổi ngày 10/12/2026 (CHG-015): đề đã xuất bản hoặc đã có lượt làm vẫn sửa được; đề đang xuất bản chỉ lưu khi vẫn đủ điều kiện xuất bản. Thay quyết định cũ "chỉ sửa metadata sau khi có lượt làm" | Đã triển khai; xem [CONTENT_FAMILY_2026-12-10.md](CONTENT_FAMILY_2026-12-10.md) |
 | EXAM-Q02 | R2 riêng tư, kiểm tra quyền rồi cấp URL ký có hạn | Đã triển khai URL xem trước cho ADMIN; quyền phát theo Attempt thuộc P06/P08 |
 | EXAM-Q03 | Người dùng tự sửa file Test_3 trước khi nhập | Chờ file; không tự sửa 19 câu đã báo |
 | EXAM-Q04 / ISSUE-019 | v.phr → phr.v; n.phr và adv.phr → phr, báo cáo từng dòng | Đã chốt; report ghi 14 dòng cần chuyển |
@@ -84,7 +84,7 @@ Tiếp tục tiền tố `/api` của auth hiện tại. Mọi API cần Bearer 
 - Không nhận ID tự sinh, CreatedBy, IsDeleted, IsPublic hay Status trong body. Từ chối field không thuộc DTO bằng 400; CreatedBy lấy từ token. IsPublic thuộc V2 (cột `Exam.IsPublic` chưa dùng nên đã bỏ ở CHG-013).
 - Query chung: `page` mặc định 1 (1–1.000.000), `pageSize` mặc định 20 (1–100), `search` tối đa 200 ký tự. Đề thêm `examSetId`; Admin thêm `status=DRAFT|PUBLISHED`, `isDeleted=true` để xem riêng thùng rác. Bộ Admin cũng có `isDeleted`. Thứ tự cố định theo tên rồi ID; đề thêm bộ trước tên.
 - Response danh sách: `{ "items": [...], "totalCount": 0, "page": 1, "pageSize": 20 }`. Ngày giờ UTC có `Z`.
-- 400 cho validation; 401 thiếu/sai token; 403 sai role; 404 không tồn tại/không được nhìn thấy; 409 cho xung đột. Lỗi nghiệp vụ có `code`, `message`, `traceId`. Các mã: EXAM_SET_NAME_EXISTS, EXAM_CODE_EXISTS, EXAM_TITLE_EXISTS, EXAM_SET_NOT_EMPTY, EXAM_SET_DELETED, EXAM_DELETED, EXAM_MUST_BE_DRAFT, CONCURRENT_CHANGE.
+- 400 cho validation; 401 thiếu/sai token; 403 sai role; 404 không tồn tại/không được nhìn thấy; 409 cho xung đột. Lỗi nghiệp vụ có `code`, `message`, `traceId`. Các mã: EXAM_SET_NAME_EXISTS, EXAM_CODE_EXISTS, EXAM_TITLE_EXISTS, EXAM_SET_NOT_EMPTY, EXAM_SET_DELETED, EXAM_DELETED, CONCURRENT_CHANGE (`EXAM_MUST_BE_DRAFT` đã bỏ từ CHG-015).
 - DELETE/restore lặp lại cùng trạng thái thành công; không đổi DeletedAt khi DELETE lặp. Khôi phục đề giữ trạng thái trước khi xóa; chưa cho sửa nội dung ở đợt này.
 - Tạo/chuyển/khôi phục đề và xóa bộ dùng transaction Serializable; unique index chốt xung đột đồng thời, deadlock trả 409 để tải lại/thử lại. FK NO ACTION; trigger chặn DELETE thật. Quyền SQL tối thiểu của tài khoản triển khai/runtime cần cấu hình theo môi trường, không tự thay quyền login đang dùng.
 - Ví dụ request dùng file `ToeicMind.Exams.http` ở gốc repo; nhóm/câu, publish/unpublish và media đã bổ sung ở đợt tiếp theo. Chưa có API nhập Excel hoặc bắt đầu bài làm.

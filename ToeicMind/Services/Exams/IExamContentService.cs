@@ -12,7 +12,11 @@ public interface IExamContentService
         int userId
     );
     Task<string?> GetImportSourceAsync(int examId);
+    Task<ExamEditInfoDto?> GetEditInfoAsync(int examId);
     Task<(IReadOnlyList<QuestionGroupDto>? Result, string? Error)> GetGroupsAsync(int examId, byte? partNo);
+    Task<ExamPageDto<QuestionBankGroupDto>> GetBankAsync(QuestionBankRequestDto query);
+    Task<List<QuestionBankSourceDto>> GetBankSourcesAsync(QuestionBankSourceRequestDto query);
+    Task<List<QuestionGroupDto>> GetBankGroupsAsync(IReadOnlyCollection<int> groupIds);
     Task<List<ExamDirectionDto>> GetDirectionsAsync(int? examId, bool effective);
     Task<(ExamDirectionDto? Result, string? Error)> SaveDirectionAsync(int? id, SaveDirectionRequestDto dto);
     Task<List<ExamIssueDto>> ValidatePublishAsync(int examId);

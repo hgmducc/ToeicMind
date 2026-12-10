@@ -88,13 +88,15 @@ public class VocabLearningRepository : IVocabLearningRepository
         var ids = vocabIds.Distinct().ToList();
         if (ids.Count == 0)
             return [];
-        return await _db
+        var rows = await _db
             .VocabularyContexts.AsNoTracking()
             .Where(c => ids.Contains(c.VocabId) && !c.IsDeleted && (c.ExampleEn != null || c.ContextMeaningVi != null))
             .OrderBy(c => c.VocabId)
             .ThenBy(c => c.ContextId)
             .Select(c => new VocabContextRow(c.VocabId, c.SurfaceForm, c.ContextMeaningVi, c.ExampleEn, c.ExampleVi))
             .ToListAsync();
+        // CHG-015: nhóm chép sang đề khác mang cùng ví dụ; bỏ dòng trùng để không lặp ví dụ của một từ.
+        return rows.Distinct().ToList();
     }
 
     public async Task<HashSet<int>> GetMineIdsAsync(int userId) =>

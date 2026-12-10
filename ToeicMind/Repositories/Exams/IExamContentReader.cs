@@ -1,3 +1,4 @@
+using ToeicMind.DTOs.Exams.Request;
 using ToeicMind.DTOs.Exams.Response;
 
 namespace ToeicMind.Repositories.Exams;
@@ -11,6 +12,11 @@ public interface IExamContentReader
     // Các nhóm theo danh sách ID (ngân hàng câu hỏi, xem lại bài). includeDeleted = true vẫn trả câu đã xóa mềm để xem
     // lại bài cũ (BR-17).
     Task<List<QuestionGroupDto>> ReadByGroupIdsAsync(IReadOnlyCollection<int> groupIds, bool includeDeleted);
+
+    // Ngân hàng câu hỏi để Admin soạn đề: mỗi dòng một nhóm (cụm Part 3, 4, 6, 7 đi nguyên cụm), kèm số câu gốc và
+    // tình trạng media.
+    Task<ExamPageDto<QuestionBankGroupDto>> ReadBankAsync(QuestionBankRequestDto query);
+    Task<List<QuestionBankSourceDto>> ReadBankSourcesAsync(QuestionBankSourceRequestDto query);
 
     // Bản "vào thi" tối giản của một Part: chữ, đáp án (không có đáp án đúng/giải thích/transcript) và khóa media chưa
     // ký. Không gồm clip cắt.

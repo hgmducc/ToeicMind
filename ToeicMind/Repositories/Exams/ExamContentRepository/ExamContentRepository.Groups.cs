@@ -80,6 +80,9 @@ public partial class ExamContentRepository
             await ResolveVocabularyAsync(requested.Questions);
             if (!groupId.HasValue)
             {
+                var linkError = await LinkAsync(requested, requested.RequestedOriginGroupId, requested.DetachOrigin);
+                if (linkError is not null)
+                    return (null, linkError);
                 _db.QuestionGroups.Add(requested);
                 return (requested, null);
             }
@@ -106,6 +109,9 @@ public partial class ExamContentRepository
                 if (old is not null && old.Options.Any(o => incoming.Options.All(n => n.OptionLabel != o.OptionLabel)))
                     return (null, "OPTION_REMOVAL_NOT_ALLOWED");
             }
+            var relinkError = await LinkAsync(group, requested.RequestedOriginGroupId, requested.DetachOrigin);
+            if (relinkError is not null)
+                return (null, relinkError);
             // Hạ cờ đúng trước để đổi đáp án không va unique index ở trạng thái trung gian.
             foreach (var option in group.Questions.SelectMany(q => q.Options))
                 option.IsCorrect = false;

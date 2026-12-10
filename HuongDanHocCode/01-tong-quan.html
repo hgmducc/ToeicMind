@@ -94,7 +94,7 @@
             <tr><td>2</td><td>Hàm API</td><td><a class="src" data-src="ToeicMindFE/src/features/exams/services/examApi.js:31"></a></td><td><code>api.del(`/attempts/${id}`)</code></td></tr>
             <tr><td>3</td><td>Controller</td><td><a class="src" data-src="ToeicMind/Controllers/AttemptsController.cs:53"></a></td><td><code>[HttpDelete("{id}")]</code> → gọi service</td></tr>
             <tr><td>4</td><td>Service</td><td><a class="src" data-src="ToeicMind/Services/Learning/AttemptService.cs:297"></a></td><td>Kiểm tra lượt của mình, không xóa lượt đang làm (<code>ATTEMPT_IN_PROGRESS</code>)</td></tr>
-            <tr><td>5</td><td>Repository</td><td><a class="src" data-src="ToeicMind/Repositories/Learning/AttemptRepository.cs:259"></a></td><td>Xóa mềm: đặt <code>IsDeleted = 1</code></td></tr>
+            <tr><td>5</td><td>Repository</td><td><a class="src" data-src="ToeicMind/Repositories/Learning/AttemptRepository.cs:260"></a></td><td>Xóa mềm: đặt <code>IsDeleted = 1</code></td></tr>
             <tr><td>6</td><td>Bảng</td><td><code>Attempt</code></td><td>Dòng vẫn còn, chỉ bị ẩn khỏi lịch sử</td></tr>
           </tbody>
         </table></div>
@@ -140,7 +140,7 @@
         { f: 'api', t: 'svc', l: 'AttemptsController.Start', n: '<code>[HttpPost]</code> nhận DTO đã được kiểm tra hợp lệ, lấy UserId từ token, gọi <code>_attempts.StartAsync</code>.', s: ['ToeicMind/Controllers/AttemptsController.cs:18'] },
         { f: 'svc', t: 'db', l: 'Đọc đề + kiểm tra VIP', n: 'Lấy đề đã xuất bản; nếu đề VIP thì <code>AccessService.CanUseAsync</code> phải đúng, không thì trả mã <code>VIP_REQUIRED</code>.', s: ['ToeicMind/Services/Learning/AttemptService.cs:41'] },
         { f: 'svc', t: 'svc', l: 'Tính Part + thời gian', n: 'FULL → Part 1–7; thời gian mặc định 7200 giây (ExamTimeRules).', s: ['ToeicMind/Services/Learning/ExamTimeRules.cs:37'] },
-        { f: 'svc', t: 'db', l: 'INSERT Attempt + AttemptAnswer', n: 'Repository tạo 1 dòng Attempt và 1 dòng AttemptAnswer cho mỗi câu, trong cùng transaction.', s: ['ToeicMind/Repositories/Learning/AttemptRepository.cs:38'] },
+        { f: 'svc', t: 'db', l: 'INSERT Attempt + AttemptAnswer', n: 'Repository tạo 1 dòng Attempt và 1 dòng AttemptAnswer cho mỗi câu, trong cùng transaction.', s: ['ToeicMind/Repositories/Learning/AttemptRepository.cs:39'] },
         { f: 'db', t: 'api', l: 'Trả dữ liệu đã lưu', r: true, n: 'Service dựng AttemptDto (danh sách câu, remainingSeconds…). Controller trả <b>201 Created</b>.' },
         { f: 'api', t: 'lib', l: '201 + JSON', r: true, n: 'apiClient đọc JSON; nếu lỗi thì ném <code>ApiError</code> có status, code, message tiếng Việt.' },
         { f: 'lib', t: 'ui', l: 'navigate(/attempt/{id})', r: true, n: 'Component chuyển sang trang làm bài.', s: ['ToeicMindFE/src/features/exams/components/ModeDialog.jsx:119'] },
@@ -151,8 +151,8 @@
       const boxes = [
         ['🧑‍🎓 Web người học', 'ToeicMindFE — React 19 + Vite, cổng 5173. Trang chủ, lộ trình, đề thi, luyện nghe/đọc, từ vựng, VIP, lịch sử. Gọi API qua <code>/api</code>.'],
         ['🛠 Web Admin', 'ToeicMindAdmin — React 19 + Vite, cổng 5174, chỉ chạy trên màn hình ≥ 1024px. Nhập đề từ Excel (SheetJS), media, người dùng, VIP, báo lỗi, thống kê.'],
-        ['⚙️ API ASP.NET Core', 'ToeicMind — .NET 10, cổng 5078. 22 controller, 134 endpoint. Phân tầng Controller → Service → Repository → AppDbContext.'],
-        ['🗄 SQL Server', 'CSDL ToeicDb: 35 bảng, 332 cột, 63 khóa ngoại, 6 view, 2 thủ tục + 1 hàm được code gọi, 11 trigger chặn xóa cứng.'],
+        ['⚙️ API ASP.NET Core', 'ToeicMind — .NET 10, cổng 5078. 23 controller, 139 endpoint. Phân tầng Controller → Service → Repository → AppDbContext.'],
+        ['🗄 SQL Server', 'CSDL ToeicDb: 35 bảng, 333 cột, 64 khóa ngoại, 6 view, 2 thủ tục + 1 hàm được code gọi, 11 trigger chặn xóa cứng.'],
         ['☁️ Cloudflare R2', 'Kho file kiểu S3 cho audio/ảnh. Bucket riêng tư; DB chỉ lưu StorageKey; người học nhận link ký hết hạn sau 10 phút.'],
         ['💳 VNPay', 'Cổng thanh toán (sandbox). API tạo URL có chữ ký HMAC-SHA512; VNPay gọi lại IPN và đưa trình duyệt về vnpay-return.'],
         ['🔐 Google', 'Đăng nhập Google: FE lấy ID token, backend xác minh bằng GoogleJsonWebSignature với ClientId.'],
@@ -171,7 +171,7 @@
       const T = [
         ['ToeicMind/', 'API backend (.NET)', [
           ['Program.cs', 'Điểm khởi động: đăng ký DI, JWT, CORS, pipeline'],
-          ['Controllers/', '22 controller — nhận HTTP, đổi kết quả service thành status code'],
+          ['Controllers/', '23 controller — nhận HTTP, đổi kết quả service thành status code'],
           ['Services/', 'Nghiệp vụ: Auth, Exams, Learning (làm bài, từ vựng, lộ trình…), Media, Vip, Email'],
           ['Repositories/', 'Truy vấn CSDL bằng EF Core (LINQ), transaction'],
           ['Models/', 'Lớp ánh xạ bảng (entity): Identity, Exams, Learning, Catalogs, Vip'],

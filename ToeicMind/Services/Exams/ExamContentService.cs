@@ -32,6 +32,16 @@ public class ExamContentService : IExamContentService
         return (await _reader.ReadByExamAsync(examId, partNo), null);
     }
 
+    public Task<ExamPageDto<QuestionBankGroupDto>> GetBankAsync(QuestionBankRequestDto query) =>
+        _reader.ReadBankAsync(query);
+
+    public Task<List<QuestionBankSourceDto>> GetBankSourcesAsync(QuestionBankSourceRequestDto query) =>
+        _reader.ReadBankSourcesAsync(query);
+
+    // Nội dung đầy đủ của các cụm đã chọn để chép sang đề đang soạn (FE bỏ ID và đánh lại số câu)
+    public Task<List<QuestionGroupDto>> GetBankGroupsAsync(IReadOnlyCollection<int> groupIds) =>
+        _reader.ReadByGroupIdsAsync(groupIds, false);
+
     private QuestionGroup MapGroup(int examId, SaveGroupRequestDto dto)
     {
         var now = DateTime.UtcNow;
@@ -51,6 +61,8 @@ public class ExamContentService : IExamContentService
                 .SpecialTagIds.Select(id => new QuestionGroupTag { SpecialTagId = id, PartNo = dto.PartNo })
                 .ToList(),
             ReplaceAudioSegments = dto.AudioSegments is not null,
+            RequestedOriginGroupId = dto.OriginGroupId,
+            DetachOrigin = dto.DetachOrigin,
             ListeningItems = dto.AudioSegments is not { Count: > 0 }
                 ? []
                 :
@@ -135,6 +147,8 @@ public class ExamContentService : IExamContentService
     )
     {
         var issues = dto.Groups.SelectMany(g => ExamContentValidator.Validate(g)).ToList();
+        // Đề chưa đủ 200 câu hoặc sai cấu trúc nhóm/phương án thì không lưu gì.
+        issues.AddRange(ExamStructureValidator.Validate(dto.Groups));
         if (
             dto.Groups.Select(g => g.Questions.Count > 0 ? g.Questions.Min(q => q.QuestionNo) : g.GroupOrder)
                 .Distinct()
@@ -221,11 +235,12 @@ public class ExamContentService : IExamContentService
                 })
             )
             .ToList();
-        var (saved, error) = await _repo.SavePackageAsync(exam, groups);
-        if (saved is null)
-            return (null, error, []);
+        var package = await _repo.SavePackageAsync(exam, groups);
+        if (package.Exam is not { } saved)
+            return (null, package.Error, package.Issues ?? []);
         // Đọc lại để có quyền làm đề thực tế (gồm quyền kế thừa từ bộ đề).
         var result = ExamMapper.ToDto(await _exams.GetExamAsync(saved.ExamId, false) ?? saved);
+        result.LinkedUpdates = package.Linked is { Count: > 0 } linked ? linked : null;
         result.ImportWarnings = vocabularyRows
             .Where(r => r.MeaningBase != r.Context.Vocabulary.MeaningVi)
             .Select(r => new VocabularyImportNoticeDto
@@ -244,6 +259,8 @@ public class ExamContentService : IExamContentService
     }
 
     public Task<string?> GetImportSourceAsync(int examId) => _repo.GetImportSourceAsync(examId);
+
+    public Task<ExamEditInfoDto?> GetEditInfoAsync(int examId) => _repo.GetEditInfoAsync(examId);
 
     public async Task<List<ExamDirectionDto>> GetDirectionsAsync(int? examId, bool effective) =>
         (await _repo.GetDirectionsAsync(examId, effective)).Select(ExamContentMapper.ToDto).ToList();

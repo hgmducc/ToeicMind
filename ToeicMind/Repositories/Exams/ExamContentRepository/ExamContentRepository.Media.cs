@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using ToeicMind.DTOs.Exams.Response;
 using ToeicMind.Models.Exams;
 
 namespace ToeicMind.Repositories.Exams;
@@ -104,6 +105,41 @@ public partial class ExamContentRepository
             return (requested, null);
         });
 
+    // Nhóm nguồn trong ngân hàng (thuộc đề bất kỳ còn hoạt động), kèm media của nhóm và của clip.
+    public Task<QuestionGroup?> GetSourceGroupAsync(int groupId) =>
+        Groups().FirstOrDefaultAsync(g => g.GroupId == groupId && !g.IsDeleted && !g.Exam.IsDeleted);
+
+    // Thay toàn bộ media của nhóm (gồm media clip) bằng danh sách mới trong một giao dịch.
+    public Task<(List<MediaFile>? Result, string? Error)> ReplaceGroupMediaAsync(
+        int examId,
+        int groupId,
+        List<MediaFile> media
+    ) => ChangeAsync<List<MediaFile>>(examId, async () =>
+        {
+            if (!await _db.QuestionGroups.AnyAsync(g => g.GroupId == groupId && g.ExamId == examId && !g.IsDeleted))
+                return (null, "GROUP_NOT_FOUND");
+            var clipIds = await _db
+                .ListeningClips.Where(c => c.Item.GroupId == groupId && !c.Item.IsDeleted)
+                .Select(c => c.ClipId)
+                .ToListAsync();
+            if (media.Any(m => m.ClipId.HasValue && !clipIds.Contains(m.ClipId.Value)))
+                return (null, "CLIP_NOT_FOUND");
+            var old = await _db
+                .Media.Where(m =>
+                    !m.IsDeleted && (m.GroupId == groupId || (m.ClipId != null && clipIds.Contains(m.ClipId.Value)))
+                )
+                .ToListAsync();
+            foreach (var item in old)
+            {
+                item.IsDeleted = true;
+                item.DeletedAt = DateTime.UtcNow;
+            }
+            // Lưu phần xóa mềm trước để không va unique index audio của nhóm/clip khi thêm bản mới.
+            await _db.SaveChangesAsync();
+            _db.Media.AddRange(media);
+            return (media, null);
+        });
+
     public async Task<string?> DeleteMediaAsync(int id)
     {
         var current = await GetMediaAsync(id);
@@ -115,6 +151,62 @@ public partial class ExamContentRepository
             var media = await _db.Media.FirstAsync(m => m.MediaId == id);
             media.IsDeleted = true;
             media.DeletedAt = DateTime.UtcNow;
+            // CHG-015: xóa luôn tệp tương ứng ở nhóm cùng họ (cùng loại và thứ tự, hoặc audio cùng thứ tự clip).
+            var group = current.Group ?? current.Clip?.Item.Group;
+            if (group is null)
+                return (media, null);
+            var root = group.OriginGroupId ?? group.GroupId;
+            var linked = _db.QuestionGroups.Where(g =>
+                g.GroupId != group.GroupId
+                && g.ExamId != group.ExamId
+                && !g.IsDeleted
+                && !g.Exam.IsDeleted
+                && (g.GroupId == root || g.OriginGroupId == root)
+            );
+            var targets = current.ClipId.HasValue
+                ? await _db
+                    .Media.Include(m => m.Clip!.Item.Group!.Exam)
+                    .Where(m =>
+                        !m.IsDeleted
+                        && m.ClipId != null
+                        && !m.Clip!.IsDeleted
+                        && m.Clip.SeqNo == current.Clip!.SeqNo
+                        && linked.Any(g => g.GroupId == m.Clip.Item.GroupId)
+                    )
+                    .ToListAsync()
+                : await _db
+                    .Media.Include(m => m.Group!.Exam)
+                    .Where(m =>
+                        !m.IsDeleted
+                        && m.GroupId != null
+                        && m.MediaType == current.MediaType
+                        && m.SortOrder == current.SortOrder
+                        && linked.Any(g => g.GroupId == m.GroupId)
+                    )
+                    .ToListAsync();
+            targets = targets
+                .GroupBy(m => m.GroupId ?? m.ClipId)
+                .Select(g => g.OrderBy(m => m.MediaId).First())
+                .ToList();
+            var exams = targets
+                .Select(m => m.Group?.Exam ?? m.Clip!.Item.Group!.Exam)
+                .Where(e => e.Status == "PUBLISHED")
+                .DistinctBy(e => e.ExamId)
+                .ToList();
+            var before = new Dictionary<int, List<ExamIssueDto>>();
+            foreach (var exam in exams)
+                before[exam.ExamId] = await PublishIssuesAsync(exam.ExamId, true);
+            foreach (var target in targets)
+            {
+                target.IsDeleted = true;
+                target.DeletedAt = DateTime.UtcNow;
+            }
+            await _db.SaveChangesAsync();
+            foreach (var (examId, old) in before)
+            {
+                if (NewIssues(old, await PublishIssuesAsync(examId, true)).Count > 0)
+                    return (null, "EXAM_PUBLISHED_INVALID");
+            }
             return (media, null);
         });
         return error;

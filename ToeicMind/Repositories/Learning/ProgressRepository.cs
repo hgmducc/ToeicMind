@@ -1,44 +1,44 @@
-using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using ToeicMind.Data;
 using ToeicMind.Models.Catalogs;
 using ToeicMind.Models.Exams;
+using ToeicMind.Repositories.Exams;
 
 namespace ToeicMind.Repositories.Learning;
 
-// Câu hợp lệ: chưa xóa và thuộc đề đã xuất bản
+// Câu hợp lệ: chưa xóa, thuộc đề đã xuất bản, một nhóm đại diện mỗi họ nội dung (CHG-015)
 public class ProgressRepository : IProgressRepository
 {
     private readonly AppDbContext _db;
 
     public ProgressRepository(AppDbContext db) => _db = db;
 
-    private IQueryable<Question> LiveQuestions() =>
-        _db
-            .Questions.AsNoTracking()
-            .Where(q =>
-                !q.IsDeleted
-                && !q.Group.IsDeleted
-                && q.Group.Exam.Status == "PUBLISHED"
-                && !q.Group.Exam.IsDeleted
-                && !q.Group.Exam.ExamSet.IsDeleted
-            );
-
-    // Câu thuộc bộ đề đặt quyền VIP cho kỹ năng của câu: Nghe (Part 1–4) theo ListeningAccess, Đọc (Part 5–7) theo
-    // ReadingAccess.
-    private static readonly Expression<Func<Question, bool>> IsVipOnly = q =>
-        (q.Group.PartNo <= 4 ? q.Group.Exam.ExamSet.ListeningAccess : q.Group.Exam.ExamSet.ReadingAccess) == Access.Vip;
+    // Câu luyện được trong ngân hàng: chưa xóa, thuộc đề đã xuất bản; mỗi họ nội dung chỉ lấy nhóm đại diện (CHG-015:
+    // bản gốc, hoặc bản sao thay khi đề gốc bị gỡ/xóa). Khóa tiến độ là câu cùng vị trí ở nhóm gốc ban đầu.
+    private IQueryable<FamilyQuestion> Cards()
+    {
+        var groups = ContentFamily.Representatives(
+            _db.QuestionGroups.AsNoTracking()
+                .Where(g =>
+                    !g.IsDeleted && g.Exam.Status == "PUBLISHED" && !g.Exam.IsDeleted && !g.Exam.ExamSet.IsDeleted
+                )
+        );
+        return ContentFamily.WithProgressKey(
+            _db,
+            _db.Questions.AsNoTracking().Where(q => !q.IsDeleted && groups.Any(g => g.GroupId == q.GroupId))
+        );
+    }
 
     public async Task<List<PartProgressDto>> GetPartProgressAsync(int userId)
     {
-        var totals = await LiveQuestions()
-            .GroupBy(q => q.Group.PartNo)
+        var totals = await Cards()
+            .GroupBy(q => q.PartNo)
             .Select(g => new { PartNo = g.Key, Total = g.Count() })
             .ToListAsync();
         var done = await (
             from p in _db.UserQuestionProgress.AsNoTracking().Where(p => p.UserId == userId)
-            join q in LiveQuestions() on p.QuestionId equals q.QuestionId
-            group p by q.Group.PartNo into g
+            join q in Cards() on p.QuestionId equals q.ProgressKey
+            group p by q.PartNo into g
             select new
             {
                 PartNo = g.Key,
@@ -70,21 +70,19 @@ public class ProgressRepository : IProgressRepository
     // userId null = khách: không khớp dòng tiến độ nào nên mọi câu đều "chưa luyện".
     public Task<List<BankQuestionRow>> GetBankQuestionsAsync(int? userId, byte partNo)
     {
-        var live = LiveQuestions().Where(q => q.Group.PartNo == partNo);
         var progress = _db.UserQuestionProgress.AsNoTracking().Where(p => p.UserId == userId);
         return (
-            from q in live
-            join p in progress on q.QuestionId equals p.QuestionId into pj
+            from q in Cards().Where(q => q.PartNo == partNo)
+            join p in progress on q.ProgressKey equals p.QuestionId into pj
             from p in pj.DefaultIfEmpty()
             select new BankQuestionRow(
                 q.QuestionId,
                 q.GroupId,
-                q.Group.CategoryId,
+                q.CategoryId,
                 q.LevelNo,
                 p != null,
                 p == null ? (bool?)null : p.LastIsCorrect,
-                (q.Group.PartNo <= 4 ? q.Group.Exam.ExamSet.ListeningAccess : q.Group.Exam.ExamSet.ReadingAccess)
-                    == Access.Vip
+                q.IsVip
             )
         ).ToListAsync();
     }
@@ -113,14 +111,14 @@ public class ProgressRepository : IProgressRepository
         if (pick == "NEW")
         {
             candidates = candidates.Where(q =>
-                !_db.UserQuestionProgress.Any(p => p.UserId == userId && p.QuestionId == q.QuestionId)
+                !_db.UserQuestionProgress.Any(p => p.UserId == userId && p.QuestionId == q.ProgressKey)
             );
         }
         else if (pick == "WRONG")
         {
             candidates = candidates.Where(q =>
                 _db.UserQuestionProgress.Any(p =>
-                    p.UserId == userId && p.QuestionId == q.QuestionId && !p.LastIsCorrect
+                    p.UserId == userId && p.QuestionId == q.ProgressKey && !p.LastIsCorrect
                 )
             );
         }
@@ -129,8 +127,8 @@ public class ProgressRepository : IProgressRepository
         var blocked = 0;
         if (!includeVip)
         {
-            blocked = await candidates.CountAsync(IsVipOnly);
-            candidates = candidates.Where(Not(IsVipOnly));
+            blocked = await candidates.CountAsync(q => q.IsVip);
+            candidates = candidates.Where(q => !q.IsVip);
         }
         var rows = await candidates.Select(q => q.GroupId).ToListAsync();
         // Mỗi nhóm một lần, theo số câu ứng viên của nhóm; trộn ngẫu nhiên rồi lấy đủ ~batch câu (luôn trọn nhóm).
@@ -150,24 +148,21 @@ public class ProgressRepository : IProgressRepository
         return (total, picked, blocked);
     }
 
-    private static Expression<Func<Question, bool>> Not(Expression<Func<Question, bool>> predicate) =>
-        Expression.Lambda<Func<Question, bool>>(Expression.Not(predicate.Body), predicate.Parameters);
-
     public Task<int> ResetBankAsync(int userId, BankScope scope)
     {
         var card = Scoped(scope);
         return _db
-            .UserQuestionProgress.Where(p => p.UserId == userId && card.Any(q => q.QuestionId == p.QuestionId))
+            .UserQuestionProgress.Where(p => p.UserId == userId && card.Any(q => q.ProgressKey == p.QuestionId))
             .ExecuteDeleteAsync();
     }
 
-    private IQueryable<Question> Scoped(BankScope scope)
+    private IQueryable<FamilyQuestion> Scoped(BankScope scope)
     {
-        var questions = LiveQuestions().Where(q => q.Group.PartNo == scope.PartNo);
+        var questions = Cards().Where(q => q.PartNo == scope.PartNo);
         if (scope.LevelNo is { } level)
             questions = questions.Where(q => q.LevelNo == level);
         if (scope.CategoryIds is { } categoryIds)
-            questions = questions.Where(q => categoryIds.Contains(q.Group.CategoryId));
+            questions = questions.Where(q => categoryIds.Contains(q.CategoryId));
         return questions;
     }
 
@@ -221,18 +216,17 @@ public class ProgressRepository : IProgressRepository
     {
         var progress = _db.UserQuestionProgress.AsNoTracking().Where(p => p.UserId == userId);
         return (
-            from q in LiveQuestions()
-            join p in progress on q.QuestionId equals p.QuestionId into pj
+            from q in Cards()
+            join p in progress on q.ProgressKey equals p.QuestionId into pj
             from p in pj.DefaultIfEmpty()
             select new LearnerQuestionRow(
                 q.QuestionId,
-                q.Group.PartNo,
-                q.Group.CategoryId,
+                q.PartNo,
+                q.CategoryId,
                 q.LevelNo,
                 p != null,
                 p == null ? (bool?)null : p.LastIsCorrect,
-                (q.Group.PartNo <= 4 ? q.Group.Exam.ExamSet.ListeningAccess : q.Group.Exam.ExamSet.ReadingAccess)
-                    == Access.Vip
+                q.IsVip
             )
         ).ToListAsync();
     }

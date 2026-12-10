@@ -51,7 +51,12 @@ function Pagination({ page, total, onChange, loading }) {
   )
 }
 
-export function ExamManagementView({ session, onEditExamDirectly, onUploadNewExam }) {
+export function ExamManagementView({
+  session,
+  onEditExamDirectly,
+  onUploadNewExam,
+  onComposeFromBank,
+}) {
   const token = session.accessToken,
     lock = useRef(false)
   const [setQuery, setSetQuery] = useState({ search: '', isDeleted: false, page: 1, pageSize: 20 })
@@ -109,9 +114,25 @@ export function ExamManagementView({ session, onEditExamDirectly, onUploadNewExa
           <h2>Bộ đề và đề thi</h2>
           <p className="muted">Tìm kiếm, biên soạn, kiểm tra và xuất bản.</p>
         </div>
-        <button type="button" className="btn btn-primary" disabled={busy} onClick={onUploadNewExam}>
-          Nhập đề mới
-        </button>
+        <div className="admin-actions">
+          <button
+            type="button"
+            className="btn btn-outline"
+            disabled={busy}
+            title="Ghép đề mới từ các nhóm câu có sẵn; Part 3, 4, 6, 7 lấy nguyên cụm"
+            onClick={onComposeFromBank}
+          >
+            Tạo đề từ ngân hàng
+          </button>
+          <button
+            type="button"
+            className="btn btn-primary"
+            disabled={busy}
+            onClick={onUploadNewExam}
+          >
+            Nhập đề từ Excel
+          </button>
+        </div>
       </div>
       <ApiNotice notice={notice || (listError && errorNotice(listError))} />
       {listError && (
@@ -449,7 +470,7 @@ export function ExamManagementView({ session, onEditExamDirectly, onUploadNewExa
                               disabled={busy}
                               onClick={() => onEditExamDirectly(e)}
                             >
-                              {e.status === 'PUBLISHED' ? 'Xem nội dung' : 'Biên soạn'}
+                              Biên soạn
                             </button>
                             <button
                               type="button"

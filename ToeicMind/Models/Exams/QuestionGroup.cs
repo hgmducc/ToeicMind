@@ -17,6 +17,9 @@ public class QuestionGroup
     public string? PassageHtml { get; set; }
     public string? TranscriptEn { get; set; }
     public string? TranslationVi { get; set; }
+
+    // CHG-015: nhóm gốc khi nhóm được chép từ ngân hàng sang đề khác (NULL = bản gốc). Luôn trỏ về gốc ban đầu.
+    public int? OriginGroupId { get; set; }
     public bool IsDeleted { get; set; }
     public DateTime? DeletedAt { get; set; }
     public DateTime CreatedAt { get; set; }
@@ -31,4 +34,11 @@ public class QuestionGroup
 
     [NotMapped]
     public bool ReplaceAudioSegments { get; set; }
+
+    // Yêu cầu liên kết khi lưu (CHG-015): nhóm ngân hàng được chép từ, hoặc tách khỏi họ nội dung.
+    [NotMapped]
+    public int? RequestedOriginGroupId { get; set; }
+
+    [NotMapped]
+    public bool DetachOrigin { get; set; }
 }

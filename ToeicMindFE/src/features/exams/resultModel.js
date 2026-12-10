@@ -66,6 +66,8 @@ export function reviewModel(data) {
           explanation: q.explanation,
           optionExplanations: q.optionExplanations,
           vocabularies: q.vocabularies || [],
+          // Admin đã đổi đáp án đúng sau khi chấm (CHG-015): Đúng/Sai giữ theo lúc làm bài
+          answerChanged: !!q.answerChanged,
           transcriptEn: group.transcriptEn,
           translationVi: group.translationVi,
         },

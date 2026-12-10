@@ -15,6 +15,12 @@ public interface IExamMediaService
         int? clipId = null,
         string? fileName = null
     );
+    Task<(List<MediaFileDto>? Result, string? Error)> CopyFromGroupAsync(
+        int examId,
+        int groupId,
+        int sourceGroupId,
+        CancellationToken cancellationToken
+    );
     Task<(List<MediaSlotDto>? Result, string? Error)> GetSlotsAsync(int examId);
     Task<(SignedMediaUrlDto? Result, string? Error)> SignReadAsync(int id);
     Task<string?> DeleteAsync(int id);

@@ -26,6 +26,7 @@
             Question.QuestionTextVi, QuestionOption.OptionNoteVi, GrammarArticle.SortOrder, ListeningItem.ExternalKey/SourceKind,
             ListeningClip.ExternalId, AttemptAnswer.DisplayedAt, UserVocabulary.SourceClipId. Vẫn 35 bảng.
             Bổ sung CK_UserVocabProgress_Checks cho database đã thêm cột PendingChecks bằng lệnh ADD (trước đây thiếu).
+   CHG-015: QuestionGroup.OriginGroupId (nhóm gốc của nhóm chép từ ngân hàng), CK/FK/IX đi kèm. Vẫn 35 bảng, 333 cột.
    ===================================================================== */
 USE ToeicDb;
 GO
@@ -258,6 +259,7 @@ CREATE TABLE dbo.QuestionGroup (
     PassageHtml   NVARCHAR(MAX) NULL,
     TranscriptEn  NVARCHAR(MAX) NULL,
     TranslationVi NVARCHAR(MAX) NULL,
+    OriginGroupId INT           NULL,          -- CHG-015: nhóm gốc khi nhóm được chép từ ngân hàng; NULL = bản gốc
     IsDeleted     BIT NOT NULL CONSTRAINT DF_QuestionGroup_IsDeleted DEFAULT (0),
     DeletedAt     DATETIME2 NULL,
     CreatedAt     DATETIME2 NOT NULL CONSTRAINT DF_QuestionGroup_CreatedAt DEFAULT (SYSUTCDATETIME()),
@@ -269,6 +271,7 @@ CREATE TABLE dbo.QuestionGroup (
     CONSTRAINT CK_QuestionGroup_Level CHECK (GroupLevelNo IS NULL OR PartNo IN (3,4,6,7)),
     CONSTRAINT CK_QuestionGroup_Passage CHECK (PassageHtml IS NULL OR PartNo IN (6,7)),
     CONSTRAINT CK_QuestionGroup_Transcript CHECK (TranscriptEn IS NULL OR PartNo BETWEEN 1 AND 4),
+    CONSTRAINT CK_QuestionGroup_Origin CHECK (OriginGroupId IS NULL OR OriginGroupId <> GroupId),
     CONSTRAINT CK_QuestionGroup_SoftDelete CHECK ((IsDeleted = 0 AND DeletedAt IS NULL) OR (IsDeleted = 1 AND DeletedAt IS NOT NULL))
 );
 GO
@@ -659,6 +662,11 @@ IF COL_LENGTH(N'dbo.Users',N'ProfileUpdatedAt') IS NULL ALTER TABLE dbo.Users AD
 IF COL_LENGTH(N'dbo.QuestionCategory',N'GrammarSortOrder') IS NULL ALTER TABLE dbo.QuestionCategory ADD GrammarSortOrder TINYINT NULL;
 IF COL_LENGTH(N'dbo.GrammarArticle',N'CategoryId') IS NULL ALTER TABLE dbo.GrammarArticle ADD CategoryId INT NULL;
 IF COL_LENGTH(N'dbo.Attempt',N'PlacementTestId') IS NULL ALTER TABLE dbo.Attempt ADD PlacementTestId INT NULL;
+-- CHG-015: nhóm chép từ ngân hàng ghi nhóm gốc ban đầu để đồng bộ nội dung và để ngân hàng/tiến độ chỉ dùng bản gốc.
+IF COL_LENGTH(N'dbo.QuestionGroup',N'OriginGroupId') IS NULL ALTER TABLE dbo.QuestionGroup ADD OriginGroupId INT NULL;
+GO
+IF NOT EXISTS(SELECT 1 FROM sys.check_constraints WHERE parent_object_id=OBJECT_ID(N'dbo.QuestionGroup') AND name=N'CK_QuestionGroup_Origin')
+    ALTER TABLE dbo.QuestionGroup WITH CHECK ADD CONSTRAINT CK_QuestionGroup_Origin CHECK (OriginGroupId IS NULL OR OriginGroupId <> GroupId);
 GO
 
 /* ===================== PHẦN B. KHÓA NGOẠI ===================== */
@@ -692,6 +700,9 @@ IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'
 ALTER TABLE dbo.QuestionGroup ADD CONSTRAINT FK_QuestionGroup_Category FOREIGN KEY (CategoryId, PartNo) REFERENCES dbo.QuestionCategory (CategoryId, PartNo);
 IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.QuestionGroup') AND name=N'FK_QuestionGroup_Level')
 ALTER TABLE dbo.QuestionGroup ADD CONSTRAINT FK_QuestionGroup_Level FOREIGN KEY (GroupLevelNo) REFERENCES dbo.LevelBand (LevelNo);
+-- CHG-015: bản sao cùng Part với nhóm gốc (khóa ghép qua UQ_QuestionGroup_IdPart).
+IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.QuestionGroup') AND name=N'FK_QuestionGroup_Origin')
+ALTER TABLE dbo.QuestionGroup ADD CONSTRAINT FK_QuestionGroup_Origin FOREIGN KEY (OriginGroupId, PartNo) REFERENCES dbo.QuestionGroup (GroupId, PartNo);
 
 IF NOT EXISTS(SELECT 1 FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.QuestionGroupTag') AND name=N'FK_QuestionGroupTag_Group')
 ALTER TABLE dbo.QuestionGroupTag ADD CONSTRAINT FK_QuestionGroupTag_Group FOREIGN KEY (GroupId, PartNo) REFERENCES dbo.QuestionGroup (GroupId, PartNo);
@@ -856,6 +867,8 @@ IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Question
 CREATE INDEX IX_QuestionGroup_ExamPart ON dbo.QuestionGroup (ExamId, PartNo, GroupOrder);
 IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.QuestionGroup') AND name=N'IX_QuestionGroup_PartCategory')
 CREATE INDEX IX_QuestionGroup_PartCategory ON dbo.QuestionGroup (PartNo, CategoryId);
+IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.QuestionGroup') AND name=N'IX_QuestionGroup_Origin')
+CREATE INDEX IX_QuestionGroup_Origin ON dbo.QuestionGroup (OriginGroupId) WHERE OriginGroupId IS NOT NULL;  -- CHG-015: tìm các bản sao của một nhóm gốc
 IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Question') AND name=N'IX_Question_GroupNo')
 CREATE INDEX IX_Question_GroupNo ON dbo.Question (GroupId, QuestionNo);
 IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Question') AND name=N'IX_Question_Level')
@@ -1420,5 +1433,5 @@ GO
 
 COMMIT;
 GO
-PRINT N'01_schema.sql: 35 bảng, gồm CHG-006 VIP/VNPay, CHG-007 (cá nhân hóa/kiểm tra đầu vào), CHG-008 (VipHistory), CHG-011 (bỏ 5 bảng không dùng), CHG-012 (gộp 3 bảng quan hệ 1–1) và CHG-013 (bỏ 12 cột không dùng); cập nhật tại chỗ, giữ nguyên dữ liệu/ID đã có.';
+PRINT N'01_schema.sql: 35 bảng, gồm CHG-006 VIP/VNPay, CHG-007 (cá nhân hóa/kiểm tra đầu vào), CHG-008 (VipHistory), CHG-011 (bỏ 5 bảng không dùng), CHG-012 (gộp 3 bảng quan hệ 1–1), CHG-013 (bỏ 12 cột không dùng) và CHG-015 (QuestionGroup.OriginGroupId); cập nhật tại chỗ, giữ nguyên dữ liệu/ID đã có.';
 GO

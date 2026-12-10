@@ -69,6 +69,11 @@ public class AdminExamsController : ApiControllerBase
     public async Task<IActionResult> UpdateContent(int id, SaveExamContentRequestDto dto) =>
         SaveContent(id, await _content.SavePackageAsync(id, dto, UserId));
 
+    // Lượt làm (đang dở/đã nộp) và số nhóm liên kết với đề khác: admin được cảnh báo trước khi sửa, không bị chặn.
+    [HttpGet("{id:int:min(1)}/edit-info")]
+    public async Task<IActionResult> EditInfo(int id) =>
+        await _content.GetEditInfoAsync(id) is { } info ? Ok(info) : Fail("EXAM_NOT_FOUND");
+
     // Dữ liệu Excel đã nhập; 204 nếu chưa có
     [HttpGet("{id:int:min(1)}/import-source")]
     public async Task<IActionResult> ImportSource(int id)
@@ -87,7 +92,9 @@ public class AdminExamsController : ApiControllerBase
                 new
                 {
                     code = error,
-                    message = "Dữ liệu nhập không hợp lệ; chưa ghi dòng nào.",
+                    message = error == "EXAM_PUBLISHED_INVALID"
+                        ? $"Thay đổi làm đề đang xuất bản không còn đủ điều kiện xuất bản ({issues.Count} lỗi); chưa ghi dòng nào."
+                        : $"Đề chưa đủ cấu trúc hoặc dữ liệu chưa hợp lệ ({issues.Count} lỗi); chưa ghi dòng nào.",
                     errors = issues,
                 }
             );

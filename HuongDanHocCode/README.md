@@ -20,7 +20,7 @@ Trang chủ có:
 |---|---|---|
 | 01 | Tổng quan 3 ứng dụng, thư mục, vòng đời 1 request | sơ đồ kiến trúc bấm được, sơ đồ request từng bước |
 | 02 | Backend: Program.cs, middleware, Controller → Service → Repository, mã lỗi | mô phỏng vòng đời DI, tra mã lỗi |
-| 03 | Cơ sở dữ liệu: 35 bảng, 332 cột, 63 khóa ngoại | bản đồ bảng, mô phỏng ràng buộc |
+| 03 | Cơ sở dữ liệu: 35 bảng, 333 cột, 64 khóa ngoại | bản đồ bảng, mô phỏng ràng buộc |
 | 04 | Đăng nhập, JWT, refresh token, OTP, Google, XSS | phòng lab JWT (ký, sửa, kiểm), mô phỏng OTP |
 | 05 | Frontend React: khởi động, định tuyến, gọi API, hook | thử `safeReturnPath`, `withQuery`, đua request |
 | 06 | CSS: token, quy ước, bố cục, responsive, tiếp cận | thử token màu và độ tương phản, khung chia kéo được |
@@ -30,7 +30,7 @@ Trang chủ có:
 | 10 | Nghe chép và ngữ pháp | phòng lab LCS (bảng quy hoạch động), ẩn từ theo seed |
 | 11 | VIP và VNPay | phòng lab chữ ký HMAC-SHA512, cuộc đua IPN/Return |
 | 12 | Web Admin: nhập đề, kiểm tra, media, xuất bản, quản lý | bản đồ màn hình → API, khớp khóa tự nhiên, đặt tên media |
-| 13 | Bản đồ 134 API | tra cứu, bộ khớp route, trò chơi “Đoán API” |
+| 13 | Bản đồ 139 API | tra cứu, bộ khớp route, trò chơi “Đoán API” |
 | 14 | Ôn tập | thẻ ghi nhớ SM-2 (46 hỏi đáp, 28 con số, 30 thuật ngữ), thi thử 20 câu, kể lại 9 luồng |
 
 ## Danh sách kiểm
@@ -68,7 +68,7 @@ HuongDanHocCode/
 │  ├─ app.js               tiến độ, quiz, sơ đồ từng bước, tô màu code, link VS Code,
 │  │                       bản chép SM-2, chuỗi ngày, SHA-256/512, HMAC
 │  └─ data/                dữ liệu TỰ SINH từ code (đừng sửa tay)
-│     ├─ api.js            134 API: route, quyền, controller, hàm FE gọi, màn hình dùng
+│     ├─ api.js            139 API: route, quyền, controller, hàm FE gọi, màn hình dùng
 │     ├─ errors.js         mã lỗi → HTTP status (từ ApiErrors.cs)
 │     ├─ db.js             35 bảng, cột, khóa ngoại (từ CSDL_ToeicMind_BangVaCot.xlsx)
 │     ├─ score.js          bảng quy đổi điểm (từ 03_seed.sql)

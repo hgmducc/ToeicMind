@@ -80,6 +80,22 @@ public class R2MediaStorage : IMediaStorage, IDisposable
         await Client.DeleteObjectAsync(new DeleteObjectRequest { BucketName = Bucket, Key = key }, cancellationToken);
     }
 
+    public async Task CopyAsync(string sourceKey, string targetKey, CancellationToken cancellationToken = default)
+    {
+        ValidateKey(sourceKey);
+        ValidateKey(targetKey);
+        await Client.CopyObjectAsync(
+            new CopyObjectRequest
+            {
+                SourceBucket = Bucket,
+                SourceKey = sourceKey,
+                DestinationBucket = Bucket,
+                DestinationKey = targetKey,
+            },
+            cancellationToken
+        );
+    }
+
     public async Task<(string Url, DateTime ExpiresAt)> SignReadAsync(string key, TimeSpan lifetime)
     {
         ValidateKey(key);

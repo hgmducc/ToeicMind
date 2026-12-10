@@ -5,11 +5,14 @@ import { PassageEditor } from './PassageEditor.jsx'
 import { QuestionVocabEditor } from './QuestionVocabEditor.jsx'
 import { MediaPreview } from './MediaPreview.jsx'
 import { SegmentEditor } from './SegmentEditor.jsx'
+import { linkSummary } from '../utils/examContent.js'
 
 export function ExamQuestionEditor({
   group,
   onUpdateGroup,
   onDeleteGroup,
+  onSwap,
+  issues = [],
   isReadOnly = false,
   catalog = {},
   accessToken,
@@ -74,6 +77,7 @@ export function ExamQuestionEditor({
   const serverImages = (group.media || []).filter((m) => m.mediaType === 'IMAGE')
   const pendingImageUrls = group.imageFiles?.length ? group.imagePreviewUrls || [] : []
   const hasImages = serverImages.length > 0 || pendingImageUrls.length > 0
+  const link = linkSummary(group)
 
   return (
     <div className="group-card" id={`group-p${group.partNo}-q${startQ}`}>
@@ -85,6 +89,24 @@ export function ExamQuestionEditor({
           <span style={{ fontSize: '12px', color: 'var(--color-muted)' }}>
             {group.questions?.length || 0} câu hỏi
           </span>
+          {group.bankSource && (
+            <span
+              className="bank-tag"
+              title="Nội dung chép từ ngân hàng câu hỏi; số câu đã được đánh lại theo vị trí mới"
+            >
+              Từ {group.bankSource.examCode || 'ngân hàng'} · câu gốc{' '}
+              {group.bankSource.originalNos[0]}
+              {group.bankSource.originalNos.length > 1
+                ? `–${group.bankSource.originalNos.at(-1)}`
+                : ''}
+              {group.bankSource.hasMedia ? ' · media chép khi lưu' : ''}
+            </span>
+          )}
+          {link && (
+            <span className="link-tag" data-pending={!!link.pending} title={link.title}>
+              {link.label}
+            </span>
+          )}
           {group.audioSegments && group.audioSegments.length > 0 && (
             <span
               style={{
@@ -108,6 +130,30 @@ export function ExamQuestionEditor({
           >
             {collapsed ? 'Mở rộng' : 'Thu gọn'}
           </button>
+          {!isReadOnly && link && (
+            <button
+              type="button"
+              className="btn btn-sm btn-outline"
+              onClick={() => onUpdateGroup({ ...group, detachOrigin: !group.detachOrigin })}
+              title={
+                link.pending
+                  ? 'Giữ liên kết như cũ'
+                  : 'Biến nhóm này thành nội dung riêng của đề: sửa ở đây không còn đổi đề khác và ngược lại'
+              }
+            >
+              {link.pending ? 'Giữ liên kết' : 'Tách liên kết'}
+            </button>
+          )}
+          {!isReadOnly && onSwap && (
+            <button
+              type="button"
+              className="btn btn-sm btn-outline"
+              onClick={() => onSwap(group)}
+              title="Thay nhóm này bằng nhóm khác trong ngân hàng câu hỏi"
+            >
+              {[3, 4, 6, 7].includes(group.partNo) ? 'Đổi cụm khác' : 'Đổi câu khác'}
+            </button>
+          )}
           {!isReadOnly && onDeleteGroup && (
             <button
               type="button"
@@ -120,6 +166,20 @@ export function ExamQuestionEditor({
           )}
         </div>
       </div>
+
+      {issues.length > 0 && (
+        <div className="group-issues">
+          <strong>Cần sửa trước khi lưu ({issues.length})</strong>
+          <ul>
+            {issues.map((issue, i) => (
+              <li key={i}>
+                {issue.message}
+                {issue.hint && <span className="group-issue-hint"> Cách sửa: {issue.hint}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {!collapsed && (
         <>

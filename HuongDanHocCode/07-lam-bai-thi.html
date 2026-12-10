@@ -193,7 +193,7 @@
           <button class="btn btn-primary" id="rc-run" type="button">Chạy đồng thời</button>
           <div class="log" id="rc-log"></div>
         </div>
-        <p class="small"><a class="src" data-src="ToeicMind/Services/Learning/AttemptService.cs:338">GradeAsync</a> · <a class="src" data-src="ToeicMind/Repositories/Learning/AttemptRepository.cs:212">FinalizeAsync</a> · <a class="src" data-src="ToeicMind/Services/Learning/ScoreBands.cs:10">ScoreBands</a></p>
+        <p class="small"><a class="src" data-src="ToeicMind/Services/Learning/AttemptService.cs:338">GradeAsync</a> · <a class="src" data-src="ToeicMind/Repositories/Learning/AttemptRepository.cs:213">FinalizeAsync</a> · <a class="src" data-src="ToeicMind/Services/Learning/ScoreBands.cs:10">ScoreBands</a></p>
       </section>
 
       <section class="sec" id="ket-qua">
@@ -236,7 +236,7 @@
       steps: [
         { f: 'ui', t: 'api', l: 'GET /exams/{id}/modes', n: 'Hộp chọn chế độ: các Part có trong đề, số câu, thời gian gợi ý. Công khai, có ETag.', s: ['ToeicMindFE/src/features/exams/services/examApi.js:10'] },
         { f: 'ui', t: 'api', l: 'POST /attempts { examId, mode: EXAM, scope }', n: 'Kiểm VIP, tính danh sách Part và TimeLimitSeconds, tạo Attempt + AttemptAnswer.', s: ['ToeicMind/Services/Learning/AttemptService.cs:41'] },
-        { f: 'svc', t: 'db', l: 'INSERT Attempt + N dòng AttemptAnswer', s: ['ToeicMind/Repositories/Learning/AttemptRepository.cs:38'] },
+        { f: 'svc', t: 'db', l: 'INSERT Attempt + N dòng AttemptAnswer', s: ['ToeicMind/Repositories/Learning/AttemptRepository.cs:39'] },
         { f: 'api', t: 'ui', l: '201 → navigate(/attempt/{id})', r: true },
         { f: 'ui', t: 'api', l: 'GET /attempts/{id}', n: 'AttemptPage đọc lượt: mode, scope, câu đã chọn, remainingSeconds. Đã nộp → chuyển sang kết quả. EXAM → ExamRunner, PRACTICE/BANK → PracticeRunner.' },
         { f: 'ui', t: 'api', l: 'GET /exams/{id}/parts/{1..7}?media=false', n: 'Tải chữ của mọi Part cần làm (song song). Không có đáp án đúng.', s: ['ToeicMindFE/src/features/exams/ExamRunner.jsx:429'] },

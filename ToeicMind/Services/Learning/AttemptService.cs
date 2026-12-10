@@ -571,7 +571,7 @@ public class AttemptService : IAttemptService
         return result;
     }
 
-    // includeDeleted: câu đã xóa mềm sau này vẫn xem lại được đúng như lúc làm (BR-17).
+    // includeDeleted: câu đã xóa mềm sau này vẫn xem lại được (BR-17). Nội dung là bản mới nhất của câu (CHG-015).
     private async Task<List<ReviewGroupDto>> BuildReviewGroupsAsync(IReadOnlyList<AnswerRow> answerRows)
     {
         var rows = answerRows.ToDictionary(r => r.QuestionId);
@@ -584,8 +584,15 @@ public class AttemptService : IAttemptService
                 .Select(q =>
                 {
                     var row = rows[q.QuestionId];
+                    // CHG-015: đề sửa được sau khi đã có lượt làm. Kết quả chấm giữ nguyên lúc nộp; nếu đáp án đúng đã
+                    // được sửa sau đó thì báo để người học không bị nhầm.
+                    var correctNow = q.Options.FirstOrDefault(o => o.IsCorrect)?.OptionId;
                     return new ReviewQuestionDto
                     {
+                        AnswerChanged =
+                            row.SelectedOptionId is not null
+                            && row.IsCorrect is not null
+                            && row.IsCorrect != (row.SelectedOptionId == correctNow),
                         QuestionId = q.QuestionId,
                         QuestionNo = q.QuestionNo,
                         QuestionText = q.QuestionText,

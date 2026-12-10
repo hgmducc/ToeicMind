@@ -120,6 +120,25 @@ public class DictationRepository : IDictationRepository
                 (i.Group!.GroupLevelNo ?? i.Group.Questions.Where(q => !q.IsDeleted).Min(q => q.LevelNo)) == level
             );
         }
+        // CHG-015: luyện chung (không chọn đề cụ thể) chỉ lấy một nhóm đại diện mỗi họ nội dung, để bản chép sang đề
+        // khác không lặp lại bài nghe. Chọn đề cụ thể thì giữ đủ nhóm của đề đó.
+        if (filter.ItemId is null && filter.ExamId is null)
+        {
+            var pool = _db
+                .QuestionGroups.AsNoTracking()
+                .Where(g =>
+                    !g.IsDeleted
+                    && !g.Exam.IsDeleted
+                    && !g.Exam.ExamSet.IsDeleted
+                    && g.ListeningItems.Any(i => !i.IsDeleted && i.Clips.Any(c => !c.IsDeleted))
+                );
+            if (_config.GetValue<bool>("Learning:StudyContentOnlyPublished"))
+                pool = pool.Where(g => g.Exam.Status == "PUBLISHED");
+            if (filter.ExamSetId is { } poolSetId)
+                pool = pool.Where(g => g.Exam.ExamSetId == poolSetId);
+            var representatives = ContentFamily.Representatives(pool);
+            items = items.Where(i => representatives.Any(g => g.GroupId == i.GroupId));
+        }
 
         var progress = _db.UserListeningProgress.AsNoTracking().Where(p => p.UserId == userId);
         var query =
