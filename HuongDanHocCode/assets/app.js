@@ -374,6 +374,7 @@
       </select>
       <nav class="topnav">
         <a href="index.html" ${activeFile === 'index.html' ? 'aria-current="page"' : ''}>Lộ trình</a>
+        <a href="00-doc-code-cap-toc.html" ${activeFile === '00-doc-code-cap-toc.html' ? 'aria-current="page"' : ''}>Cấp tốc 1–2 ngày</a>
         <a href="13-ban-do-api.html" ${activeFile === '13-ban-do-api.html' ? 'aria-current="page"' : ''}>Bản đồ API</a>
         <a href="03-co-so-du-lieu.html#ban-do-bang">Bản đồ bảng</a>
         <a href="14-on-tap.html" ${activeFile === '14-on-tap.html' ? 'aria-current="page"' : ''}>Ôn tập</a>

@@ -14,6 +14,15 @@ Trang chủ có:
 
 Để link “mở trong VS Code” chạy đúng, kiểm tra ô **Thư mục dự án** ở cuối trang chủ. Mặc định là `G:/ToeicMind`.
 
+## Chỉ có 1–2 ngày: `00-doc-code-cap-toc.html`
+
+Trang này không dạy khái niệm. Nó dẫn đọc thẳng code thật theo 12 trạm, mỗi trạm là một luồng: màn hình → hàm gọi API → Controller → Service → Repository → bảng. Có tất cả 92 điểm đọc trong 62 file, mỗi điểm là một link mở đúng dòng trong VS Code.
+
+- **2 ngày (khoảng 10,5 giờ):** ngày 1 đọc khung backend/frontend, đăng nhập, làm bài thi, CSDL. Ngày 2 đọc lộ trình, từ vựng, nghe chép, VIP, Admin, rồi tổng ôn.
+- **1 ngày (khoảng 6 giờ):** bấm “Chỉ có 1 ngày”. Trang chỉ hiện các bước có ★ và bỏ các trạm không bắt buộc.
+- Có thêm: các phần bỏ qua được (khoảng 52.700 dòng), 5 khuôn mẫu lặp lại, 10 phím tắt VS Code, bản đồ 1 trang của 12 luồng và quiz “Đoán file” 14 câu.
+- Tiến độ, chế độ và ghi chú dùng chung bộ lưu với 14 bài (`toeicmind-hoc-code-v1`).
+
 ## 14 bài
 
 | Bài | Nội dung | Phần tương tác chính |
@@ -61,19 +70,21 @@ Tiến độ lưu trong `localStorage` của trình duyệt, khóa `toeicmind-ho
 ```
 HuongDanHocCode/
 ├─ index.html              trang chủ: lộ trình, kế hoạch 5 buổi, danh sách kiểm toàn khóa
+├─ 00-doc-code-cap-toc.html  lộ trình đọc code cấp tốc 1–2 ngày (12 trạm)
 ├─ 01-…html → 14-…html     14 bài học
 ├─ assets/
 │  ├─ style.css            giao diện chung
 │  ├─ course.js            danh mục bài, mục kiểm, câu quiz, thẻ “Con số cần nhớ”
 │  ├─ app.js               tiến độ, quiz, sơ đồ từng bước, tô màu code, link VS Code,
 │  │                       bản chép SM-2, chuỗi ngày, SHA-256/512, HMAC
+│  ├─ cap-toc.js           dữ liệu 12 trạm, bản đồ luồng, quiz “Đoán file” (viết tay)
 │  └─ data/                dữ liệu TỰ SINH từ code (đừng sửa tay)
 │     ├─ api.js            139 API: route, quyền, controller, hàm FE gọi, màn hình dùng
 │     ├─ errors.js         mã lỗi → HTTP status (từ ApiErrors.cs)
 │     ├─ db.js             35 bảng, cột, khóa ngoại (từ CSDL_ToeicMind_BangVaCot.xlsx)
 │     ├─ score.js          bảng quy đổi điểm (từ 03_seed.sql)
 │     └─ qa.js             46 câu hỏi đáp và 30 thuật ngữ
-└─ tools/                  script sinh lại assets/data
+└─ tools/                  script sinh lại assets/data; check-cap-toc.mjs kiểm số dòng trang cấp tốc
 ```
 
 ## Cập nhật dữ liệu khi code thay đổi
@@ -94,6 +105,14 @@ py HuongDanHocCode/tools/build_data.py "G:/ToeicMind" HuongDanHocCode/assets/dat
 - 2 file Excel ở thư mục gốc (bảng–cột CSDL, kế hoạch đọc hiểu code).
 
 Nội dung bài học (chữ, số dòng code trong link) viết tay, đã đối chiếu với code ngày 09/12/2026. Sửa code thì kiểm lại các link “mở trong VS Code” của phần liên quan.
+
+Số dòng trong trang cấp tốc kiểm được tự động. Mỗi bước có lưu một đoạn chữ phải xuất hiện ở đúng dòng đó:
+
+```bash
+node HuongDanHocCode/tools/check-cap-toc.mjs
+```
+
+Nếu một link bị lệch, script in ra dòng mới có đoạn chữ đó. Khi đó sửa số dòng trong `assets/cap-toc.js`. Lần kiểm gần nhất (11/12/2026): cả 143 link đều khớp.
 
 ## Ghi chú khi đối chiếu code
 

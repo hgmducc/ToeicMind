@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Đọc code cấp tốc 1–2 ngày · Học code ToeicMind</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body class="fast" data-mode="2">
+  <header id="top"></header>
+  <div class="layout">
+    <nav class="toc" id="toc"></nav>
+    <main class="content">
+      <header class="lesson-hero">
+        <div class="small" style="opacity:.85;font-weight:700">LỘ TRÌNH CẤP TỐC · ĐỌC THẲNG CODE THẬT</div>
+        <h1>Đọc hiểu code ToeicMind trong 1–2 ngày</h1>
+        <p>Không đọc hết. Đi theo 12 trạm. Mỗi trạm là một luồng chạy thật, từ nút bấm trên màn hình xuống tới bảng trong CSDL. Bấm nhãn <code style="background:#ffffff26;color:#fff">⟨/⟩ Tên file:dòng</code> để mở đúng dòng trong VS Code, tích từng bước khi đọc xong. Các bước có <b>★</b> là phần tối thiểu nếu chỉ có 1 ngày.</p>
+        <div class="meta"><span class="chip"><b id="n-steps">…</b>&nbsp;điểm đọc trong&nbsp;<b id="n-files">…</b>&nbsp;file</span><span class="chip">2 ngày ≈ 10,5 giờ</span><span class="chip">1 ngày ≈ 6 giờ</span><span class="chip">Số dòng đã đối chiếu code ngày 11/12/2026</span></div>
+      </header>
+
+      <section class="sec" id="bi-quyet">
+        <h2>Bí quyết: không đọc hết</h2>
+        <div class="stat-row fast-stats">
+          <div class="stat"><b>≈ 104.000</b>dòng trong 3 ứng dụng</div>
+          <div class="stat"><b>≈ 52.700</b>dòng bỏ qua được ngay (xem phần sau)</div>
+          <div class="stat"><b>23 / 22</b>controller / service, viết cùng một khuôn</div>
+          <div class="stat"><b>12</b>trạm, mỗi trạm là một luồng thật</div>
+        </div>
+        <ol class="howto">
+          <li><b>Đọc theo luồng, không đọc theo thư mục.</b> Bắt đầu từ một nút bấm rồi lần xuống: màn hình → <code>xApi.js</code> → Controller → Service → Repository → bảng. Mở thư mục <code>Services/</code> rồi đọc từ trên xuống là cách chậm nhất.</li>
+          <li><b>Học khuôn mẫu một lần.</b> 23 controller viết cùng một kiểu, các service cùng trả cặp <code>(Result, Error)</code>. Hiểu kỹ 1 cái thì lướt được mấy chục cái còn lại (xem phần "5 khuôn mẫu").</li>
+          <li><b>Đọc tên trước, đọc thân hàm sau.</b> Gập hết code (<span class="kbd">Ctrl+K</span> <span class="kbd">Ctrl+0</span>). Chỉ đọc tên hàm và dòng chú thích tiếng Việt phía trên. Chỉ mở thân hàm khi trạm yêu cầu.</li>
+          <li><b>Nhìn request thật.</b> Bấm nút trên web, xem tab Network để biết API nào được gọi. Sau đó tìm route đó trong <code>Controllers/</code> bằng <span class="kbd">Ctrl+Shift+F</span>.</li>
+          <li><b>Kể lại ngay.</b> Hết mỗi trạm, che màn hình, kể to luồng vừa đọc trong 1–2 phút. Chỗ nào kể không trôi thì mở lại đúng chỗ đó. Cách này giúp nhớ nhanh hơn đọc lại 3 lần.</li>
+        </ol>
+        <h3>10 phím tắt VS Code để đọc code nhanh</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th style="width:190px">Phím</th><th>Dùng để</th></tr></thead>
+          <tbody>
+            <tr><td><span class="kbd">Ctrl+P</span></td><td>Mở file theo tên. Gõ vài chữ là đủ, vd. <code>attser</code> → AttemptService.cs.</td></tr>
+            <tr><td><span class="kbd">Ctrl+Shift+O</span></td><td>Xem danh sách hàm trong file đang mở và nhảy tới hàm.</td></tr>
+            <tr><td><span class="kbd">Ctrl+T</span></td><td>Tìm hàm hoặc lớp trong cả dự án, vd. <code>GradeAsync</code>.</td></tr>
+            <tr><td><span class="kbd">F12</span></td><td>Đi tới nơi định nghĩa (hàm, lớp, DTO).</td></tr>
+            <tr><td><span class="kbd">Ctrl+F12</span></td><td>Đi tới lớp cài đặt: từ <code>_attempts.StartAsync</code> nhảy thẳng vào <code>AttemptService</code>, bỏ qua interface. Với C# cần extension C# Dev Kit.</td></tr>
+            <tr><td><span class="kbd">Shift+F12</span></td><td>Xem ai đang gọi hàm này.</td></tr>
+            <tr><td><span class="kbd">Alt+←</span> / <span class="kbd">Alt+→</span></td><td>Quay lại / tiến tới chỗ vừa xem. Dùng sau mỗi lần F12.</td></tr>
+            <tr><td><span class="kbd">Ctrl+Shift+F</span></td><td>Tìm chữ trong cả dự án: mã lỗi (<code>VIP_REQUIRED</code>), route (<code>"submit"</code>), tên bảng.</td></tr>
+            <tr><td><span class="kbd">Ctrl+K</span> <span class="kbd">Ctrl+0</span> / <span class="kbd">Ctrl+K</span> <span class="kbd">Ctrl+J</span></td><td>Gập hết / mở hết code trong file.</td></tr>
+            <tr><td><span class="kbd">Ctrl+G</span></td><td>Nhảy tới dòng số mấy.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="sec" id="bo-qua">
+        <h2>Bỏ qua được gì</h2>
+        <p>Khoảng một nửa số dòng trong repo không chứa logic cần hiểu. Chỉ mở những phần này khi thật sự cần.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Bỏ qua</th><th>Kích thước</th><th>Vì sao</th><th>Khi nào mới mở</th></tr></thead>
+          <tbody>
+            <tr><td><code>ToeicMindAdmin/…/data/test3Data.js</code></td><td>1 file, 31.168 dòng</td><td>Dữ liệu đề mẫu để thử chức năng nhập đề</td><td>Không cần</td></tr>
+            <tr><td>Các file <code>*.css</code> của 2 web</td><td>34 file, 13.877 dòng</td><td>Chỉ là giao diện</td><td>Khi bị hỏi về CSS → <a href="06-css-giao-dien.html">bài 06</a></td></tr>
+            <tr><td><code>ToeicMind/DTOs/</code></td><td>193 file, 3.067 dòng</td><td>Chỉ là "hình dạng" dữ liệu gửi và nhận, không có logic</td><td>Muốn biết API trả trường gì → <span class="kbd">F12</span> vào tên DTO</td></tr>
+            <tr><td>Interface <code>I*.cs</code></td><td>39 file, 925 dòng</td><td>Chỉ liệt kê tên hàm</td><td>Không cần: dùng <span class="kbd">Ctrl+F12</span> để nhảy qua</td></tr>
+            <tr><td><code>tests/</code> của 2 web</td><td>22 file, 3.637 dòng</td><td>Không cần đọc hết, nhưng là chỗ có ví dụ đầu vào → đầu ra</td><td>Khi chưa hiểu một hàm logic, vd. <code>tests/dictation.test.js</code> cho <code>alignWords</code></td></tr>
+            <tr><td><code>ToeicMind/Models/</code></td><td>39 file, 1.103 dòng</td><td>Ánh xạ bảng sang lớp C#. Đọc <code>01_schema.sql</code> dễ hơn</td><td>Khi cần tên cột</td></tr>
+            <tr><td><code>Icon.jsx</code>, <code>AuthArtwork.jsx</code>, <code>Brand.jsx</code></td><td>khoảng 400 dòng mỗi web</td><td>Hình vẽ SVG</td><td>Không cần</td></tr>
+            <tr><td><code>*SchemaFilterAttribute.cs</code>, <code>DefaultExamDirections.cs</code></td><td>4 file</td><td>Mô tả cho Swagger; chữ hướng dẫn mặc định của đề</td><td>Không cần</td></tr>
+          </tbody>
+        </table></div>
+        <div class="callout warn"><b class="title">File dài, chỉ đọc đúng hàm</b><code>ExamContentReader.cs</code> (742 dòng), <code>PersonalizationService.cs</code> (709), <code>AttemptService.cs</code> (639), <code>ExamUploadView.jsx</code> (1.473), <code>ExamRunner.jsx</code> (861). Đừng đọc từ dòng 1. Mỗi trạm chỉ ra đúng hàm và đúng dòng cần đọc.</div>
+      </section>
+
+      <section class="sec" id="khuon-mau">
+        <h2>5 khuôn mẫu lặp lại khắp dự án</h2>
+        <p>Nhận ra 5 khuôn này thì gặp file mới chỉ cần nhìn tên hàm là đoán được nó làm gì.</p>
+
+        <h3>A. Controller: mỗi action chỉ 1 dòng</h3>
+        <script type="text/x-code" data-lang="cs" data-src="ToeicMind/Controllers/AttemptsController.cs:16">
+          // Mode EXAM có đồng hồ; PRACTICE chấm ngay
+          [HttpPost]
+          public async Task<IActionResult> Start([FromBody] StartAttemptRequestDto dto) =>
+              Respond(await _attempts.StartAsync(UserId, dto), StatusCodes.Status201Created);
+        </script>
+        <p class="small">Đọc 3 thứ: <b>route</b> (<code>[Route("api/attempts")]</code> + <code>[HttpPost]</code>), <b>quyền</b> (<code>[Authorize]</code>, <code>[AllowAnonymous]</code>, <code>Roles = "ADMIN"</code>) và <b>tên hàm service</b>. Xong rồi <span class="kbd">Ctrl+F12</span> vào service.</p>
+
+        <h3>B. Service: trả cặp (Result, Error), không ném lỗi</h3>
+        <script type="text/x-code" data-lang="cs" data-src="ToeicMind/Services/Learning/AttemptService.cs:41">
+          public async Task<(AttemptDto? Result, string? Error)> StartAsync(int userId, StartAttemptRequestDto dto)
+          {
+              var exam = await _exams.GetExamAsync(dto.ExamId, true);
+              if (exam is null)
+                  return (null, "EXAM_NOT_FOUND");
+              // Đề VIP chỉ mở cho tài khoản VIP còn hạn hoặc ADMIN.
+              if (!await _access.CanUseAsync(userId, exam.EffectiveAccess))
+                  return (null, "VIP_REQUIRED");
+        </script>
+        <p class="small">Đầu hàm là một loạt <code>if (…) return (null, "MÃ_LỖI")</code>, tức các điều kiện chặn. Đọc lướt các dòng này là biết luật nghiệp vụ. Phần còn lại mới là việc chính. Muốn biết mã lỗi ra HTTP gì: <a class="src" data-src="ToeicMind/Controllers/ApiErrors.cs:14"></a>.</p>
+
+        <h3>C. Repository: LINQ, và UPDATE có điều kiện để chống làm trùng</h3>
+        <script type="text/x-code" data-lang="cs" data-src="ToeicMind/Repositories/Learning/AttemptRepository.cs:218" data-cap="AttemptRepository.cs (rút gọn)">
+          var changed = await _db
+              .Attempts.Where(a => a.AttemptId == attemptId && a.Status == AttemptStatus.InProgress)
+              .ExecuteUpdateAsync(s => s.SetProperty(a => a.Status, graded.Status) /* … các cột điểm … */);
+          if (changed == 0)
+              return false; // bên khác đã chốt trước
+        </script>
+        <p class="small">Cùng một mẹo dùng ở 2 chỗ quan trọng: chốt lượt làm bài (<a class="src" data-src="ToeicMind/Repositories/Learning/AttemptRepository.cs:213"></a>) và chốt đơn VNPay (<a class="src" data-src="ToeicMind/Repositories/Vip/VipRepository.cs:101"></a>). Câu hỏi về "làm trùng", "bấm 2 lần" hay "2 request cùng lúc" đều trả lời bằng khuôn này.</p>
+
+        <h3>D. Frontend: Trang → useAsync → hàm trong xApi.js</h3>
+        <script type="text/x-code" data-lang="js" data-src="ToeicMindFE/src/features/exams/AttemptPage.jsx:15" data-cap="AttemptPage.jsx + examApi.js (rút gọn)">
+          // Trang: tải dữ liệu bằng useAsync, tự có loading / error / reload
+          const { data, error, loading, reload } = useAsync(async () => {
+            const attempt = await getAttempt(attemptId)
+            // …
+          }, [attemptId])
+
+          // features/exams/services/examApi.js: mỗi hàm là 1 API
+          export const getAttempt = (attemptId) => api.get(`/attempts/${attemptId}`)
+        </script>
+        <p class="small">Muốn biết một màn hình làm gì, mở file <code>services/xApi.js</code> mà nó import trước khi mở file .jsx dài. Danh sách API sẽ cho biết màn hình đó đọc và ghi những gì.</p>
+
+        <h3>E. Logic thuần nằm trong file .js riêng, có test</h3>
+        <p>Thuật toán không nằm lẫn trong giao diện. Chúng nằm trong các file <code>.js</code> thuần, có test đi kèm. Nên đọc các file này trước file <code>.jsx</code>:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>File logic</th><th>Làm gì</th><th>Test</th></tr></thead>
+          <tbody>
+            <tr><td><a class="src" data-src="ToeicMindFE/src/features/dictation/dictationText.js:14"></a></td><td>So câu gõ với câu gốc (LCS), ẩn từ theo seed</td><td><code>tests/dictation.test.js</code></td></tr>
+            <tr><td><a class="src" data-src="ToeicMindFE/src/features/vocab/engine/planner.js:49"></a></td><td>Xếp bài trong một phiên học từ</td><td><code>tests/vocabEngine.test.js</code></td></tr>
+            <tr><td><a class="src" data-src="ToeicMindFE/src/features/exams/resultModel.js"></a></td><td>Tính số liệu cho trang kết quả</td><td><code>tests/resultModel.test.js</code></td></tr>
+            <tr><td><a class="src" data-src="ToeicMindFE/src/features/plan/planModel.js"></a></td><td>Chuẩn bị dữ liệu cho trang lộ trình</td><td><code>tests/planModel.test.js</code></td></tr>
+            <tr><td><a class="src" data-src="ToeicMindAdmin/src/features/exams/utils/examStructure.js:58"></a></td><td>Kiểm cấu trúc 200 câu của đề (Admin)</td><td><code>tests/examStructure.test.js</code></td></tr>
+          </tbody>
+        </table></div>
+        <p class="small">Ở backend cũng vậy: <a class="src" data-src="ToeicMind/Services/Learning/VocabScheduler.cs:110"></a> (SM-2), <a class="src" data-src="ToeicMind/Services/Learning/ExamTimeRules.cs:4"></a> (giờ thi), <a class="src" data-src="ToeicMind/Services/Learning/ScoreBands.cs:6"></a> (mức điểm) đều là lớp <code>static</code>, không đụng CSDL.</p>
+      </section>
+
+      <section class="sec" id="lich">
+        <h2>Lịch học</h2>
+        <div class="btn-row mode-row">
+          <button class="btn btn-sm" type="button" data-mode-btn="2">Có 2 ngày</button>
+          <button class="btn btn-sm" type="button" data-mode-btn="1">Chỉ có 1 ngày</button>
+          <span class="small muted" id="plan-total"></span>
+        </div>
+        <div class="table-wrap"><table class="fast-plan">
+          <thead><tr><th style="width:110px">Ngày</th><th>Trạm</th><th style="width:70px">Thời gian</th><th style="width:150px">Tiến độ</th></tr></thead>
+          <tbody id="plan"></tbody>
+        </table></div>
+        <div class="callout tip"><b class="title">Cách đi qua một trạm</b>Đọc mục tiêu → mở từng link theo thứ tự (mỗi link chỉ đọc đúng hàm đó, phần đã nêu trong mô tả) → tích bước → cuối trạm tự trả lời các câu "Tự kiểm" thành tiếng rồi mới bấm xem. Cần hiểu sâu hơn thì bấm nhãn "Đào sâu: bài NN" để mở bài học tương ứng.</div>
+      </section>
+
+      <div id="stations"></div>
+
+      <section class="sec" id="ban-do">
+        <h2>Bản đồ 1 trang: màn hình → API → code → bảng</h2>
+        <p>Dùng để ôn và để mở nhanh khi bị hỏi. Mỗi dòng là một luồng, đọc từ trái sang phải đúng theo thứ tự request chạy: <b>hàm ở màn hình → controller → service → bảng</b>. Trang này in ra được: phần mục lục và cột bên phải tự ẩn khi in.</p>
+        <ol class="flow-list" id="flows"></ol>
+      </section>
+
+      <section class="sec" id="doan-file">
+        <h2>Quiz "Đoán file": câu hỏi kiểu hội đồng</h2>
+        <p class="muted">Mỗi câu hỏi "code nằm ở đâu?". Chọn xong, đọc giải thích rồi mở đúng file đó trong VS Code.</p>
+        <div id="drill"></div>
+      </section>
+
+      <nav class="footer-nav">
+        <a class="btn" href="index.html">← Lộ trình 14 bài</a>
+        <a class="btn btn-primary" href="14-on-tap.html">Ôn tập bằng thẻ nhớ →</a>
+      </nav>
+    </main>
+
+    <aside class="aside">
+      <div class="check-panel">
+        <div class="check-head"><span>⏱ Tiến độ cấp tốc</span></div>
+        <div class="btn-row mode-row" style="margin:10px 0">
+          <button class="btn btn-sm" type="button" data-mode-btn="2">2 ngày</button>
+          <button class="btn btn-sm" type="button" data-mode-btn="1">1 ngày (★)</button>
+        </div>
+        <div id="fast-progress"></div>
+        <a class="btn btn-primary" id="next-station" href="#t0" style="width:100%;justify-content:center;margin-top:10px">Trạm tiếp theo →</a>
+      </div>
+      <div class="check-panel aside-block">
+        <h4>Phím tắt hay dùng</h4>
+        <ul class="key-list">
+          <li><span class="kbd">Ctrl+P</span> mở file</li>
+          <li><span class="kbd">Ctrl+Shift+O</span> hàm trong file</li>
+          <li><span class="kbd">F12</span> định nghĩa · <span class="kbd">Ctrl+F12</span> lớp thật</li>
+          <li><span class="kbd">Shift+F12</span> ai gọi</li>
+          <li><span class="kbd">Alt+←</span> quay lại</li>
+          <li><span class="kbd">Ctrl+Shift+F</span> tìm toàn dự án</li>
+        </ul>
+      </div>
+      <div class="check-panel aside-block">
+        <h4>Ghi chú của tôi</h4>
+        <textarea class="notes" id="notes" placeholder="Chỗ còn chưa rõ, câu muốn hỏi lại…"></textarea>
+        <div class="small muted">Tự lưu trên trình duyệt này.</div>
+      </div>
+    </aside>
+  </div>
+  <script src="assets/course.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/cap-toc.js"></script>
+</body>
+</html>
