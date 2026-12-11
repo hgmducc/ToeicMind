@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255910472_s01",
+    "clip_audio": "audio_split/preview-1793255910472/preview-1793255910472_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Who's unloading the crates in the warehouse?",
+    "start_sec": 1.99,
+    "end_sec": 3.9,
+    "duration_sec": 1.91,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255910472_s02",
+    "clip_audio": "audio_split/preview-1793255910472/preview-1793255910472_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The weather's been great.",
+    "start_sec": 5.67,
+    "end_sec": 6.9,
+    "duration_sec": 1.23,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255910472_s03",
+    "clip_audio": "audio_split/preview-1793255910472/preview-1793255910472_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "By noon, I hope.",
+    "start_sec": 8.92,
+    "end_sec": 9.98,
+    "duration_sec": 1.06,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255910472_s04",
+    "clip_audio": "audio_split/preview-1793255910472/preview-1793255910472_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Which delivery are they from?",
+    "start_sec": 12.12,
+    "end_sec": 13.6,
+    "duration_sec": 1.48,
+    "text_source": "script_excel"
+  }
+]

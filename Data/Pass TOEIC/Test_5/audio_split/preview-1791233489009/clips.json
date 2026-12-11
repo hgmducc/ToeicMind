@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233489009_s01",
+    "clip_audio": "audio_split/preview-1791233489009/preview-1791233489009_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Why are you working at your desk during lunch?",
+    "start_sec": 2.09,
+    "end_sec": 4.4,
+    "duration_sec": 2.31,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233489009_s02",
+    "clip_audio": "audio_split/preview-1791233489009/preview-1791233489009_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "No, I didn't finish it.",
+    "start_sec": 5.97,
+    "end_sec": 7.58,
+    "duration_sec": 1.61,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233489009_s03",
+    "clip_audio": "audio_split/preview-1791233489009/preview-1791233489009_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "A cup of green tea, please.",
+    "start_sec": 9.53,
+    "end_sec": 11.15,
+    "duration_sec": 1.62,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233489009_s04",
+    "clip_audio": "audio_split/preview-1791233489009/preview-1791233489009_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Because I'm finishing a report.",
+    "start_sec": 13.47,
+    "end_sec": 14.99,
+    "duration_sec": 1.52,
+    "text_source": "script_excel"
+  }
+]

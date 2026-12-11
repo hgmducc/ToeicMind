@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-a7dda036-bb1f-43d8-9e43-9bf5327816ef_s01",
+    "clip_audio": "audio_split/job-a7dda036-bb1f-43d8-9e43-9bf5327816ef/job-a7dda036-bb1f-43d8-9e43-9bf5327816ef_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Hello, everyone! We're delighted to announce that the spring evening classes here at the recreation center were extremely popular.",
+    "start_sec": 6.68,
+    "end_sec": 14.66,
+    "duration_sec": 7.98,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-a7dda036-bb1f-43d8-9e43-9bf5327816ef_s02",
+    "clip_audio": "audio_split/job-a7dda036-bb1f-43d8-9e43-9bf5327816ef/job-a7dda036-bb1f-43d8-9e43-9bf5327816ef_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Thank you for putting in so much effort to keep everything organized.",
+    "start_sec": 15.81,
+    "end_sec": 19.54,
+    "duration_sec": 3.73,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-a7dda036-bb1f-43d8-9e43-9bf5327816ef_s03",
+    "clip_audio": "audio_split/job-a7dda036-bb1f-43d8-9e43-9bf5327816ef/job-a7dda036-bb1f-43d8-9e43-9bf5327816ef_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Nearly every class reached its maximum enrollment.",
+    "start_sec": 20.22,
+    "end_sec": 23.74,
+    "duration_sec": 3.52,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-a7dda036-bb1f-43d8-9e43-9bf5327816ef_s04",
+    "clip_audio": "audio_split/job-a7dda036-bb1f-43d8-9e43-9bf5327816ef/job-a7dda036-bb1f-43d8-9e43-9bf5327816ef_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "In fact, we had to start a waiting list for the Wednesday evening class.",
+    "start_sec": 23.74,
+    "end_sec": 28.78,
+    "duration_sec": 5.04,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-a7dda036-bb1f-43d8-9e43-9bf5327816ef_s05",
+    "clip_audio": "audio_split/job-a7dda036-bb1f-43d8-9e43-9bf5327816ef/job-a7dda036-bb1f-43d8-9e43-9bf5327816ef_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Beginning in June, we'll offer that same class on Saturdays as well.",
+    "start_sec": 29.48,
+    "end_sec": 34.16,
+    "duration_sec": 4.68,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-a7dda036-bb1f-43d8-9e43-9bf5327816ef_s06",
+    "clip_audio": "audio_split/job-a7dda036-bb1f-43d8-9e43-9bf5327816ef/job-a7dda036-bb1f-43d8-9e43-9bf5327816ef_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Now, several participants complained about the worn-out chairs in the main hall.",
+    "start_sec": 34.99,
+    "end_sec": 40.16,
+    "duration_sec": 5.17,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-a7dda036-bb1f-43d8-9e43-9bf5327816ef_s07",
+    "clip_audio": "audio_split/job-a7dda036-bb1f-43d8-9e43-9bf5327816ef/job-a7dda036-bb1f-43d8-9e43-9bf5327816ef_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Ravi will be reaching out to furniture suppliers next week to compare delivery times.",
+    "start_sec": 40.42,
+    "end_sec": 45.76,
+    "duration_sec": 5.34,
+    "text_source": "script_excel"
+  }
+]

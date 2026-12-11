@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-92a280a1-de14-487d-9501-ac4cb93a3b3b_s01",
+    "clip_audio": "audio_split/job-92a280a1-de14-487d-9501-ac4cb93a3b3b/job-92a280a1-de14-487d-9501-ac4cb93a3b3b_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Thank you all for coming out this evening.",
+    "start_sec": 5.34,
+    "end_sec": 7.38,
+    "duration_sec": 2.04,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-92a280a1-de14-487d-9501-ac4cb93a3b3b_s02",
+    "clip_audio": "audio_split/job-92a280a1-de14-487d-9501-ac4cb93a3b3b/job-92a280a1-de14-487d-9501-ac4cb93a3b3b_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "After the library board published our draft expansion plan last month, many of you in the neighborhood wrote to us asking whether we intend to keep every branch open until nine.",
+    "start_sec": 7.87,
+    "end_sec": 19.38,
+    "duration_sec": 11.51,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-92a280a1-de14-487d-9501-ac4cb93a3b3b_s03",
+    "clip_audio": "audio_split/job-92a280a1-de14-487d-9501-ac4cb93a3b3b/job-92a280a1-de14-487d-9501-ac4cb93a3b3b_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Last spring, we hired a research group to assess whether the longer hours would be practical.",
+    "start_sec": 20.25,
+    "end_sec": 26.22,
+    "duration_sec": 5.97,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-92a280a1-de14-487d-9501-ac4cb93a3b3b_s04",
+    "clip_audio": "audio_split/job-92a280a1-de14-487d-9501-ac4cb93a3b3b/job-92a280a1-de14-487d-9501-ac4cb93a3b3b_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Their report concluded that evening service pays off only at branches with more than a hundred visitors a day.",
+    "start_sec": 27.02,
+    "end_sec": 34.38,
+    "duration_sec": 7.36,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-92a280a1-de14-487d-9501-ac4cb93a3b3b_s05",
+    "clip_audio": "audio_split/job-92a280a1-de14-487d-9501-ac4cb93a3b3b/job-92a280a1-de14-487d-9501-ac4cb93a3b3b_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Every one of ours serves fewer than forty.",
+    "start_sec": 35.1,
+    "end_sec": 37.94,
+    "duration_sec": 2.84,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-92a280a1-de14-487d-9501-ac4cb93a3b3b_s06",
+    "clip_audio": "audio_split/job-92a280a1-de14-487d-9501-ac4cb93a3b3b/job-92a280a1-de14-487d-9501-ac4cb93a3b3b_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I hope that clarifies our position for now.",
+    "start_sec": 38.64,
+    "end_sec": 41.58,
+    "duration_sec": 2.94,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-92a280a1-de14-487d-9501-ac4cb93a3b3b_s07",
+    "clip_audio": "audio_split/job-92a280a1-de14-487d-9501-ac4cb93a3b3b/job-92a280a1-de14-487d-9501-ac4cb93a3b3b_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "If you'd like to keep up with the board's work, e-mail our communications office for a schedule of upcoming meetings.",
+    "start_sec": 42.34,
+    "end_sec": 49.78,
+    "duration_sec": 7.44,
+    "text_source": "script_excel"
+  }
+]

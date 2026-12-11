@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791226276852_s01",
+    "clip_audio": "audio_split/preview-1791226276852/preview-1791226276852_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "How often do you update the system software?",
+    "start_sec": 2.14,
+    "end_sec": 4.34,
+    "duration_sec": 2.2,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791226276852_s02",
+    "clip_audio": "audio_split/preview-1791226276852/preview-1791226276852_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Whenever a new version comes out.",
+    "start_sec": 6.09,
+    "end_sec": 7.94,
+    "duration_sec": 1.85,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791226276852_s03",
+    "clip_audio": "audio_split/preview-1791226276852/preview-1791226276852_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The newest one.",
+    "start_sec": 9.97,
+    "end_sec": 10.81,
+    "duration_sec": 0.84,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791226276852_s04",
+    "clip_audio": "audio_split/preview-1791226276852/preview-1791226276852_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "In the server room.",
+    "start_sec": 13.1,
+    "end_sec": 14.0,
+    "duration_sec": 0.9,
+    "text_source": "script_excel"
+  }
+]

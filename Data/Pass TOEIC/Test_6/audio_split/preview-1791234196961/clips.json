@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234196961_s01",
+    "clip_audio": "audio_split/preview-1791234196961/preview-1791234196961_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "How do you ensure that customers will pay invoices promptly?",
+    "start_sec": 2.28,
+    "end_sec": 5.48,
+    "duration_sec": 3.2,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234196961_s02",
+    "clip_audio": "audio_split/preview-1791234196961/preview-1791234196961_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "No, we didn't process those payments last week.",
+    "start_sec": 7.18,
+    "end_sec": 9.92,
+    "duration_sec": 2.74,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234196961_s03",
+    "clip_audio": "audio_split/preview-1791234196961/preview-1791234196961_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "We send automated payment reminders.",
+    "start_sec": 12.04,
+    "end_sec": 14.13,
+    "duration_sec": 2.09,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234196961_s04",
+    "clip_audio": "audio_split/preview-1791234196961/preview-1791234196961_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Well, I'll clean the breakroom later.",
+    "start_sec": 16.59,
+    "end_sec": 18.48,
+    "duration_sec": 1.89,
+    "text_source": "script_excel"
+  }
+]

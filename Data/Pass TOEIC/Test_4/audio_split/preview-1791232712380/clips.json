@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791232712380_s01",
+    "clip_audio": "audio_split/preview-1791232712380/preview-1791232712380_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "One of the passengers is holding a ticket in her hand.",
+    "start_sec": 7.19,
+    "end_sec": 9.92,
+    "duration_sec": 2.73,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791232712380_s02",
+    "clip_audio": "audio_split/preview-1791232712380/preview-1791232712380_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "One of the passengers is pulling a cart through the gate.",
+    "start_sec": 11.71,
+    "end_sec": 14.34,
+    "duration_sec": 2.63,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791232712380_s03",
+    "clip_audio": "audio_split/preview-1791232712380/preview-1791232712380_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Some travel bags have been placed outside the terminal.",
+    "start_sec": 16.1,
+    "end_sec": 19.06,
+    "duration_sec": 2.96,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791232712380_s04",
+    "clip_audio": "audio_split/preview-1791232712380/preview-1791232712380_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "Some umbrellas are being folded near the entrance.",
+    "start_sec": 20.88,
+    "end_sec": 23.52,
+    "duration_sec": 2.64,
+    "text_source": "script_excel"
+  }
+]

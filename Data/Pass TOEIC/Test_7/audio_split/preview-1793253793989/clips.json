@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793253793989_s01",
+    "clip_audio": "audio_split/preview-1793253793989/preview-1793253793989_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Our flight home was moved to an earlier time.",
+    "start_sec": 2.12,
+    "end_sec": 4.66,
+    "duration_sec": 2.54,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793253793989_s02",
+    "clip_audio": "audio_split/preview-1793253793989/preview-1793253793989_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Then we'll need to check out by noon.",
+    "start_sec": 6.31,
+    "end_sec": 7.96,
+    "duration_sec": 1.65,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793253793989_s03",
+    "clip_audio": "audio_split/preview-1793253793989/preview-1793253793989_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The flight attendant was very helpful.",
+    "start_sec": 10.19,
+    "end_sec": 12.09,
+    "duration_sec": 1.9,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793253793989_s04",
+    "clip_audio": "audio_split/preview-1793253793989/preview-1793253793989_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "She moved to a new office.",
+    "start_sec": 14.42,
+    "end_sec": 15.75,
+    "duration_sec": 1.33,
+    "text_source": "script_excel"
+  }
+]

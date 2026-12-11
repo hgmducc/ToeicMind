@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791231341379_s01",
+    "clip_audio": "audio_split/preview-1791231341379/preview-1791231341379_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "A man is repairing a bicycle.",
+    "start_sec": 7.22,
+    "end_sec": 9.0,
+    "duration_sec": 1.78,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791231341379_s02",
+    "clip_audio": "audio_split/preview-1791231341379/preview-1791231341379_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "A man is walking beside his bicycle.",
+    "start_sec": 10.94,
+    "end_sec": 13.16,
+    "duration_sec": 2.22,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791231341379_s03",
+    "clip_audio": "audio_split/preview-1791231341379/preview-1791231341379_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Some wooden benches line the sidewalk.",
+    "start_sec": 15.18,
+    "end_sec": 17.4,
+    "duration_sec": 2.22,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791231341379_s04",
+    "clip_audio": "audio_split/preview-1791231341379/preview-1791231341379_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "Some banners are hanging from poles.",
+    "start_sec": 19.36,
+    "end_sec": 21.34,
+    "duration_sec": 1.98,
+    "text_source": "option_labels"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234104745_s01",
+    "clip_audio": "audio_split/preview-1791234104745/preview-1791234104745_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Would you like me to proofread the quarterly report?",
+    "start_sec": 2.0,
+    "end_sec": 4.3,
+    "duration_sec": 2.3,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234104745_s02",
+    "clip_audio": "audio_split/preview-1791234104745/preview-1791234104745_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "I didn't get the meeting minutes.",
+    "start_sec": 5.91,
+    "end_sec": 7.4,
+    "duration_sec": 1.49,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234104745_s03",
+    "clip_audio": "audio_split/preview-1791234104745/preview-1791234104745_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The filing cabinet near the entrance.",
+    "start_sec": 9.64,
+    "end_sec": 11.49,
+    "duration_sec": 1.85,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234104745_s04",
+    "clip_audio": "audio_split/preview-1791234104745/preview-1791234104745_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, I'd appreciate that.",
+    "start_sec": 13.97,
+    "end_sec": 15.57,
+    "duration_sec": 1.6,
+    "text_source": "script_excel"
+  }
+]

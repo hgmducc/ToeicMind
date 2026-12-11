@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-5d2c6ec2-8cf2-4686-9af7-64232836698d_s01",
+    "clip_audio": "audio_split/job-5d2c6ec2-8cf2-4686-9af7-64232836698d/job-5d2c6ec2-8cf2-4686-9af7-64232836698d_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Are you tired of sitting in traffic during your daily commute?",
+    "start_sec": 7.11,
+    "end_sec": 10.22,
+    "duration_sec": 3.11,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-5d2c6ec2-8cf2-4686-9af7-64232836698d_s02",
+    "clip_audio": "audio_split/job-5d2c6ec2-8cf2-4686-9af7-64232836698d/job-5d2c6ec2-8cf2-4686-9af7-64232836698d_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "The city of Fairbank now offers shared bicycles in dozens of our neighborhoods.",
+    "start_sec": 11.36,
+    "end_sec": 15.98,
+    "duration_sec": 4.62,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-5d2c6ec2-8cf2-4686-9af7-64232836698d_s03",
+    "clip_audio": "audio_split/job-5d2c6ec2-8cf2-4686-9af7-64232836698d/job-5d2c6ec2-8cf2-4686-9af7-64232836698d_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Just scan the code on any docking station with your phone.",
+    "start_sec": 16.96,
+    "end_sec": 20.42,
+    "duration_sec": 3.46,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-5d2c6ec2-8cf2-4686-9af7-64232836698d_s04",
+    "clip_audio": "audio_split/job-5d2c6ec2-8cf2-4686-9af7-64232836698d/job-5d2c6ec2-8cf2-4686-9af7-64232836698d_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Once the lock is released, the bicycle is yours for a maximum of two hours.",
+    "start_sec": 21.28,
+    "end_sec": 26.64,
+    "duration_sec": 5.36,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-5d2c6ec2-8cf2-4686-9af7-64232836698d_s05",
+    "clip_audio": "audio_split/job-5d2c6ec2-8cf2-4686-9af7-64232836698d/job-5d2c6ec2-8cf2-4686-9af7-64232836698d_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "This affordable service lets you return the bicycle at any station within the city, whether you're heading to the market or to work.",
+    "start_sec": 26.64,
+    "end_sec": 36.14,
+    "duration_sec": 9.5,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-5d2c6ec2-8cf2-4686-9af7-64232836698d_s06",
+    "clip_audio": "audio_split/job-5d2c6ec2-8cf2-4686-9af7-64232836698d/job-5d2c6ec2-8cf2-4686-9af7-64232836698d_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "And we've recently expanded to Brayton, so residents can ride all the way to the university campus.",
+    "start_sec": 37.1,
+    "end_sec": 43.42,
+    "duration_sec": 6.32,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c_s01",
+    "clip_audio": "audio_split/job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c/job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "I spoke with Ms. Delgado this afternoon, and she said she's agreed to extend our weekend hours for customers who have a difficult time stopping by for their prescriptions.",
+    "start_sec": 5.16,
+    "end_sec": 15.26,
+    "duration_sec": 10.1,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c_s02",
+    "clip_audio": "audio_split/job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c/job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M",
+    "text": "That's a smart move.",
+    "start_sec": 16.27,
+    "end_sec": 17.28,
+    "duration_sec": 1.01,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c_s03",
+    "clip_audio": "audio_split/job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c/job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M",
+    "text": "I know a lot of people find it inconvenient to leave work early to pick up their medications.",
+    "start_sec": 17.46,
+    "end_sec": 22.28,
+    "duration_sec": 4.82,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c_s04",
+    "clip_audio": "audio_split/job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c/job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M",
+    "text": "But our counter is already busy on Saturdays.",
+    "start_sec": 22.28,
+    "end_sec": 25.6,
+    "duration_sec": 3.32,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c_s05",
+    "clip_audio": "audio_split/job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c/job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "Oh, we'll bring in two more assistants for those shifts.",
+    "start_sec": 25.6,
+    "end_sec": 28.92,
+    "duration_sec": 3.32,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c_s06",
+    "clip_audio": "audio_split/job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c/job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "In fact, I'm supposed to draft a training schedule for the new staff.",
+    "start_sec": 29.16,
+    "end_sec": 33.24,
+    "duration_sec": 4.08,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c_s07",
+    "clip_audio": "audio_split/job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c/job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "Could you help me with that?",
+    "start_sec": 33.68,
+    "end_sec": 34.82,
+    "duration_sec": 1.14,
+    "text_source": "script_excel"
+  }
+]

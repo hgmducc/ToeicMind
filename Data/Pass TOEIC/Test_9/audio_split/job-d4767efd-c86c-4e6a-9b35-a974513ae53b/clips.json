@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-d4767efd-c86c-4e6a-9b35-a974513ae53b_s01",
+    "clip_audio": "audio_split/job-d4767efd-c86c-4e6a-9b35-a974513ae53b/job-d4767efd-c86c-4e6a-9b35-a974513ae53b_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Hello, all. Our first topic is the annual performance review, which affects every department.",
+    "start_sec": 6.61,
+    "end_sec": 13.86,
+    "duration_sec": 7.25,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-d4767efd-c86c-4e6a-9b35-a974513ae53b_s02",
+    "clip_audio": "audio_split/job-d4767efd-c86c-4e6a-9b35-a974513ae53b/job-d4767efd-c86c-4e6a-9b35-a974513ae53b_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Up to now, managers have sat down with their staff in December to look back on the past year.",
+    "start_sec": 14.83,
+    "end_sec": 21.3,
+    "duration_sec": 6.47,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-d4767efd-c86c-4e6a-9b35-a974513ae53b_s03",
+    "clip_audio": "audio_split/job-d4767efd-c86c-4e6a-9b35-a974513ae53b/job-d4767efd-c86c-4e6a-9b35-a974513ae53b_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "From this year on, those conversations will take place in June.",
+    "start_sec": 22.15,
+    "end_sec": 26.56,
+    "duration_sec": 4.41,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-d4767efd-c86c-4e6a-9b35-a974513ae53b_s04",
+    "clip_audio": "audio_split/job-d4767efd-c86c-4e6a-9b35-a974513ae53b/job-d4767efd-c86c-4e6a-9b35-a974513ae53b_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "December is when we close most of our deals.",
+    "start_sec": 26.56,
+    "end_sec": 30.32,
+    "duration_sec": 3.76,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-d4767efd-c86c-4e6a-9b35-a974513ae53b_s05",
+    "clip_audio": "audio_split/job-d4767efd-c86c-4e6a-9b35-a974513ae53b/job-d4767efd-c86c-4e6a-9b35-a974513ae53b_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "A mid-year talk also gives you six more months to work toward your targets, and it lets managers support you along the way.",
+    "start_sec": 31.14,
+    "end_sec": 39.5,
+    "duration_sec": 8.36,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-d4767efd-c86c-4e6a-9b35-a974513ae53b_s06",
+    "clip_audio": "audio_split/job-d4767efd-c86c-4e6a-9b35-a974513ae53b/job-d4767efd-c86c-4e6a-9b35-a974513ae53b_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Next week, a list of questions will arrive in your inbox to help you prepare.",
+    "start_sec": 40.39,
+    "end_sec": 45.96,
+    "duration_sec": 5.57,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-d4767efd-c86c-4e6a-9b35-a974513ae53b_s07",
+    "clip_audio": "audio_split/job-d4767efd-c86c-4e6a-9b35-a974513ae53b/job-d4767efd-c86c-4e6a-9b35-a974513ae53b_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Have a look through it before your meeting with your manager.",
+    "start_sec": 46.88,
+    "end_sec": 49.82,
+    "duration_sec": 2.94,
+    "text_source": "script_excel"
+  }
+]

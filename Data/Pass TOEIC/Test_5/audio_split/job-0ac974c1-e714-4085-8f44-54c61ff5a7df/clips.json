@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-0ac974c1-e714-4085-8f44-54c61ff5a7df_s01",
+    "clip_audio": "audio_split/job-0ac974c1-e714-4085-8f44-54c61ff5a7df/job-0ac974c1-e714-4085-8f44-54c61ff5a7df_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Thank you for the chance to speak at tonight's city council meeting.",
+    "start_sec": 6.35,
+    "end_sec": 9.5,
+    "duration_sec": 3.15,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-0ac974c1-e714-4085-8f44-54c61ff5a7df_s02",
+    "clip_audio": "audio_split/job-0ac974c1-e714-4085-8f44-54c61ff5a7df/job-0ac974c1-e714-4085-8f44-54c61ff5a7df_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "On behalf of the parks department, I'd like to present a proposal to fund the replacement of all 280 lights along our walking paths.",
+    "start_sec": 10.13,
+    "end_sec": 18.68,
+    "duration_sec": 8.55,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-0ac974c1-e714-4085-8f44-54c61ff5a7df_s03",
+    "clip_audio": "audio_split/job-0ac974c1-e714-4085-8f44-54c61ff5a7df/job-0ac974c1-e714-4085-8f44-54c61ff5a7df_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "We feel this is a worthwhile investment because the current lights aren't holding up well.",
+    "start_sec": 19.39,
+    "end_sec": 24.62,
+    "duration_sec": 5.23,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-0ac974c1-e714-4085-8f44-54c61ff5a7df_s04",
+    "clip_audio": "audio_split/job-0ac974c1-e714-4085-8f44-54c61ff5a7df/job-0ac974c1-e714-4085-8f44-54c61ff5a7df_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Many of the poles are rusted, and a number of them stay dark all night.",
+    "start_sec": 24.62,
+    "end_sec": 29.78,
+    "duration_sec": 5.16,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-0ac974c1-e714-4085-8f44-54c61ff5a7df_s05",
+    "clip_audio": "audio_split/job-0ac974c1-e714-4085-8f44-54c61ff5a7df/job-0ac974c1-e714-4085-8f44-54c61ff5a7df_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Also, we want to go with Brightway because its lights are built for heavy weather.",
+    "start_sec": 30.74,
+    "end_sec": 35.38,
+    "duration_sec": 4.64,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-0ac974c1-e714-4085-8f44-54c61ff5a7df_s06",
+    "clip_audio": "audio_split/job-0ac974c1-e714-4085-8f44-54c61ff5a7df/job-0ac974c1-e714-4085-8f44-54c61ff5a7df_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "While a few cheaper brands are available, its lights use far less electricity.",
+    "start_sec": 35.68,
+    "end_sec": 40.46,
+    "duration_sec": 4.78,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-0ac974c1-e714-4085-8f44-54c61ff5a7df_s07",
+    "clip_audio": "audio_split/job-0ac974c1-e714-4085-8f44-54c61ff5a7df/job-0ac974c1-e714-4085-8f44-54c61ff5a7df_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "In fact, that would save taxpayers thousands of dollars every winter.",
+    "start_sec": 40.88,
+    "end_sec": 45.18,
+    "duration_sec": 4.3,
+    "text_source": "script_excel"
+  }
+]

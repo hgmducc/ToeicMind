@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233538755_s01",
+    "clip_audio": "audio_split/preview-1791233538755/preview-1791233538755_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Should I bring sandwiches or fruit to the luncheon?",
+    "start_sec": 1.71,
+    "end_sec": 4.4,
+    "duration_sec": 2.69,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233538755_s02",
+    "clip_audio": "audio_split/preview-1791233538755/preview-1791233538755_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Our supervisor is in the main office.",
+    "start_sec": 6.01,
+    "end_sec": 8.06,
+    "duration_sec": 2.05,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233538755_s03",
+    "clip_audio": "audio_split/preview-1791233538755/preview-1791233538755_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Don't you work near a bakery?",
+    "start_sec": 10.2,
+    "end_sec": 11.46,
+    "duration_sec": 1.26,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233538755_s04",
+    "clip_audio": "audio_split/preview-1791233538755/preview-1791233538755_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "About two hours.",
+    "start_sec": 13.74,
+    "end_sec": 14.68,
+    "duration_sec": 0.94,
+    "text_source": "script_excel"
+  }
+]

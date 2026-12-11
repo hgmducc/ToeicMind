@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791232693337_s01",
+    "clip_audio": "audio_split/preview-1791232693337/preview-1791232693337_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "A few buses have stopped near a bridge.",
+    "start_sec": 7.25,
+    "end_sec": 9.57,
+    "duration_sec": 2.32,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791232693337_s02",
+    "clip_audio": "audio_split/preview-1791232693337/preview-1791232693337_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Some posters are being attached above a store window.",
+    "start_sec": 11.42,
+    "end_sec": 14.47,
+    "duration_sec": 3.05,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791232693337_s03",
+    "clip_audio": "audio_split/preview-1791232693337/preview-1791232693337_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "A brick wall is being painted yellow.",
+    "start_sec": 16.4,
+    "end_sec": 18.55,
+    "duration_sec": 2.15,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791232693337_s04",
+    "clip_audio": "audio_split/preview-1791232693337/preview-1791232693337_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "Several vans are parked in a row.",
+    "start_sec": 20.35,
+    "end_sec": 22.33,
+    "duration_sec": 1.98,
+    "text_source": "script_excel"
+  }
+]

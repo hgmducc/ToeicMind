@@ -1,0 +1,1653 @@
+Microsoft Windows [Version 10.0.26100.1457]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Admin\OneDrive\PROJECT_TOEIC\Data\toeic_slicer>venv\Scripts\activate
+
+(venv) C:\Users\Admin\OneDrive\PROJECT_TOEIC\Data\toeic_slicer>python toeic_excel_audio_splitter.py --root "C:\Users\Admin\OneDrive\PROJECT_TOEIC\Data\Pass TOEIC" --resume
+[13:09:37] [INFO] Tìm thấy 9 file Excel trong C:\Users\Admin\OneDrive\PROJECT_TOEIC\Data\Pass TOEIC:
+[13:09:37] [INFO]   - Test_10\Test_10.xlsx
+[13:09:37] [INFO]   - Test_2\Test_2.xlsx
+[13:09:37] [INFO]   - Test_3\Test_3.xlsx
+[13:09:37] [INFO]   - Test_4\Test_4.xlsx
+[13:09:37] [INFO]   - Test_5\Test_5.xlsx
+[13:09:37] [INFO]   - Test_6\Test_6_v2.xlsx
+[13:09:37] [INFO]   - Test_7\Test_7.xlsx
+[13:09:37] [INFO]   - Test_8\Test_8.xlsx
+[13:09:37] [INFO]   - Test_9\Test_9.xlsx
+[13:09:37] [INFO] ################ [1/9] Test_10 ################
+[13:09:37] [INFO] 54 file audio cần tách (Part [1, 2, 3, 4]); thiếu file: 0.
+[13:09:39] [INFO] Phát hiện GPU NVIDIA: Sử dụng device='cuda', compute_type='float16'.
+[13:09:39] [INFO] Model Whisper: 'large-v3-turbo' (cuda, float16). Lần đầu chạy sẽ tải model về máy.
+[13:09:40] [INFO] HTTP Request: GET https://huggingface.co/api/models/mobiuslabsgmbh/faster-whisper-large-v3-turbo/revision/main "HTTP/1.1 307 Temporary Redirect"
+[13:09:40] [INFO] HTTP Request: GET https://huggingface.co/api/models/dropbox-dash/faster-whisper-large-v3-turbo/revision/main "HTTP/1.1 200 OK"
+[13:09:42] [INFO] Processing audio with duration 00:01.000
+Tách audio:   0%|                                                         | 0/54 [00:00<?, ?file/s][13:09:45] [INFO] Processing audio with duration 00:23.352
+[13:09:45] [INFO] VAD filter removed 00:05.674 of audio
+[13:09:46] [WARNING] [preview-1793255826393] Part 1 nên có 4 clip nhưng có 5 — hãy nghe kiểm tra.
+Tách audio:   2%|▉                                                | 1/54 [00:02<02:02,  2.31s/file][13:09:46] [INFO] Processing audio with duration 00:24.312
+[13:09:47] [INFO] VAD filter removed 00:05.642 of audio
+[13:09:48] [WARNING] [preview-1793255831077] Part 1 nên có 4 clip nhưng có 5 — hãy nghe kiểm tra.
+Tách audio:   4%|█▊                                               | 2/54 [00:03<01:23,  1.61s/file][13:09:48] [INFO] Processing audio with duration 00:23.664
+[13:09:48] [INFO] VAD filter removed 00:05.634 of audio
+[13:09:49] [WARNING] [preview-1793255835629] Part 1 nên có 4 clip nhưng có 5 — hãy nghe kiểm tra.
+Tách audio:   6%|██▋                                              | 3/54 [00:04<01:10,  1.38s/file][13:09:49] [INFO] Processing audio with duration 00:24.336
+[13:09:49] [INFO] VAD filter removed 00:05.634 of audio
+[13:09:50] [WARNING] [preview-1793255840107] Part 1 nên có 4 clip nhưng có 5 — hãy nghe kiểm tra.
+Tách audio:   7%|███▋                                             | 4/54 [00:05<01:03,  1.27s/file][13:09:50] [INFO] Processing audio with duration 00:25.056
+[13:09:50] [INFO] VAD filter removed 00:05.618 of audio
+[13:09:51] [WARNING] [preview-1793255844633] Part 1 nên có 4 clip nhưng có 5 — hãy nghe kiểm tra.
+Tách audio:   9%|████▌                                            | 5/54 [00:06<01:00,  1.24s/file][13:09:51] [INFO] Processing audio with duration 00:27.336
+[13:09:51] [INFO] VAD filter removed 00:05.594 of audio
+[13:09:52] [WARNING] [preview-1793255850121] Part 1 nên có 4 clip nhưng có 5 — hãy nghe kiểm tra.
+Tách audio:  11%|█████▍                                           | 6/54 [00:08<00:59,  1.24s/file][13:09:52] [INFO] Processing audio with duration 00:19.272
+[13:09:52] [INFO] VAD filter removed 00:06.182 of audio
+Tách audio:  13%|██████▎                                          | 7/54 [00:09<00:54,  1.16s/file][13:09:53] [INFO] Processing audio with duration 00:19.944
+[13:09:53] [INFO] VAD filter removed 00:06.182 of audio
+Tách audio:  15%|███████▎                                         | 8/54 [00:10<00:51,  1.11s/file][13:09:54] [INFO] Processing audio with duration 00:18.864
+[13:09:54] [INFO] VAD filter removed 00:06.158 of audio
+Tách audio:  17%|████████▏                                        | 9/54 [00:11<00:48,  1.07s/file][13:09:55] [INFO] Processing audio with duration 00:20.808
+[13:09:55] [INFO] VAD filter removed 00:06.246 of audio
+Tách audio:  19%|████████▉                                       | 10/54 [00:12<00:47,  1.07s/file][13:09:56] [INFO] Processing audio with duration 00:19.464
+[13:09:56] [INFO] VAD filter removed 00:06.214 of audio
+Tách audio:  20%|█████████▊                                      | 11/54 [00:13<00:44,  1.04s/file][13:09:57] [INFO] Processing audio with duration 00:19.944
+[13:09:57] [INFO] VAD filter removed 00:06.278 of audio
+Tách audio:  22%|██████████▋                                     | 12/54 [00:14<00:43,  1.03s/file][13:09:58] [INFO] Processing audio with duration 00:19.560
+[13:09:58] [INFO] VAD filter removed 00:06.214 of audio
+Tách audio:  24%|███████████▌                                    | 13/54 [00:15<00:42,  1.03s/file][13:09:59] [INFO] Processing audio with duration 00:21.696
+[13:09:59] [INFO] VAD filter removed 00:06.270 of audio
+Tách audio:  26%|████████████▍                                   | 14/54 [00:16<00:41,  1.04s/file][13:10:00] [INFO] Processing audio with duration 00:19.896
+[13:10:00] [INFO] VAD filter removed 00:06.070 of audio
+Tách audio:  28%|█████████████▎                                  | 15/54 [00:17<00:40,  1.04s/file][13:10:01] [INFO] Processing audio with duration 00:19.128
+[13:10:01] [INFO] VAD filter removed 00:06.166 of audio
+Tách audio:  30%|██████████████▏                                 | 16/54 [00:18<00:39,  1.03s/file][13:10:02] [INFO] Processing audio with duration 00:20.112
+[13:10:02] [INFO] VAD filter removed 00:06.190 of audio
+Tách audio:  31%|███████████████                                 | 17/54 [00:19<00:38,  1.03s/file][13:10:03] [INFO] Processing audio with duration 00:18.792
+[13:10:03] [INFO] VAD filter removed 00:06.150 of audio
+Tách audio:  33%|████████████████                                | 18/54 [00:20<00:37,  1.04s/file][13:10:04] [INFO] Processing audio with duration 00:19.944
+[13:10:05] [INFO] VAD filter removed 00:06.214 of audio
+Tách audio:  35%|████████████████▉                               | 19/54 [00:21<00:37,  1.06s/file][13:10:06] [INFO] Processing audio with duration 00:19.008
+[13:10:06] [INFO] VAD filter removed 00:06.078 of audio
+Tách audio:  37%|█████████████████▊                              | 20/54 [00:22<00:36,  1.07s/file][13:10:07] [INFO] Processing audio with duration 00:19.464
+[13:10:07] [INFO] VAD filter removed 00:06.246 of audio
+Tách audio:  39%|██████████████████▋                             | 21/54 [00:23<00:35,  1.07s/file][13:10:08] [INFO] Processing audio with duration 00:19.056
+[13:10:08] [INFO] VAD filter removed 00:06.158 of audio
+Tách audio:  41%|███████████████████▌                            | 22/54 [00:24<00:35,  1.10s/file][13:10:09] [INFO] Processing audio with duration 00:19.488
+[13:10:09] [INFO] VAD filter removed 00:06.174 of audio
+Tách audio:  43%|████████████████████▍                           | 23/54 [00:26<00:35,  1.14s/file][13:10:10] [INFO] Processing audio with duration 00:19.608
+[13:10:10] [INFO] VAD filter removed 00:06.102 of audio
+Tách audio:  44%|█████████████████████▎                          | 24/54 [00:27<00:36,  1.21s/file][13:10:12] [INFO] Processing audio with duration 00:18.672
+[13:10:12] [INFO] VAD filter removed 00:06.158 of audio
+Tách audio:  46%|██████████████████████▏                         | 25/54 [00:28<00:36,  1.25s/file][13:10:13] [INFO] Processing audio with duration 00:20.712
+[13:10:13] [INFO] VAD filter removed 00:06.310 of audio
+Tách audio:  48%|███████████████████████                         | 26/54 [00:30<00:35,  1.26s/file][13:10:14] [INFO] Processing audio with duration 00:20.184
+[13:10:14] [INFO] VAD filter removed 00:06.134 of audio
+Tách audio:  50%|████████████████████████                        | 27/54 [00:31<00:35,  1.30s/file][13:10:16] [INFO] Processing audio with duration 00:20.088
+[13:10:16] [INFO] VAD filter removed 00:06.102 of audio
+Tách audio:  52%|████████████████████████▉                       | 28/54 [00:32<00:33,  1.30s/file][13:10:17] [INFO] Processing audio with duration 00:20.376
+[13:10:17] [INFO] VAD filter removed 00:06.070 of audio
+Tách audio:  54%|█████████████████████████▊                      | 29/54 [00:34<00:32,  1.31s/file][13:10:18] [INFO] Processing audio with duration 00:20.040
+[13:10:18] [INFO] VAD filter removed 00:06.246 of audio
+Tách audio:  56%|██████████████████████████▋                     | 30/54 [00:35<00:31,  1.33s/file][13:10:20] [INFO] Processing audio with duration 00:19.728
+[13:10:20] [INFO] VAD filter removed 00:06.126 of audio
+Tách audio:  57%|███████████████████████████▌                    | 31/54 [00:36<00:30,  1.31s/file][13:10:21] [INFO] Processing audio with duration 01:16.586
+[13:10:21] [INFO] VAD filter removed 00:25.716 of audio
+[13:10:23] [INFO] [job-4a5571db-f20e-41c3-b65d-26f8f09ddcc8.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 12/20 câu.
+[13:10:23] [INFO] [job-4a5571db-f20e-41c3-b65d-26f8f09ddcc8.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+[13:10:23] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  59%|████████████████████████████▍                   | 32/54 [00:39<00:42,  1.91s/file][13:10:24] [INFO] Processing audio with duration 01:26.765
+[13:10:25] [INFO] VAD filter removed 00:25.783 of audio
+[13:10:36] [INFO] [job-78a4ad73-3820-4fb8-a79b-b5ea93b5323e.mp3] (rules) Bỏ 2 câu giới thiệu và 10 câu phần câu hỏi, giữ 17/29 câu.
+[13:10:36] [INFO] [job-78a4ad73-3820-4fb8-a79b-b5ea93b5323e.mp3] Nguồn câu: script chuẩn (.txt) -> 16 câu.
+[13:10:36] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  61%|█████████████████████████████▎                  | 33/54 [00:52<01:49,  5.21s/file][13:10:37] [INFO] Processing audio with duration 01:25.390
+[13:10:37] [INFO] VAD filter removed 00:25.688 of audio
+[13:10:41] [INFO] [job-54387b3a-9c63-4462-a599-45d23b34cfd6.mp3] (rules) Bỏ 2 câu giới thiệu và 10 câu phần câu hỏi, giữ 14/26 câu.
+[13:10:41] [INFO] [job-54387b3a-9c63-4462-a599-45d23b34cfd6.mp3] Nguồn câu: script chuẩn (.txt) -> 13 câu.
+[13:10:41] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  63%|██████████████████████████████▏                 | 34/54 [00:57<01:39,  5.00s/file][13:10:42] [INFO] Processing audio with duration 01:20.940
+[13:10:42] [INFO] VAD filter removed 00:25.782 of audio
+[13:10:44] [INFO] [job-d8c340cc-5b8f-4e04-ad84-b161268ea19e.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 15/23 câu.
+[13:10:44] [INFO] [job-d8c340cc-5b8f-4e04-ad84-b161268ea19e.mp3] Nguồn câu: script chuẩn (.txt) -> 15 câu.
+[13:10:44] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  65%|███████████████████████████████                 | 35/54 [01:01<01:27,  4.59s/file][13:10:45] [INFO] Processing audio with duration 01:24.415
+[13:10:45] [INFO] VAD filter removed 00:25.833 of audio
+[13:10:48] [INFO] [job-79b762ac-f9b3-41b2-8bb5-2cf085f698bb.mp3] (rules) Bỏ 2 câu giới thiệu và 8 câu phần câu hỏi, giữ 16/26 câu.
+[13:10:48] [INFO] [job-79b762ac-f9b3-41b2-8bb5-2cf085f698bb.mp3] Nguồn câu: script chuẩn (.txt) -> 16 câu.
+[13:10:48] [INFO] Đã gộp 5 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  67%|████████████████████████████████                | 36/54 [01:04<01:17,  4.30s/file][13:10:49] [INFO] Processing audio with duration 01:25.160
+[13:10:49] [INFO] VAD filter removed 00:25.746 of audio
+[13:10:59] [INFO] [job-e1aab1ac-fc15-4663-bf80-e7276624f3ac.mp3] (rules) Bỏ 2 câu giới thiệu và 10 câu phần câu hỏi, giữ 13/25 câu.
+[13:10:59] [INFO] [job-e1aab1ac-fc15-4663-bf80-e7276624f3ac.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+[13:10:59] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  69%|████████████████████████████████▉               | 37/54 [01:15<01:46,  6.29s/file][13:11:00] [INFO] Processing audio with duration 01:25.265
+[13:11:00] [INFO] VAD filter removed 00:25.851 of audio
+[13:11:02] [INFO] [job-d1f67b22-067c-43f5-8cbf-bba5379b52c8.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 12/20 câu.
+[13:11:02] [INFO] [job-d1f67b22-067c-43f5-8cbf-bba5379b52c8.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+[13:11:02] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  70%|█████████████████████████████████▊              | 38/54 [01:19<01:27,  5.44s/file][13:11:03] [INFO] Processing audio with duration 01:21.880
+[13:11:03] [INFO] VAD filter removed 00:25.858 of audio
+[13:11:06] [INFO] [job-600ca68b-5cff-49f0-ade4-a4602fc5def2.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 12/20 câu.
+[13:11:06] [INFO] [job-600ca68b-5cff-49f0-ade4-a4602fc5def2.mp3] Nguồn câu: script chuẩn (.txt) -> 13 câu.
+[13:11:06] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  72%|██████████████████████████████████▋             | 39/54 [01:22<01:13,  4.87s/file][13:11:07] [INFO] Processing audio with duration 01:19.400
+[13:11:07] [INFO] VAD filter removed 00:25.874 of audio
+[13:11:09] [INFO] [job-ec830ff6-5064-416c-9f14-a5dede102a25.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 15/23 câu.
+[13:11:09] [WARNING] Không gán được mốc thời gian cho câu, bỏ qua: 'OK.'
+[13:11:09] [INFO] [job-ec830ff6-5064-416c-9f14-a5dede102a25.mp3] Nguồn câu: script chuẩn (.txt) -> 14 câu.
+[13:11:09] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  74%|███████████████████████████████████▌            | 40/54 [01:25<01:00,  4.32s/file][13:11:10] [INFO] Processing audio with duration 01:24.877
+[13:11:10] [INFO] VAD filter removed 00:25.751 of audio
+[13:11:13] [INFO] [job-6147e9b7-54ab-4d4a-8d97-257f7404951d.mp3] (rules) Bỏ 2 câu giới thiệu và 8 câu phần câu hỏi, giữ 14/24 câu.
+[13:11:13] [INFO] [job-6147e9b7-54ab-4d4a-8d97-257f7404951d.mp3] Nguồn câu: script chuẩn (.txt) -> 15 câu.
+[13:11:13] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  76%|████████████████████████████████████▍           | 41/54 [01:29<00:54,  4.20s/file][13:11:14] [INFO] Processing audio with duration 01:29.974
+[13:11:14] [INFO] VAD filter removed 00:29.952 of audio
+[13:11:17] [INFO] [job-b8aaf3ea-7b35-4cbc-8429-b7f368c8fa28.mp3] (rules) Bỏ 2 câu giới thiệu và 9 câu phần câu hỏi, giữ 13/24 câu.
+[13:11:17] [INFO] [job-b8aaf3ea-7b35-4cbc-8429-b7f368c8fa28.mp3] Nguồn câu: script chuẩn (.txt) -> 13 câu.
+[13:11:17] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  78%|█████████████████████████████████████▎          | 42/54 [01:33<00:48,  4.04s/file][13:11:17] [INFO] Processing audio with duration 01:32.239
+[13:11:18] [INFO] VAD filter removed 00:29.753 of audio
+[13:11:25] [INFO] [job-fbfb1abd-e4c9-4cd1-928f-c9e50a295a8f.mp3] (rules) Bỏ 2 câu giới thiệu và 8 câu phần câu hỏi, giữ 13/23 câu.
+[13:11:25] [INFO] [job-fbfb1abd-e4c9-4cd1-928f-c9e50a295a8f.mp3] Nguồn câu: script chuẩn (.txt) -> 13 câu.
+[13:11:25] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  80%|██████████████████████████████████████▏         | 43/54 [01:41<00:57,  5.23s/file][13:11:25] [INFO] Processing audio with duration 01:28.244
+[13:11:26] [INFO] VAD filter removed 00:29.725 of audio
+[13:11:36] [INFO] [job-d041de06-287c-4c26-8db8-84ea092b497c.mp3] (rules) Bỏ 1 câu giới thiệu và 19 câu phần câu hỏi, giữ 15/35 câu.
+[13:11:36] [INFO] [job-d041de06-287c-4c26-8db8-84ea092b497c.mp3] Nguồn câu: script chuẩn (.txt) -> 14 câu.
+[13:11:36] [INFO] Đã gộp 4 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  81%|███████████████████████████████████████         | 44/54 [01:52<01:10,  7.05s/file][13:11:37] [INFO] Processing audio with duration 01:31.520
+[13:11:37] [INFO] VAD filter removed 00:25.674 of audio
+[13:11:39] [INFO] [job-94fbbd5a-269e-48e5-93ec-2b0c78df152f.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 6/14 câu.
+[13:11:39] [INFO] [job-94fbbd5a-269e-48e5-93ec-2b0c78df152f.mp3] Nguồn câu: script chuẩn (.txt) -> 6 câu.
+Tách audio:  83%|████████████████████████████████████████        | 45/54 [01:55<00:53,  5.92s/file][13:11:40] [INFO] Processing audio with duration 01:25.074
+[13:11:40] [INFO] VAD filter removed 00:25.787 of audio
+[13:11:43] [INFO] [job-27e47e43-5ebc-4aaa-8132-e433c5f18977.mp3] (rules) Bỏ 2 câu giới thiệu và 8 câu phần câu hỏi, giữ 6/16 câu.
+[13:11:43] [INFO] [job-27e47e43-5ebc-4aaa-8132-e433c5f18977.mp3] Nguồn câu: script chuẩn (.txt) -> 6 câu.
+Tách audio:  85%|████████████████████████████████████████▉       | 46/54 [01:59<00:40,  5.12s/file][13:11:43] [INFO] Processing audio with duration 01:26.356
+[13:11:43] [INFO] VAD filter removed 00:25.918 of audio
+[13:11:46] [INFO] [job-9c90cd4a-2346-4290-aae2-791a8905d372.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 6/13 câu.
+[13:11:46] [INFO] [job-9c90cd4a-2346-4290-aae2-791a8905d372.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+Tách audio:  87%|█████████████████████████████████████████▊      | 47/54 [02:02<00:31,  4.56s/file][13:11:47] [INFO] Processing audio with duration 01:22.394
+[13:11:47] [INFO] VAD filter removed 00:25.732 of audio
+[13:11:56] [INFO] [job-150ca04a-641d-40ea-80ee-519b95092e06.mp3] (rules) Bỏ 2 câu giới thiệu và 12 câu phần câu hỏi, giữ 10/24 câu.
+[13:11:56] [INFO] [job-150ca04a-641d-40ea-80ee-519b95092e06.mp3] Nguồn câu: script chuẩn (.txt) -> 10 câu.
+Tách audio:  89%|██████████████████████████████████████████▋     | 48/54 [02:12<00:37,  6.28s/file][13:11:57] [INFO] Processing audio with duration 01:25.844
+[13:11:57] [INFO] VAD filter removed 00:26.282 of audio
+[13:12:00] [INFO] [job-54881329-9b8a-4b07-b0ee-58b36c747a12.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 8/16 câu.
+[13:12:00] [INFO] [job-54881329-9b8a-4b07-b0ee-58b36c747a12.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+Tách audio:  91%|███████████████████████████████████████████▌    | 49/54 [02:16<00:27,  5.44s/file][13:12:00] [INFO] Processing audio with duration 01:33.140
+[13:12:01] [INFO] VAD filter removed 00:25.790 of audio
+[13:12:10] [INFO] [job-37cedc60-e52c-467d-9789-60a7421ecfcf.mp3] (rules) Bỏ 2 câu giới thiệu và 8 câu phần câu hỏi, giữ 7/17 câu.
+[13:12:10] [INFO] [job-37cedc60-e52c-467d-9789-60a7421ecfcf.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+Tách audio:  93%|████████████████████████████████████████████▍   | 50/54 [02:26<00:27,  6.93s/file][13:12:11] [INFO] Processing audio with duration 01:21.680
+[13:12:11] [INFO] VAD filter removed 00:25.658 of audio
+[13:12:13] [INFO] [job-fb2b4de7-4e45-4822-b27a-35b305dce43b.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 9/17 câu.
+[13:12:13] [INFO] [job-fb2b4de7-4e45-4822-b27a-35b305dce43b.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+Tách audio:  94%|█████████████████████████████████████████████▎  | 51/54 [02:29<00:17,  5.87s/file][13:12:14] [INFO] Processing audio with duration 01:29.520
+[13:12:14] [INFO] VAD filter removed 00:25.722 of audio
+[13:12:17] [INFO] [job-48024f04-6137-4d52-9b3c-b6c92eee3b03.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 7/14 câu.
+[13:12:17] [INFO] [job-48024f04-6137-4d52-9b3c-b6c92eee3b03.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+[13:12:17] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  96%|██████████████████████████████████████████████▏ | 52/54 [02:33<00:10,  5.10s/file][13:12:17] [INFO] Processing audio with duration 01:28.780
+[13:12:18] [INFO] VAD filter removed 00:29.814 of audio
+[13:12:27] [INFO] [job-c526d14a-7bdc-473c-b981-b34b45190222.mp3] (rules) Bỏ 1 câu giới thiệu và 17 câu phần câu hỏi, giữ 7/25 câu.
+[13:12:27] [INFO] [job-c526d14a-7bdc-473c-b981-b34b45190222.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+Tách audio:  98%|███████████████████████████████████████████████ | 53/54 [02:43<00:06,  6.71s/file][13:12:28] [INFO] Processing audio with duration 01:33.240
+[13:12:28] [INFO] VAD filter removed 00:29.730 of audio
+[13:12:31] [INFO] [job-9c858ab3-46dc-46e4-bb34-c14d2c22f3a7.mp3] (rules) Bỏ 1 câu giới thiệu và 7 câu phần câu hỏi, giữ 8/16 câu.
+[13:12:31] [INFO] [job-9c858ab3-46dc-46e4-bb34-c14d2c22f3a7.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+Tách audio: 100%|████████████████████████████████████████████████| 54/54 [02:47<00:00,  3.10s/file]
+[13:12:31] [INFO] === XONG: 54/54 file audio, 345 clip -> sheet 'Audio_Segments' trong C:\Users\Admin\OneDrive\PROJECT_TOEIC\Data\Pass TOEIC\Test_10\Test_10_split.xlsx ===
+[13:12:31] [INFO] ################ [2/9] Test_2 ################
+[13:12:32] [INFO] 54 file audio cần tách (Part [1, 2, 3, 4]); thiếu file: 0.
+Tách audio:   0%|                                                         | 0/54 [00:00<?, ?file/s][13:12:32] [INFO] Processing audio with duration 00:26.664
+[13:12:32] [INFO] VAD filter removed 00:05.594 of audio
+[13:12:33] [WARNING] [preview-1791231341379.mp3] Không khớp được script_en của Part 1; dùng cách tách theo nhãn A/B/C/D.
+[13:12:33] [INFO] [preview-1791231341379.mp3] Part 1: giữ 4 clip (đã bỏ 'Number N.' và nhãn A/B/C/D).
+Tách audio:   2%|▉                                                | 1/54 [00:01<01:06,  1.25s/file][13:12:33] [INFO] Processing audio with duration 00:26.232
+[13:12:33] [INFO] VAD filter removed 00:05.616 of audio
+[13:12:34] [WARNING] [preview-1791231347049.mp3] Không khớp được script_en của Part 1; dùng cách tách theo nhãn A/B/C/D.
+[13:12:34] [INFO] [preview-1791231347049.mp3] Part 1: giữ 4 clip (đã bỏ 'Number N.' và nhãn A/B/C/D).
+Tách audio:   4%|█▊                                               | 2/54 [00:02<01:05,  1.25s/file][13:12:34] [INFO] Processing audio with duration 00:27.504
+[13:12:34] [INFO] VAD filter removed 00:05.698 of audio
+[13:12:35] [WARNING] [preview-1791231354449.mp3] Không khớp được script_en của Part 1; dùng cách tách theo nhãn A/B/C/D.
+[13:12:35] [INFO] [preview-1791231354449.mp3] Part 1: giữ 4 clip (đã bỏ 'Number N.' và nhãn A/B/C/D).
+Tách audio:   6%|██▋                                              | 3/54 [00:03<01:04,  1.26s/file][13:12:36] [INFO] Processing audio with duration 00:27.912
+[13:12:36] [INFO] VAD filter removed 00:05.594 of audio
+[13:12:36] [WARNING] [preview-1791231367284.mp3] Không khớp được script_en của Part 1; dùng cách tách theo nhãn A/B/C/D.
+[13:12:36] [INFO] [preview-1791231367284.mp3] Part 1: giữ 4 clip (đã bỏ 'Number N.' và nhãn A/B/C/D).
+Tách audio:   7%|███▋                                             | 4/54 [00:05<01:03,  1.26s/file][13:12:37] [INFO] Processing audio with duration 00:25.776
+[13:12:37] [INFO] VAD filter removed 00:05.666 of audio
+[13:12:38] [WARNING] [preview-1791231373003.mp3] Không khớp được script_en của Part 1; dùng cách tách theo nhãn A/B/C/D.
+[13:12:38] [INFO] [preview-1791231373003.mp3] Part 1: giữ 4 clip (đã bỏ 'Number N.' và nhãn A/B/C/D).
+Tách audio:   9%|████▌                                            | 5/54 [00:06<01:01,  1.25s/file][13:12:38] [INFO] Processing audio with duration 00:25.056
+[13:12:38] [INFO] VAD filter removed 00:05.586 of audio
+[13:12:39] [WARNING] [preview-1791231378498.mp3] Không khớp được script_en của Part 1; dùng cách tách theo nhãn A/B/C/D.
+[13:12:39] [INFO] [preview-1791231378498.mp3] Part 1: giữ 4 clip (đã bỏ 'Number N.' và nhãn A/B/C/D).
+Tách audio:  11%|█████▍                                           | 6/54 [00:07<00:59,  1.24s/file][13:12:39] [INFO] Processing audio with duration 00:18.168
+[13:12:39] [INFO] VAD filter removed 00:06.134 of audio
+Tách audio:  13%|██████▎                                          | 7/54 [00:08<00:55,  1.18s/file][13:12:40] [INFO] Processing audio with duration 00:19.368
+[13:12:40] [INFO] VAD filter removed 00:06.182 of audio
+Tách audio:  15%|███████▎                                         | 8/54 [00:09<00:52,  1.15s/file][13:12:41] [INFO] Processing audio with duration 00:18.840
+[13:12:41] [INFO] VAD filter removed 00:06.198 of audio
+Tách audio:  17%|████████▏                                        | 9/54 [00:10<00:51,  1.14s/file][13:12:42] [INFO] Processing audio with duration 00:21.120
+[13:12:42] [INFO] VAD filter removed 00:06.270 of audio
+Tách audio:  19%|████████▉                                       | 10/54 [00:11<00:50,  1.14s/file][13:12:44] [INFO] Processing audio with duration 00:19.608
+[13:12:44] [INFO] VAD filter removed 00:06.134 of audio
+Tách audio:  20%|█████████▊                                      | 11/54 [00:12<00:48,  1.13s/file][13:12:45] [INFO] Processing audio with duration 00:20.544
+[13:12:45] [INFO] VAD filter removed 00:06.206 of audio
+Tách audio:  22%|██████████▋                                     | 12/54 [00:14<00:47,  1.14s/file][13:12:46] [INFO] Processing audio with duration 00:21.696
+[13:12:46] [INFO] VAD filter removed 00:06.270 of audio
+Tách audio:  24%|███████████▌                                    | 13/54 [00:15<00:47,  1.15s/file][13:12:47] [INFO] Processing audio with duration 00:19.800
+[13:12:47] [INFO] VAD filter removed 00:06.038 of audio
+Tách audio:  26%|████████████▍                                   | 14/54 [00:16<00:45,  1.13s/file][13:12:48] [INFO] Processing audio with duration 00:20.208
+[13:12:48] [INFO] VAD filter removed 00:06.254 of audio
+Tách audio:  28%|█████████████▎                                  | 15/54 [00:17<00:43,  1.13s/file][13:12:49] [INFO] Processing audio with duration 00:18.576
+[13:12:49] [INFO] VAD filter removed 00:06.190 of audio
+Tách audio:  30%|██████████████▏                                 | 16/54 [00:18<00:41,  1.10s/file][13:12:50] [INFO] Processing audio with duration 00:24.744
+[13:12:50] [INFO] VAD filter removed 00:06.182 of audio
+Tách audio:  31%|███████████████                                 | 17/54 [00:19<00:41,  1.13s/file][13:12:51] [INFO] Processing audio with duration 00:22.032
+[13:12:52] [INFO] VAD filter removed 00:06.190 of audio
+Tách audio:  33%|████████████████                                | 18/54 [00:20<00:41,  1.14s/file][13:12:53] [INFO] Processing audio with duration 00:21.768
+[13:12:53] [INFO] VAD filter removed 00:06.214 of audio
+Tách audio:  35%|████████████████▉                               | 19/54 [00:22<00:40,  1.16s/file][13:12:54] [INFO] Processing audio with duration 00:19.272
+[13:12:54] [INFO] VAD filter removed 00:06.150 of audio
+Tách audio:  37%|█████████████████▊                              | 20/54 [00:23<00:37,  1.12s/file][13:12:55] [INFO] Processing audio with duration 00:21.696
+[13:12:55] [INFO] VAD filter removed 00:06.174 of audio
+Tách audio:  39%|██████████████████▋                             | 21/54 [00:24<00:37,  1.12s/file][13:12:56] [INFO] Processing audio with duration 00:21.456
+[13:12:56] [INFO] VAD filter removed 00:06.030 of audio
+Tách audio:  41%|███████████████████▌                            | 22/54 [00:25<00:36,  1.14s/file][13:12:57] [INFO] Processing audio with duration 00:20.424
+[13:12:57] [INFO] VAD filter removed 00:06.214 of audio
+Tách audio:  43%|████████████████████▍                           | 23/54 [00:26<00:34,  1.13s/file][13:12:58] [INFO] Processing audio with duration 00:22.104
+[13:12:58] [INFO] VAD filter removed 00:06.198 of audio
+Tách audio:  44%|█████████████████████▎                          | 24/54 [00:27<00:34,  1.14s/file][13:12:59] [INFO] Processing audio with duration 00:22.224
+[13:13:00] [INFO] VAD filter removed 00:06.222 of audio
+Tách audio:  46%|██████████████████████▏                         | 25/54 [00:28<00:33,  1.15s/file][13:13:01] [INFO] Processing audio with duration 00:20.856
+[13:13:01] [INFO] VAD filter removed 00:06.262 of audio
+Tách audio:  48%|███████████████████████                         | 26/54 [00:30<00:32,  1.15s/file][13:13:02] [INFO] Processing audio with duration 00:20.592
+[13:13:02] [INFO] VAD filter removed 00:06.222 of audio
+Tách audio:  50%|████████████████████████                        | 27/54 [00:31<00:30,  1.14s/file][13:13:03] [INFO] Processing audio with duration 00:21.672
+[13:13:03] [INFO] VAD filter removed 00:06.214 of audio
+Tách audio:  52%|████████████████████████▉                       | 28/54 [00:32<00:29,  1.14s/file][13:13:04] [INFO] Processing audio with duration 00:19.824
+[13:13:04] [INFO] VAD filter removed 00:06.158 of audio
+Tách audio:  54%|█████████████████████████▊                      | 29/54 [00:33<00:28,  1.13s/file][13:13:05] [INFO] Processing audio with duration 00:21.552
+[13:13:05] [INFO] VAD filter removed 00:06.222 of audio
+Tách audio:  56%|██████████████████████████▋                     | 30/54 [00:34<00:27,  1.15s/file][13:13:06] [INFO] Processing audio with duration 00:19.680
+[13:13:06] [INFO] VAD filter removed 00:06.078 of audio
+Tách audio:  57%|███████████████████████████▌                    | 31/54 [00:35<00:26,  1.15s/file][13:13:08] [INFO] Processing audio with duration 01:22.410
+[13:13:08] [INFO] VAD filter removed 00:25.748 of audio
+[13:13:17] [INFO] [job-e0f7012c-d076-4995-859b-df921476b97e.mp3] (rules) Bỏ 1 câu giới thiệu và 7 câu phần câu hỏi, giữ 10/18 câu.
+[13:13:17] [INFO] [job-e0f7012c-d076-4995-859b-df921476b97e.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+[13:13:17] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  59%|████████████████████████████▍                   | 32/54 [00:45<01:23,  3.77s/file][13:13:17] [INFO] Processing audio with duration 01:23.009
+[13:13:18] [INFO] VAD filter removed 00:25.835 of audio
+[13:13:27] [INFO] [job-2b0fff0f-8b20-4fbe-a275-39eeea8eb61f.mp3] (rules) Bỏ 1 câu giới thiệu và 12 câu phần câu hỏi, giữ 10/23 câu.
+[13:13:27] [INFO] [job-2b0fff0f-8b20-4fbe-a275-39eeea8eb61f.mp3] Nguồn câu: script chuẩn (.txt) -> 10 câu.
+[13:13:27] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  61%|█████████████████████████████▎                  | 33/54 [00:56<02:03,  5.86s/file][13:13:28] [INFO] Processing audio with duration 01:27.620
+[13:13:28] [INFO] VAD filter removed 00:25.710 of audio
+[13:13:31] [INFO] [job-3fb4781d-ed1d-4c20-aa48-04e91d0826a0.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 10/17 câu.
+[13:13:31] [INFO] [job-3fb4781d-ed1d-4c20-aa48-04e91d0826a0.mp3] Nguồn câu: script chuẩn (.txt) -> 10 câu.
+Tách audio:  63%|██████████████████████████████▏                 | 34/54 [00:59<01:43,  5.17s/file][13:13:32] [INFO] Processing audio with duration 01:19.366
+[13:13:32] [INFO] VAD filter removed 00:25.776 of audio
+[13:13:34] [INFO] [job-3f9f2fd2-14c7-433d-94ae-93da573f59ae.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 10/17 câu.
+[13:13:34] [INFO] [job-3f9f2fd2-14c7-433d-94ae-93da573f59ae.mp3] Nguồn câu: script chuẩn (.txt) -> 9 câu.
+[13:13:34] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  65%|███████████████████████████████                 | 35/54 [01:03<01:27,  4.61s/file][13:13:35] [INFO] Processing audio with duration 01:20.790
+[13:13:35] [INFO] VAD filter removed 00:25.824 of audio
+[13:13:37] [INFO] [job-4e1fb84f-ae21-4928-b6cf-e6f46c82d7cf.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 9/17 câu.
+[13:13:37] [INFO] [job-4e1fb84f-ae21-4928-b6cf-e6f46c82d7cf.mp3] Nguồn câu: script chuẩn (.txt) -> 9 câu.
+[13:13:37] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  67%|████████████████████████████████                | 36/54 [01:06<01:13,  4.06s/file][13:13:38] [INFO] Processing audio with duration 01:15.450
+[13:13:38] [INFO] VAD filter removed 00:25.732 of audio
+[13:13:40] [INFO] [job-cdd996ad-33e9-4a21-b9e3-1e297b221d0f.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 12/20 câu.
+[13:13:40] [INFO] [job-cdd996ad-33e9-4a21-b9e3-1e297b221d0f.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+[13:13:40] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  69%|████████████████████████████████▉               | 37/54 [01:08<01:02,  3.65s/file][13:13:41] [INFO] Processing audio with duration 01:14.420
+[13:13:41] [INFO] VAD filter removed 00:25.790 of audio
+[13:13:42] [INFO] [job-3f7b3093-c88c-4d67-89b1-4b643e2f443b.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 12/20 câu.
+[13:13:42] [INFO] [job-3f7b3093-c88c-4d67-89b1-4b643e2f443b.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+[13:13:42] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  70%|█████████████████████████████████▊              | 38/54 [01:11<00:54,  3.40s/file][13:13:43] [INFO] Processing audio with duration 01:16.900
+[13:13:43] [INFO] VAD filter removed 00:25.742 of audio
+[13:13:45] [INFO] [job-c91ca1ac-d07d-481a-b283-d324cc55d239.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 9/17 câu.
+[13:13:45] [INFO] [job-c91ca1ac-d07d-481a-b283-d324cc55d239.mp3] Nguồn câu: script chuẩn (.txt) -> 10 câu.
+[13:13:45] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  72%|██████████████████████████████████▋             | 39/54 [01:14<00:48,  3.21s/file][13:13:46] [INFO] Processing audio with duration 01:28.540
+[13:13:46] [INFO] VAD filter removed 00:25.830 of audio
+[13:13:56] [INFO] [job-4a07bbd5-bac9-44c6-8606-9885ce47211f.mp3] (rules) Bỏ 2 câu giới thiệu và 13 câu phần câu hỏi, giữ 12/27 câu.
+[13:13:56] [INFO] [job-4a07bbd5-bac9-44c6-8606-9885ce47211f.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+Tách audio:  74%|███████████████████████████████████▌            | 40/54 [01:25<01:19,  5.65s/file][13:13:57] [INFO] Processing audio with duration 01:18.930
+[13:13:58] [INFO] VAD filter removed 00:25.724 of audio
+[13:13:59] [INFO] [job-9fa59dde-d5bb-4941-a9b0-b63a3d0b5703.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 12/20 câu.
+[13:13:59] [INFO] [job-9fa59dde-d5bb-4941-a9b0-b63a3d0b5703.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+[13:13:59] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  76%|████████████████████████████████████▍           | 41/54 [01:28<01:02,  4.79s/file][13:14:00] [INFO] Processing audio with duration 01:27.206
+[13:14:00] [INFO] VAD filter removed 00:29.776 of audio
+[13:14:03] [INFO] [job-c8b83669-c20f-4445-bf7d-ac565bd35c33.mp3] (rules) Bỏ 2 câu giới thiệu và 7 câu phần câu hỏi, giữ 18/27 câu.
+[13:14:03] [INFO] [job-c8b83669-c20f-4445-bf7d-ac565bd35c33.mp3] Nguồn câu: script chuẩn (.txt) -> 16 câu.
+[13:14:03] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  78%|█████████████████████████████████████▎          | 42/54 [01:32<00:53,  4.47s/file][13:14:04] [INFO] Processing audio with duration 01:29.840
+[13:14:04] [INFO] VAD filter removed 00:29.754 of audio
+[13:14:14] [INFO] [job-0c7ff603-ed7b-42ca-9937-75ab038e804a.mp3] (rules) Bỏ 2 câu giới thiệu và 9 câu phần câu hỏi, giữ 15/26 câu.
+[13:14:14] [INFO] [job-0c7ff603-ed7b-42ca-9937-75ab038e804a.mp3] Nguồn câu: script chuẩn (.txt) -> 13 câu.
+[13:14:14] [INFO] Đã gộp 4 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  80%|██████████████████████████████████████▏         | 43/54 [01:43<01:11,  6.53s/file][13:14:15] [INFO] Processing audio with duration 01:34.630
+[13:14:16] [INFO] VAD filter removed 00:29.648 of audio
+[13:14:26] [INFO] [job-19e264b1-0873-4af7-b1c3-f0b5983e18c6.mp3] (rules) Bỏ 2 câu giới thiệu và 10 câu phần câu hỏi, giữ 10/22 câu.
+[13:14:26] [INFO] [job-19e264b1-0873-4af7-b1c3-f0b5983e18c6.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+[13:14:26] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  81%|███████████████████████████████████████         | 44/54 [01:55<01:21,  8.18s/file][13:14:27] [INFO] Processing audio with duration 01:27.520
+[13:14:27] [INFO] VAD filter removed 00:25.642 of audio
+[13:14:30] [INFO] [job-1effb0c7-8586-4a21-b94a-ab70afe25c77.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 7/14 câu.
+[13:14:30] [INFO] [job-1effb0c7-8586-4a21-b94a-ab70afe25c77.mp3] Nguồn câu: script chuẩn (.txt) -> 6 câu.
+Tách audio:  83%|████████████████████████████████████████        | 45/54 [01:58<01:00,  6.72s/file][13:14:31] [INFO] Processing audio with duration 01:16.020
+[13:14:31] [INFO] VAD filter removed 00:25.694 of audio
+[13:14:32] [INFO] [job-e0f16006-d06c-485b-b150-56e1fd5f0e91.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 4/11 câu.
+[13:14:32] [INFO] [job-e0f16006-d06c-485b-b150-56e1fd5f0e91.mp3] Nguồn câu: script chuẩn (.txt) -> 4 câu.
+Tách audio:  85%|████████████████████████████████████████▉       | 46/54 [02:01<00:43,  5.43s/file][13:14:33] [INFO] Processing audio with duration 01:26.840
+[13:14:33] [INFO] VAD filter removed 00:25.794 of audio
+[13:14:35] [INFO] [job-bf478f51-db01-4323-aad9-3a1d7897ae27.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 3/11 câu.
+[13:14:35] [WARNING] Độ khớp script/Whisper thấp (câu 37%, từ 100%).
+[13:14:35] [WARNING] [job-bf478f51-db01-4323-aad9-3a1d7897ae27.mp3] Không gán được mốc thời gian cho script chuẩn (.txt). Dùng quy tắc dấu câu.
+[13:14:35] [INFO] [job-bf478f51-db01-4323-aad9-3a1d7897ae27.mp3] Nguồn câu: rules -> 3 câu.
+Tách audio:  87%|█████████████████████████████████████████▊      | 47/54 [02:03<00:31,  4.56s/file][13:14:36] [INFO] Processing audio with duration 01:25.680
+[13:14:36] [INFO] VAD filter removed 00:25.722 of audio
+[13:14:38] [INFO] [job-2f6e72b2-1c4c-403c-bfff-63cbc80ad3da.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 5/13 câu.
+[13:14:38] [INFO] [job-2f6e72b2-1c4c-403c-bfff-63cbc80ad3da.mp3] Nguồn câu: script chuẩn (.txt) -> 5 câu.
+Tách audio:  89%|██████████████████████████████████████████▋     | 48/54 [02:06<00:24,  4.12s/file][13:14:39] [INFO] Processing audio with duration 01:20.622
+[13:14:39] [INFO] VAD filter removed 00:25.912 of audio
+[13:14:41] [INFO] [job-7698f6f9-22e6-44db-ad5d-0a488b0e7f78.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 5/13 câu.
+[13:14:41] [INFO] [job-7698f6f9-22e6-44db-ad5d-0a488b0e7f78.mp3] Nguồn câu: script chuẩn (.txt) -> 5 câu.
+Tách audio:  91%|███████████████████████████████████████████▌    | 49/54 [02:10<00:19,  3.82s/file][13:14:42] [INFO] Processing audio with duration 01:19.380
+[13:14:42] [INFO] VAD filter removed 00:25.694 of audio
+[13:14:44] [INFO] [job-97e6db60-5964-46f6-a937-c96bc00cc1a1.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 7/15 câu.
+[13:14:44] [INFO] [job-97e6db60-5964-46f6-a937-c96bc00cc1a1.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+Tách audio:  93%|████████████████████████████████████████████▍   | 50/54 [02:12<00:13,  3.50s/file][13:14:45] [INFO] Processing audio with duration 01:24.560
+[13:14:45] [INFO] VAD filter removed 00:25.754 of audio
+[13:14:47] [INFO] [job-3ad5ca3d-69ab-4d10-bff4-abd742fd395a.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 7/14 câu.
+[13:14:47] [INFO] [job-3ad5ca3d-69ab-4d10-bff4-abd742fd395a.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+[13:14:47] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  94%|█████████████████████████████████████████████▎  | 51/54 [02:16<00:10,  3.43s/file][13:14:48] [INFO] Processing audio with duration 01:24.020
+[13:14:48] [INFO] VAD filter removed 00:25.726 of audio
+[13:14:50] [INFO] [job-6479f673-a564-463c-81bc-e177f4a15e29.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 5/12 câu.
+[13:14:50] [INFO] [job-6479f673-a564-463c-81bc-e177f4a15e29.mp3] Nguồn câu: script chuẩn (.txt) -> 5 câu.
+Tách audio:  96%|██████████████████████████████████████████████▏ | 52/54 [02:19<00:06,  3.33s/file][13:14:51] [INFO] Processing audio with duration 01:26.220
+[13:14:51] [INFO] VAD filter removed 00:29.654 of audio
+[13:14:53] [INFO] [job-654e3a48-a896-4367-b8ea-04f8fc31a9e9.mp3] (rules) Bỏ 1 câu giới thiệu và 7 câu phần câu hỏi, giữ 6/14 câu.
+[13:14:53] [INFO] [job-654e3a48-a896-4367-b8ea-04f8fc31a9e9.mp3] Nguồn câu: script chuẩn (.txt) -> 6 câu.
+Tách audio:  98%|███████████████████████████████████████████████ | 53/54 [02:22<00:03,  3.29s/file][13:14:54] [INFO] Processing audio with duration 01:31.380
+[13:14:54] [INFO] VAD filter removed 00:29.662 of audio
+[13:14:57] [INFO] [job-a7dda036-bb1f-43d8-9e43-9bf5327816ef.mp3] (rules) Bỏ 1 câu giới thiệu và 7 câu phần câu hỏi, giữ 8/16 câu.
+[13:14:57] [INFO] [job-a7dda036-bb1f-43d8-9e43-9bf5327816ef.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+[13:14:57] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio: 100%|████████████████████████████████████████████████| 54/54 [02:25<00:00,  2.69s/file]
+[13:14:57] [INFO] === XONG: 54/54 file audio, 302 clip -> sheet 'Audio_Segments' trong C:\Users\Admin\OneDrive\PROJECT_TOEIC\Data\Pass TOEIC\Test_2\Test_2_split.xlsx ===
+[13:14:57] [INFO] ################ [3/9] Test_3 ################
+[13:14:58] [INFO] 54 file audio cần tách (Part [1, 2, 3, 4]); thiếu file: 0.
+Tách audio:   0%|                                                         | 0/54 [00:00<?, ?file/s][13:14:58] [INFO] Processing audio with duration 00:23.712
+[13:14:58] [INFO] VAD filter removed 00:05.650 of audio
+Tách audio:   2%|▉                                                | 1/54 [00:01<01:04,  1.22s/file][13:14:59] [INFO] Processing audio with duration 00:26.472
+[13:14:59] [INFO] VAD filter removed 00:05.594 of audio
+Tách audio:   4%|█▊                                               | 2/54 [00:02<01:03,  1.23s/file][13:15:00] [INFO] Processing audio with duration 00:26.088
+[13:15:00] [INFO] VAD filter removed 00:05.594 of audio
+Tách audio:   6%|██▋                                              | 3/54 [00:03<01:01,  1.21s/file][13:15:01] [INFO] Processing audio with duration 00:24.984
+[13:15:02] [INFO] VAD filter removed 00:05.610 of audio
+Tách audio:   7%|███▋                                             | 4/54 [00:04<01:01,  1.23s/file][13:15:03] [INFO] Processing audio with duration 00:26.688
+[13:15:03] [INFO] VAD filter removed 00:05.618 of audio
+Tách audio:   9%|████▌                                            | 5/54 [00:06<01:00,  1.23s/file][13:15:04] [INFO] Processing audio with duration 00:26.280
+[13:15:04] [INFO] VAD filter removed 00:05.626 of audio
+Tách audio:  11%|█████▍                                           | 6/54 [00:07<00:59,  1.24s/file][13:15:05] [INFO] Processing audio with duration 00:17.928
+[13:15:05] [INFO] VAD filter removed 00:06.214 of audio
+Tách audio:  13%|██████▎                                          | 7/54 [00:08<00:55,  1.17s/file][13:15:06] [INFO] Processing audio with duration 00:19.416
+[13:15:06] [INFO] VAD filter removed 00:06.166 of audio
+Tách audio:  15%|███████▎                                         | 8/54 [00:09<00:53,  1.17s/file][13:15:07] [INFO] Processing audio with duration 00:20.400
+[13:15:07] [INFO] VAD filter removed 00:06.094 of audio
+Tách audio:  17%|████████▏                                        | 9/54 [00:10<00:51,  1.14s/file][13:15:08] [INFO] Processing audio with duration 00:18.816
+[13:15:09] [INFO] VAD filter removed 00:06.238 of audio
+Tách audio:  19%|████████▉                                       | 10/54 [00:11<00:49,  1.12s/file][13:15:10] [INFO] Processing audio with duration 00:20.112
+[13:15:10] [INFO] VAD filter removed 00:06.222 of audio
+Tách audio:  20%|█████████▊                                      | 11/54 [00:12<00:47,  1.10s/file][13:15:11] [INFO] Processing audio with duration 00:18.216
+[13:15:11] [INFO] VAD filter removed 00:06.182 of audio
+Tách audio:  22%|██████████▋                                     | 12/54 [00:13<00:45,  1.09s/file][13:15:12] [INFO] Processing audio with duration 00:20.160
+[13:15:12] [INFO] VAD filter removed 00:06.238 of audio
+Tách audio:  24%|███████████▌                                    | 13/54 [00:14<00:44,  1.09s/file][13:15:13] [INFO] Processing audio with duration 00:21.960
+[13:15:13] [INFO] VAD filter removed 00:06.182 of audio
+Tách audio:  26%|████████████▍                                   | 14/54 [00:16<00:44,  1.11s/file][13:15:14] [INFO] Processing audio with duration 00:22.104
+[13:15:14] [INFO] VAD filter removed 00:06.166 of audio
+Tách audio:  28%|█████████████▎                                  | 15/54 [00:17<00:43,  1.11s/file][13:15:15] [INFO] Processing audio with duration 00:22.512
+[13:15:15] [INFO] VAD filter removed 00:06.094 of audio
+Tách audio:  30%|██████████████▏                                 | 16/54 [00:18<00:44,  1.16s/file][13:15:16] [INFO] Processing audio with duration 00:21.576
+[13:15:16] [INFO] VAD filter removed 00:06.214 of audio
+Tách audio:  31%|███████████████                                 | 17/54 [00:19<00:42,  1.16s/file][13:15:17] [INFO] Processing audio with duration 00:19.608
+[13:15:18] [INFO] VAD filter removed 00:06.166 of audio
+Tách audio:  33%|████████████████                                | 18/54 [00:20<00:41,  1.16s/file][13:15:19] [INFO] Processing audio with duration 00:19.872
+[13:15:19] [INFO] VAD filter removed 00:06.206 of audio
+Tách audio:  35%|████████████████▉                               | 19/54 [00:21<00:40,  1.15s/file][13:15:20] [INFO] Processing audio with duration 00:18.456
+[13:15:20] [INFO] VAD filter removed 00:06.230 of audio
+Tách audio:  37%|█████████████████▊                              | 20/54 [00:22<00:38,  1.12s/file][13:15:21] [INFO] Processing audio with duration 00:21.696
+[13:15:21] [INFO] VAD filter removed 00:06.174 of audio
+Tách audio:  39%|██████████████████▋                             | 21/54 [00:24<00:36,  1.12s/file][13:15:22] [INFO] Processing audio with duration 00:23.520
+[13:15:22] [INFO] VAD filter removed 00:06.110 of audio
+Tách audio:  41%|███████████████████▌                            | 22/54 [00:25<00:36,  1.14s/file][13:15:23] [INFO] Processing audio with duration 00:22.536
+[13:15:23] [INFO] VAD filter removed 00:06.182 of audio
+Tách audio:  43%|████████████████████▍                           | 23/54 [00:26<00:35,  1.15s/file][13:15:24] [INFO] Processing audio with duration 00:21.720
+[13:15:24] [INFO] VAD filter removed 00:06.166 of audio
+Tách audio:  44%|█████████████████████▎                          | 24/54 [00:27<00:34,  1.16s/file][13:15:25] [INFO] Processing audio with duration 00:21.192
+[13:15:25] [INFO] VAD filter removed 00:06.374 of audio
+Tách audio:  46%|██████████████████████▏                         | 25/54 [00:28<00:34,  1.18s/file][13:15:27] [INFO] Processing audio with duration 00:22.008
+[13:15:27] [INFO] VAD filter removed 00:06.070 of audio
+Tách audio:  48%|███████████████████████                         | 26/54 [00:30<00:33,  1.19s/file][13:15:28] [INFO] Processing audio with duration 00:21.216
+[13:15:28] [INFO] VAD filter removed 00:06.174 of audio
+Tách audio:  50%|████████████████████████                        | 27/54 [00:31<00:31,  1.17s/file][13:15:29] [INFO] Processing audio with duration 00:22.080
+[13:15:29] [INFO] VAD filter removed 00:06.078 of audio
+Tách audio:  52%|████████████████████████▉                       | 28/54 [00:32<00:30,  1.16s/file][13:15:30] [INFO] Processing audio with duration 00:21.480
+[13:15:30] [INFO] VAD filter removed 00:06.182 of audio
+Tách audio:  54%|█████████████████████████▊                      | 29/54 [00:33<00:28,  1.16s/file][13:15:31] [INFO] Processing audio with duration 00:21.600
+[13:15:31] [INFO] VAD filter removed 00:06.238 of audio
+Tách audio:  56%|██████████████████████████▋                     | 30/54 [00:34<00:27,  1.15s/file][13:15:32] [INFO] Processing audio with duration 00:21.720
+[13:15:32] [INFO] VAD filter removed 00:06.038 of audio
+Tách audio:  57%|███████████████████████████▌                    | 31/54 [00:35<00:26,  1.14s/file][13:15:34] [INFO] Processing audio with duration 01:16.940
+[13:15:34] [INFO] VAD filter removed 00:25.750 of audio
+[13:15:36] [INFO] [job-23bf72a0-7414-422f-8456-46b986d5644a.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 11/19 câu.
+[13:15:36] [WARNING] Không gán được mốc thời gian cho câu, bỏ qua: 'OK.'
+[13:15:36] [INFO] [job-23bf72a0-7414-422f-8456-46b986d5644a.mp3] Nguồn câu: script chuẩn (.txt) -> 9 câu.
+[13:15:36] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  59%|████████████████████████████▍                   | 32/54 [00:38<00:35,  1.59s/file][13:15:36] [INFO] Processing audio with duration 01:18.000
+[13:15:36] [INFO] VAD filter removed 00:25.722 of audio
+[13:15:38] [INFO] [job-ad294857-1f64-4349-b6cf-85055c489af2.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 12/20 câu.
+[13:15:38] [INFO] [job-ad294857-1f64-4349-b6cf-85055c489af2.mp3] Nguồn câu: script chuẩn (.txt) -> 13 câu.
+[13:15:38] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  61%|█████████████████████████████▎                  | 33/54 [00:41<00:41,  1.99s/file][13:15:39] [INFO] Processing audio with duration 01:15.690
+[13:15:39] [INFO] VAD filter removed 00:25.780 of audio
+[13:15:41] [INFO] [job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 6/14 câu.
+[13:15:41] [INFO] [job-d99a25c7-d5a2-4ea4-84af-7fdadc48987c.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+Tách audio:  63%|██████████████████████████████▏                 | 34/54 [00:43<00:43,  2.17s/file][13:15:42] [INFO] Processing audio with duration 01:19.140
+[13:15:42] [INFO] VAD filter removed 00:25.774 of audio
+[13:15:44] [INFO] [job-5d527067-06ca-4ba0-a17f-849e5527bf0d.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 10/17 câu.
+[13:15:44] [INFO] [job-5d527067-06ca-4ba0-a17f-849e5527bf0d.mp3] Nguồn câu: script chuẩn (.txt) -> 10 câu.
+Tách audio:  65%|███████████████████████████████                 | 35/54 [00:46<00:45,  2.41s/file][13:15:45] [INFO] Processing audio with duration 01:18.781
+[13:15:45] [INFO] VAD filter removed 00:25.703 of audio
+[13:15:47] [INFO] [job-b75c9baa-bca0-4793-a303-b0ff141f99c5.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 11/19 câu.
+[13:15:47] [WARNING] Không gán được mốc thời gian cho câu, bỏ qua: 'OK.'
+[13:15:47] [INFO] [job-b75c9baa-bca0-4793-a303-b0ff141f99c5.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+[13:15:47] [INFO] Đã gộp 4 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  67%|████████████████████████████████                | 36/54 [00:49<00:45,  2.52s/file][13:15:48] [INFO] Processing audio with duration 01:15.300
+[13:15:48] [INFO] VAD filter removed 00:25.710 of audio
+[13:15:49] [INFO] [job-a296721f-7ab8-4e36-b5b0-dce2be8c423f.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 13/21 câu.
+[13:15:49] [INFO] [job-a296721f-7ab8-4e36-b5b0-dce2be8c423f.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+[13:15:50] [INFO] Đã gộp 4 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  69%|████████████████████████████████▉               | 37/54 [00:52<00:43,  2.58s/file][13:15:50] [INFO] Processing audio with duration 01:23.890
+[13:15:50] [INFO] VAD filter removed 00:25.564 of audio
+[13:15:52] [INFO] [job-e87e428d-1d53-4cf8-86b7-567414d1cf07.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 11/19 câu.
+[13:15:52] [INFO] [job-e87e428d-1d53-4cf8-86b7-567414d1cf07.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+[13:15:52] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  70%|█████████████████████████████████▊              | 38/54 [00:55<00:43,  2.71s/file][13:15:53] [INFO] Processing audio with duration 01:22.069
+[13:15:53] [INFO] VAD filter removed 00:25.823 of audio
+[13:15:56] [INFO] [job-5eae0a52-fc65-4489-be57-a66815006c50.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 13/21 câu.
+[13:15:56] [INFO] [job-5eae0a52-fc65-4489-be57-a66815006c50.mp3] Nguồn câu: script chuẩn (.txt) -> 13 câu.
+[13:15:56] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  72%|██████████████████████████████████▋             | 39/54 [00:58<00:44,  2.95s/file][13:15:57] [INFO] Processing audio with duration 01:23.720
+[13:15:57] [INFO] VAD filter removed 00:25.746 of audio
+[13:16:08] [INFO] [job-de5af6f6-91ab-4560-8ff2-158fafd22a91.mp3] (rules) Bỏ 1 câu giới thiệu và 14 câu phần câu hỏi, giữ 11/26 câu.
+[13:16:08] [INFO] [job-de5af6f6-91ab-4560-8ff2-158fafd22a91.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+[13:16:08] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  74%|███████████████████████████████████▌            | 40/54 [01:10<01:18,  5.60s/file][13:16:09] [INFO] Processing audio with duration 01:21.790
+[13:16:09] [INFO] VAD filter removed 00:25.896 of audio
+[13:16:18] [INFO] [job-68e2042d-5ebd-40e7-9ad2-062279baabbf.mp3] (rules) Bỏ 2 câu giới thiệu và 14 câu phần câu hỏi, giữ 12/28 câu.
+[13:16:18] [INFO] [job-68e2042d-5ebd-40e7-9ad2-062279baabbf.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+[13:16:18] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  76%|████████████████████████████████████▍           | 41/54 [01:21<01:33,  7.22s/file][13:16:20] [INFO] Processing audio with duration 01:21.280
+[13:16:20] [INFO] VAD filter removed 00:29.802 of audio
+[13:16:23] [INFO] [job-1d42ac69-c705-4baf-8e12-4975e9606e4b.mp3] (rules) Bỏ 1 câu giới thiệu và 0 câu phần câu hỏi, giữ 19/20 câu.
+[13:16:23] [WARNING] Độ khớp script/Whisper thấp (câu 99%, từ 66%).
+[13:16:23] [WARNING] [job-1d42ac69-c705-4baf-8e12-4975e9606e4b.mp3] Không gán được mốc thời gian cho script chuẩn (.txt). Dùng quy tắc dấu câu.
+[13:16:23] [INFO] [job-1d42ac69-c705-4baf-8e12-4975e9606e4b.mp3] Nguồn câu: rules -> 19 câu.
+[13:16:23] [INFO] Đã gộp 7 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  78%|█████████████████████████████████████▎          | 42/54 [01:26<01:19,  6.59s/file][13:16:25] [INFO] Processing audio with duration 01:20.400
+[13:16:25] [INFO] VAD filter removed 00:29.786 of audio
+[13:16:27] [INFO] [job-2d1e4a61-5eba-4c05-99ad-a2446361f57e.mp3] (rules) Bỏ 2 câu giới thiệu và 7 câu phần câu hỏi, giữ 11/20 câu.
+[13:16:27] [WARNING] Không gán được mốc thời gian cho câu, bỏ qua: 'OK.'
+[13:16:27] [INFO] [job-2d1e4a61-5eba-4c05-99ad-a2446361f57e.mp3] Nguồn câu: script chuẩn (.txt) -> 9 câu.
+[13:16:27] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  80%|██████████████████████████████████████▏         | 43/54 [01:30<01:01,  5.63s/file][13:16:28] [INFO] Processing audio with duration 01:20.740
+[13:16:28] [INFO] VAD filter removed 00:29.646 of audio
+[13:16:31] [INFO] [job-571b6efa-8a80-4ab6-9921-0dbb55731825.mp3] (rules) Bỏ 2 câu giới thiệu và 7 câu phần câu hỏi, giữ 13/22 câu.
+[13:16:31] [WARNING] Không gán được mốc thời gian cho câu, bỏ qua: 'OK.'
+[13:16:31] [INFO] [job-571b6efa-8a80-4ab6-9921-0dbb55731825.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+[13:16:31] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  81%|███████████████████████████████████████         | 44/54 [01:33<00:49,  4.98s/file][13:16:32] [INFO] Processing audio with duration 01:17.520
+[13:16:32] [INFO] VAD filter removed 00:25.754 of audio
+[13:16:34] [INFO] [job-2871dc8c-0153-4eac-aa90-5bc315905e29.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 6/13 câu.
+[13:16:34] [INFO] [job-2871dc8c-0153-4eac-aa90-5bc315905e29.mp3] Nguồn câu: script chuẩn (.txt) -> 5 câu.
+Tách audio:  83%|████████████████████████████████████████        | 45/54 [01:36<00:40,  4.45s/file][13:16:35] [INFO] Processing audio with duration 01:26.180
+[13:16:35] [INFO] VAD filter removed 00:25.742 of audio
+[13:16:38] [INFO] [job-0684220d-8c64-4a28-b387-87dd237f5752.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 9/17 câu.
+[13:16:38] [INFO] [job-0684220d-8c64-4a28-b387-87dd237f5752.mp3] Nguồn câu: script chuẩn (.txt) -> 9 câu.
+Tách audio:  85%|████████████████████████████████████████▉       | 46/54 [01:41<00:35,  4.40s/file][13:16:39] [INFO] Processing audio with duration 01:22.380
+[13:16:39] [INFO] VAD filter removed 00:25.718 of audio
+[13:16:41] [INFO] [job-816c31d3-1dd2-4376-b1fe-ab26be687150.wav] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 7/14 câu.
+[13:16:41] [INFO] [job-816c31d3-1dd2-4376-b1fe-ab26be687150.wav] Nguồn câu: script chuẩn (.txt) -> 6 câu.
+Tách audio:  87%|█████████████████████████████████████████▊      | 47/54 [01:44<00:28,  4.05s/file][13:16:42] [INFO] Processing audio with duration 01:25.280
+[13:16:43] [INFO] VAD filter removed 00:25.674 of audio
+[13:16:45] [INFO] [job-762e8a46-8f70-4c50-bb94-aa2201a16b0c.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 9/17 câu.
+[13:16:45] [INFO] [job-762e8a46-8f70-4c50-bb94-aa2201a16b0c.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+[13:16:45] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  89%|██████████████████████████████████████████▋     | 48/54 [01:48<00:24,  4.02s/file][13:16:46] [INFO] Processing audio with duration 01:27.020
+[13:16:47] [INFO] VAD filter removed 00:25.910 of audio
+[13:16:50] [INFO] [job-8004782d-87b7-415e-a797-95d917b6ef7a.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 8/16 câu.
+[13:16:50] [INFO] [job-8004782d-87b7-415e-a797-95d917b6ef7a.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+Tách audio:  91%|███████████████████████████████████████████▌    | 49/54 [01:52<00:20,  4.10s/file][13:16:51] [INFO] Processing audio with duration 01:24.060
+[13:16:51] [INFO] VAD filter removed 00:25.830 of audio
+[13:16:54] [INFO] [job-8d80173b-5f14-4597-a6de-421d7f67f5ff.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 6/14 câu.
+[13:16:54] [INFO] [job-8d80173b-5f14-4597-a6de-421d7f67f5ff.mp3] Nguồn câu: script chuẩn (.txt) -> 6 câu.
+Tách audio:  93%|████████████████████████████████████████████▍   | 50/54 [01:56<00:16,  4.04s/file][13:16:54] [INFO] Processing audio with duration 01:30.900
+[13:16:55] [INFO] VAD filter removed 00:25.758 of audio
+[13:16:58] [INFO] [job-237e5e89-d6e3-494d-b90c-8d7a4cf5a7a2.wav] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 13/21 câu.
+[13:16:58] [INFO] [job-237e5e89-d6e3-494d-b90c-8d7a4cf5a7a2.wav] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+Tách audio:  94%|█████████████████████████████████████████████▎  | 51/54 [02:00<00:12,  4.13s/file][13:16:59] [INFO] Processing audio with duration 01:33.370
+[13:16:59] [INFO] VAD filter removed 00:25.732 of audio
+[13:17:02] [INFO] [job-f029941c-716f-4082-b0e9-7448f7bef1af.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 8/15 câu.
+[13:17:02] [INFO] [job-f029941c-716f-4082-b0e9-7448f7bef1af.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+Tách audio:  96%|██████████████████████████████████████████████▏ | 52/54 [02:04<00:08,  4.10s/file][13:17:03] [INFO] Processing audio with duration 01:27.140
+[13:17:03] [INFO] VAD filter removed 00:29.774 of audio
+[13:17:13] [INFO] [job-29f1306d-86cb-4cc3-a7f4-4cd3909056dc.mp3] (rules) Bỏ 2 câu giới thiệu và 9 câu phần câu hỏi, giữ 10/21 câu.
+[13:17:13] [INFO] [job-29f1306d-86cb-4cc3-a7f4-4cd3909056dc.mp3] Nguồn câu: script chuẩn (.txt) -> 9 câu.
+[13:17:13] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  98%|███████████████████████████████████████████████ | 53/54 [02:16<00:06,  6.30s/file][13:17:14] [INFO] Processing audio with duration 01:32.540
+[13:17:14] [INFO] VAD filter removed 00:29.766 of audio
+[13:17:17] [INFO] [job-15ce3115-8571-4a3d-a334-476efc836870.mp3] (rules) Bỏ 2 câu giới thiệu và 7 câu phần câu hỏi, giữ 10/19 câu.
+[13:17:17] [INFO] [job-15ce3115-8571-4a3d-a334-476efc836870.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+[13:17:17] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio: 100%|████████████████████████████████████████████████| 54/54 [02:19<00:00,  2.59s/file]
+[13:17:18] [INFO] === XONG: 54/54 file audio, 313 clip -> sheet 'Audio_Segments' trong C:\Users\Admin\OneDrive\PROJECT_TOEIC\Data\Pass TOEIC\Test_3\Test_3_split.xlsx ===
+[13:17:18] [INFO] ################ [4/9] Test_4 ################
+[13:17:18] [INFO] 54 file audio cần tách (Part [1, 2, 3, 4]); thiếu file: 0.
+Tách audio:   0%|                                                         | 0/54 [00:00<?, ?file/s][13:17:18] [INFO] Processing audio with duration 00:24.648
+[13:17:18] [INFO] VAD filter removed 00:05.626 of audio
+Tách audio:   2%|▉                                                | 1/54 [00:01<01:03,  1.19s/file][13:17:19] [INFO] Processing audio with duration 00:27.480
+[13:17:19] [INFO] VAD filter removed 00:05.578 of audio
+Tách audio:   4%|█▊                                               | 2/54 [00:02<01:04,  1.25s/file][13:17:21] [INFO] Processing audio with duration 00:26.616
+[13:17:21] [INFO] VAD filter removed 00:05.610 of audio
+Tách audio:   6%|██▋                                              | 3/54 [00:03<01:03,  1.24s/file][13:17:22] [INFO] Processing audio with duration 00:26.304
+[13:17:22] [INFO] VAD filter removed 00:05.714 of audio
+Tách audio:   7%|███▋                                             | 4/54 [00:04<01:02,  1.25s/file][13:17:23] [INFO] Processing audio with duration 00:28.920
+[13:17:23] [INFO] VAD filter removed 00:05.642 of audio
+Tách audio:   9%|████▌                                            | 5/54 [00:06<01:03,  1.29s/file][13:17:25] [INFO] Processing audio with duration 00:26.568
+[13:17:25] [INFO] VAD filter removed 00:05.626 of audio
+Tách audio:  11%|█████▍                                           | 6/54 [00:07<01:01,  1.27s/file][13:17:26] [INFO] Processing audio with duration 00:18.864
+[13:17:26] [INFO] VAD filter removed 00:06.158 of audio
+Tách audio:  13%|██████▎                                          | 7/54 [00:08<00:56,  1.21s/file][13:17:27] [INFO] Processing audio with duration 00:22.080
+[13:17:27] [INFO] VAD filter removed 00:06.206 of audio
+Tách audio:  15%|███████▎                                         | 8/54 [00:09<00:54,  1.19s/file][13:17:28] [INFO] Processing audio with duration 00:18.816
+[13:17:28] [INFO] VAD filter removed 00:06.206 of audio
+Tách audio:  17%|████████▏                                        | 9/54 [00:10<00:51,  1.14s/file][13:17:29] [INFO] Processing audio with duration 00:19.968
+[13:17:29] [INFO] VAD filter removed 00:06.142 of audio
+Tách audio:  19%|████████▉                                       | 10/54 [00:11<00:49,  1.14s/file][13:17:30] [INFO] Processing audio with duration 00:20.952
+[13:17:30] [INFO] VAD filter removed 00:06.070 of audio
+Tách audio:  20%|█████████▊                                      | 11/54 [00:13<00:49,  1.14s/file][13:17:31] [INFO] Processing audio with duration 00:19.776
+[13:17:31] [INFO] VAD filter removed 00:06.142 of audio
+Tách audio:  22%|██████████▋                                     | 12/54 [00:14<00:46,  1.12s/file][13:17:32] [INFO] Processing audio with duration 00:20.496
+[13:17:32] [INFO] VAD filter removed 00:06.126 of audio
+Tách audio:  24%|███████████▌                                    | 13/54 [00:15<00:46,  1.14s/file][13:17:34] [INFO] Processing audio with duration 00:23.256
+[13:17:34] [INFO] VAD filter removed 00:06.198 of audio
+Tách audio:  26%|████████████▍                                   | 14/54 [00:16<00:46,  1.16s/file][13:17:35] [INFO] Processing audio with duration 00:21.192
+[13:17:35] [INFO] VAD filter removed 00:06.182 of audio
+Tách audio:  28%|█████████████▎                                  | 15/54 [00:17<00:44,  1.15s/file][13:17:36] [INFO] Processing audio with duration 00:19.704
+[13:17:36] [INFO] VAD filter removed 00:06.166 of audio
+Tách audio:  30%|██████████████▏                                 | 16/54 [00:18<00:43,  1.15s/file][13:17:37] [INFO] Processing audio with duration 00:20.472
+[13:17:37] [INFO] VAD filter removed 00:06.198 of audio
+Tách audio:  31%|███████████████                                 | 17/54 [00:19<00:42,  1.14s/file][13:17:38] [INFO] Processing audio with duration 00:21.048
+[13:17:38] [INFO] VAD filter removed 00:06.166 of audio
+Tách audio:  33%|████████████████                                | 18/54 [00:21<00:41,  1.15s/file][13:17:39] [INFO] Processing audio with duration 00:20.664
+[13:17:39] [INFO] VAD filter removed 00:06.102 of audio
+Tách audio:  35%|████████████████▉                               | 19/54 [00:22<00:40,  1.14s/file][13:17:40] [INFO] Processing audio with duration 00:21.000
+[13:17:41] [INFO] VAD filter removed 00:06.182 of audio
+Tách audio:  37%|█████████████████▊                              | 20/54 [00:23<00:38,  1.13s/file][13:17:42] [INFO] Processing audio with duration 00:19.344
+[13:17:42] [INFO] VAD filter removed 00:06.190 of audio
+Tách audio:  39%|██████████████████▋                             | 21/54 [00:24<00:37,  1.13s/file][13:17:43] [INFO] Processing audio with duration 00:19.920
+[13:17:43] [INFO] VAD filter removed 00:06.158 of audio
+Tách audio:  41%|███████████████████▌                            | 22/54 [00:25<00:35,  1.11s/file][13:17:44] [INFO] Processing audio with duration 00:21.672
+[13:17:44] [INFO] VAD filter removed 00:06.246 of audio
+Tách audio:  43%|████████████████████▍                           | 23/54 [00:26<00:34,  1.13s/file][13:17:45] [INFO] Processing audio with duration 00:21.024
+[13:17:45] [INFO] VAD filter removed 00:06.110 of audio
+Tách audio:  44%|█████████████████████▎                          | 24/54 [00:27<00:34,  1.14s/file][13:17:46] [INFO] Processing audio with duration 00:21.456
+[13:17:46] [INFO] VAD filter removed 00:06.030 of audio
+Tách audio:  46%|██████████████████████▏                         | 25/54 [00:29<00:33,  1.15s/file][13:17:47] [INFO] Processing audio with duration 00:23.232
+[13:17:47] [INFO] VAD filter removed 00:06.206 of audio
+Tách audio:  48%|███████████████████████                         | 26/54 [00:30<00:33,  1.18s/file][13:17:49] [INFO] Processing audio with duration 00:19.608
+[13:17:49] [INFO] VAD filter removed 00:06.198 of audio
+Tách audio:  50%|████████████████████████                        | 27/54 [00:31<00:31,  1.18s/file][13:17:50] [INFO] Processing audio with duration 00:20.280
+[13:17:50] [INFO] VAD filter removed 00:06.294 of audio
+Tách audio:  52%|████████████████████████▉                       | 28/54 [00:32<00:30,  1.17s/file][13:17:51] [INFO] Processing audio with duration 00:18.096
+[13:17:51] [INFO] VAD filter removed 00:06.190 of audio
+Tách audio:  54%|█████████████████████████▊                      | 29/54 [00:33<00:28,  1.15s/file][13:17:52] [INFO] Processing audio with duration 00:22.392
+[13:17:52] [INFO] VAD filter removed 00:06.198 of audio
+Tách audio:  56%|██████████████████████████▋                     | 30/54 [00:34<00:27,  1.15s/file][13:17:53] [INFO] Processing audio with duration 00:20.208
+[13:17:53] [INFO] VAD filter removed 00:06.126 of audio
+Tách audio:  57%|███████████████████████████▌                    | 31/54 [00:36<00:26,  1.15s/file][13:17:54] [INFO] Processing audio with duration 01:10.050
+[13:17:54] [INFO] VAD filter removed 00:25.772 of audio
+[13:17:56] [INFO] [job-21298edd-1370-46f6-942d-871328d439bf.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 10/18 câu.
+[13:17:56] [INFO] [job-21298edd-1370-46f6-942d-871328d439bf.mp3] Nguồn câu: script chuẩn (.txt) -> 10 câu.
+[13:17:56] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  59%|████████████████████████████▍                   | 32/54 [00:38<00:34,  1.59s/file][13:17:57] [INFO] Processing audio with duration 01:22.400
+[13:17:57] [INFO] VAD filter removed 00:25.738 of audio
+[13:17:59] [INFO] [job-7ef3ed91-0827-4e8c-bf1c-432b29308ee0.wav] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 10/18 câu.
+[13:17:59] [INFO] [job-7ef3ed91-0827-4e8c-bf1c-432b29308ee0.wav] Nguồn câu: script chuẩn (.txt) -> 10 câu.
+Tách audio:  61%|█████████████████████████████▎                  | 33/54 [00:41<00:41,  1.96s/file][13:18:00] [INFO] Processing audio with duration 01:30.340
+[13:18:00] [INFO] VAD filter removed 00:25.678 of audio
+[13:18:03] [INFO] [job-30c753ab-3ea0-47e4-9a04-cc60feb99094.mp3] (rules) Bỏ 1 câu giới thiệu và 8 câu phần câu hỏi, giữ 11/20 câu.
+[13:18:03] [INFO] [job-30c753ab-3ea0-47e4-9a04-cc60feb99094.mp3] Nguồn câu: script chuẩn (.txt) -> 10 câu.
+[13:18:03] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  63%|██████████████████████████████▏                 | 34/54 [00:45<00:49,  2.49s/file][13:18:03] [INFO] Processing audio with duration 01:15.160
+[13:18:04] [INFO] VAD filter removed 00:25.826 of audio
+[13:18:05] [INFO] [job-c940757d-22e2-46be-8e6c-7bdde978e391.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 10/18 câu.
+[13:18:05] [INFO] [job-c940757d-22e2-46be-8e6c-7bdde978e391.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+[13:18:05] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  65%|███████████████████████████████                 | 35/54 [00:47<00:48,  2.58s/file][13:18:06] [INFO] Processing audio with duration 01:20.450
+[13:18:06] [INFO] VAD filter removed 00:25.804 of audio
+[13:18:08] [INFO] [job-a82fd098-ab39-424f-830f-c7bff876cd30.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 16/23 câu.
+[13:18:08] [WARNING] Không gán được mốc thời gian cho câu, bỏ qua: 'All right.'
+[13:18:08] [INFO] [job-a82fd098-ab39-424f-830f-c7bff876cd30.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+[13:18:08] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  67%|████████████████████████████████                | 36/54 [00:50<00:48,  2.68s/file][13:18:09] [INFO] Processing audio with duration 01:20.060
+[13:18:09] [INFO] VAD filter removed 00:25.766 of audio
+[13:18:11] [INFO] [job-c9e649e3-915c-40cf-97b6-c8f55325011a.wav] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 13/21 câu.
+[13:18:11] [INFO] [job-c9e649e3-915c-40cf-97b6-c8f55325011a.wav] Nguồn câu: script chuẩn (.txt) -> 13 câu.
+[13:18:11] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  69%|████████████████████████████████▉               | 37/54 [00:53<00:46,  2.73s/file][13:18:12] [INFO] Processing audio with duration 01:15.660
+[13:18:12] [INFO] VAD filter removed 00:25.814 of audio
+[13:18:14] [INFO] [job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 10/17 câu.
+[13:18:14] [INFO] [job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397.mp3] Nguồn câu: script chuẩn (.txt) -> 10 câu.
+[13:18:14] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  70%|█████████████████████████████████▊              | 38/54 [00:56<00:42,  2.68s/file][13:18:15] [INFO] Processing audio with duration 01:18.580
+[13:18:15] [INFO] VAD filter removed 00:25.694 of audio
+[13:18:16] [INFO] [job-a21a4c14-bbe5-4153-8ecf-6b7ea174053a.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 7/15 câu.
+[13:18:16] [INFO] [job-a21a4c14-bbe5-4153-8ecf-6b7ea174053a.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+Tách audio:  72%|██████████████████████████████████▋             | 39/54 [00:59<00:40,  2.68s/file][13:18:17] [INFO] Processing audio with duration 01:35.060
+[13:18:17] [INFO] VAD filter removed 00:25.662 of audio
+[13:18:28] [INFO] [job-be90b72e-271b-4f16-95f1-e772a848bb35.wav] (rules) Bỏ 2 câu giới thiệu và 12 câu phần câu hỏi, giữ 10/24 câu.
+[13:18:28] [INFO] [job-be90b72e-271b-4f16-95f1-e772a848bb35.wav] Nguồn câu: script chuẩn (.txt) -> 10 câu.
+[13:18:28] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  74%|███████████████████████████████████▌            | 40/54 [01:10<01:14,  5.30s/file][13:18:29] [INFO] Processing audio with duration 01:17.940
+[13:18:29] [INFO] VAD filter removed 00:25.694 of audio
+[13:18:31] [INFO] [job-17ec2f6b-2654-4308-a9f2-b3ed7fb752e3.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 11/18 câu.
+[13:18:31] [INFO] [job-17ec2f6b-2654-4308-a9f2-b3ed7fb752e3.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+[13:18:31] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  76%|████████████████████████████████████▍           | 41/54 [01:13<00:59,  4.58s/file][13:18:32] [INFO] Processing audio with duration 01:29.680
+[13:18:32] [INFO] VAD filter removed 00:29.658 of audio
+[13:18:40] [INFO] [job-b751a42e-3959-4c83-a193-293eab6c2a81.mp3] (rules) Bỏ 1 câu giới thiệu và 7 câu phần câu hỏi, giữ 13/21 câu.
+[13:18:40] [INFO] [job-b751a42e-3959-4c83-a193-293eab6c2a81.mp3] Nguồn câu: script chuẩn (.txt) -> 13 câu.
+[13:18:40] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  78%|█████████████████████████████████████▎          | 42/54 [01:22<01:13,  6.10s/file][13:18:41] [INFO] Processing audio with duration 01:33.405
+[13:18:41] [INFO] VAD filter removed 00:29.959 of audio
+[13:18:44] [INFO] [job-457a3bfd-9e75-48a7-8a2b-74560c53be96.mp3] (rules) Bỏ 2 câu giới thiệu và 7 câu phần câu hỏi, giữ 15/24 câu.
+[13:18:44] [INFO] [job-457a3bfd-9e75-48a7-8a2b-74560c53be96.mp3] Nguồn câu: script chuẩn (.txt) -> 16 câu.
+[13:18:44] [INFO] Đã gộp 4 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  80%|██████████████████████████████████████▏         | 43/54 [01:26<00:59,  5.41s/file][13:18:45] [INFO] Processing audio with duration 01:27.100
+[13:18:45] [INFO] VAD filter removed 00:29.862 of audio
+[13:18:49] [INFO] [job-ca5856a6-190d-4da5-87b1-04cc5daca8e1.mp3] (rules) Bỏ 2 câu giới thiệu và 7 câu phần câu hỏi, giữ 15/24 câu.
+[13:18:49] [INFO] [job-ca5856a6-190d-4da5-87b1-04cc5daca8e1.mp3] Nguồn câu: script chuẩn (.txt) -> 15 câu.
+[13:18:49] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  81%|███████████████████████████████████████         | 44/54 [01:31<00:51,  5.20s/file][13:18:50] [INFO] Processing audio with duration 01:27.460
+[13:18:50] [INFO] VAD filter removed 00:25.710 of audio
+[13:19:00] [INFO] [job-67ecf575-224f-412b-a507-3f032cf94baa.mp3] (rules) Bỏ 1 câu giới thiệu và 10 câu phần câu hỏi, giữ 8/19 câu.
+[13:19:00] [INFO] [job-67ecf575-224f-412b-a507-3f032cf94baa.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+Tách audio:  83%|████████████████████████████████████████        | 45/54 [01:42<01:03,  7.08s/file][13:19:01] [INFO] Processing audio with duration 01:29.250
+[13:19:01] [INFO] VAD filter removed 00:25.804 of audio
+[13:19:04] [INFO] [job-0018881d-647f-4588-ba3e-8db049d64358.wav] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 8/15 câu.
+[13:19:04] [INFO] [job-0018881d-647f-4588-ba3e-8db049d64358.wav] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+Tách audio:  85%|████████████████████████████████████████▉       | 46/54 [01:46<00:47,  5.99s/file][13:19:05] [INFO] Processing audio with duration 01:23.080
+[13:19:05] [INFO] VAD filter removed 00:25.778 of audio
+[13:19:07] [INFO] [job-00a65e54-09e6-4535-b23b-f072a9f7d457.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 6/13 câu.
+[13:19:07] [INFO] [job-00a65e54-09e6-4535-b23b-f072a9f7d457.mp3] Nguồn câu: script chuẩn (.txt) -> 6 câu.
+Tách audio:  87%|█████████████████████████████████████████▊      | 47/54 [01:49<00:35,  5.00s/file][13:19:07] [INFO] Processing audio with duration 01:21.940
+[13:19:08] [INFO] VAD filter removed 00:25.790 of audio
+[13:19:09] [INFO] [job-15a8336a-215c-4a1e-a2fc-989eac9add5e.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 7/15 câu.
+[13:19:09] [INFO] [job-15a8336a-215c-4a1e-a2fc-989eac9add5e.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+Tách audio:  89%|██████████████████████████████████████████▋     | 48/54 [01:51<00:25,  4.33s/file][13:19:10] [INFO] Processing audio with duration 01:16.800
+[13:19:10] [INFO] VAD filter removed 00:25.642 of audio
+[13:19:12] [INFO] [job-8d4eb81e-7e46-4cb7-aeff-6d3f73a56600.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 5/13 câu.
+[13:19:12] [INFO] [job-8d4eb81e-7e46-4cb7-aeff-6d3f73a56600.mp3] Nguồn câu: script chuẩn (.txt) -> 5 câu.
+Tách audio:  91%|███████████████████████████████████████████▌    | 49/54 [01:54<00:18,  3.79s/file][13:19:13] [INFO] Processing audio with duration 01:20.474
+[13:19:13] [INFO] VAD filter removed 00:25.700 of audio
+[13:19:15] [INFO] [job-cd6cda6c-5823-485b-9239-9a4de87b1f5d.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 6/14 câu.
+[13:19:15] [INFO] [job-cd6cda6c-5823-485b-9239-9a4de87b1f5d.mp3] Nguồn câu: script chuẩn (.txt) -> 6 câu.
+Tách audio:  93%|████████████████████████████████████████████▍   | 50/54 [01:57<00:13,  3.47s/file][13:19:15] [INFO] Processing audio with duration 01:30.423
+[13:19:16] [INFO] VAD filter removed 00:25.633 of audio
+[13:19:18] [INFO] [job-d616fa46-bce6-48e0-a43b-ac8493abb93a.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 6/14 câu.
+[13:19:18] [INFO] [job-d616fa46-bce6-48e0-a43b-ac8493abb93a.mp3] Nguồn câu: script chuẩn (.txt) -> 6 câu.
+Tách audio:  94%|█████████████████████████████████████████████▎  | 51/54 [02:00<00:10,  3.42s/file][13:19:19] [INFO] Processing audio with duration 01:18.840
+[13:19:19] [INFO] VAD filter removed 00:25.762 of audio
+[13:19:20] [INFO] [job-87417fcb-976a-49f9-b7da-b33e96a93898.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 6/14 câu.
+[13:19:20] [INFO] [job-87417fcb-976a-49f9-b7da-b33e96a93898.mp3] Nguồn câu: script chuẩn (.txt) -> 6 câu.
+Tách audio:  96%|██████████████████████████████████████████████▏ | 52/54 [02:02<00:06,  3.16s/file][13:19:21] [INFO] Processing audio with duration 01:29.900
+[13:19:21] [INFO] VAD filter removed 00:29.654 of audio
+[13:19:30] [INFO] [job-2857f4eb-3e29-4348-80a4-f135ce065b2a.mp3] (rules) Bỏ 1 câu giới thiệu và 7 câu phần câu hỏi, giữ 7/15 câu.
+[13:19:30] [INFO] [job-2857f4eb-3e29-4348-80a4-f135ce065b2a.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+Tách audio:  98%|███████████████████████████████████████████████ | 53/54 [02:12<00:05,  5.04s/file][13:19:31] [INFO] Processing audio with duration 01:25.580
+[13:19:31] [INFO] VAD filter removed 00:29.814 of audio
+[13:19:33] [INFO] [job-e4d85ada-c007-47a1-8350-d2fb93f44224.mp3] (rules) Bỏ 1 câu giới thiệu và 7 câu phần câu hỏi, giữ 7/15 câu.
+[13:19:33] [INFO] [job-e4d85ada-c007-47a1-8350-d2fb93f44224.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+Tách audio: 100%|████████████████████████████████████████████████| 54/54 [02:15<00:00,  2.50s/file]
+[13:19:34] [INFO] === XONG: 54/54 file audio, 312 clip -> sheet 'Audio_Segments' trong C:\Users\Admin\OneDrive\PROJECT_TOEIC\Data\Pass TOEIC\Test_4\Test_4_split.xlsx ===
+[13:19:34] [INFO] ################ [5/9] Test_5 ################
+[13:19:34] [INFO] 54 file audio cần tách (Part [1, 2, 3, 4]); thiếu file: 0.
+Tách audio:   0%|                                                         | 0/54 [00:00<?, ?file/s][13:19:34] [INFO] Processing audio with duration 00:27.792
+[13:19:34] [INFO] VAD filter removed 00:05.634 of audio
+Tách audio:   2%|▉                                                | 1/54 [00:01<01:09,  1.31s/file][13:19:35] [INFO] Processing audio with duration 00:26.664
+[13:19:35] [INFO] VAD filter removed 00:05.562 of audio
+Tách audio:   4%|█▊                                               | 2/54 [00:02<01:04,  1.23s/file][13:19:36] [INFO] Processing audio with duration 00:25.728
+[13:19:36] [INFO] VAD filter removed 00:05.650 of audio
+Tách audio:   6%|██▋                                              | 3/54 [00:03<01:03,  1.24s/file][13:19:38] [INFO] Processing audio with duration 00:27.816
+[13:19:38] [INFO] VAD filter removed 00:05.594 of audio
+Tách audio:   7%|███▋                                             | 4/54 [00:05<01:04,  1.29s/file][13:19:39] [INFO] Processing audio with duration 00:25.872
+[13:19:39] [INFO] VAD filter removed 00:05.634 of audio
+Tách audio:   9%|████▌                                            | 5/54 [00:06<01:03,  1.29s/file][13:19:40] [INFO] Processing audio with duration 00:25.128
+[13:19:40] [INFO] VAD filter removed 00:05.594 of audio
+Tách audio:  11%|█████▍                                           | 6/54 [00:07<01:01,  1.28s/file][13:19:42] [INFO] Processing audio with duration 00:19.344
+[13:19:42] [INFO] VAD filter removed 00:06.254 of audio
+Tách audio:  13%|██████▎                                          | 7/54 [00:08<00:58,  1.25s/file][13:19:43] [INFO] Processing audio with duration 00:21.552
+[13:19:43] [INFO] VAD filter removed 00:06.030 of audio
+Tách audio:  15%|███████▎                                         | 8/54 [00:10<00:56,  1.24s/file][13:19:44] [INFO] Processing audio with duration 00:22.392
+[13:19:44] [INFO] VAD filter removed 00:06.070 of audio
+Tách audio:  17%|████████▏                                        | 9/54 [00:11<00:53,  1.19s/file][13:19:45] [INFO] Processing audio with duration 00:20.112
+[13:19:45] [INFO] VAD filter removed 00:06.190 of audio
+Tách audio:  19%|████████▉                                       | 10/54 [00:12<00:51,  1.18s/file][13:19:46] [INFO] Processing audio with duration 00:18.864
+[13:19:46] [INFO] VAD filter removed 00:06.318 of audio
+Tách audio:  20%|█████████▊                                      | 11/54 [00:13<00:49,  1.14s/file][13:19:47] [INFO] Processing audio with duration 00:19.560
+[13:19:47] [INFO] VAD filter removed 00:06.054 of audio
+Tách audio:  22%|██████████▋                                     | 12/54 [00:14<00:47,  1.13s/file][13:19:48] [INFO] Processing audio with duration 00:22.104
+[13:19:48] [INFO] VAD filter removed 00:06.070 of audio
+Tách audio:  24%|███████████▌                                    | 13/54 [00:15<00:47,  1.16s/file][13:19:50] [INFO] Processing audio with duration 00:19.200
+[13:19:50] [INFO] VAD filter removed 00:06.174 of audio
+Tách audio:  26%|████████████▍                                   | 14/54 [00:16<00:45,  1.15s/file][13:19:51] [INFO] Processing audio with duration 00:22.584
+[13:19:51] [INFO] VAD filter removed 00:06.166 of audio
+Tách audio:  28%|█████████████▎                                  | 15/54 [00:18<00:45,  1.17s/file][13:19:52] [INFO] Processing audio with duration 00:22.296
+[13:19:52] [INFO] VAD filter removed 00:06.070 of audio
+Tách audio:  30%|██████████████▏                                 | 16/54 [00:19<00:45,  1.19s/file][13:19:53] [ERROR] Lỗi khi xử lý audio/preview-1791233446874.mp3: Decoding failed. ffmpeg returned error code: 3199971767
+
+Output from ffmpeg/avlib:
+
+ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (Rev3, Built by MSYS2 project)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-cairo --enable-fontconfig --enable-iconv --enable-gnutls --enable-lcms2 --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-libsnappy --enable-zlib --enable-librist --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-libbluray --enable-libcaca --enable-libdvdnav --enable-libdvdread --enable-sdl2 --enable-libaribb24 --enable-libaribcaption --enable-libdav1d --enable-libdavs2 --enable-libopenjpeg --enable-libquirc --enable-libuavs3d --enable-libxevd --enable-libzvbi --enable-liboapv --enable-libqrencode --enable-librav1e --enable-libsvtav1 --enable-libvvenc --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxeve --enable-libxvid --enable-libaom --enable-libjxl --enable-libsvtjpegxs --enable-libvpx --enable-mediafoundation --enable-libass --enable-frei0r --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-liblensfun --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-vulkan --enable-libplacebo --enable-opencl --enable-libcdio --enable-openal --enable-libgme --enable-libmodplug --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libshine --enable-libtheora --enable-libtwolame --enable-libvo-amrwbenc --enable-libcodec2 --enable-libilbc --enable-libgsm --enable-liblc3 --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-ladspa --enable-libbs2b --enable-libflite --enable-libmysofa --enable-librubberband --enable-libsoxr --enable-chromaprint --enable-whisper
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+[in#0 @ 0000022a2dff1280] Format mp3 detected only with low score of 1, misdetection possible!
+[in#0 @ 0000022a2dff1280] Failed to find two consecutive MPEG audio frames.
+[in#0 @ 0000022a2dfe2a00] Error opening input: Invalid data found when processing input
+Error opening input file C:\Users\Admin\OneDrive\PROJECT_TOEIC\Data\Pass TOEIC\Test_5\audio\preview-1791233446874.mp3.
+Error opening input files: Invalid data found when processing input
+
+[13:19:53] [INFO] Processing audio with duration 00:21.648
+[13:19:53] [INFO] VAD filter removed 00:06.286 of audio
+Tách audio:  33%|████████████████                                | 18/54 [00:20<00:33,  1.09file/s][13:19:54] [INFO] Processing audio with duration 00:20.352
+[13:19:54] [INFO] VAD filter removed 00:06.174 of audio
+Tách audio:  35%|████████████████▉                               | 19/54 [00:21<00:34,  1.03file/s][13:19:55] [INFO] Processing audio with duration 00:21.168
+[13:19:56] [INFO] VAD filter removed 00:06.030 of audio
+Tách audio:  37%|█████████████████▊                              | 20/54 [00:22<00:35,  1.04s/file][13:19:57] [INFO] Processing audio with duration 00:20.520
+[13:19:57] [INFO] VAD filter removed 00:06.214 of audio
+Tách audio:  39%|██████████████████▋                             | 21/54 [00:23<00:34,  1.06s/file][13:19:58] [INFO] Processing audio with duration 00:21.648
+[13:19:58] [INFO] VAD filter removed 00:06.286 of audio
+Tách audio:  41%|███████████████████▌                            | 22/54 [00:25<00:35,  1.10s/file][13:19:59] [INFO] Processing audio with duration 00:20.232
+[13:19:59] [INFO] VAD filter removed 00:06.118 of audio
+Tách audio:  43%|████████████████████▍                           | 23/54 [00:26<00:34,  1.11s/file][13:20:00] [INFO] Processing audio with duration 00:21.096
+[13:20:00] [INFO] VAD filter removed 00:06.214 of audio
+Tách audio:  44%|█████████████████████▎                          | 24/54 [00:27<00:33,  1.12s/file][13:20:01] [INFO] Processing audio with duration 00:21.696
+[13:20:01] [INFO] VAD filter removed 00:06.046 of audio
+Tách audio:  46%|██████████████████████▏                         | 25/54 [00:28<00:32,  1.14s/file][13:20:02] [INFO] Processing audio with duration 00:19.656
+[13:20:02] [INFO] VAD filter removed 00:06.278 of audio
+Tách audio:  48%|███████████████████████                         | 26/54 [00:29<00:31,  1.12s/file][13:20:04] [INFO] Processing audio with duration 00:20.136
+[13:20:04] [INFO] VAD filter removed 00:06.118 of audio
+Tách audio:  50%|████████████████████████                        | 27/54 [00:30<00:31,  1.15s/file][13:20:05] [INFO] Processing audio with duration 00:21.432
+[13:20:05] [INFO] VAD filter removed 00:06.198 of audio
+Tách audio:  52%|████████████████████████▉                       | 28/54 [00:32<00:29,  1.15s/file][13:20:06] [INFO] Processing audio with duration 00:21.240
+[13:20:06] [INFO] VAD filter removed 00:06.166 of audio
+Tách audio:  54%|█████████████████████████▊                      | 29/54 [00:33<00:28,  1.15s/file][13:20:07] [INFO] Processing audio with duration 00:19.896
+[13:20:07] [INFO] VAD filter removed 00:06.070 of audio
+Tách audio:  56%|██████████████████████████▋                     | 30/54 [00:34<00:27,  1.16s/file][13:20:08] [INFO] Processing audio with duration 00:18.912
+[13:20:08] [INFO] VAD filter removed 00:06.238 of audio
+Tách audio:  57%|███████████████████████████▌                    | 31/54 [00:35<00:26,  1.14s/file][13:20:09] [INFO] Processing audio with duration 01:19.521
+[13:20:10] [INFO] VAD filter removed 00:25.707 of audio
+[13:20:12] [INFO] [job-7426b4c7-13fd-4932-b7e3-3db4b4f43e78.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 14/22 câu.
+[13:20:12] [WARNING] Không gán được mốc thời gian cho câu, bỏ qua: 'Hi, Wei.'
+[13:20:12] [INFO] [job-7426b4c7-13fd-4932-b7e3-3db4b4f43e78.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+[13:20:12] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  59%|████████████████████████████▍                   | 32/54 [00:38<00:37,  1.71s/file][13:20:12] [INFO] Processing audio with duration 01:24.060
+[13:20:13] [INFO] VAD filter removed 00:25.734 of audio
+[13:20:14] [INFO] [job-b78be492-1014-4502-94c4-bf9515349f49.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 12/19 câu.
+[13:20:14] [INFO] [job-b78be492-1014-4502-94c4-bf9515349f49.mp3] Nguồn câu: script chuẩn (.txt) -> 13 câu.
+[13:20:14] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  61%|█████████████████████████████▎                  | 33/54 [00:41<00:43,  2.08s/file][13:20:15] [INFO] Processing audio with duration 01:16.961
+[13:20:15] [INFO] VAD filter removed 00:25.899 of audio
+[13:20:17] [INFO] [job-35914eaf-2e9e-42dc-8eb6-e257434b4a1a.wav] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 9/17 câu.
+[13:20:17] [INFO] [job-35914eaf-2e9e-42dc-8eb6-e257434b4a1a.wav] Nguồn câu: script chuẩn (.txt) -> 9 câu.
+[13:20:17] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  63%|██████████████████████████████▏                 | 34/54 [00:44<00:44,  2.23s/file][13:20:18] [INFO] Processing audio with duration 01:23.760
+[13:20:18] [INFO] VAD filter removed 00:25.786 of audio
+[13:20:20] [INFO] [job-8e7c30b1-5b4b-483b-b9f5-1fe8d83186f9.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 10/18 câu.
+[13:20:20] [INFO] [job-8e7c30b1-5b4b-483b-b9f5-1fe8d83186f9.mp3] Nguồn câu: script chuẩn (.txt) -> 9 câu.
+[13:20:20] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  65%|███████████████████████████████                 | 35/54 [00:46<00:46,  2.42s/file][13:20:21] [INFO] Processing audio with duration 01:18.560
+[13:20:21] [INFO] VAD filter removed 00:25.802 of audio
+[13:20:23] [INFO] [job-5507404e-04ed-419c-bf4c-9502ab6e1610.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 7/15 câu.
+[13:20:23] [INFO] [job-5507404e-04ed-419c-bf4c-9502ab6e1610.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+Tách audio:  67%|████████████████████████████████                | 36/54 [00:49<00:45,  2.50s/file][13:20:24] [INFO] Processing audio with duration 01:19.880
+[13:20:24] [INFO] VAD filter removed 00:25.746 of audio
+[13:20:26] [INFO] [job-a11a7fb9-d4e9-42de-b18c-0076fc40757e.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 10/18 câu.
+[13:20:26] [INFO] [job-a11a7fb9-d4e9-42de-b18c-0076fc40757e.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+[13:20:26] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  69%|████████████████████████████████▉               | 37/54 [00:52<00:44,  2.64s/file][13:20:26] [INFO] Processing audio with duration 01:20.700
+[13:20:27] [INFO] VAD filter removed 00:25.766 of audio
+[13:20:28] [INFO] [job-fa5fe9ed-67ca-491d-9934-f4afef94c74a.wav] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 10/17 câu.
+[13:20:28] [INFO] [job-fa5fe9ed-67ca-491d-9934-f4afef94c74a.wav] Nguồn câu: script chuẩn (.txt) -> 10 câu.
+[13:20:28] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  70%|█████████████████████████████████▊              | 38/54 [00:55<00:41,  2.62s/file][13:20:29] [INFO] Processing audio with duration 01:21.520
+[13:20:29] [INFO] VAD filter removed 00:25.722 of audio
+[13:20:31] [INFO] [job-092bd4b2-afc7-4dc8-9dcc-c3e0d012bc85.wav] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 11/19 câu.
+[13:20:31] [INFO] [job-092bd4b2-afc7-4dc8-9dcc-c3e0d012bc85.wav] Nguồn câu: script chuẩn (.txt) -> 9 câu.
+Tách audio:  72%|██████████████████████████████████▋             | 39/54 [00:57<00:39,  2.65s/file][13:20:32] [INFO] Processing audio with duration 01:25.180
+[13:20:32] [INFO] VAD filter removed 00:25.702 of audio
+[13:20:42] [INFO] [job-a1a2b20a-bd27-41fd-b20d-c0d84820ac77.mp3] (rules) Bỏ 1 câu giới thiệu và 13 câu phần câu hỏi, giữ 9/23 câu.
+[13:20:42] [INFO] [job-a1a2b20a-bd27-41fd-b20d-c0d84820ac77.mp3] Nguồn câu: script chuẩn (.txt) -> 9 câu.
+Tách audio:  74%|███████████████████████████████████▌            | 40/54 [01:08<01:12,  5.16s/file][13:20:43] [INFO] Processing audio with duration 01:17.720
+[13:20:43] [INFO] VAD filter removed 00:25.794 of audio
+[13:20:45] [INFO] [job-00cb5e43-6f18-44bd-8351-37e81b82bc80.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 13/21 câu.
+[13:20:45] [INFO] [job-00cb5e43-6f18-44bd-8351-37e81b82bc80.mp3] Nguồn câu: script chuẩn (.txt) -> 13 câu.
+[13:20:45] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  76%|████████████████████████████████████▍           | 41/54 [01:11<00:58,  4.50s/file][13:20:46] [INFO] Processing audio with duration 01:31.040
+[13:20:46] [INFO] VAD filter removed 00:29.738 of audio
+[13:20:49] [INFO] [job-0958e240-06c8-436c-a166-175382617030.mp3] (rules) Bỏ 2 câu giới thiệu và 9 câu phần câu hỏi, giữ 13/24 câu.
+[13:20:49] [INFO] [job-0958e240-06c8-436c-a166-175382617030.mp3] Nguồn câu: script chuẩn (.txt) -> 13 câu.
+[13:20:49] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  78%|█████████████████████████████████████▎          | 42/54 [01:15<00:51,  4.28s/file][13:20:50] [INFO] Processing audio with duration 01:35.080
+[13:20:50] [INFO] VAD filter removed 00:29.778 of audio
+[13:21:00] [INFO] [job-75bd85eb-1ac1-4b5b-b6f5-370e47886109.mp3] (rules) Bỏ 1 câu giới thiệu và 14 câu phần câu hỏi, giữ 11/26 câu.
+[13:21:00] [INFO] [job-75bd85eb-1ac1-4b5b-b6f5-370e47886109.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+[13:21:00] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  80%|██████████████████████████████████████▏         | 43/54 [01:26<01:09,  6.33s/file][13:21:01] [INFO] Processing audio with duration 01:36.180
+[13:21:01] [INFO] VAD filter removed 00:29.726 of audio
+[13:21:04] [INFO] [job-ede6fb11-71ac-4cfa-8ae6-a9460ce8a7c1.mp3] (rules) Bỏ 1 câu giới thiệu và 8 câu phần câu hỏi, giữ 11/20 câu.
+[13:21:04] [INFO] [job-ede6fb11-71ac-4cfa-8ae6-a9460ce8a7c1.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+[13:21:04] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  81%|███████████████████████████████████████         | 44/54 [01:30<00:56,  5.64s/file][13:21:05] [INFO] Processing audio with duration 01:21.360
+[13:21:05] [INFO] VAD filter removed 00:25.690 of audio
+[13:21:07] [INFO] [job-f43b9ccc-fb15-4ca2-9670-4474ade9489b.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 7/15 câu.
+[13:21:07] [INFO] [job-f43b9ccc-fb15-4ca2-9670-4474ade9489b.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+Tách audio:  83%|████████████████████████████████████████        | 45/54 [01:33<00:42,  4.78s/file][13:21:07] [INFO] Processing audio with duration 01:28.220
+[13:21:08] [INFO] VAD filter removed 00:25.830 of audio
+[13:21:18] [INFO] [job-88a48c65-d730-4ec2-ab98-99125cf239c5.wav] (rules) Bỏ 1 câu giới thiệu và 10 câu phần câu hỏi, giữ 7/18 câu.
+[13:21:18] [INFO] [job-88a48c65-d730-4ec2-ab98-99125cf239c5.wav] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+[13:21:18] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  85%|████████████████████████████████████████▉       | 46/54 [01:44<00:53,  6.73s/file][13:21:19] [INFO] Processing audio with duration 01:31.730
+[13:21:19] [INFO] VAD filter removed 00:25.756 of audio
+[13:21:22] [INFO] [job-7213c48d-b8f3-491a-98e7-04d5a913601c.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 7/15 câu.
+[13:21:22] [INFO] [job-7213c48d-b8f3-491a-98e7-04d5a913601c.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+Tách audio:  87%|█████████████████████████████████████████▊      | 47/54 [01:48<00:40,  5.81s/file][13:21:22] [INFO] Processing audio with duration 01:25.240
+[13:21:23] [INFO] VAD filter removed 00:25.762 of audio
+[13:21:25] [INFO] [job-fc14c023-cf8e-4327-b669-48a212840973.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 6/13 câu.
+[13:21:25] [INFO] [job-fc14c023-cf8e-4327-b669-48a212840973.mp3] Nguồn câu: script chuẩn (.txt) -> 6 câu.
+Tách audio:  89%|██████████████████████████████████████████▋     | 48/54 [01:51<00:30,  5.05s/file][13:21:26] [INFO] Processing audio with duration 01:28.540
+[13:21:26] [INFO] VAD filter removed 00:25.862 of audio
+[13:21:28] [INFO] [job-0ac974c1-e714-4085-8f44-54c61ff5a7df.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 7/14 câu.
+[13:21:28] [INFO] [job-0ac974c1-e714-4085-8f44-54c61ff5a7df.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+Tách audio:  91%|███████████████████████████████████████████▌    | 49/54 [01:55<00:22,  4.53s/file][13:21:29] [INFO] Processing audio with duration 01:19.660
+[13:21:29] [INFO] VAD filter removed 00:25.782 of audio
+[13:21:31] [INFO] [job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 9/17 câu.
+[13:21:31] [INFO] [job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2.mp3] Nguồn câu: script chuẩn (.txt) -> 9 câu.
+[13:21:31] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  93%|████████████████████████████████████████████▍   | 50/54 [01:57<00:15,  3.97s/file][13:21:32] [INFO] Processing audio with duration 01:22.630
+[13:21:32] [INFO] VAD filter removed 00:25.616 of audio
+[13:21:34] [INFO] [job-183eeea8-9aab-4552-95dc-e1c1475a014d.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 7/15 câu.
+[13:21:34] [INFO] [job-183eeea8-9aab-4552-95dc-e1c1475a014d.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+Tách audio:  94%|█████████████████████████████████████████████▎  | 51/54 [02:00<00:10,  3.63s/file][13:21:35] [INFO] Processing audio with duration 01:21.720
+[13:21:35] [INFO] VAD filter removed 00:25.634 of audio
+[13:21:37] [INFO] [job-004cc4a5-9b27-4c41-a832-eaf898f4d4a7.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 6/14 câu.
+[13:21:37] [INFO] [job-004cc4a5-9b27-4c41-a832-eaf898f4d4a7.mp3] Nguồn câu: script chuẩn (.txt) -> 5 câu.
+Tách audio:  96%|██████████████████████████████████████████████▏ | 52/54 [02:03<00:06,  3.34s/file][13:21:37] [INFO] Processing audio with duration 01:22.840
+[13:21:37] [INFO] VAD filter removed 00:29.666 of audio
+[13:21:39] [INFO] [job-9104e071-f85f-47bc-a625-cc878158b9e3.mp3] (rules) Bỏ 1 câu giới thiệu và 7 câu phần câu hỏi, giữ 4/12 câu.
+[13:21:39] [INFO] [job-9104e071-f85f-47bc-a625-cc878158b9e3.mp3] Nguồn câu: script chuẩn (.txt) -> 4 câu.
+Tách audio:  98%|███████████████████████████████████████████████ | 53/54 [02:05<00:03,  3.06s/file][13:21:40] [INFO] Processing audio with duration 01:29.720
+[13:21:40] [INFO] VAD filter removed 00:29.666 of audio
+[13:21:49] [INFO] [job-1e7123c6-7e98-4e47-ae6a-9a4183b43e2a.mp3] (rules) Bỏ 1 câu giới thiệu và 10 câu phần câu hỏi, giữ 5/16 câu.
+[13:21:49] [INFO] [job-1e7123c6-7e98-4e47-ae6a-9a4183b43e2a.mp3] Nguồn câu: script chuẩn (.txt) -> 5 câu.
+Tách audio: 100%|████████████████████████████████████████████████| 54/54 [02:15<00:00,  2.52s/file]
+[13:21:50] [INFO] === XONG: 53/54 file audio, 302 clip -> sheet 'Audio_Segments' trong C:\Users\Admin\OneDrive\PROJECT_TOEIC\Data\Pass TOEIC\Test_5\Test_5_split.xlsx ===
+[13:21:50] [WARNING] 1 file chưa có clip (thiếu audio hoặc lỗi) — xem log phía trên, chạy lại với --resume.
+[13:21:50] [INFO] ################ [6/9] Test_6 ################
+[13:21:50] [INFO] 54 file audio cần tách (Part [1, 2, 3, 4]); thiếu file: 0.
+Tách audio:   0%|                                                         | 0/54 [00:00<?, ?file/s][13:21:51] [INFO] Processing audio with duration 00:24.240
+[13:21:51] [INFO] VAD filter removed 00:05.634 of audio
+Tách audio:   2%|▉                                                | 1/54 [00:01<01:17,  1.47s/file][13:21:52] [INFO] Processing audio with duration 00:25.104
+[13:21:52] [INFO] VAD filter removed 00:05.602 of audio
+Tách audio:   4%|█▊                                               | 2/54 [00:02<01:07,  1.30s/file][13:21:53] [INFO] Processing audio with duration 00:24.456
+[13:21:53] [INFO] VAD filter removed 00:05.594 of audio
+Tách audio:   6%|██▋                                              | 3/54 [00:03<01:03,  1.25s/file][13:21:54] [INFO] Processing audio with duration 00:24.456
+[13:21:54] [INFO] VAD filter removed 00:05.658 of audio
+Tách audio:   7%|███▋                                             | 4/54 [00:04<01:00,  1.21s/file][13:21:55] [INFO] Processing audio with duration 00:26.952
+[13:21:56] [INFO] VAD filter removed 00:05.626 of audio
+Tách audio:   9%|████▌                                            | 5/54 [00:06<01:00,  1.23s/file][13:21:57] [INFO] Processing audio with duration 00:27.096
+[13:21:57] [INFO] VAD filter removed 00:05.642 of audio
+Tách audio:  11%|█████▍                                           | 6/54 [00:07<00:59,  1.23s/file][13:21:58] [INFO] Processing audio with duration 00:19.656
+[13:21:58] [INFO] VAD filter removed 00:06.182 of audio
+Tách audio:  13%|██████▎                                          | 7/54 [00:08<00:55,  1.17s/file][13:21:59] [INFO] Processing audio with duration 00:20.592
+[13:21:59] [INFO] VAD filter removed 00:06.158 of audio
+Tách audio:  15%|███████▎                                         | 8/54 [00:09<00:53,  1.17s/file][13:22:00] [INFO] Processing audio with duration 00:20.160
+[13:22:00] [INFO] VAD filter removed 00:06.206 of audio
+Tách audio:  17%|████████▏                                        | 9/54 [00:10<00:52,  1.16s/file][13:22:01] [INFO] Processing audio with duration 00:19.968
+[13:22:01] [INFO] VAD filter removed 00:06.142 of audio
+Tách audio:  19%|████████▉                                       | 10/54 [00:11<00:50,  1.15s/file][13:22:02] [INFO] Processing audio with duration 00:23.040
+[13:22:03] [INFO] VAD filter removed 00:06.078 of audio
+Tách audio:  20%|█████████▊                                      | 11/54 [00:13<00:51,  1.19s/file][13:22:04] [INFO] Processing audio with duration 00:20.736
+[13:22:04] [INFO] VAD filter removed 00:06.174 of audio
+Tách audio:  22%|██████████▋                                     | 12/54 [00:14<00:50,  1.21s/file][13:22:05] [INFO] Processing audio with duration 00:19.464
+[13:22:05] [INFO] VAD filter removed 00:06.150 of audio
+Tách audio:  24%|███████████▌                                    | 13/54 [00:15<00:47,  1.16s/file][13:22:06] [INFO] Processing audio with duration 00:21.000
+[13:22:06] [INFO] VAD filter removed 00:06.150 of audio
+Tách audio:  26%|████████████▍                                   | 14/54 [00:16<00:46,  1.15s/file][13:22:07] [INFO] Processing audio with duration 00:20.112
+[13:22:07] [INFO] VAD filter removed 00:06.190 of audio
+Tách audio:  28%|█████████████▎                                  | 15/54 [00:17<00:45,  1.15s/file][13:22:08] [INFO] Processing audio with duration 00:20.184
+[13:22:08] [INFO] VAD filter removed 00:06.198 of audio
+Tách audio:  30%|██████████████▏                                 | 16/54 [00:18<00:43,  1.14s/file][13:22:09] [INFO] Processing audio with duration 00:20.640
+[13:22:09] [INFO] VAD filter removed 00:06.270 of audio
+Tách audio:  31%|███████████████                                 | 17/54 [00:20<00:41,  1.13s/file][13:22:11] [INFO] Processing audio with duration 00:21.192
+[13:22:11] [INFO] VAD filter removed 00:06.182 of audio
+Tách audio:  33%|████████████████                                | 18/54 [00:21<00:41,  1.15s/file][13:22:12] [INFO] Processing audio with duration 00:22.176
+[13:22:12] [INFO] VAD filter removed 00:06.206 of audio
+Tách audio:  35%|████████████████▉                               | 19/54 [00:22<00:40,  1.16s/file][13:22:13] [INFO] Processing audio with duration 00:19.872
+[13:22:13] [INFO] VAD filter removed 00:06.206 of audio
+Tách audio:  37%|█████████████████▊                              | 20/54 [00:23<00:40,  1.18s/file][13:22:14] [INFO] Processing audio with duration 00:19.368
+[13:22:14] [INFO] VAD filter removed 00:06.342 of audio
+Tách audio:  39%|██████████████████▋                             | 21/54 [00:24<00:38,  1.17s/file][13:22:15] [INFO] Processing audio with duration 00:21.840
+[13:22:15] [INFO] VAD filter removed 00:06.126 of audio
+Tách audio:  41%|███████████████████▌                            | 22/54 [00:25<00:37,  1.17s/file][13:22:16] [INFO] Processing audio with duration 00:21.336
+[13:22:17] [INFO] VAD filter removed 00:06.102 of audio
+Tách audio:  43%|████████████████████▍                           | 23/54 [00:27<00:36,  1.17s/file][13:22:18] [INFO] Processing audio with duration 00:19.176
+[13:22:18] [INFO] VAD filter removed 00:06.246 of audio
+Tách audio:  44%|█████████████████████▎                          | 24/54 [00:28<00:33,  1.13s/file][13:22:19] [INFO] Processing audio with duration 00:21.600
+[13:22:19] [INFO] VAD filter removed 00:06.398 of audio
+Tách audio:  46%|██████████████████████▏                         | 25/54 [00:29<00:32,  1.13s/file][13:22:20] [INFO] Processing audio with duration 00:23.688
+[13:22:20] [INFO] VAD filter removed 00:06.182 of audio
+Tách audio:  48%|███████████████████████                         | 26/54 [00:30<00:32,  1.16s/file][13:22:21] [INFO] Processing audio with duration 00:20.424
+[13:22:21] [INFO] VAD filter removed 00:06.182 of audio
+Tách audio:  50%|████████████████████████                        | 27/54 [00:31<00:31,  1.15s/file][13:22:22] [INFO] Processing audio with duration 00:19.392
+[13:22:22] [INFO] VAD filter removed 00:06.046 of audio
+Tách audio:  52%|████████████████████████▉                       | 28/54 [00:32<00:29,  1.15s/file][13:22:23] [INFO] Processing audio with duration 00:21.528
+[13:22:23] [INFO] VAD filter removed 00:06.198 of audio
+Tách audio:  54%|█████████████████████████▊                      | 29/54 [00:33<00:28,  1.14s/file][13:22:24] [INFO] Processing audio with duration 00:19.368
+[13:22:24] [INFO] VAD filter removed 00:06.214 of audio
+Tách audio:  56%|██████████████████████████▋                     | 30/54 [00:35<00:27,  1.14s/file][13:22:26] [INFO] Processing audio with duration 00:24.312
+[13:22:26] [INFO] VAD filter removed 00:06.102 of audio
+Tách audio:  57%|███████████████████████████▌                    | 31/54 [00:36<00:26,  1.16s/file][13:22:27] [INFO] Processing audio with duration 01:18.660
+[13:22:27] [INFO] VAD filter removed 00:25.678 of audio
+[13:22:29] [INFO] [job-3db9028d-2f51-4ef9-b72d-53328814bb64.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 10/18 câu.
+[13:22:29] [INFO] [job-3db9028d-2f51-4ef9-b72d-53328814bb64.mp3] Nguồn câu: script chuẩn (.txt) -> 9 câu.
+Tách audio:  59%|████████████████████████████▍                   | 32/54 [00:39<00:37,  1.69s/file][13:22:30] [INFO] Processing audio with duration 01:22.230
+[13:22:30] [INFO] VAD filter removed 00:25.696 of audio
+[13:22:32] [INFO] [job-7883bb36-943a-4fb9-a31a-c312e06ecf13.mp3] (rules) Bỏ 2 câu giới thiệu và 4 câu phần câu hỏi, giữ 12/18 câu.
+[13:22:32] [INFO] [job-7883bb36-943a-4fb9-a31a-c312e06ecf13.mp3] Nguồn câu: script chuẩn (.txt) -> 9 câu.
+[13:22:32] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  61%|█████████████████████████████▎                  | 33/54 [00:42<00:42,  2.04s/file][13:22:32] [INFO] Processing audio with duration 01:20.380
+[13:22:33] [INFO] VAD filter removed 00:25.702 of audio
+[13:22:34] [INFO] [job-e997b321-f2ef-4290-b938-8d81c6e09846.wav] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 12/19 câu.
+[13:22:34] [INFO] [job-e997b321-f2ef-4290-b938-8d81c6e09846.wav] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+[13:22:35] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  63%|██████████████████████████████▏                 | 34/54 [00:44<00:45,  2.27s/file][13:22:35] [INFO] Processing audio with duration 01:10.560
+[13:22:36] [INFO] VAD filter removed 00:25.898 of audio
+[13:22:37] [INFO] [job-625e0b02-9147-4dd5-95ee-96af59aa4d87.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 8/16 câu.
+[13:22:37] [INFO] [job-625e0b02-9147-4dd5-95ee-96af59aa4d87.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+[13:22:37] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  65%|███████████████████████████████                 | 35/54 [00:47<00:45,  2.37s/file][13:22:38] [INFO] Processing audio with duration 01:21.370
+[13:22:38] [INFO] VAD filter removed 00:25.668 of audio
+[13:22:41] [INFO] [job-5dd339ea-4210-411d-89c0-7b5110817128.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 10/18 câu.
+[13:22:41] [INFO] [job-5dd339ea-4210-411d-89c0-7b5110817128.mp3] Nguồn câu: script chuẩn (.txt) -> 10 câu.
+[13:22:41] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  67%|████████████████████████████████                | 36/54 [00:50<00:48,  2.69s/file][13:22:41] [INFO] Processing audio with duration 01:13.740
+[13:22:42] [INFO] VAD filter removed 00:25.782 of audio
+[13:22:44] [INFO] [job-2af8e4eb-b5b7-496c-81bc-c7907f09ba43.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 12/20 câu.
+[13:22:44] [INFO] [job-2af8e4eb-b5b7-496c-81bc-c7907f09ba43.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+[13:22:44] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  69%|████████████████████████████████▉               | 37/54 [00:53<00:46,  2.76s/file][13:22:44] [INFO] Processing audio with duration 01:17.913
+[13:22:45] [INFO] VAD filter removed 00:25.731 of audio
+[13:22:46] [INFO] [job-1700b1b4-418b-448c-a0ca-16d0076d0184.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 11/19 câu.
+[13:22:46] [INFO] [job-1700b1b4-418b-448c-a0ca-16d0076d0184.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+Tách audio:  70%|█████████████████████████████████▊              | 38/54 [00:56<00:45,  2.83s/file][13:22:47] [INFO] Processing audio with duration 01:11.460
+[13:22:48] [INFO] VAD filter removed 00:25.742 of audio
+[13:22:49] [INFO] [job-0a9d121f-9d52-405b-ae63-4c94de232fe0.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 11/19 câu.
+[13:22:49] [INFO] [job-0a9d121f-9d52-405b-ae63-4c94de232fe0.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+[13:22:49] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  72%|██████████████████████████████████▋             | 39/54 [00:59<00:42,  2.82s/file][13:22:50] [INFO] Processing audio with duration 01:16.460
+[13:22:50] [INFO] VAD filter removed 00:25.974 of audio
+[13:22:52] [INFO] [job-f3527759-2d87-4591-9165-c71d538486fb.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 12/20 câu.
+[13:22:52] [INFO] [job-f3527759-2d87-4591-9165-c71d538486fb.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+[13:22:52] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  74%|███████████████████████████████████▌            | 40/54 [01:02<00:39,  2.84s/file][13:22:53] [INFO] Processing audio with duration 01:27.980
+[13:22:53] [INFO] VAD filter removed 00:25.910 of audio
+[13:22:56] [INFO] [job-f1e08431-0aee-45ef-a495-f41300344ed9.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 12/20 câu.
+[13:22:56] [INFO] [job-f1e08431-0aee-45ef-a495-f41300344ed9.mp3] Nguồn câu: script chuẩn (.txt) -> 10 câu.
+[13:22:56] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  76%|████████████████████████████████████▍           | 41/54 [01:06<00:42,  3.27s/file][13:22:57] [INFO] Processing audio with duration 01:26.920
+[13:22:58] [INFO] VAD filter removed 00:29.778 of audio
+[13:22:59] [INFO] [job-39165d4a-e32d-4748-ac94-fbb01f9fbb7b.mp3] (rules) Bỏ 1 câu giới thiệu và 7 câu phần câu hỏi, giữ 11/19 câu.
+[13:22:59] [INFO] [job-39165d4a-e32d-4748-ac94-fbb01f9fbb7b.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+[13:22:59] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  78%|█████████████████████████████████████▎          | 42/54 [01:09<00:37,  3.17s/file][13:23:00] [INFO] Processing audio with duration 01:16.988
+[13:23:00] [INFO] VAD filter removed 00:29.702 of audio
+[13:23:02] [INFO] [job-e3c83c70-18f1-4f7a-a9dc-ae1eec5cbc92.mp3] (rules) Bỏ 2 câu giới thiệu và 7 câu phần câu hỏi, giữ 13/22 câu.
+[13:23:02] [INFO] [job-e3c83c70-18f1-4f7a-a9dc-ae1eec5cbc92.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+[13:23:02] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  80%|██████████████████████████████████████▏         | 43/54 [01:12<00:33,  3.05s/file][13:23:03] [INFO] Processing audio with duration 01:33.940
+[13:23:03] [INFO] VAD filter removed 00:29.726 of audio
+[13:23:14] [INFO] [job-668eaf20-5b42-4ecd-b0dc-bc5a501cfb23.mp3] (rules) Bỏ 1 câu giới thiệu và 10 câu phần câu hỏi, giữ 18/29 câu.
+[13:23:14] [WARNING] Không gán được mốc thời gian cho câu, bỏ qua: 'OK.'
+[13:23:14] [WARNING] Không gán được mốc thời gian cho câu, bỏ qua: 'OK.'
+[13:23:14] [INFO] [job-668eaf20-5b42-4ecd-b0dc-bc5a501cfb23.mp3] Nguồn câu: script chuẩn (.txt) -> 18 câu.
+[13:23:14] [INFO] Đã gộp 5 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  81%|███████████████████████████████████████         | 44/54 [01:24<00:56,  5.65s/file][13:23:15] [INFO] Processing audio with duration 01:17.820
+[13:23:15] [INFO] VAD filter removed 00:25.670 of audio
+[13:23:17] [INFO] [job-0f3b63b0-aef3-4152-971d-c3a728a734d1.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 5/12 câu.
+[13:23:17] [INFO] [job-0f3b63b0-aef3-4152-971d-c3a728a734d1.mp3] Nguồn câu: script chuẩn (.txt) -> 5 câu.
+Tách audio:  83%|████████████████████████████████████████        | 45/54 [01:26<00:42,  4.74s/file][13:23:17] [INFO] Processing audio with duration 01:20.982
+[13:23:18] [INFO] VAD filter removed 00:25.696 of audio
+[13:23:19] [INFO] [job-4e019d20-e7ff-4a51-bc78-6a2b47d78cb1.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 6/13 câu.
+[13:23:19] [INFO] [job-4e019d20-e7ff-4a51-bc78-6a2b47d78cb1.mp3] Nguồn câu: script chuẩn (.txt) -> 6 câu.
+Tách audio:  85%|████████████████████████████████████████▉       | 46/54 [01:29<00:32,  4.12s/file][13:23:20] [INFO] Processing audio with duration 01:25.730
+[13:23:20] [INFO] VAD filter removed 00:25.804 of audio
+[13:23:30] [INFO] [job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2.mp3] (rules) Bỏ 1 câu giới thiệu và 8 câu phần câu hỏi, giữ 7/16 câu.
+[13:23:30] [INFO] [job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+[13:23:30] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  87%|█████████████████████████████████████████▊      | 47/54 [01:40<00:42,  6.12s/file][13:23:31] [INFO] Processing audio with duration 01:23.700
+[13:23:31] [INFO] VAD filter removed 00:25.662 of audio
+[13:23:33] [INFO] [job-84f28d57-74bf-4de5-9d8b-b083c3d31d16.wav] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 8/16 câu.
+[13:23:33] [INFO] [job-84f28d57-74bf-4de5-9d8b-b083c3d31d16.wav] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+Tách audio:  89%|██████████████████████████████████████████▋     | 48/54 [01:43<00:31,  5.27s/file][13:23:34] [INFO] Processing audio with duration 01:27.220
+[13:23:34] [INFO] VAD filter removed 00:26.314 of audio
+[13:23:37] [INFO] [job-7fd9de5d-d33b-4ea3-9932-f02cdc7910d6.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 8/15 câu.
+[13:23:37] [INFO] [job-7fd9de5d-d33b-4ea3-9932-f02cdc7910d6.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+[13:23:37] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  91%|███████████████████████████████████████████▌    | 49/54 [01:46<00:23,  4.67s/file][13:23:37] [INFO] Processing audio with duration 01:22.460
+[13:23:38] [INFO] VAD filter removed 00:25.766 of audio
+[13:23:39] [INFO] [job-cffc5878-d7d3-4892-8a98-138b2a4f20cd.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 6/14 câu.
+[13:23:39] [INFO] [job-cffc5878-d7d3-4892-8a98-138b2a4f20cd.mp3] Nguồn câu: script chuẩn (.txt) -> 6 câu.
+Tách audio:  93%|████████████████████████████████████████████▍   | 50/54 [01:49<00:16,  4.10s/file][13:23:40] [INFO] Processing audio with duration 01:24.440
+[13:23:40] [INFO] VAD filter removed 00:25.794 of audio
+[13:23:43] [INFO] [job-b3488712-a2f9-496e-83eb-d39aa73be400.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 8/15 câu.
+[13:23:43] [INFO] [job-b3488712-a2f9-496e-83eb-d39aa73be400.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+Tách audio:  94%|█████████████████████████████████████████████▎  | 51/54 [01:53<00:11,  3.91s/file][13:23:44] [INFO] Processing audio with duration 01:23.840
+[13:23:44] [INFO] VAD filter removed 00:25.770 of audio
+[13:23:46] [INFO] [job-52410384-614f-4f99-b343-798d8213f5ce.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 8/15 câu.
+[13:23:46] [INFO] [job-52410384-614f-4f99-b343-798d8213f5ce.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+Tách audio:  96%|██████████████████████████████████████████████▏ | 52/54 [01:56<00:07,  3.73s/file][13:23:47] [INFO] Processing audio with duration 01:31.360
+[13:23:47] [INFO] VAD filter removed 00:29.706 of audio
+[13:23:59] [INFO] [job-5d2c6ec2-8cf2-4686-9af7-64232836698d.mp3] (rules) Bỏ 1 câu giới thiệu và 15 câu phần câu hỏi, giữ 6/22 câu.
+[13:23:59] [INFO] [job-5d2c6ec2-8cf2-4686-9af7-64232836698d.mp3] Nguồn câu: script chuẩn (.txt) -> 6 câu.
+Tách audio:  98%|███████████████████████████████████████████████ | 53/54 [02:09<00:06,  6.48s/file][13:24:00] [INFO] Processing audio with duration 01:25.480
+[13:24:00] [INFO] VAD filter removed 00:29.714 of audio
+[13:24:02] [INFO] [job-f78d59db-54eb-408c-955d-4a0afcbc0b97.wav] (rules) Bỏ 1 câu giới thiệu và 7 câu phần câu hỏi, giữ 7/15 câu.
+[13:24:02] [INFO] [job-f78d59db-54eb-408c-955d-4a0afcbc0b97.wav] Nguồn câu: script chuẩn (.txt) -> 6 câu.
+Tách audio: 100%|████████████████████████████████████████████████| 54/54 [02:11<00:00,  2.44s/file]
+[13:24:03] [INFO] === XONG: 54/54 file audio, 312 clip -> sheet 'Audio_Segments' trong C:\Users\Admin\OneDrive\PROJECT_TOEIC\Data\Pass TOEIC\Test_6\Test_6_v2_split.xlsx ===
+[13:24:03] [INFO] ################ [7/9] Test_7 ################
+[13:24:03] [INFO] 54 file audio cần tách (Part [1, 2, 3, 4]); thiếu file: 0.
+Tách audio:   0%|                                                         | 0/54 [00:00<?, ?file/s][13:24:03] [INFO] Processing audio with duration 00:22.824
+[13:24:03] [INFO] VAD filter removed 00:05.658 of audio
+[13:24:04] [WARNING] [preview-1793253615107.mp3] Không khớp được script_en của Part 1; dùng cách tách theo nhãn A/B/C/D.
+[13:24:04] [INFO] [preview-1793253615107.mp3] Part 1: giữ 4 clip (đã bỏ 'Number N.' và nhãn A/B/C/D).
+Tách audio:   2%|▉                                                | 1/54 [00:01<01:00,  1.14s/file][13:24:04] [INFO] Processing audio with duration 00:23.616
+[13:24:04] [INFO] VAD filter removed 00:05.586 of audio
+[13:24:05] [WARNING] [preview-1793253621965.mp3] Không khớp được script_en của Part 1; dùng cách tách theo nhãn A/B/C/D.
+[13:24:05] [INFO] [preview-1793253621965.mp3] Part 1: giữ 4 clip (đã bỏ 'Number N.' và nhãn A/B/C/D).
+Tách audio:   4%|█▊                                               | 2/54 [00:02<00:59,  1.15s/file][13:24:05] [INFO] Processing audio with duration 00:23.736
+[13:24:05] [INFO] VAD filter removed 00:05.642 of audio
+[13:24:06] [WARNING] [preview-1793253628440.mp3] Không khớp được script_en của Part 1; dùng cách tách theo nhãn A/B/C/D.
+[13:24:06] [INFO] [preview-1793253628440.mp3] Part 1: giữ 4 clip (đã bỏ 'Number N.' và nhãn A/B/C/D).
+Tách audio:   6%|██▋                                              | 3/54 [00:03<00:58,  1.15s/file][13:24:06] [INFO] Processing audio with duration 00:26.352
+[13:24:06] [INFO] VAD filter removed 00:05.602 of audio
+[13:24:07] [WARNING] [preview-1793253636388.mp3] Không khớp được script_en của Part 1; dùng cách tách theo nhãn A/B/C/D.
+[13:24:07] [INFO] [preview-1793253636388.mp3] Part 1: giữ 4 clip (đã bỏ 'Number N.' và nhãn A/B/C/D).
+Tách audio:   7%|███▋                                             | 4/54 [00:04<00:59,  1.19s/file][13:24:07] [INFO] Processing audio with duration 00:24.360
+[13:24:08] [INFO] VAD filter removed 00:05.626 of audio
+[13:24:08] [WARNING] [preview-1793253642425.mp3] Không khớp được script_en của Part 1; dùng cách tách theo nhãn A/B/C/D.
+[13:24:08] [INFO] [preview-1793253642425.mp3] Part 1: giữ 4 clip (đã bỏ 'Number N.' và nhãn A/B/C/D).
+Tách audio:   9%|████▌                                            | 5/54 [00:05<01:00,  1.22s/file][13:24:09] [INFO] Processing audio with duration 00:28.152
+[13:24:09] [INFO] VAD filter removed 00:05.610 of audio
+[13:24:10] [WARNING] [preview-1793253648414.mp3] Không khớp được script_en của Part 1; dùng cách tách theo nhãn A/B/C/D.
+[13:24:10] [INFO] [preview-1793253648414.mp3] Part 1: giữ 4 clip (đã bỏ 'Number N.' và nhãn A/B/C/D).
+Tách audio:  11%|█████▍                                           | 6/54 [00:07<01:00,  1.27s/file][13:24:10] [INFO] Processing audio with duration 00:19.200
+[13:24:10] [INFO] VAD filter removed 00:06.078 of audio
+Tách audio:  13%|██████▎                                          | 7/54 [00:08<00:56,  1.21s/file][13:24:11] [INFO] Processing audio with duration 00:20.232
+[13:24:11] [INFO] VAD filter removed 00:06.086 of audio
+Tách audio:  15%|███████▎                                         | 8/54 [00:09<00:54,  1.19s/file][13:24:12] [INFO] Processing audio with duration 00:19.200
+[13:24:12] [INFO] VAD filter removed 00:06.014 of audio
+Tách audio:  17%|████████▏                                        | 9/54 [00:10<00:52,  1.16s/file][13:24:13] [INFO] Processing audio with duration 00:21.432
+[13:24:13] [INFO] VAD filter removed 00:06.070 of audio
+Tách audio:  19%|████████▉                                       | 10/54 [00:11<00:50,  1.16s/file][13:24:15] [INFO] Processing audio with duration 00:20.856
+[13:24:15] [INFO] VAD filter removed 00:06.326 of audio
+Tách audio:  20%|█████████▊                                      | 11/54 [00:12<00:49,  1.16s/file][13:24:16] [INFO] Processing audio with duration 00:20.160
+[13:24:16] [INFO] VAD filter removed 00:06.206 of audio
+Tách audio:  22%|██████████▋                                     | 12/54 [00:14<00:47,  1.14s/file][13:24:17] [INFO] Processing audio with duration 00:20.808
+[13:24:17] [INFO] VAD filter removed 00:06.214 of audio
+Tách audio:  24%|███████████▌                                    | 13/54 [00:15<00:46,  1.13s/file][13:24:18] [INFO] Processing audio with duration 00:18.720
+[13:24:18] [INFO] VAD filter removed 00:06.206 of audio
+Tách audio:  26%|████████████▍                                   | 14/54 [00:16<00:44,  1.12s/file][13:24:19] [INFO] Processing audio with duration 00:20.520
+[13:24:19] [INFO] VAD filter removed 00:06.214 of audio
+Tách audio:  28%|█████████████▎                                  | 15/54 [00:17<00:44,  1.13s/file][13:24:20] [INFO] Processing audio with duration 00:18.336
+[13:24:20] [INFO] VAD filter removed 00:06.206 of audio
+Tách audio:  30%|██████████████▏                                 | 16/54 [00:18<00:41,  1.10s/file][13:24:21] [INFO] Processing audio with duration 00:19.152
+[13:24:21] [INFO] VAD filter removed 00:06.190 of audio
+Tách audio:  31%|███████████████                                 | 17/54 [00:19<00:40,  1.09s/file][13:24:22] [INFO] Processing audio with duration 00:21.144
+[13:24:22] [INFO] VAD filter removed 00:06.198 of audio
+Tách audio:  33%|████████████████                                | 18/54 [00:20<00:40,  1.12s/file][13:24:24] [INFO] Processing audio with duration 00:20.088
+[13:24:24] [INFO] VAD filter removed 00:06.198 of audio
+Tách audio:  35%|████████████████▉                               | 19/54 [00:21<00:39,  1.12s/file][13:24:25] [INFO] Processing audio with duration 00:19.944
+[13:24:25] [INFO] VAD filter removed 00:06.214 of audio
+Tách audio:  37%|█████████████████▊                              | 20/54 [00:23<00:38,  1.14s/file][13:24:26] [INFO] Processing audio with duration 00:20.544
+[13:24:26] [INFO] VAD filter removed 00:06.174 of audio
+Tách audio:  39%|██████████████████▋                             | 21/54 [00:24<00:37,  1.14s/file][13:24:27] [INFO] Processing audio with duration 00:19.032
+[13:24:27] [INFO] VAD filter removed 00:06.102 of audio
+Tách audio:  41%|███████████████████▌                            | 22/54 [00:25<00:35,  1.12s/file][13:24:28] [INFO] Processing audio with duration 00:19.536
+[13:24:28] [INFO] VAD filter removed 00:06.190 of audio
+Tách audio:  43%|████████████████████▍                           | 23/54 [00:26<00:34,  1.13s/file][13:24:29] [INFO] Processing audio with duration 00:20.208
+[13:24:29] [INFO] VAD filter removed 00:06.190 of audio
+Tách audio:  44%|█████████████████████▎                          | 24/54 [00:27<00:33,  1.12s/file][13:24:30] [INFO] Processing audio with duration 00:20.976
+[13:24:30] [INFO] VAD filter removed 00:06.190 of audio
+Tách audio:  46%|██████████████████████▏                         | 25/54 [00:28<00:32,  1.13s/file][13:24:31] [INFO] Processing audio with duration 00:20.400
+[13:24:31] [INFO] VAD filter removed 00:06.158 of audio
+Tách audio:  48%|███████████████████████                         | 26/54 [00:29<00:31,  1.14s/file][13:24:33] [INFO] Processing audio with duration 00:19.224
+[13:24:33] [INFO] VAD filter removed 00:06.134 of audio
+Tách audio:  50%|████████████████████████                        | 27/54 [00:30<00:30,  1.12s/file][13:24:34] [INFO] Processing audio with duration 00:21.480
+[13:24:34] [INFO] VAD filter removed 00:06.054 of audio
+Tách audio:  52%|████████████████████████▉                       | 28/54 [00:32<00:29,  1.13s/file][13:24:35] [INFO] Processing audio with duration 00:19.032
+[13:24:35] [INFO] VAD filter removed 00:06.198 of audio
+Tách audio:  54%|█████████████████████████▊                      | 29/54 [00:33<00:27,  1.11s/file][13:24:36] [INFO] Processing audio with duration 00:19.968
+[13:24:36] [INFO] VAD filter removed 00:06.078 of audio
+Tách audio:  56%|██████████████████████████▋                     | 30/54 [00:34<00:26,  1.11s/file][13:24:37] [INFO] Processing audio with duration 00:21.024
+[13:24:37] [INFO] VAD filter removed 00:06.046 of audio
+Tách audio:  57%|███████████████████████████▌                    | 31/54 [00:35<00:26,  1.13s/file][13:24:38] [INFO] Processing audio with duration 01:17.223
+[13:24:38] [INFO] VAD filter removed 00:26.161 of audio
+[13:24:40] [INFO] [job-d1241ed6-a20c-4762-86ae-dc59179e5b2f.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 11/19 câu.
+[13:24:40] [INFO] [job-d1241ed6-a20c-4762-86ae-dc59179e5b2f.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+[13:24:40] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  59%|████████████████████████████▍                   | 32/54 [00:38<00:36,  1.65s/file][13:24:41] [INFO] Processing audio with duration 01:21.120
+[13:24:41] [INFO] VAD filter removed 00:26.026 of audio
+[13:24:43] [INFO] [job-11b97d4b-541d-4435-b9e2-996d77aa1fd2.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 13/21 câu.
+[13:24:43] [INFO] [job-11b97d4b-541d-4435-b9e2-996d77aa1fd2.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+[13:24:43] [INFO] Đã gộp 4 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  61%|█████████████████████████████▎                  | 33/54 [00:41<00:42,  2.04s/file][13:24:44] [INFO] Processing audio with duration 01:17.900
+[13:24:44] [INFO] VAD filter removed 00:25.782 of audio
+[13:24:46] [INFO] [job-ef23d732-52a4-4edd-b0b6-96d32b530b3b.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 10/18 câu.
+[13:24:46] [INFO] [job-ef23d732-52a4-4edd-b0b6-96d32b530b3b.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+[13:24:46] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  63%|██████████████████████████████▏                 | 34/54 [00:44<00:45,  2.29s/file][13:24:47] [INFO] Processing audio with duration 01:17.720
+[13:24:47] [INFO] VAD filter removed 00:25.826 of audio
+[13:24:49] [INFO] [job-d570e56f-fc1c-489a-bd76-f811a67ca82e.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 11/19 câu.
+[13:24:49] [INFO] [job-d570e56f-fc1c-489a-bd76-f811a67ca82e.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+[13:24:49] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  65%|███████████████████████████████                 | 35/54 [00:46<00:46,  2.47s/file][13:24:50] [INFO] Processing audio with duration 01:16.320
+[13:24:50] [INFO] VAD filter removed 00:25.674 of audio
+[13:24:52] [INFO] [job-2c4d4242-43af-4036-80bb-39e622ab5554.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 11/18 câu.
+[13:24:52] [INFO] [job-2c4d4242-43af-4036-80bb-39e622ab5554.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+[13:24:52] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  67%|████████████████████████████████                | 36/54 [00:49<00:46,  2.59s/file][13:24:53] [INFO] Processing audio with duration 01:25.080
+[13:24:53] [INFO] VAD filter removed 00:25.922 of audio
+[13:24:55] [INFO] [job-c6f686fd-b434-4386-8122-8baf0825cffa.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 12/20 câu.
+[13:24:55] [INFO] [job-c6f686fd-b434-4386-8122-8baf0825cffa.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+[13:24:55] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  69%|████████████████████████████████▉               | 37/54 [00:53<00:48,  2.86s/file][13:24:56] [INFO] Processing audio with duration 01:21.710
+[13:24:56] [INFO] VAD filter removed 00:25.720 of audio
+[13:24:58] [INFO] [job-8950bcea-b658-4dfe-bdb9-cbbe638122f6.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 11/19 câu.
+[13:24:58] [INFO] [job-8950bcea-b658-4dfe-bdb9-cbbe638122f6.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+[13:24:58] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  70%|█████████████████████████████████▊              | 38/54 [00:56<00:46,  2.90s/file][13:24:59] [INFO] Processing audio with duration 01:26.100
+[13:24:59] [INFO] VAD filter removed 00:25.982 of audio
+[13:25:02] [INFO] [job-9e5ed92b-71c1-4038-8a0c-3d44b65e0ebf.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 13/21 câu.
+[13:25:02] [INFO] [job-9e5ed92b-71c1-4038-8a0c-3d44b65e0ebf.mp3] Nguồn câu: script chuẩn (.txt) -> 13 câu.
+[13:25:02] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  72%|██████████████████████████████████▋             | 39/54 [00:59<00:46,  3.11s/file][13:25:03] [INFO] Processing audio with duration 01:25.890
+[13:25:03] [INFO] VAD filter removed 00:25.740 of audio
+[13:25:05] [INFO] [job-6a89a0b9-d14a-4195-843c-07d179c31f40.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 18/26 câu.
+[13:25:05] [INFO] [job-6a89a0b9-d14a-4195-843c-07d179c31f40.mp3] Nguồn câu: script chuẩn (.txt) -> 18 câu.
+[13:25:05] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  74%|███████████████████████████████████▌            | 40/54 [01:03<00:46,  3.33s/file][13:25:07] [INFO] Processing audio with duration 01:22.761
+[13:25:07] [INFO] VAD filter removed 00:26.131 of audio
+[13:25:09] [INFO] [job-41deeda8-26d1-4504-bf6e-e24f73c3e44a.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 13/21 câu.
+[13:25:09] [INFO] [job-41deeda8-26d1-4504-bf6e-e24f73c3e44a.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+[13:25:09] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  76%|████████████████████████████████████▍           | 41/54 [01:06<00:42,  3.25s/file][13:25:10] [INFO] Processing audio with duration 01:22.341
+[13:25:10] [INFO] VAD filter removed 00:29.935 of audio
+[13:25:12] [INFO] [job-67577be8-4570-4306-bc5a-f5ab6ff328f1.mp3] (rules) Bỏ 1 câu giới thiệu và 7 câu phần câu hỏi, giữ 11/19 câu.
+[13:25:12] [INFO] [job-67577be8-4570-4306-bc5a-f5ab6ff328f1.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+[13:25:12] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  78%|█████████████████████████████████████▎          | 42/54 [01:09<00:37,  3.10s/file][13:25:12] [INFO] Processing audio with duration 01:27.060
+[13:25:13] [INFO] VAD filter removed 00:29.790 of audio
+[13:25:15] [INFO] [job-29abba40-0c91-4c45-b116-31e6bbc6a17b.mp3] (rules) Bỏ 1 câu giới thiệu và 7 câu phần câu hỏi, giữ 12/20 câu.
+[13:25:15] [INFO] [job-29abba40-0c91-4c45-b116-31e6bbc6a17b.mp3] Nguồn câu: script chuẩn (.txt) -> 13 câu.
+[13:25:15] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  80%|██████████████████████████████████████▏         | 43/54 [01:12<00:33,  3.08s/file][13:25:15] [INFO] Processing audio with duration 01:24.900
+[13:25:16] [INFO] VAD filter removed 00:29.838 of audio
+[13:25:18] [INFO] [job-8e075600-8fa1-4332-98b5-97f0ac049979.mp3] (rules) Bỏ 2 câu giới thiệu và 7 câu phần câu hỏi, giữ 11/20 câu.
+[13:25:18] [WARNING] Không gán được mốc thời gian cho câu, bỏ qua: 'OK.'
+[13:25:18] [INFO] [job-8e075600-8fa1-4332-98b5-97f0ac049979.mp3] Nguồn câu: script chuẩn (.txt) -> 10 câu.
+[13:25:18] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  81%|███████████████████████████████████████         | 44/54 [01:15<00:30,  3.03s/file][13:25:18] [INFO] Processing audio with duration 01:22.300
+[13:25:19] [INFO] VAD filter removed 00:25.926 of audio
+[13:25:20] [INFO] [job-ab879c4b-e941-473c-a101-fb766fb9b6b8.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 3/11 câu.
+[13:25:20] [WARNING] Độ khớp script/Whisper thấp (câu 26%, từ 93%).
+[13:25:20] [WARNING] [job-ab879c4b-e941-473c-a101-fb766fb9b6b8.mp3] Không gán được mốc thời gian cho script chuẩn (.txt). Dùng quy tắc dấu câu.
+[13:25:20] [INFO] [job-ab879c4b-e941-473c-a101-fb766fb9b6b8.mp3] Nguồn câu: rules -> 3 câu.
+Tách audio:  83%|████████████████████████████████████████        | 45/54 [01:17<00:24,  2.74s/file][13:25:20] [INFO] Processing audio with duration 01:31.564
+[13:25:21] [INFO] VAD filter removed 00:25.878 of audio
+[13:25:31] [INFO] [job-1f8b6b28-6792-4c12-925a-8d14b1262d70.mp3] (rules) Bỏ 1 câu giới thiệu và 12 câu phần câu hỏi, giữ 9/22 câu.
+[13:25:31] [INFO] [job-1f8b6b28-6792-4c12-925a-8d14b1262d70.mp3] Nguồn câu: script chuẩn (.txt) -> 9 câu.
+Tách audio:  85%|████████████████████████████████████████▉       | 46/54 [01:28<00:41,  5.23s/file][13:25:32] [INFO] Processing audio with duration 01:25.860
+[13:25:32] [INFO] VAD filter removed 00:25.902 of audio
+[13:25:34] [INFO] [job-a4ec767e-aad9-4846-b499-55c63ca1cda5.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 7/15 câu.
+[13:25:34] [INFO] [job-a4ec767e-aad9-4846-b499-55c63ca1cda5.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+Tách audio:  87%|█████████████████████████████████████████▊      | 47/54 [01:32<00:32,  4.68s/file][13:25:35] [INFO] Processing audio with duration 01:31.120
+[13:25:35] [INFO] VAD filter removed 00:25.722 of audio
+[13:25:44] [INFO] [job-83906248-1f84-49a4-bdc7-0855a9a44601.mp3] (rules) Bỏ 1 câu giới thiệu và 13 câu phần câu hỏi, giữ 6/20 câu.
+[13:25:44] [INFO] [job-83906248-1f84-49a4-bdc7-0855a9a44601.mp3] Nguồn câu: script chuẩn (.txt) -> 6 câu.
+Tách audio:  89%|██████████████████████████████████████████▋     | 48/54 [01:42<00:38,  6.36s/file][13:25:45] [INFO] Processing audio with duration 01:27.630
+[13:25:45] [INFO] VAD filter removed 00:25.752 of audio
+[13:25:48] [INFO] [job-e3d56e61-f151-4158-b9a7-8ee13d6868f3.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 11/19 câu.
+[13:25:48] [INFO] [job-e3d56e61-f151-4158-b9a7-8ee13d6868f3.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+Tách audio:  91%|███████████████████████████████████████████▌    | 49/54 [01:46<00:28,  5.63s/file][13:25:49] [INFO] Processing audio with duration 01:27.560
+[13:25:49] [INFO] VAD filter removed 00:25.650 of audio
+[13:25:52] [INFO] [job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 7/15 câu.
+[13:25:52] [INFO] [job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+Tách audio:  93%|████████████████████████████████████████████▍   | 50/54 [01:49<00:19,  4.96s/file][13:25:52] [INFO] Processing audio with duration 01:27.560
+[13:25:53] [INFO] VAD filter removed 00:25.874 of audio
+[13:26:05] [INFO] [job-fbfaf0c9-1fd4-44aa-a497-329be863aaaa.mp3] (rules) Bỏ 2 câu giới thiệu và 11 câu phần câu hỏi, giữ 8/21 câu.
+[13:26:05] [INFO] [job-fbfaf0c9-1fd4-44aa-a497-329be863aaaa.mp3] Nguồn câu: script chuẩn (.txt) -> 9 câu.
+[13:26:05] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  94%|█████████████████████████████████████████████▎  | 51/54 [02:03<00:22,  7.49s/file][13:26:06] [INFO] Processing audio with duration 01:30.788
+[13:26:06] [INFO] VAD filter removed 00:25.742 of audio
+[13:26:08] [INFO] [job-3ab73088-774c-4a26-bca9-4f49f85ef0dd.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 9/16 câu.
+[13:26:08] [INFO] [job-3ab73088-774c-4a26-bca9-4f49f85ef0dd.mp3] Nguồn câu: script chuẩn (.txt) -> 9 câu.
+Tách audio:  96%|██████████████████████████████████████████████▏ | 52/54 [02:06<00:12,  6.30s/file][13:26:09] [INFO] Processing audio with duration 01:30.620
+[13:26:10] [INFO] VAD filter removed 00:29.766 of audio
+[13:26:12] [INFO] [job-82dbc63b-9923-4870-bbb3-6d656b12aa64.mp3] (rules) Bỏ 1 câu giới thiệu và 7 câu phần câu hỏi, giữ 8/16 câu.
+[13:26:12] [INFO] [job-82dbc63b-9923-4870-bbb3-6d656b12aa64.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+Tách audio:  98%|███████████████████████████████████████████████ | 53/54 [02:10<00:05,  5.49s/file][13:26:13] [INFO] Processing audio with duration 01:31.910
+[13:26:13] [INFO] VAD filter removed 00:29.552 of audio
+[13:26:16] [INFO] [job-ef1822d6-83df-4cb7-b77f-677643c6938a.mp3] (rules) Bỏ 1 câu giới thiệu và 7 câu phần câu hỏi, giữ 8/16 câu.
+[13:26:16] [INFO] [job-ef1822d6-83df-4cb7-b77f-677643c6938a.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+Tách audio: 100%|████████████████████████████████████████████████| 54/54 [02:13<00:00,  2.48s/file]
+[13:26:17] [INFO] === XONG: 54/54 file audio, 329 clip -> sheet 'Audio_Segments' trong C:\Users\Admin\OneDrive\PROJECT_TOEIC\Data\Pass TOEIC\Test_7\Test_7_split.xlsx ===
+[13:26:17] [INFO] ################ [8/9] Test_8 ################
+[13:26:17] [INFO] 54 file audio cần tách (Part [1, 2, 3, 4]); thiếu file: 0.
+Tách audio:   0%|                                                         | 0/54 [00:00<?, ?file/s][13:26:17] [INFO] Processing audio with duration 00:23.520
+[13:26:17] [INFO] VAD filter removed 00:05.714 of audio
+[13:26:18] [WARNING] [preview-1793254506638] Part 1 nên có 4 clip nhưng có 5 — hãy nghe kiểm tra.
+Tách audio:   2%|▉                                                | 1/54 [00:01<01:10,  1.32s/file][13:26:18] [INFO] Processing audio with duration 00:24.000
+[13:26:18] [INFO] VAD filter removed 00:05.592 of audio
+[13:26:19] [WARNING] [preview-1793254511879] Part 1 nên có 4 clip nhưng có 5 — hãy nghe kiểm tra.
+Tách audio:   4%|█▊                                               | 2/54 [00:02<01:04,  1.24s/file][13:26:19] [INFO] Processing audio with duration 00:24.528
+[13:26:20] [INFO] VAD filter removed 00:05.666 of audio
+[13:26:21] [WARNING] [preview-1793254517194] Part 1 nên có 4 clip nhưng có 5 — hãy nghe kiểm tra.
+Tách audio:   6%|██▋                                              | 3/54 [00:03<01:04,  1.26s/file][13:26:21] [INFO] Processing audio with duration 00:25.800
+[13:26:21] [INFO] VAD filter removed 00:05.626 of audio
+[13:26:22] [WARNING] [preview-1793254521691] Part 1 nên có 4 clip nhưng có 5 — hãy nghe kiểm tra.
+Tách audio:   7%|███▋                                             | 4/54 [00:05<01:03,  1.27s/file][13:26:22] [INFO] Processing audio with duration 00:26.064
+[13:26:22] [INFO] VAD filter removed 00:05.602 of audio
+[13:26:23] [WARNING] [preview-1793254527177] Part 1 nên có 4 clip nhưng có 5 — hãy nghe kiểm tra.
+Tách audio:   9%|████▌                                            | 5/54 [00:06<01:03,  1.30s/file][13:26:23] [INFO] Processing audio with duration 00:27.240
+[13:26:23] [INFO] VAD filter removed 00:05.594 of audio
+[13:26:25] [WARNING] [preview-1793254532513] Part 1 nên có 4 clip nhưng có 5 — hãy nghe kiểm tra.
+Tách audio:  11%|█████▍                                           | 6/54 [00:07<01:04,  1.34s/file][13:26:25] [INFO] Processing audio with duration 00:19.008
+[13:26:25] [INFO] VAD filter removed 00:06.142 of audio
+Tách audio:  13%|██████▎                                          | 7/54 [00:08<00:58,  1.25s/file][13:26:26] [INFO] Processing audio with duration 00:19.272
+[13:26:26] [INFO] VAD filter removed 00:06.054 of audio
+Tách audio:  15%|███████▎                                         | 8/54 [00:09<00:55,  1.20s/file][13:26:27] [INFO] Processing audio with duration 00:19.080
+[13:26:27] [INFO] VAD filter removed 00:06.182 of audio
+Tách audio:  17%|████████▏                                        | 9/54 [00:11<00:52,  1.17s/file][13:26:28] [INFO] Processing audio with duration 00:19.632
+[13:26:28] [INFO] VAD filter removed 00:06.222 of audio
+Tách audio:  19%|████████▉                                       | 10/54 [00:12<00:51,  1.17s/file][13:26:29] [INFO] Processing audio with duration 00:19.464
+[13:26:29] [INFO] VAD filter removed 00:06.182 of audio
+Tách audio:  20%|█████████▊                                      | 11/54 [00:13<00:49,  1.16s/file][13:26:30] [INFO] Processing audio with duration 00:18.768
+[13:26:30] [INFO] VAD filter removed 00:06.254 of audio
+Tách audio:  22%|██████████▋                                     | 12/54 [00:14<00:47,  1.14s/file][13:26:31] [INFO] Processing audio with duration 00:19.560
+[13:26:32] [INFO] VAD filter removed 00:06.182 of audio
+Tách audio:  24%|███████████▌                                    | 13/54 [00:15<00:46,  1.13s/file][13:26:33] [INFO] Processing audio with duration 00:19.560
+[13:26:33] [INFO] VAD filter removed 00:06.086 of audio
+Tách audio:  26%|████████████▍                                   | 14/54 [00:16<00:45,  1.14s/file][13:26:34] [INFO] Processing audio with duration 00:20.400
+[13:26:34] [INFO] VAD filter removed 00:06.126 of audio
+Tách audio:  28%|█████████████▎                                  | 15/54 [00:17<00:44,  1.14s/file][13:26:35] [INFO] Processing audio with duration 00:18.768
+[13:26:35] [INFO] VAD filter removed 00:06.222 of audio
+Tách audio:  30%|██████████████▏                                 | 16/54 [00:18<00:42,  1.11s/file][13:26:36] [INFO] Processing audio with duration 00:20.328
+[13:26:36] [INFO] VAD filter removed 00:06.246 of audio
+Tách audio:  31%|███████████████                                 | 17/54 [00:20<00:40,  1.11s/file][13:26:37] [INFO] Processing audio with duration 00:19.512
+[13:26:37] [INFO] VAD filter removed 00:06.038 of audio
+Tách audio:  33%|████████████████                                | 18/54 [00:21<00:40,  1.12s/file][13:26:38] [INFO] Processing audio with duration 00:19.008
+[13:26:38] [INFO] VAD filter removed 00:06.206 of audio
+[13:26:39] [WARNING] Không gán được mốc thời gian cho câu, bỏ qua: 'Twelve thousand dollars.'
+[13:26:39] [WARNING] [preview-1793254602783.mp3] Không khớp được script_en của Part 2; dùng cách tách theo nhãn A/B/C/D.
+[13:26:39] [INFO] [preview-1793254602783.mp3] Part 2: giữ 4 clip (đã bỏ 'Number N.' và nhãn A/B/C/D).
+Tách audio:  35%|████████████████▉                               | 19/54 [00:22<00:38,  1.09s/file][13:26:39] [INFO] Processing audio with duration 00:19.608
+[13:26:39] [INFO] VAD filter removed 00:06.134 of audio
+Tách audio:  37%|█████████████████▊                              | 20/54 [00:23<00:38,  1.12s/file][13:26:40] [INFO] Processing audio with duration 00:19.392
+[13:26:40] [INFO] VAD filter removed 00:06.046 of audio
+Tách audio:  39%|██████████████████▋                             | 21/54 [00:24<00:36,  1.11s/file][13:26:41] [INFO] Processing audio with duration 00:19.056
+[13:26:42] [INFO] VAD filter removed 00:06.286 of audio
+Tách audio:  41%|███████████████████▌                            | 22/54 [00:25<00:35,  1.10s/file][13:26:43] [INFO] Processing audio with duration 00:19.848
+[13:26:43] [INFO] VAD filter removed 00:06.150 of audio
+Tách audio:  43%|████████████████████▍                           | 23/54 [00:26<00:34,  1.11s/file][13:26:44] [INFO] Processing audio with duration 00:19.872
+[13:26:44] [INFO] VAD filter removed 00:06.174 of audio
+Tách audio:  44%|█████████████████████▎                          | 24/54 [00:27<00:33,  1.11s/file][13:26:45] [INFO] Processing audio with duration 00:20.496
+[13:26:45] [INFO] VAD filter removed 00:06.158 of audio
+Tách audio:  46%|██████████████████████▏                         | 25/54 [00:28<00:32,  1.12s/file][13:26:46] [INFO] Processing audio with duration 00:20.640
+[13:26:46] [INFO] VAD filter removed 00:06.046 of audio
+Tách audio:  48%|███████████████████████                         | 26/54 [00:30<00:31,  1.12s/file][13:26:47] [INFO] Processing audio with duration 00:19.968
+[13:26:47] [INFO] VAD filter removed 00:06.206 of audio
+Tách audio:  50%|████████████████████████                        | 27/54 [00:31<00:29,  1.10s/file][13:26:48] [INFO] Processing audio with duration 00:19.560
+[13:26:48] [INFO] VAD filter removed 00:06.246 of audio
+Tách audio:  52%|████████████████████████▉                       | 28/54 [00:32<00:29,  1.12s/file][13:26:49] [INFO] Processing audio with duration 00:19.704
+[13:26:49] [INFO] VAD filter removed 00:06.166 of audio
+Tách audio:  54%|█████████████████████████▊                      | 29/54 [00:33<00:27,  1.10s/file][13:26:50] [INFO] Processing audio with duration 00:17.616
+[13:26:50] [INFO] VAD filter removed 00:06.158 of audio
+Tách audio:  56%|██████████████████████████▋                     | 30/54 [00:34<00:26,  1.12s/file][13:26:52] [INFO] Processing audio with duration 00:19.584
+[13:26:52] [INFO] VAD filter removed 00:06.174 of audio
+Tách audio:  57%|███████████████████████████▌                    | 31/54 [00:35<00:25,  1.11s/file][13:26:53] [INFO] Processing audio with duration 01:21.890
+[13:26:53] [INFO] VAD filter removed 00:25.676 of audio
+[13:26:55] [INFO] [job-4d47475d-f066-46de-9aea-a24a3b966f6b.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 16/24 câu.
+[13:26:55] [INFO] [job-4d47475d-f066-46de-9aea-a24a3b966f6b.mp3] Nguồn câu: script chuẩn (.txt) -> 15 câu.
+[13:26:55] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  59%|████████████████████████████▍                   | 32/54 [00:39<00:41,  1.86s/file][13:26:56] [INFO] Processing audio with duration 01:24.140
+[13:26:56] [INFO] VAD filter removed 00:25.750 of audio
+[13:26:59] [INFO] [job-b50a7ae3-5a36-4ea0-aa14-cd839ee23c30.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 13/21 câu.
+[13:26:59] [INFO] [job-b50a7ae3-5a36-4ea0-aa14-cd839ee23c30.mp3] Nguồn câu: script chuẩn (.txt) -> 14 câu.
+[13:26:59] [INFO] Đã gộp 4 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  61%|█████████████████████████████▎                  | 33/54 [00:42<00:50,  2.39s/file][13:27:00] [INFO] Processing audio with duration 01:23.620
+[13:27:00] [INFO] VAD filter removed 00:25.838 of audio
+[13:27:03] [INFO] [job-3941dbf8-98cd-4039-b8cf-5cf8e57affe7.mp3] (rules) Bỏ 2 câu giới thiệu và 8 câu phần câu hỏi, giữ 13/23 câu.
+[13:27:03] [INFO] [job-3941dbf8-98cd-4039-b8cf-5cf8e57affe7.mp3] Nguồn câu: script chuẩn (.txt) -> 14 câu.
+[13:27:03] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  63%|██████████████████████████████▏                 | 34/54 [00:46<00:55,  2.77s/file][13:27:04] [INFO] Processing audio with duration 01:20.048
+[13:27:04] [INFO] VAD filter removed 00:25.978 of audio
+[13:27:06] [INFO] [job-3c76ec86-f87c-4e7e-87b3-282cdbbb051b.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 14/22 câu.
+[13:27:06] [INFO] [job-3c76ec86-f87c-4e7e-87b3-282cdbbb051b.mp3] Nguồn câu: script chuẩn (.txt) -> 14 câu.
+[13:27:06] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  65%|███████████████████████████████                 | 35/54 [00:49<00:54,  2.88s/file][13:27:07] [INFO] Processing audio with duration 01:26.455
+[13:27:07] [INFO] VAD filter removed 00:25.793 of audio
+[13:27:14] [INFO] [job-08edf09d-1556-440a-b353-e562e934e21b.mp3] (rules) Bỏ 2 câu giới thiệu và 7 câu phần câu hỏi, giữ 10/19 câu.
+[13:27:14] [INFO] [job-08edf09d-1556-440a-b353-e562e934e21b.mp3] Nguồn câu: script chuẩn (.txt) -> 10 câu.
+[13:27:14] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  67%|████████████████████████████████                | 36/54 [00:57<01:20,  4.48s/file][13:27:15] [INFO] Processing audio with duration 01:27.880
+[13:27:15] [INFO] VAD filter removed 00:25.682 of audio
+[13:27:25] [INFO] [job-c6a0d766-73d5-49b4-b759-397f1306a924.mp3] (rules) Bỏ 2 câu giới thiệu và 10 câu phần câu hỏi, giữ 10/22 câu.
+[13:27:25] [INFO] [job-c6a0d766-73d5-49b4-b759-397f1306a924.mp3] Nguồn câu: script chuẩn (.txt) -> 10 câu.
+Tách audio:  69%|████████████████████████████████▉               | 37/54 [01:09<01:51,  6.54s/file][13:27:26] [INFO] Processing audio with duration 01:26.480
+[13:27:26] [INFO] VAD filter removed 00:25.786 of audio
+[13:27:35] [INFO] [job-b5db79cd-ff09-4bca-ada4-50a277a3b31b.mp3] (rules) Bỏ 2 câu giới thiệu và 7 câu phần câu hỏi, giữ 10/19 câu.
+[13:27:35] [INFO] [job-b5db79cd-ff09-4bca-ada4-50a277a3b31b.mp3] Nguồn câu: script chuẩn (.txt) -> 10 câu.
+[13:27:35] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  70%|█████████████████████████████████▊              | 38/54 [01:18<01:57,  7.34s/file][13:27:35] [INFO] Processing audio with duration 01:19.870
+[13:27:36] [INFO] VAD filter removed 00:25.768 of audio
+[13:27:37] [INFO] [job-02a591f2-0ff5-4397-92e0-148109bf9e3d.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 11/19 câu.
+[13:27:37] [INFO] [job-02a591f2-0ff5-4397-92e0-148109bf9e3d.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+[13:27:38] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  72%|██████████████████████████████████▋             | 39/54 [01:21<01:30,  6.02s/file][13:27:38] [INFO] Processing audio with duration 01:23.782
+[13:27:39] [INFO] VAD filter removed 00:25.776 of audio
+[13:27:45] [INFO] [job-bfa1e94e-e6a4-43e1-914e-dd2ada4c4eb7.mp3] (rules) Bỏ 2 câu giới thiệu và 7 câu phần câu hỏi, giữ 14/23 câu.
+[13:27:45] [INFO] [job-bfa1e94e-e6a4-43e1-914e-dd2ada4c4eb7.mp3] Nguồn câu: script chuẩn (.txt) -> 14 câu.
+[13:27:45] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  74%|███████████████████████████████████▌            | 40/54 [01:29<01:33,  6.66s/file][13:27:47] [INFO] Processing audio with duration 01:17.380
+[13:27:47] [INFO] VAD filter removed 00:25.806 of audio
+[13:27:49] [INFO] [job-433e9838-0db1-4c85-86be-39d18f4011b7.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 13/20 câu.
+[13:27:49] [INFO] [job-433e9838-0db1-4c85-86be-39d18f4011b7.mp3] Nguồn câu: script chuẩn (.txt) -> 13 câu.
+[13:27:49] [INFO] Đã gộp 4 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  76%|████████████████████████████████████▍           | 41/54 [01:32<01:12,  5.55s/file][13:27:50] [INFO] Processing audio with duration 01:34.410
+[13:27:50] [INFO] VAD filter removed 00:29.812 of audio
+[13:28:01] [INFO] [job-b35cf80f-1379-40d6-958a-1f3f9ca0749b.mp3] (rules) Bỏ 2 câu giới thiệu và 9 câu phần câu hỏi, giữ 14/25 câu.
+[13:28:01] [INFO] [job-b35cf80f-1379-40d6-958a-1f3f9ca0749b.mp3] Nguồn câu: script chuẩn (.txt) -> 14 câu.
+Tách audio:  78%|█████████████████████████████████████▎          | 42/54 [01:45<01:32,  7.74s/file][13:28:02] [INFO] Processing audio with duration 01:28.366
+[13:28:03] [INFO] VAD filter removed 00:29.944 of audio
+[13:28:05] [INFO] [job-726b3bf3-dac2-4098-b86b-2c795f7cc57d.mp3] (rules) Bỏ 1 câu giới thiệu và 9 câu phần câu hỏi, giữ 14/24 câu.
+[13:28:05] [INFO] [job-726b3bf3-dac2-4098-b86b-2c795f7cc57d.mp3] Nguồn câu: script chuẩn (.txt) -> 14 câu.
+[13:28:05] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  80%|██████████████████████████████████████▏         | 43/54 [01:49<01:12,  6.55s/file][13:28:06] [INFO] Processing audio with duration 01:31.298
+[13:28:06] [INFO] VAD filter removed 00:29.932 of audio
+[13:28:17] [INFO] [job-b4c125b7-09d3-4ba6-8b0a-6a37fa52f8f3.mp3] (rules) Bỏ 1 câu giới thiệu và 13 câu phần câu hỏi, giữ 15/29 câu.
+[13:28:17] [INFO] [job-b4c125b7-09d3-4ba6-8b0a-6a37fa52f8f3.mp3] Nguồn câu: script chuẩn (.txt) -> 15 câu.
+[13:28:17] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  81%|███████████████████████████████████████         | 44/54 [02:00<01:20,  8.10s/file][13:28:18] [INFO] Processing audio with duration 01:24.320
+[13:28:18] [INFO] VAD filter removed 00:25.738 of audio
+[13:28:21] [INFO] [job-60ef7c1c-7468-4019-beb0-eb86c5176706.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 9/17 câu.
+[13:28:21] [INFO] [job-60ef7c1c-7468-4019-beb0-eb86c5176706.mp3] Nguồn câu: script chuẩn (.txt) -> 9 câu.
+Tách audio:  83%|████████████████████████████████████████        | 45/54 [02:04<01:00,  6.77s/file][13:28:22] [INFO] Processing audio with duration 01:31.800
+[13:28:22] [INFO] VAD filter removed 00:25.762 of audio
+[13:28:25] [INFO] [job-9fb3f9c0-060c-4198-999a-c442bc17ab2a.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 8/16 câu.
+[13:28:25] [INFO] [job-9fb3f9c0-060c-4198-999a-c442bc17ab2a.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+Tách audio:  85%|████████████████████████████████████████▉       | 46/54 [02:08<00:47,  5.92s/file][13:28:25] [INFO] Processing audio with duration 01:30.460
+[13:28:26] [INFO] VAD filter removed 00:25.766 of audio
+[13:28:37] [INFO] [job-b50da3fa-dee2-41cb-a634-62cf45f6cf76.mp3] (rules) Bỏ 2 câu giới thiệu và 8 câu phần câu hỏi, giữ 8/18 câu.
+[13:28:37] [INFO] [job-b50da3fa-dee2-41cb-a634-62cf45f6cf76.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+Tách audio:  87%|█████████████████████████████████████████▊      | 47/54 [02:20<00:55,  7.87s/file][13:28:38] [INFO] Processing audio with duration 01:27.023
+[13:28:38] [INFO] VAD filter removed 00:25.881 of audio
+[13:28:40] [INFO] [job-0727b1f8-9290-425d-b51b-c10a423dc3b2.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 8/15 câu.
+[13:28:40] [INFO] [job-0727b1f8-9290-425d-b51b-c10a423dc3b2.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+[13:28:41] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  89%|██████████████████████████████████████████▋     | 48/54 [02:24<00:39,  6.55s/file][13:28:41] [INFO] Processing audio with duration 01:23.800
+[13:28:42] [INFO] VAD filter removed 00:25.858 of audio
+[13:28:43] [INFO] [job-de9031b3-6a59-489e-8755-a4988e3c8a5b.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 6/14 câu.
+[13:28:43] [INFO] [job-de9031b3-6a59-489e-8755-a4988e3c8a5b.mp3] Nguồn câu: script chuẩn (.txt) -> 6 câu.
+Tách audio:  91%|███████████████████████████████████████████▌    | 49/54 [02:27<00:27,  5.44s/file][13:28:44] [INFO] Processing audio with duration 01:28.700
+[13:28:44] [INFO] VAD filter removed 00:25.734 of audio
+[13:28:50] [INFO] [job-03e020eb-4950-4b41-b1dc-1e7e6102b785.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 8/16 câu.
+[13:28:50] [INFO] [job-03e020eb-4950-4b41-b1dc-1e7e6102b785.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+Tách audio:  93%|████████████████████████████████████████████▍   | 50/54 [02:33<00:22,  5.68s/file][13:28:50] [INFO] Processing audio with duration 01:25.530
+[13:28:51] [INFO] VAD filter removed 00:25.764 of audio
+[13:29:01] [INFO] [job-aa201fcd-315f-4460-b368-b759f31dd59e.mp3] (rules) Bỏ 2 câu giới thiệu và 8 câu phần câu hỏi, giữ 8/18 câu.
+[13:29:01] [INFO] [job-aa201fcd-315f-4460-b368-b759f31dd59e.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+[13:29:01] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  94%|█████████████████████████████████████████████▎  | 51/54 [02:44<00:22,  7.40s/file][13:29:02] [INFO] Processing audio with duration 01:27.683
+[13:29:02] [INFO] VAD filter removed 00:25.869 of audio
+[13:29:04] [INFO] [job-67ab6a46-1fa8-401d-a2e9-627403cea0b2.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 8/15 câu.
+[13:29:04] [INFO] [job-67ab6a46-1fa8-401d-a2e9-627403cea0b2.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+Tách audio:  96%|██████████████████████████████████████████████▏ | 52/54 [02:48<00:12,  6.22s/file][13:29:05] [INFO] Processing audio with duration 01:32.303
+[13:29:06] [INFO] VAD filter removed 00:29.945 of audio
+[13:29:08] [INFO] [job-924dd807-969b-46cc-8cdb-416c4be2cd58.mp3] (rules) Bỏ 2 câu giới thiệu và 7 câu phần câu hỏi, giữ 8/17 câu.
+[13:29:08] [INFO] [job-924dd807-969b-46cc-8cdb-416c4be2cd58.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+Tách audio:  98%|███████████████████████████████████████████████ | 53/54 [02:51<00:05,  5.41s/file][13:29:09] [INFO] Processing audio with duration 01:29.719
+[13:29:09] [INFO] VAD filter removed 00:30.317 of audio
+[13:29:11] [INFO] [job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409.mp3] (rules) Bỏ 1 câu giới thiệu và 7 câu phần câu hỏi, giữ 5/13 câu.
+[13:29:11] [INFO] [job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+Tách audio: 100%|████████████████████████████████████████████████| 54/54 [02:55<00:00,  3.24s/file]
+[13:29:12] [INFO] === XONG: 54/54 file audio, 348 clip -> sheet 'Audio_Segments' trong C:\Users\Admin\OneDrive\PROJECT_TOEIC\Data\Pass TOEIC\Test_8\Test_8_split.xlsx ===
+[13:29:12] [INFO] ################ [9/9] Test_9 ################
+[13:29:12] [INFO] 54 file audio cần tách (Part [1, 2, 3, 4]); thiếu file: 0.
+Tách audio:   0%|                                                         | 0/54 [00:00<?, ?file/s][13:29:13] [INFO] Processing audio with duration 00:23.568
+[13:29:13] [INFO] VAD filter removed 00:05.634 of audio
+[13:29:14] [WARNING] [preview-1793255166358] Part 1 nên có 4 clip nhưng có 5 — hãy nghe kiểm tra.
+Tách audio:   2%|▉                                                | 1/54 [00:01<01:03,  1.20s/file][13:29:14] [INFO] Processing audio with duration 00:24.768
+[13:29:14] [INFO] VAD filter removed 00:05.586 of audio
+[13:29:15] [WARNING] [preview-1793255170535] Part 1 nên có 4 clip nhưng có 5 — hãy nghe kiểm tra.
+Tách audio:   4%|█▊                                               | 2/54 [00:02<01:03,  1.23s/file][13:29:15] [INFO] Processing audio with duration 00:23.160
+[13:29:15] [INFO] VAD filter removed 00:05.610 of audio
+[13:29:16] [WARNING] [preview-1793255174724] Part 1 nên có 4 clip nhưng có 5 — hãy nghe kiểm tra.
+Tách audio:   6%|██▋                                              | 3/54 [00:03<01:03,  1.24s/file][13:29:16] [INFO] Processing audio with duration 00:24.600
+[13:29:16] [INFO] VAD filter removed 00:05.610 of audio
+[13:29:17] [WARNING] [preview-1793255178366] Part 1 nên có 4 clip nhưng có 5 — hãy nghe kiểm tra.
+Tách audio:   7%|███▋                                             | 4/54 [00:04<01:02,  1.25s/file][13:29:18] [INFO] Processing audio with duration 00:26.592
+[13:29:18] [INFO] VAD filter removed 00:05.650 of audio
+[13:29:19] [WARNING] [preview-1793255183199] Part 1 nên có 4 clip nhưng có 5 — hãy nghe kiểm tra.
+Tách audio:   9%|████▌                                            | 5/54 [00:06<01:03,  1.30s/file][13:29:19] [INFO] Processing audio with duration 00:26.640
+[13:29:19] [INFO] VAD filter removed 00:05.634 of audio
+[13:29:20] [WARNING] [preview-1793255188001] Part 1 nên có 4 clip nhưng có 5 — hãy nghe kiểm tra.
+Tách audio:  11%|█████▍                                           | 6/54 [00:07<01:03,  1.32s/file][13:29:20] [INFO] Processing audio with duration 00:21.168
+[13:29:20] [INFO] VAD filter removed 00:06.126 of audio
+Tách audio:  13%|██████▎                                          | 7/54 [00:08<00:59,  1.26s/file][13:29:21] [INFO] Processing audio with duration 00:19.080
+[13:29:21] [INFO] VAD filter removed 00:06.214 of audio
+Tách audio:  15%|███████▎                                         | 8/54 [00:09<00:56,  1.22s/file][13:29:23] [INFO] Processing audio with duration 00:18.192
+[13:29:23] [INFO] VAD filter removed 00:06.190 of audio
+Tách audio:  17%|████████▏                                        | 9/54 [00:11<00:52,  1.18s/file][13:29:24] [INFO] Processing audio with duration 00:19.920
+[13:29:24] [INFO] VAD filter removed 00:06.030 of audio
+Tách audio:  19%|████████▉                                       | 10/54 [00:12<00:50,  1.16s/file][13:29:25] [INFO] Processing audio with duration 00:19.680
+[13:29:25] [INFO] VAD filter removed 00:06.206 of audio
+Tách audio:  20%|█████████▊                                      | 11/54 [00:13<00:49,  1.15s/file][13:29:26] [INFO] Processing audio with duration 00:19.296
+[13:29:26] [INFO] VAD filter removed 00:06.270 of audio
+Tách audio:  22%|██████████▋                                     | 12/54 [00:14<00:48,  1.15s/file][13:29:27] [INFO] Processing audio with duration 00:20.112
+[13:29:27] [INFO] VAD filter removed 00:06.062 of audio
+Tách audio:  24%|███████████▌                                    | 13/54 [00:15<00:46,  1.13s/file][13:29:28] [INFO] Processing audio with duration 00:19.488
+[13:29:28] [INFO] VAD filter removed 00:06.206 of audio
+Tách audio:  26%|████████████▍                                   | 14/54 [00:16<00:44,  1.10s/file][13:29:29] [INFO] Processing audio with duration 00:19.704
+[13:29:29] [INFO] VAD filter removed 00:06.166 of audio
+Tách audio:  28%|█████████████▎                                  | 15/54 [00:17<00:42,  1.09s/file][13:29:30] [INFO] Processing audio with duration 00:19.224
+[13:29:30] [INFO] VAD filter removed 00:06.166 of audio
+Tách audio:  30%|██████████████▏                                 | 16/54 [00:18<00:41,  1.09s/file][13:29:31] [INFO] Processing audio with duration 00:21.432
+[13:29:31] [INFO] VAD filter removed 00:06.134 of audio
+Tách audio:  31%|███████████████                                 | 17/54 [00:19<00:40,  1.09s/file][13:29:32] [INFO] Processing audio with duration 00:19.056
+[13:29:32] [INFO] VAD filter removed 00:06.158 of audio
+Tách audio:  33%|████████████████                                | 18/54 [00:20<00:39,  1.08s/file][13:29:33] [INFO] Processing audio with duration 00:20.088
+[13:29:33] [INFO] VAD filter removed 00:06.262 of audio
+Tách audio:  35%|████████████████▉                               | 19/54 [00:22<00:38,  1.11s/file][13:29:35] [INFO] Processing audio with duration 00:19.440
+[13:29:35] [INFO] VAD filter removed 00:06.254 of audio
+Tách audio:  37%|█████████████████▊                              | 20/54 [00:23<00:37,  1.11s/file][13:29:36] [INFO] Processing audio with duration 00:20.712
+[13:29:36] [INFO] VAD filter removed 00:06.182 of audio
+Tách audio:  39%|██████████████████▋                             | 21/54 [00:24<00:37,  1.13s/file][13:29:37] [INFO] Processing audio with duration 00:20.400
+[13:29:37] [INFO] VAD filter removed 00:06.126 of audio
+Tách audio:  41%|███████████████████▌                            | 22/54 [00:25<00:36,  1.14s/file][13:29:38] [INFO] Processing audio with duration 00:20.952
+[13:29:38] [INFO] VAD filter removed 00:06.230 of audio
+Tách audio:  43%|████████████████████▍                           | 23/54 [00:26<00:35,  1.14s/file][13:29:39] [INFO] Processing audio with duration 00:19.392
+[13:29:39] [INFO] VAD filter removed 00:06.174 of audio
+Tách audio:  44%|█████████████████████▎                          | 24/54 [00:27<00:33,  1.13s/file][13:29:40] [INFO] Processing audio with duration 00:20.544
+[13:29:40] [INFO] VAD filter removed 00:06.238 of audio
+Tách audio:  46%|██████████████████████▏                         | 25/54 [00:28<00:32,  1.11s/file][13:29:41] [INFO] Processing audio with duration 00:20.568
+[13:29:41] [INFO] VAD filter removed 00:06.070 of audio
+Tách audio:  48%|███████████████████████                         | 26/54 [00:29<00:31,  1.11s/file][13:29:42] [INFO] Processing audio with duration 00:19.560
+[13:29:43] [INFO] VAD filter removed 00:06.054 of audio
+Tách audio:  50%|████████████████████████                        | 27/54 [00:31<00:30,  1.14s/file][13:29:44] [INFO] Processing audio with duration 00:19.992
+[13:29:44] [INFO] VAD filter removed 00:06.198 of audio
+Tách audio:  52%|████████████████████████▉                       | 28/54 [00:32<00:29,  1.13s/file][13:29:45] [INFO] Processing audio with duration 00:18.936
+[13:29:45] [INFO] VAD filter removed 00:06.166 of audio
+Tách audio:  54%|█████████████████████████▊                      | 29/54 [00:33<00:28,  1.12s/file][13:29:46] [INFO] Processing audio with duration 00:19.704
+[13:29:46] [INFO] VAD filter removed 00:06.038 of audio
+Tách audio:  56%|██████████████████████████▋                     | 30/54 [00:34<00:26,  1.11s/file][13:29:47] [INFO] Processing audio with duration 00:20.784
+[13:29:47] [INFO] VAD filter removed 00:06.158 of audio
+Tách audio:  57%|███████████████████████████▌                    | 31/54 [00:35<00:25,  1.11s/file][13:29:48] [INFO] Processing audio with duration 01:17.700
+[13:29:48] [INFO] VAD filter removed 00:25.806 of audio
+[13:29:50] [INFO] [job-3035d4ea-1f0b-4a66-a58b-c64ec36cb989.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 13/21 câu.
+[13:29:50] [INFO] [job-3035d4ea-1f0b-4a66-a58b-c64ec36cb989.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+[13:29:50] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  59%|████████████████████████████▍                   | 32/54 [00:38<00:36,  1.68s/file][13:29:51] [INFO] Processing audio with duration 01:22.330
+[13:29:51] [INFO] VAD filter removed 00:25.796 of audio
+[13:29:54] [INFO] [job-1367e7c4-f35a-4881-b4ec-97a985f45c3c.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 14/22 câu.
+[13:29:54] [INFO] [job-1367e7c4-f35a-4881-b4ec-97a985f45c3c.mp3] Nguồn câu: script chuẩn (.txt) -> 14 câu.
+[13:29:54] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  61%|█████████████████████████████▎                  | 33/54 [00:42<00:48,  2.30s/file][13:29:55] [INFO] Processing audio with duration 01:30.851
+[13:29:55] [INFO] VAD filter removed 00:25.677 of audio
+[13:29:58] [INFO] [job-a3446db0-8d20-4a32-8b4d-9fd218a6a073.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 16/24 câu.
+[13:29:58] [INFO] [job-a3446db0-8d20-4a32-8b4d-9fd218a6a073.mp3] Nguồn câu: script chuẩn (.txt) -> 17 câu.
+[13:29:58] [INFO] Đã gộp 5 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  63%|██████████████████████████████▏                 | 34/54 [00:46<00:55,  2.76s/file][13:29:59] [INFO] Processing audio with duration 01:30.200
+[13:29:59] [INFO] VAD filter removed 00:25.858 of audio
+[13:30:01] [INFO] [job-1e9f1c1c-bfc3-4c17-a766-6a33b9b0e99a.mp3] (rules) Bỏ 2 câu giới thiệu và 8 câu phần câu hỏi, giữ 13/23 câu.
+[13:30:01] [INFO] [job-1e9f1c1c-bfc3-4c17-a766-6a33b9b0e99a.mp3] Nguồn câu: script chuẩn (.txt) -> 14 câu.
+[13:30:02] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  65%|███████████████████████████████                 | 35/54 [00:49<00:58,  3.08s/file][13:30:03] [INFO] Processing audio with duration 01:22.270
+[13:30:03] [INFO] VAD filter removed 00:25.768 of audio
+[13:30:05] [INFO] [job-3fd57e23-d755-4196-aa32-66bd0dc3580d.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 15/23 câu.
+[13:30:05] [WARNING] Không gán được mốc thời gian cho câu, bỏ qua: 'OK.'
+[13:30:05] [INFO] [job-3fd57e23-d755-4196-aa32-66bd0dc3580d.mp3] Nguồn câu: script chuẩn (.txt) -> 14 câu.
+[13:30:05] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  67%|████████████████████████████████                | 36/54 [00:53<00:55,  3.08s/file][13:30:06] [INFO] Processing audio with duration 01:21.470
+[13:30:06] [INFO] VAD filter removed 00:25.832 of audio
+[13:30:08] [INFO] [job-b39fdb99-3acb-41e7-af9f-b87272226ec3.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 10/18 câu.
+[13:30:08] [INFO] [job-b39fdb99-3acb-41e7-af9f-b87272226ec3.mp3] Nguồn câu: script chuẩn (.txt) -> 11 câu.
+[13:30:08] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  69%|████████████████████████████████▉               | 37/54 [00:55<00:51,  3.02s/file][13:30:09] [INFO] Processing audio with duration 01:17.620
+[13:30:09] [INFO] VAD filter removed 00:25.822 of audio
+[13:30:10] [INFO] [job-ff493820-6571-4d72-817c-7196947cad62.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 11/19 câu.
+[13:30:10] [INFO] [job-ff493820-6571-4d72-817c-7196947cad62.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+[13:30:10] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  70%|█████████████████████████████████▊              | 38/54 [00:58<00:47,  2.98s/file][13:30:11] [INFO] Processing audio with duration 01:22.178
+[13:30:12] [INFO] VAD filter removed 00:25.964 of audio
+[13:30:13] [INFO] [job-6fe38d94-5cf5-4a98-859c-3b19d95c87eb.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 13/21 câu.
+[13:30:13] [INFO] [job-6fe38d94-5cf5-4a98-859c-3b19d95c87eb.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+[13:30:13] [INFO] Đã gộp 3 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  72%|██████████████████████████████████▋             | 39/54 [01:01<00:44,  2.95s/file][13:30:14] [INFO] Processing audio with duration 01:23.546
+[13:30:14] [INFO] VAD filter removed 00:25.860 of audio
+[13:30:17] [INFO] [job-d206d9d3-ad88-43df-a319-d4d218797fa1.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 16/24 câu.
+[13:30:17] [INFO] [job-d206d9d3-ad88-43df-a319-d4d218797fa1.mp3] Nguồn câu: script chuẩn (.txt) -> 14 câu.
+[13:30:17] [INFO] Đã gộp 4 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  74%|███████████████████████████████████▌            | 40/54 [01:05<00:43,  3.12s/file][13:30:18] [INFO] Processing audio with duration 01:24.853
+[13:30:18] [INFO] VAD filter removed 00:25.759 of audio
+[13:30:20] [INFO] [job-76dc5b40-8af1-408a-9b53-a2818c657d18.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 14/22 câu.
+[13:30:20] [INFO] [job-76dc5b40-8af1-408a-9b53-a2818c657d18.mp3] Nguồn câu: script chuẩn (.txt) -> 14 câu.
+[13:30:20] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  76%|████████████████████████████████████▍           | 41/54 [01:08<00:43,  3.32s/file][13:30:22] [INFO] Processing audio with duration 01:33.128
+[13:30:22] [INFO] VAD filter removed 00:29.906 of audio
+[13:30:24] [INFO] [job-b4a70fb2-1fbe-4caa-bfa5-e26b62c0eca3.mp3] (rules) Bỏ 2 câu giới thiệu và 7 câu phần câu hỏi, giữ 12/21 câu.
+[13:30:24] [INFO] [job-b4a70fb2-1fbe-4caa-bfa5-e26b62c0eca3.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+[13:30:24] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  78%|█████████████████████████████████████▎          | 42/54 [01:12<00:40,  3.39s/file][13:30:25] [INFO] Processing audio with duration 01:31.115
+[13:30:25] [INFO] VAD filter removed 00:30.465 of audio
+[13:30:36] [INFO] [job-61c5a5a2-b828-44b3-b302-0462a8dad837.mp3] (rules) Bỏ 2 câu giới thiệu và 14 câu phần câu hỏi, giữ 13/29 câu.
+[13:30:36] [INFO] [job-61c5a5a2-b828-44b3-b302-0462a8dad837.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+[13:30:36] [INFO] Đã gộp 2 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  80%|██████████████████████████████████████▏         | 43/54 [01:24<01:04,  5.89s/file][13:30:37] [INFO] Processing audio with duration 01:28.451
+[13:30:37] [INFO] VAD filter removed 00:29.901 of audio
+[13:30:39] [INFO] [job-e2b7256c-e372-4645-ab4e-19ba9d2958b4.mp3] (rules) Bỏ 1 câu giới thiệu và 7 câu phần câu hỏi, giữ 10/18 câu.
+[13:30:39] [INFO] [job-e2b7256c-e372-4645-ab4e-19ba9d2958b4.mp3] Nguồn câu: script chuẩn (.txt) -> 12 câu.
+Tách audio:  81%|███████████████████████████████████████         | 44/54 [01:27<00:50,  5.07s/file][13:30:40] [INFO] Processing audio with duration 01:26.640
+[13:30:40] [INFO] VAD filter removed 00:25.754 of audio
+[13:30:43] [INFO] [job-eb142f76-10b8-4829-b8e6-47d5cfca63cf.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 7/15 câu.
+[13:30:43] [INFO] [job-eb142f76-10b8-4829-b8e6-47d5cfca63cf.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+Tách audio:  83%|████████████████████████████████████████        | 45/54 [01:30<00:40,  4.55s/file][13:30:43] [INFO] Processing audio with duration 01:34.492
+[13:30:44] [INFO] VAD filter removed 00:25.766 of audio
+[13:30:55] [INFO] [job-b42fc394-018f-4343-bf72-c683a9d02afa.mp3] (rules) Bỏ 2 câu giới thiệu và 12 câu phần câu hỏi, giữ 7/21 câu.
+[13:30:55] [INFO] [job-b42fc394-018f-4343-bf72-c683a9d02afa.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+Tách audio:  85%|████████████████████████████████████████▉       | 46/54 [01:42<00:54,  6.83s/file][13:30:55] [INFO] Processing audio with duration 01:33.140
+[13:30:56] [INFO] VAD filter removed 00:25.790 of audio
+[13:30:58] [INFO] [job-d4767efd-c86c-4e6a-9b35-a974513ae53b.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 8/15 câu.
+[13:30:58] [INFO] [job-d4767efd-c86c-4e6a-9b35-a974513ae53b.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+[13:30:58] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  87%|█████████████████████████████████████████▊      | 47/54 [01:46<00:40,  5.81s/file][13:30:59] [INFO] Processing audio with duration 01:32.060
+[13:30:59] [INFO] VAD filter removed 00:25.670 of audio
+[13:31:10] [INFO] [job-85347e3c-9530-4456-bfee-ae5e640c7893.mp3] (rules) Bỏ 2 câu giới thiệu và 9 câu phần câu hỏi, giữ 9/20 câu.
+[13:31:10] [INFO] [job-85347e3c-9530-4456-bfee-ae5e640c7893.mp3] Nguồn câu: script chuẩn (.txt) -> 9 câu.
+Tách audio:  89%|██████████████████████████████████████████▋     | 48/54 [01:58<00:46,  7.70s/file][13:31:11] [INFO] Processing audio with duration 01:27.860
+[13:31:11] [INFO] VAD filter removed 00:25.726 of audio
+[13:31:14] [INFO] [job-948edec6-ed02-4c99-b272-31cab4d82a41.mp3] (rules) Bỏ 2 câu giới thiệu và 6 câu phần câu hỏi, giữ 7/15 câu.
+[13:31:14] [INFO] [job-948edec6-ed02-4c99-b272-31cab4d82a41.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+[13:31:14] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  91%|███████████████████████████████████████████▌    | 49/54 [02:01<00:31,  6.40s/file][13:31:14] [INFO] Processing audio with duration 01:26.667
+[13:31:15] [INFO] VAD filter removed 00:25.845 of audio
+[13:31:17] [INFO] [job-5e1595e6-f82e-4e62-a77b-aa8280ab07c0.mp3] (rules) Bỏ 2 câu giới thiệu và 8 câu phần câu hỏi, giữ 7/17 câu.
+[13:31:17] [INFO] [job-5e1595e6-f82e-4e62-a77b-aa8280ab07c0.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+Tách audio:  93%|████████████████████████████████████████████▍   | 50/54 [02:05<00:22,  5.50s/file][13:31:18] [INFO] Processing audio with duration 01:17.500
+[13:31:18] [INFO] VAD filter removed 00:25.734 of audio
+[13:31:20] [INFO] [job-e3d26ca1-ae06-4e92-931c-a0723e56ff2b.mp3] (rules) Bỏ 1 câu giới thiệu và 6 câu phần câu hỏi, giữ 7/14 câu.
+[13:31:20] [INFO] [job-e3d26ca1-ae06-4e92-931c-a0723e56ff2b.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+[13:31:20] [INFO] Đã gộp 1 câu quá ngắn (<= 2 từ) vào câu kề bên.
+Tách audio:  94%|█████████████████████████████████████████████▎  | 51/54 [02:07<00:13,  4.64s/file][13:31:20] [INFO] Processing audio with duration 01:29.235
+[13:31:21] [INFO] VAD filter removed 00:25.789 of audio
+[13:31:31] [INFO] [job-ab01e03b-a92b-4582-b07a-da19ed18d131.mp3] (rules) Bỏ 2 câu giới thiệu và 8 câu phần câu hỏi, giữ 8/18 câu.
+[13:31:31] [INFO] [job-ab01e03b-a92b-4582-b07a-da19ed18d131.mp3] Nguồn câu: script chuẩn (.txt) -> 8 câu.
+Tách audio:  96%|██████████████████████████████████████████████▏ | 52/54 [02:19<00:13,  6.61s/file][13:31:32] [INFO] Processing audio with duration 01:30.820
+[13:31:32] [INFO] VAD filter removed 00:29.774 of audio
+[13:31:42] [INFO] [job-9df22364-a559-4e28-851c-f752f1d111b9.mp3] (rules) Bỏ 1 câu giới thiệu và 13 câu phần câu hỏi, giữ 7/21 câu.
+[13:31:42] [INFO] [job-9df22364-a559-4e28-851c-f752f1d111b9.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+Tách audio:  98%|███████████████████████████████████████████████ | 53/54 [02:30<00:08,  8.06s/file][13:31:43] [INFO] Processing audio with duration 01:32.540
+[13:31:43] [INFO] VAD filter removed 00:29.702 of audio
+[13:31:54] [INFO] [job-2b9cb026-b532-4e9c-bd6d-e5766ad98e0e.mp3] (rules) Bỏ 1 câu giới thiệu và 11 câu phần câu hỏi, giữ 7/19 câu.
+[13:31:54] [INFO] [job-2b9cb026-b532-4e9c-bd6d-e5766ad98e0e.mp3] Nguồn câu: script chuẩn (.txt) -> 7 câu.
+Tách audio: 100%|████████████████████████████████████████████████| 54/54 [02:42<00:00,  3.00s/file]
+[13:31:55] [INFO] === XONG: 54/54 file audio, 345 clip -> sheet 'Audio_Segments' trong C:\Users\Admin\OneDrive\PROJECT_TOEIC\Data\Pass TOEIC\Test_9\Test_9_split.xlsx ===
+[13:31:55] [INFO] ================ TỔNG KẾT ================
+[13:31:55] [INFO]   [OK       ] Test_10\Test_10.xlsx
+[13:31:55] [INFO]   [OK       ] Test_2\Test_2.xlsx
+[13:31:55] [INFO]   [OK       ] Test_3\Test_3.xlsx
+[13:31:55] [INFO]   [OK       ] Test_4\Test_4.xlsx
+[13:31:55] [INFO]   [CÒN THIẾU] Test_5\Test_5.xlsx
+[13:31:55] [INFO]   [OK       ] Test_6\Test_6_v2.xlsx
+[13:31:55] [INFO]   [OK       ] Test_7\Test_7.xlsx
+[13:31:55] [INFO]   [OK       ] Test_8\Test_8.xlsx
+[13:31:55] [INFO]   [OK       ] Test_9\Test_9.xlsx

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793253680982_s01",
+    "clip_audio": "audio_split/preview-1793253680982/preview-1793253680982_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "They're putting up a crane right behind our building.",
+    "start_sec": 2.02,
+    "end_sec": 4.36,
+    "duration_sec": 2.34,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793253680982_s02",
+    "clip_audio": "audio_split/preview-1793253680982/preview-1793253680982_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "I saw a crane by the lake.",
+    "start_sec": 6.0,
+    "end_sec": 7.36,
+    "duration_sec": 1.36,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793253680982_s03",
+    "clip_audio": "audio_split/preview-1793253680982/preview-1793253680982_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Steel beams and concrete.",
+    "start_sec": 9.42,
+    "end_sec": 10.98,
+    "duration_sec": 1.56,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793253680982_s04",
+    "clip_audio": "audio_split/preview-1793253680982/preview-1793253680982_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "That explains the noise this morning.",
+    "start_sec": 13.36,
+    "end_sec": 14.97,
+    "duration_sec": 1.61,
+    "text_source": "script_excel"
+  }
+]

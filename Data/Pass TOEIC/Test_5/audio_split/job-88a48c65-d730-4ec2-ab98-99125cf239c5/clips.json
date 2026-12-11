@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-88a48c65-d730-4ec2-ab98-99125cf239c5_s01",
+    "clip_audio": "audio_split/job-88a48c65-d730-4ec2-ab98-99125cf239c5/job-88a48c65-d730-4ec2-ab98-99125cf239c5_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Hello. You've reached the communications team at Radio Brackton, the home of our weekly program about local businesses.",
+    "start_sec": 5.82,
+    "end_sec": 14.24,
+    "duration_sec": 8.42,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-88a48c65-d730-4ec2-ab98-99125cf239c5_s02",
+    "clip_audio": "audio_split/job-88a48c65-d730-4ec2-ab98-99125cf239c5/job-88a48c65-d730-4ec2-ab98-99125cf239c5_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "If you're calling because you'd like to name the shop you enjoy most, we'd love to hear about it!",
+    "start_sec": 15.15,
+    "end_sec": 20.52,
+    "duration_sec": 5.37,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-88a48c65-d730-4ec2-ab98-99125cf239c5_s03",
+    "clip_audio": "audio_split/job-88a48c65-d730-4ec2-ab98-99125cf239c5/job-88a48c65-d730-4ec2-ab98-99125cf239c5_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "To record your recommendation, please press one.",
+    "start_sec": 21.36,
+    "end_sec": 24.5,
+    "duration_sec": 3.14,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-88a48c65-d730-4ec2-ab98-99125cf239c5_s04",
+    "clip_audio": "audio_split/job-88a48c65-d730-4ec2-ab98-99125cf239c5/job-88a48c65-d730-4ec2-ab98-99125cf239c5_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Please note: it is necessary to call during business hours.",
+    "start_sec": 25.34,
+    "end_sec": 29.3,
+    "duration_sec": 3.96,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-88a48c65-d730-4ec2-ab98-99125cf239c5_s05",
+    "clip_audio": "audio_split/job-88a48c65-d730-4ec2-ab98-99125cf239c5/job-88a48c65-d730-4ec2-ab98-99125cf239c5_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Our recording line is closed overnight, so if you're calling late, please try again in the morning.",
+    "start_sec": 30.0,
+    "end_sec": 36.14,
+    "duration_sec": 6.14,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-88a48c65-d730-4ec2-ab98-99125cf239c5_s06",
+    "clip_audio": "audio_split/job-88a48c65-d730-4ec2-ab98-99125cf239c5/job-88a48c65-d730-4ec2-ab98-99125cf239c5_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Finally, the usual review process takes about two weeks, with longer delays expected around the town's annual summer festival.",
+    "start_sec": 37.3,
+    "end_sec": 46.34,
+    "duration_sec": 9.04,
+    "text_source": "script_excel"
+  }
+]

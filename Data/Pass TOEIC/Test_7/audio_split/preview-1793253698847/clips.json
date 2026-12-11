@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793253698847_s01",
+    "clip_audio": "audio_split/preview-1793253698847/preview-1793253698847_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Could you supervise the history exam on Monday morning?",
+    "start_sec": 2.02,
+    "end_sec": 4.76,
+    "duration_sec": 2.74,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793253698847_s02",
+    "clip_audio": "audio_split/preview-1793253698847/preview-1793253698847_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The party was a big surprise.",
+    "start_sec": 6.45,
+    "end_sec": 7.98,
+    "duration_sec": 1.53,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793253698847_s03",
+    "clip_audio": "audio_split/preview-1793253698847/preview-1793253698847_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I'm teaching a class at that time.",
+    "start_sec": 10.22,
+    "end_sec": 11.85,
+    "duration_sec": 1.63,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793253698847_s04",
+    "clip_audio": "audio_split/preview-1793253698847/preview-1793253698847_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Most students passed it.",
+    "start_sec": 13.91,
+    "end_sec": 15.39,
+    "duration_sec": 1.48,
+    "text_source": "script_excel"
+  }
+]

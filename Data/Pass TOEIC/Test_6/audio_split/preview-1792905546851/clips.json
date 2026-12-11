@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1792905546851_s01",
+    "clip_audio": "audio_split/preview-1792905546851/preview-1792905546851_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Hasn't the package arrived yet?",
+    "start_sec": 1.78,
+    "end_sec": 3.16,
+    "duration_sec": 1.38,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1792905546851_s02",
+    "clip_audio": "audio_split/preview-1792905546851/preview-1792905546851_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "A large cardboard box.",
+    "start_sec": 3.89,
+    "end_sec": 6.36,
+    "duration_sec": 2.47,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1792905546851_s03",
+    "clip_audio": "audio_split/preview-1792905546851/preview-1792905546851_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I can print the delivery schedule.",
+    "start_sec": 8.46,
+    "end_sec": 10.19,
+    "duration_sec": 1.73,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1792905546851_s04",
+    "clip_audio": "audio_split/preview-1792905546851/preview-1792905546851_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "No, it was only sent out this afternoon.",
+    "start_sec": 12.48,
+    "end_sec": 14.85,
+    "duration_sec": 2.37,
+    "text_source": "script_excel"
+  }
+]

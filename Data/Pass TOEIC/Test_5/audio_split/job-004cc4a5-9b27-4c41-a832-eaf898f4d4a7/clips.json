@@ -1,0 +1,67 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-004cc4a5-9b27-4c41-a832-eaf898f4d4a7_s01",
+    "clip_audio": "audio_split/job-004cc4a5-9b27-4c41-a832-eaf898f4d4a7/job-004cc4a5-9b27-4c41-a832-eaf898f4d4a7_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Regular listeners of the Page Turner podcast may recognize today's guest because she appeared on the show last winter.",
+    "start_sec": 5.3,
+    "end_sec": 12.54,
+    "duration_sec": 7.24,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-004cc4a5-9b27-4c41-a832-eaf898f4d4a7_s02",
+    "clip_audio": "audio_split/job-004cc4a5-9b27-4c41-a832-eaf898f4d4a7/job-004cc4a5-9b27-4c41-a832-eaf898f4d4a7_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Priya Raman is a leading fiction editor.",
+    "start_sec": 13.26,
+    "end_sec": 15.66,
+    "duration_sec": 2.4,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-004cc4a5-9b27-4c41-a832-eaf898f4d4a7_s03",
+    "clip_audio": "audio_split/job-004cc4a5-9b27-4c41-a832-eaf898f4d4a7/job-004cc4a5-9b27-4c41-a832-eaf898f4d4a7_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "In today's episode, she'll be talking about audiobooks that are recorded by the authors themselves.",
+    "start_sec": 16.49,
+    "end_sec": 22.16,
+    "duration_sec": 5.67,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-004cc4a5-9b27-4c41-a832-eaf898f4d4a7_s04",
+    "clip_audio": "audio_split/job-004cc4a5-9b27-4c41-a832-eaf898f4d4a7/job-004cc4a5-9b27-4c41-a832-eaf898f4d4a7_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "These new formats could reach busy readers who spend long hours traveling or commuting to work.",
+    "start_sec": 23.12,
+    "end_sec": 29.1,
+    "duration_sec": 5.98,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-004cc4a5-9b27-4c41-a832-eaf898f4d4a7_s05",
+    "clip_audio": "audio_split/job-004cc4a5-9b27-4c41-a832-eaf898f4d4a7/job-004cc4a5-9b27-4c41-a832-eaf898f4d4a7_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "But, before I welcome Priya, please note there is a change to next month's schedule—most notably, we'll be posting new episodes on Tuesdays instead of Fridays.",
+    "start_sec": 29.81,
+    "end_sec": 41.58,
+    "duration_sec": 11.77,
+    "text_source": "script_excel"
+  }
+]

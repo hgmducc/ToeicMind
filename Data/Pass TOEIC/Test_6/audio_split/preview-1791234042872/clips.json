@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234042872_s01",
+    "clip_audio": "audio_split/preview-1791234042872/preview-1791234042872_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "A man is adjusting his jacket.",
+    "start_sec": 7.15,
+    "end_sec": 8.9,
+    "duration_sec": 1.75,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234042872_s02",
+    "clip_audio": "audio_split/preview-1791234042872/preview-1791234042872_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "A woman is carrying a big parcel.",
+    "start_sec": 10.82,
+    "end_sec": 12.6,
+    "duration_sec": 1.78,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234042872_s03",
+    "clip_audio": "audio_split/preview-1791234042872/preview-1791234042872_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "They're entering a store.",
+    "start_sec": 14.64,
+    "end_sec": 15.7,
+    "duration_sec": 1.06,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234042872_s04",
+    "clip_audio": "audio_split/preview-1791234042872/preview-1791234042872_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "They're walking along a sidewalk.",
+    "start_sec": 17.78,
+    "end_sec": 19.16,
+    "duration_sec": 1.38,
+    "text_source": "script_excel"
+  }
+]

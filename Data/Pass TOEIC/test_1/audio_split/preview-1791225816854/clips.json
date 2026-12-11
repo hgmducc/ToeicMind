@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791225816854_s01",
+    "clip_audio": "audio_split/preview-1791225816854/preview-1791225816854_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "A fence has broken into pieces.",
+    "start_sec": 7.24,
+    "end_sec": 9.06,
+    "duration_sec": 1.82,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791225816854_s02",
+    "clip_audio": "audio_split/preview-1791225816854/preview-1791225816854_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "A trash bin has tipped over completely.",
+    "start_sec": 11.0,
+    "end_sec": 13.12,
+    "duration_sec": 2.12,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791225816854_s03",
+    "clip_audio": "audio_split/preview-1791225816854/preview-1791225816854_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Some leaves have fallen onto a bench.",
+    "start_sec": 15.11,
+    "end_sec": 17.02,
+    "duration_sec": 1.91,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791225816854_s04",
+    "clip_audio": "audio_split/preview-1791225816854/preview-1791225816854_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "Some joggers are running past the trees.",
+    "start_sec": 18.96,
+    "end_sec": 21.02,
+    "duration_sec": 2.06,
+    "text_source": "option_labels"
+  }
+]

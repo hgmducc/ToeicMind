@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233371463_s01",
+    "clip_audio": "audio_split/preview-1791233371463/preview-1791233371463_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "One of the men is adjusting a monitor.",
+    "start_sec": 7.19,
+    "end_sec": 9.08,
+    "duration_sec": 1.89,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233371463_s02",
+    "clip_audio": "audio_split/preview-1791233371463/preview-1791233371463_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "One of the men is pointing at a chart.",
+    "start_sec": 10.94,
+    "end_sec": 12.88,
+    "duration_sec": 1.94,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233371463_s03",
+    "clip_audio": "audio_split/preview-1791233371463/preview-1791233371463_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "One of the women is holding a glass.",
+    "start_sec": 14.79,
+    "end_sec": 16.76,
+    "duration_sec": 1.97,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233371463_s04",
+    "clip_audio": "audio_split/preview-1791233371463/preview-1791233371463_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "One of the women is opening a drawer.",
+    "start_sec": 18.7,
+    "end_sec": 20.58,
+    "duration_sec": 1.88,
+    "text_source": "script_excel"
+  }
+]

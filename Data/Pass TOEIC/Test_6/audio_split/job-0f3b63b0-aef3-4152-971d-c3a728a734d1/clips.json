@@ -1,0 +1,67 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-0f3b63b0-aef3-4152-971d-c3a728a734d1_s01",
+    "clip_audio": "audio_split/job-0f3b63b0-aef3-4152-971d-c3a728a734d1/job-0f3b63b0-aef3-4152-971d-c3a728a734d1_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Good morning, everyone, and welcome to the Fifth Annual Riverton Home Show.",
+    "start_sec": 5.4,
+    "end_sec": 9.56,
+    "duration_sec": 4.16,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-0f3b63b0-aef3-4152-971d-c3a728a734d1_s02",
+    "clip_audio": "audio_split/job-0f3b63b0-aef3-4152-971d-c3a728a734d1/job-0f3b63b0-aef3-4152-971d-c3a728a734d1_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Please note that our guest designer has revised her travel plans, so this afternoon's kitchen demonstration will now begin at one o'clock instead of three.",
+    "start_sec": 10.19,
+    "end_sec": 18.58,
+    "duration_sec": 8.39,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-0f3b63b0-aef3-4152-971d-c3a728a734d1_s03",
+    "clip_audio": "audio_split/job-0f3b63b0-aef3-4152-971d-c3a728a734d1/job-0f3b63b0-aef3-4152-971d-c3a728a734d1_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Seats are limited, so we encourage you to arrive early.",
+    "start_sec": 19.16,
+    "end_sec": 22.7,
+    "duration_sec": 3.54,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-0f3b63b0-aef3-4152-971d-c3a728a734d1_s04",
+    "clip_audio": "audio_split/job-0f3b63b0-aef3-4152-971d-c3a728a734d1/job-0f3b63b0-aef3-4152-971d-c3a728a734d1_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Also, our staff at the information desk is handing out small bottles of a new cleaning spray for everyone to try.",
+    "start_sec": 23.4,
+    "end_sec": 30.14,
+    "duration_sec": 6.74,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-0f3b63b0-aef3-4152-971d-c3a728a734d1_s05",
+    "clip_audio": "audio_split/job-0f3b63b0-aef3-4152-971d-c3a728a734d1/job-0f3b63b0-aef3-4152-971d-c3a728a734d1_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Before you go, don't forget to browse the remaining show booths on the upper level.",
+    "start_sec": 30.84,
+    "end_sec": 35.44,
+    "duration_sec": 4.6,
+    "text_source": "script_excel"
+  }
+]

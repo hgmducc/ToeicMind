@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255204019_s01",
+    "clip_audio": "audio_split/preview-1793255204019/preview-1793255204019_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 10. Ms. Lanza handles the mail for our floor, doesn't she?",
+    "start_sec": 0.0,
+    "end_sec": 4.68,
+    "duration_sec": 4.68,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255204019_s02",
+    "clip_audio": "audio_split/preview-1793255204019/preview-1793255204019_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Those flowers smell lovely.",
+    "start_sec": 6.34,
+    "end_sec": 7.82,
+    "duration_sec": 1.48,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255204019_s03",
+    "clip_audio": "audio_split/preview-1793255204019/preview-1793255204019_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Yes, every morning at ten.",
+    "start_sec": 10.03,
+    "end_sec": 11.35,
+    "duration_sec": 1.32,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255204019_s04",
+    "clip_audio": "audio_split/preview-1793255204019/preview-1793255204019_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, he signed for it.",
+    "start_sec": 13.62,
+    "end_sec": 14.83,
+    "duration_sec": 1.21,
+    "text_source": "script_excel"
+  }
+]

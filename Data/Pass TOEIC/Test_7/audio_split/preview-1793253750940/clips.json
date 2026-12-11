@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793253750940_s01",
+    "clip_audio": "audio_split/preview-1793253750940/preview-1793253750940_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "When does the patio open for dinner service?",
+    "start_sec": 2.09,
+    "end_sec": 4.38,
+    "duration_sec": 2.29,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793253750940_s02",
+    "clip_audio": "audio_split/preview-1793253750940/preview-1793253750940_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "I'll have the baked potato.",
+    "start_sec": 6.01,
+    "end_sec": 7.28,
+    "duration_sec": 1.27,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793253750940_s03",
+    "clip_audio": "audio_split/preview-1793253750940/preview-1793253750940_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "We still need more waiters.",
+    "start_sec": 9.49,
+    "end_sec": 10.87,
+    "duration_sec": 1.38,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793253750940_s04",
+    "clip_audio": "audio_split/preview-1793253750940/preview-1793253750940_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, a table for four.",
+    "start_sec": 13.14,
+    "end_sec": 14.34,
+    "duration_sec": 1.2,
+    "text_source": "script_excel"
+  }
+]

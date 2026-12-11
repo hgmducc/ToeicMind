@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791232146003_s01",
+    "clip_audio": "audio_split/preview-1791232146003/preview-1791232146003_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 19. Aren't the cargo crates supposed to be shipped today?",
+    "start_sec": 0.0,
+    "end_sec": 4.52,
+    "duration_sec": 4.52,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791232146003_s02",
+    "clip_audio": "audio_split/preview-1791232146003/preview-1791232146003_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "They're made of wood.",
+    "start_sec": 6.21,
+    "end_sec": 7.0,
+    "duration_sec": 0.79,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791232146003_s03",
+    "clip_audio": "audio_split/preview-1791232146003/preview-1791232146003_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "No, I don't have the invoice.",
+    "start_sec": 8.9,
+    "end_sec": 10.7,
+    "duration_sec": 1.8,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791232146003_s04",
+    "clip_audio": "audio_split/preview-1791232146003/preview-1791232146003_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Ms. Foster scheduled that.",
+    "start_sec": 13.0,
+    "end_sec": 14.72,
+    "duration_sec": 1.72,
+    "text_source": "script_excel"
+  }
+]

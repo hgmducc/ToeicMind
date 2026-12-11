@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791226225160_s01",
+    "clip_audio": "audio_split/preview-1791226225160/preview-1791226225160_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Are you driving to the branch office on Oak Street?",
+    "start_sec": 2.0,
+    "end_sec": 4.34,
+    "duration_sec": 2.34,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791226225160_s02",
+    "clip_audio": "audio_split/preview-1791226225160/preview-1791226225160_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "That office hasn't opened yet.",
+    "start_sec": 6.03,
+    "end_sec": 7.54,
+    "duration_sec": 1.51,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791226225160_s03",
+    "clip_audio": "audio_split/preview-1791226225160/preview-1791226225160_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The street that was closed yesterday.",
+    "start_sec": 9.75,
+    "end_sec": 11.4,
+    "duration_sec": 1.65,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791226225160_s04",
+    "clip_audio": "audio_split/preview-1791226225160/preview-1791226225160_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "A roadmap and a GPS unit.",
+    "start_sec": 13.72,
+    "end_sec": 15.48,
+    "duration_sec": 1.76,
+    "text_source": "script_excel"
+  }
+]

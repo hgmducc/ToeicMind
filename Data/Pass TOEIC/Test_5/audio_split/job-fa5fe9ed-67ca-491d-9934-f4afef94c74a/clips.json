@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-fa5fe9ed-67ca-491d-9934-f4afef94c74a_s01",
+    "clip_audio": "audio_split/job-fa5fe9ed-67ca-491d-9934-f4afef94c74a/job-fa5fe9ed-67ca-491d-9934-f4afef94c74a_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M",
+    "text": "Hi, Renata. Thanks for agreeing to give me the highlights of the budget discussion from the monthly meeting.",
+    "start_sec": 5.2,
+    "end_sec": 10.48,
+    "duration_sec": 5.28,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-fa5fe9ed-67ca-491d-9934-f4afef94c74a_s02",
+    "clip_audio": "audio_split/job-fa5fe9ed-67ca-491d-9934-f4afef94c74a/job-fa5fe9ed-67ca-491d-9934-f4afef94c74a_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M/W",
+    "text": "I'm back from a conference and still catching up. Sure.",
+    "start_sec": 10.97,
+    "end_sec": 14.36,
+    "duration_sec": 3.39,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-fa5fe9ed-67ca-491d-9934-f4afef94c74a_s03",
+    "clip_audio": "audio_split/job-fa5fe9ed-67ca-491d-9934-f4afef94c74a/job-fa5fe9ed-67ca-491d-9934-f4afef94c74a_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "Here's a copy of the report.",
+    "start_sec": 15.11,
+    "end_sec": 16.48,
+    "duration_sec": 1.37,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-fa5fe9ed-67ca-491d-9934-f4afef94c74a_s04",
+    "clip_audio": "audio_split/job-fa5fe9ed-67ca-491d-9934-f4afef94c74a/job-fa5fe9ed-67ca-491d-9934-f4afef94c74a_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "Everyone on the board at Riverside Swim Club agreed to the fee increase for the swimming lessons for beginners.",
+    "start_sec": 17.16,
+    "end_sec": 23.34,
+    "duration_sec": 6.18,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-fa5fe9ed-67ca-491d-9934-f4afef94c74a_s05",
+    "clip_audio": "audio_split/job-fa5fe9ed-67ca-491d-9934-f4afef94c74a/job-fa5fe9ed-67ca-491d-9934-f4afef94c74a_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M",
+    "text": "Good. And why do we have medals listed as an expense item?",
+    "start_sec": 23.9,
+    "end_sec": 27.56,
+    "duration_sec": 3.66,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-fa5fe9ed-67ca-491d-9934-f4afef94c74a_s06",
+    "clip_audio": "audio_split/job-fa5fe9ed-67ca-491d-9934-f4afef94c74a/job-fa5fe9ed-67ca-491d-9934-f4afef94c74a_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "Although the next competition isn't until the spring, the medals were ordered very early.",
+    "start_sec": 28.16,
+    "end_sec": 33.58,
+    "duration_sec": 5.42,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-fa5fe9ed-67ca-491d-9934-f4afef94c74a_s07",
+    "clip_audio": "audio_split/job-fa5fe9ed-67ca-491d-9934-f4afef94c74a/job-fa5fe9ed-67ca-491d-9934-f4afef94c74a_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "That way we saved almost three hundred dollars, since the supplier wanted to clear out his summer stock.",
+    "start_sec": 34.12,
+    "end_sec": 40.46,
+    "duration_sec": 6.34,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255977372_s01",
+    "clip_audio": "audio_split/preview-1793255977372/preview-1793255977372_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Q31: The city choir is singing at the library on Sunday.",
+    "start_sec": 0.36,
+    "end_sec": 4.86,
+    "duration_sec": 4.5,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255977372_s02",
+    "clip_audio": "audio_split/preview-1793255977372/preview-1793255977372_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Please keep quiet in here.",
+    "start_sec": 6.56,
+    "end_sec": 8.24,
+    "duration_sec": 1.68,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255977372_s03",
+    "clip_audio": "audio_split/preview-1793255977372/preview-1793255977372_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Yes, she conducted it.",
+    "start_sec": 10.3,
+    "end_sec": 11.64,
+    "duration_sec": 1.34,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255977372_s04",
+    "clip_audio": "audio_split/preview-1793255977372/preview-1793255977372_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Let's go together.",
+    "start_sec": 13.68,
+    "end_sec": 14.52,
+    "duration_sec": 0.84,
+    "text_source": "script_excel"
+  }
+]

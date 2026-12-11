@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233543993_s01",
+    "clip_audio": "audio_split/preview-1791233543993/preview-1791233543993_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "We can review the budget after lunch.",
+    "start_sec": 2.17,
+    "end_sec": 3.96,
+    "duration_sec": 1.79,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233543993_s02",
+    "clip_audio": "audio_split/preview-1791233543993/preview-1791233543993_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "I'll check if the room's available.",
+    "start_sec": 5.63,
+    "end_sec": 7.16,
+    "duration_sec": 1.53,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233543993_s03",
+    "clip_audio": "audio_split/preview-1791233543993/preview-1791233543993_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Did you order the printer paper?",
+    "start_sec": 9.36,
+    "end_sec": 10.6,
+    "duration_sec": 1.24,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233543993_s04",
+    "clip_audio": "audio_split/preview-1791233543993/preview-1791233543993_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "No, he didn't.",
+    "start_sec": 12.84,
+    "end_sec": 13.84,
+    "duration_sec": 1.0,
+    "text_source": "script_excel"
+  }
+]

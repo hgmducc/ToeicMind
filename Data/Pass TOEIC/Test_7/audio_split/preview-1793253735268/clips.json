@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793253735268_s01",
+    "clip_audio": "audio_split/preview-1793253735268/preview-1793253735268_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Where should we have the customer appreciation dinner?",
+    "start_sec": 1.77,
+    "end_sec": 4.66,
+    "duration_sec": 2.89,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793253735268_s02",
+    "clip_audio": "audio_split/preview-1793253735268/preview-1793253735268_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "She made her own costume.",
+    "start_sec": 6.31,
+    "end_sec": 7.6,
+    "duration_sec": 1.29,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793253735268_s03",
+    "clip_audio": "audio_split/preview-1793253735268/preview-1793253735268_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "How many people will we invite?",
+    "start_sec": 9.88,
+    "end_sec": 11.36,
+    "duration_sec": 1.48,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793253735268_s04",
+    "clip_audio": "audio_split/preview-1793253735268/preview-1793253735268_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Last Friday evening.",
+    "start_sec": 13.43,
+    "end_sec": 14.67,
+    "duration_sec": 1.24,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234166919_s01",
+    "clip_audio": "audio_split/preview-1791234166919/preview-1791234166919_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "You can use the delivery truck to transport your items.",
+    "start_sec": 2.2,
+    "end_sec": 4.94,
+    "duration_sec": 2.74,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234166919_s02",
+    "clip_audio": "audio_split/preview-1791234166919/preview-1791234166919_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Ok, thanks, I'll go grab the keys.",
+    "start_sec": 6.56,
+    "end_sec": 9.22,
+    "duration_sec": 2.66,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234166919_s03",
+    "clip_audio": "audio_split/preview-1791234166919/preview-1791234166919_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Some extra shipping boxes.",
+    "start_sec": 11.27,
+    "end_sec": 12.83,
+    "duration_sec": 1.56,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234166919_s04",
+    "clip_audio": "audio_split/preview-1791234166919/preview-1791234166919_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "It's parked near the warehouse.",
+    "start_sec": 15.09,
+    "end_sec": 16.45,
+    "duration_sec": 1.36,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-0727b1f8-9290-425d-b51b-c10a423dc3b2_s01",
+    "clip_audio": "audio_split/job-0727b1f8-9290-425d-b51b-c10a423dc3b2/job-0727b1f8-9290-425d-b51b-c10a423dc3b2_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Good evening. You're listening to Arts Around Town, here on Vorrimel Radio.",
+    "start_sec": 5.02,
+    "end_sec": 10.1,
+    "duration_sec": 5.08,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-0727b1f8-9290-425d-b51b-c10a423dc3b2_s02",
+    "clip_audio": "audio_split/job-0727b1f8-9290-425d-b51b-c10a423dc3b2/job-0727b1f8-9290-425d-b51b-c10a423dc3b2_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "This Saturday evening, the public library is holding its first Neighborhood Story Night.",
+    "start_sec": 11.09,
+    "end_sec": 16.66,
+    "duration_sec": 5.57,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-0727b1f8-9290-425d-b51b-c10a423dc3b2_s03",
+    "clip_audio": "audio_split/job-0727b1f8-9290-425d-b51b-c10a423dc3b2/job-0727b1f8-9290-425d-b51b-c10a423dc3b2_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Residents are invited to share a true story about life in our area, whether it's about a shop that closed long ago, a favorite park, or a helpful neighbor.",
+    "start_sec": 17.4,
+    "end_sec": 28.0,
+    "duration_sec": 10.6,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-0727b1f8-9290-425d-b51b-c10a423dc3b2_s04",
+    "clip_audio": "audio_split/job-0727b1f8-9290-425d-b51b-c10a423dc3b2/job-0727b1f8-9290-425d-b51b-c10a423dc3b2_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "No experience is needed.",
+    "start_sec": 28.0,
+    "end_sec": 30.22,
+    "duration_sec": 2.22,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-0727b1f8-9290-425d-b51b-c10a423dc3b2_s05",
+    "clip_audio": "audio_split/job-0727b1f8-9290-425d-b51b-c10a423dc3b2/job-0727b1f8-9290-425d-b51b-c10a423dc3b2_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Each speaker gets five minutes, and the audience at events like this is always friendly.",
+    "start_sec": 30.56,
+    "end_sec": 36.2,
+    "duration_sec": 5.64,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-0727b1f8-9290-425d-b51b-c10a423dc3b2_s06",
+    "clip_audio": "audio_split/job-0727b1f8-9290-425d-b51b-c10a423dc3b2/job-0727b1f8-9290-425d-b51b-c10a423dc3b2_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "All of the stories will be collected in a booklet for the library's local history shelf.",
+    "start_sec": 36.58,
+    "end_sec": 42.08,
+    "duration_sec": 5.5,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-0727b1f8-9290-425d-b51b-c10a423dc3b2_s07",
+    "clip_audio": "audio_split/job-0727b1f8-9290-425d-b51b-c10a423dc3b2/job-0727b1f8-9290-425d-b51b-c10a423dc3b2_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "If you'd like to tell a story, sign up at the library's front desk by Thursday.",
+    "start_sec": 42.86,
+    "end_sec": 47.94,
+    "duration_sec": 5.08,
+    "text_source": "script_excel"
+  }
+]

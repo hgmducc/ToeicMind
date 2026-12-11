@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793254602783_s01",
+    "clip_audio": "audio_split/preview-1793254602783/preview-1793254602783_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Where are last year's tax records?",
+    "start_sec": 2.06,
+    "end_sec": 3.72,
+    "duration_sec": 1.66,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793254602783_s02",
+    "clip_audio": "audio_split/preview-1793254602783/preview-1793254602783_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The accountant has them now.",
+    "start_sec": 5.41,
+    "end_sec": 6.8,
+    "duration_sec": 1.39,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793254602783_s03",
+    "clip_audio": "audio_split/preview-1793254602783/preview-1793254602783_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I lost my scarf yesterday.",
+    "start_sec": 8.91,
+    "end_sec": 10.39,
+    "duration_sec": 1.48,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793254602783_s04",
+    "clip_audio": "audio_split/preview-1793254602783/preview-1793254602783_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "$12,000.",
+    "start_sec": 12.61,
+    "end_sec": 13.49,
+    "duration_sec": 0.88,
+    "text_source": "option_labels"
+  }
+]

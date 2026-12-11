@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793254537162_s01",
+    "clip_audio": "audio_split/preview-1793254537162/preview-1793254537162_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "When's your next appointment for an eye exam?",
+    "start_sec": 1.89,
+    "end_sec": 3.88,
+    "duration_sec": 1.99,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793254537162_s02",
+    "clip_audio": "audio_split/preview-1793254537162/preview-1793254537162_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Probably in mid-May.",
+    "start_sec": 5.55,
+    "end_sec": 6.34,
+    "duration_sec": 0.79,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793254537162_s03",
+    "clip_audio": "audio_split/preview-1793254537162/preview-1793254537162_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I'll text you the address.",
+    "start_sec": 8.73,
+    "end_sec": 9.95,
+    "duration_sec": 1.22,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793254537162_s04",
+    "clip_audio": "audio_split/preview-1793254537162/preview-1793254537162_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, I need some new glasses.",
+    "start_sec": 12.1,
+    "end_sec": 13.68,
+    "duration_sec": 1.58,
+    "text_source": "script_excel"
+  }
+]

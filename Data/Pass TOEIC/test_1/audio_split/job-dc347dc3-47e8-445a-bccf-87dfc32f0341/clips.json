@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-dc347dc3-47e8-445a-bccf-87dfc32f0341_s01",
+    "clip_audio": "audio_split/job-dc347dc3-47e8-445a-bccf-87dfc32f0341/job-dc347dc3-47e8-445a-bccf-87dfc32f0341_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I'm calling about the packaging samples my team put together for your new tea line.",
+    "start_sec": 5.89,
+    "end_sec": 10.38,
+    "duration_sec": 4.49,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-dc347dc3-47e8-445a-bccf-87dfc32f0341_s02",
+    "clip_audio": "audio_split/job-dc347dc3-47e8-445a-bccf-87dfc32f0341/job-dc347dc3-47e8-445a-bccf-87dfc32f0341_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I've just sent over two options for your review.",
+    "start_sec": 11.07,
+    "end_sec": 13.62,
+    "duration_sec": 2.55,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-dc347dc3-47e8-445a-bccf-87dfc32f0341_s03",
+    "clip_audio": "audio_split/job-dc347dc3-47e8-445a-bccf-87dfc32f0341/job-dc347dc3-47e8-445a-bccf-87dfc32f0341_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "One uses a bright pattern with bold shapes that stand out on a crowded shelf.",
+    "start_sec": 14.32,
+    "end_sec": 19.06,
+    "duration_sec": 4.74,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-dc347dc3-47e8-445a-bccf-87dfc32f0341_s04",
+    "clip_audio": "audio_split/job-dc347dc3-47e8-445a-bccf-87dfc32f0341/job-dc347dc3-47e8-445a-bccf-87dfc32f0341_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "The other keeps things simple, with your logo on a plain background.",
+    "start_sec": 19.77,
+    "end_sec": 23.82,
+    "duration_sec": 4.05,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-dc347dc3-47e8-445a-bccf-87dfc32f0341_s05",
+    "clip_audio": "audio_split/job-dc347dc3-47e8-445a-bccf-87dfc32f0341/job-dc347dc3-47e8-445a-bccf-87dfc32f0341_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "They cost the same to produce, so it really comes down to preference.",
+    "start_sec": 24.69,
+    "end_sec": 28.88,
+    "duration_sec": 4.19,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-dc347dc3-47e8-445a-bccf-87dfc32f0341_s06",
+    "clip_audio": "audio_split/job-dc347dc3-47e8-445a-bccf-87dfc32f0341/job-dc347dc3-47e8-445a-bccf-87dfc32f0341_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Take your time and let me know which direction you'd like to go.",
+    "start_sec": 28.88,
+    "end_sec": 33.42,
+    "duration_sec": 4.54,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-dc347dc3-47e8-445a-bccf-87dfc32f0341_s07",
+    "clip_audio": "audio_split/job-dc347dc3-47e8-445a-bccf-87dfc32f0341/job-dc347dc3-47e8-445a-bccf-87dfc32f0341_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I'll be away at a conference all next week, but my colleague Sandra can answer any questions while I'm out.",
+    "start_sec": 34.24,
+    "end_sec": 40.5,
+    "duration_sec": 6.26,
+    "text_source": "script_excel"
+  }
+]

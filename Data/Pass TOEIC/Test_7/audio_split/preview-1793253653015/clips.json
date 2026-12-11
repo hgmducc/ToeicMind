@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793253653015_s01",
+    "clip_audio": "audio_split/preview-1793253653015/preview-1793253653015_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Where does the compost from the cafeteria go?",
+    "start_sec": 1.85,
+    "end_sec": 4.26,
+    "duration_sec": 2.41,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793253653015_s02",
+    "clip_audio": "audio_split/preview-1793253653015/preview-1793253653015_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "She's a famous composer.",
+    "start_sec": 5.83,
+    "end_sec": 7.06,
+    "duration_sec": 1.23,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793253653015_s03",
+    "clip_audio": "audio_split/preview-1793253653015/preview-1793253653015_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Every other Thursday.",
+    "start_sec": 9.15,
+    "end_sec": 10.27,
+    "duration_sec": 1.12,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793253653015_s04",
+    "clip_audio": "audio_split/preview-1793253653015/preview-1793253653015_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "To a farm outside town.",
+    "start_sec": 12.58,
+    "end_sec": 13.96,
+    "duration_sec": 1.38,
+    "text_source": "script_excel"
+  }
+]

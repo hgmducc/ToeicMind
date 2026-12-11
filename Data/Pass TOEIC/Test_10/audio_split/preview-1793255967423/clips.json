@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255967423_s01",
+    "clip_audio": "audio_split/preview-1793255967423/preview-1793255967423_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Q29: Wasn't the toner order supposed to go out today?",
+    "start_sec": 0.34,
+    "end_sec": 4.44,
+    "duration_sec": 4.1,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255967423_s02",
+    "clip_audio": "audio_split/preview-1793255967423/preview-1793255967423_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Her tone was very polite.",
+    "start_sec": 6.15,
+    "end_sec": 7.6,
+    "duration_sec": 1.45,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255967423_s03",
+    "clip_audio": "audio_split/preview-1793255967423/preview-1793255967423_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Emmy sent it an hour ago.",
+    "start_sec": 9.76,
+    "end_sec": 11.4,
+    "duration_sec": 1.64,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255967423_s04",
+    "clip_audio": "audio_split/preview-1793255967423/preview-1793255967423_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Black and color cartridges.",
+    "start_sec": 13.54,
+    "end_sec": 15.02,
+    "duration_sec": 1.48,
+    "text_source": "script_excel"
+  }
+]

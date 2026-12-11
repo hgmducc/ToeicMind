@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234224735_s01",
+    "clip_audio": "audio_split/preview-1791234224735/preview-1791234224735_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "The accounting team would like to meet tomorrow morning.",
+    "start_sec": 2.2,
+    "end_sec": 4.74,
+    "duration_sec": 2.54,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234224735_s02",
+    "clip_audio": "audio_split/preview-1791234224735/preview-1791234224735_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Yes, Ms. Patel works in the finance division.",
+    "start_sec": 6.37,
+    "end_sec": 9.26,
+    "duration_sec": 2.89,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234224735_s03",
+    "clip_audio": "audio_split/preview-1791234224735/preview-1791234224735_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Before or after the regional presentation?",
+    "start_sec": 11.39,
+    "end_sec": 13.99,
+    "duration_sec": 2.6,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234224735_s04",
+    "clip_audio": "audio_split/preview-1791234224735/preview-1791234224735_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "The national team won the championship game.",
+    "start_sec": 16.41,
+    "end_sec": 19.08,
+    "duration_sec": 2.67,
+    "text_source": "script_excel"
+  }
+]

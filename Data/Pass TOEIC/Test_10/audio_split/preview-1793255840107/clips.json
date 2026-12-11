@@ -1,0 +1,67 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255840107_s01",
+    "clip_audio": "audio_split/preview-1793255840107/preview-1793255840107_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number Four. Look at the picture marked number four in your test book.",
+    "start_sec": 0.22,
+    "end_sec": 5.06,
+    "duration_sec": 4.84,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255840107_s02",
+    "clip_audio": "audio_split/preview-1793255840107/preview-1793255840107_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Some skis are propped up in a rack.",
+    "start_sec": 6.74,
+    "end_sec": 9.36,
+    "duration_sec": 2.62,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255840107_s03",
+    "clip_audio": "audio_split/preview-1793255840107/preview-1793255840107_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "She's wearing a ski helmet.",
+    "start_sec": 10.38,
+    "end_sec": 12.5,
+    "duration_sec": 2.12,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255840107_s04",
+    "clip_audio": "audio_split/preview-1793255840107/preview-1793255840107_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "She's carrying a pair of skis.",
+    "start_sec": 13.6,
+    "end_sec": 16.02,
+    "duration_sec": 2.42,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "preview-1793255840107_s05",
+    "clip_audio": "audio_split/preview-1793255840107/preview-1793255840107_s05.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "Some boots are being cleaned.",
+    "start_sec": 16.98,
+    "end_sec": 19.0,
+    "duration_sec": 2.02,
+    "text_source": "script_excel"
+  }
+]

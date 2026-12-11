@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791226199189_s01",
+    "clip_audio": "audio_split/preview-1791226199189/preview-1791226199189_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "I'd like to hear what you think of the new IT consultant.",
+    "start_sec": 1.98,
+    "end_sec": 4.76,
+    "duration_sec": 2.78,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791226199189_s02",
+    "clip_audio": "audio_split/preview-1791226199189/preview-1791226199189_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "I have already submitted the report to the supervisor.",
+    "start_sec": 5.65,
+    "end_sec": 9.28,
+    "duration_sec": 3.63,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791226199189_s03",
+    "clip_audio": "audio_split/preview-1791226199189/preview-1791226199189_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "She appears extremely capable.",
+    "start_sec": 11.57,
+    "end_sec": 13.48,
+    "duration_sec": 1.91,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791226199189_s04",
+    "clip_audio": "audio_split/preview-1791226199189/preview-1791226199189_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "They have finished.",
+    "start_sec": 14.94,
+    "end_sec": 16.52,
+    "duration_sec": 1.58,
+    "text_source": "script_excel"
+  }
+]

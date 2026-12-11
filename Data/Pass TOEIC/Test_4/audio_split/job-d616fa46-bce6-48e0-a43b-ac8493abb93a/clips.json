@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-d616fa46-bce6-48e0-a43b-ac8493abb93a_s01",
+    "clip_audio": "audio_split/job-d616fa46-bce6-48e0-a43b-ac8493abb93a/job-d616fa46-bce6-48e0-a43b-ac8493abb93a_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Welcome to the annual Fairhaven Folk Music Awards.",
+    "start_sec": 5.75,
+    "end_sec": 9.16,
+    "duration_sec": 3.41,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-d616fa46-bce6-48e0-a43b-ac8493abb93a_s02",
+    "clip_audio": "audio_split/job-d616fa46-bce6-48e0-a43b-ac8493abb93a/job-d616fa46-bce6-48e0-a43b-ac8493abb93a_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "This year, we're holding the ceremony in our city's new concert hall for the very first time!",
+    "start_sec": 9.86,
+    "end_sec": 15.4,
+    "duration_sec": 5.54,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-d616fa46-bce6-48e0-a43b-ac8493abb93a_s03",
+    "clip_audio": "audio_split/job-d616fa46-bce6-48e0-a43b-ac8493abb93a/job-d616fa46-bce6-48e0-a43b-ac8493abb93a_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Tonight's honoree, Priya Venkatesan, opened the Lakeside Music School in 2001.",
+    "start_sec": 15.92,
+    "end_sec": 22.26,
+    "duration_sec": 6.34,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-d616fa46-bce6-48e0-a43b-ac8493abb93a_s04",
+    "clip_audio": "audio_split/job-d616fa46-bce6-48e0-a43b-ac8493abb93a/job-d616fa46-bce6-48e0-a43b-ac8493abb93a_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "She has worked tirelessly to keep traditional folk songs alive for audiences of every age.",
+    "start_sec": 22.5,
+    "end_sec": 30.02,
+    "duration_sec": 7.52,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-d616fa46-bce6-48e0-a43b-ac8493abb93a_s05",
+    "clip_audio": "audio_split/job-d616fa46-bce6-48e0-a43b-ac8493abb93a/job-d616fa46-bce6-48e0-a43b-ac8493abb93a_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Over the years, she has been responsible for training many of today's finest young musicians.",
+    "start_sec": 30.28,
+    "end_sec": 36.7,
+    "duration_sec": 6.42,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-d616fa46-bce6-48e0-a43b-ac8493abb93a_s06",
+    "clip_audio": "audio_split/job-d616fa46-bce6-48e0-a43b-ac8493abb93a/job-d616fa46-bce6-48e0-a43b-ac8493abb93a_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "In fact, after Ms. Venkatesan accepts her award, several of her former students will play some of her favorite songs.",
+    "start_sec": 37.1,
+    "end_sec": 45.66,
+    "duration_sec": 8.56,
+    "text_source": "script_excel"
+  }
+]

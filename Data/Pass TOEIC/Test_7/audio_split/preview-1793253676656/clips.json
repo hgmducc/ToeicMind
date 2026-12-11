@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793253676656_s01",
+    "clip_audio": "audio_split/preview-1793253676656/preview-1793253676656_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Are the window washers coming on Thursday or Friday?",
+    "start_sec": 1.9,
+    "end_sec": 4.52,
+    "duration_sec": 2.62,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793253676656_s02",
+    "clip_audio": "audio_split/preview-1793253676656/preview-1793253676656_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Friday, before the office opens.",
+    "start_sec": 6.3,
+    "end_sec": 8.36,
+    "duration_sec": 2.06,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793253676656_s03",
+    "clip_audio": "audio_split/preview-1793253676656/preview-1793253676656_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Everyone's thirsty after the walk.",
+    "start_sec": 10.53,
+    "end_sec": 12.65,
+    "duration_sec": 2.12,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793253676656_s04",
+    "clip_audio": "audio_split/preview-1793253676656/preview-1793253676656_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, they are.",
+    "start_sec": 14.71,
+    "end_sec": 15.67,
+    "duration_sec": 0.96,
+    "text_source": "script_excel"
+  }
+]

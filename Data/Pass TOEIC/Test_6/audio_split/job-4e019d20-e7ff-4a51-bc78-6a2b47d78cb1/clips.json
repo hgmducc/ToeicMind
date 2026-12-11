@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-4e019d20-e7ff-4a51-bc78-6a2b47d78cb1_s01",
+    "clip_audio": "audio_split/job-4e019d20-e7ff-4a51-bc78-6a2b47d78cb1/job-4e019d20-e7ff-4a51-bc78-6a2b47d78cb1_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Welcome to this course on public speaking.",
+    "start_sec": 5.72,
+    "end_sec": 8.04,
+    "duration_sec": 2.32,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-4e019d20-e7ff-4a51-bc78-6a2b47d78cb1_s02",
+    "clip_audio": "audio_split/job-4e019d20-e7ff-4a51-bc78-6a2b47d78cb1/job-4e019d20-e7ff-4a51-bc78-6a2b47d78cb1_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I'm Elena Marsh.",
+    "start_sec": 8.62,
+    "end_sec": 9.62,
+    "duration_sec": 1.0,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-4e019d20-e7ff-4a51-bc78-6a2b47d78cb1_s03",
+    "clip_audio": "audio_split/job-4e019d20-e7ff-4a51-bc78-6a2b47d78cb1/job-4e019d20-e7ff-4a51-bc78-6a2b47d78cb1_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Most of you have told me that speaking in front of a group makes you nervous, so we'll build up slowly.",
+    "start_sec": 10.61,
+    "end_sec": 16.06,
+    "duration_sec": 5.45,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-4e019d20-e7ff-4a51-bc78-6a2b47d78cb1_s04",
+    "clip_audio": "audio_split/job-4e019d20-e7ff-4a51-bc78-6a2b47d78cb1/job-4e019d20-e7ff-4a51-bc78-6a2b47d78cb1_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Although this is the first time we're offering this course, I've been coaching business presenters for nine years.",
+    "start_sec": 17.07,
+    "end_sec": 23.12,
+    "duration_sec": 6.05,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-4e019d20-e7ff-4a51-bc78-6a2b47d78cb1_s05",
+    "clip_audio": "audio_split/job-4e019d20-e7ff-4a51-bc78-6a2b47d78cb1/job-4e019d20-e7ff-4a51-bc78-6a2b47d78cb1_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Now, to begin, we'll watch a short recording of a talk from one of my earlier sessions.",
+    "start_sec": 23.5,
+    "end_sec": 28.84,
+    "duration_sec": 5.34,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-4e019d20-e7ff-4a51-bc78-6a2b47d78cb1_s06",
+    "clip_audio": "audio_split/job-4e019d20-e7ff-4a51-bc78-6a2b47d78cb1/job-4e019d20-e7ff-4a51-bc78-6a2b47d78cb1_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "If you notice anything the speaker does especially well, please raise your hand and tell us.",
+    "start_sec": 28.84,
+    "end_sec": 34.96,
+    "duration_sec": 6.12,
+    "text_source": "script_excel"
+  }
+]

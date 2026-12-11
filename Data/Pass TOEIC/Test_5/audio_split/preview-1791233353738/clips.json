@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233353738_s01",
+    "clip_audio": "audio_split/preview-1791233353738/preview-1791233353738_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "A worker is sweeping the concrete floor.",
+    "start_sec": 7.3,
+    "end_sec": 9.61,
+    "duration_sec": 2.31,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233353738_s02",
+    "clip_audio": "audio_split/preview-1791233353738/preview-1791233353738_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "A worker is using a cart to move inventory.",
+    "start_sec": 11.51,
+    "end_sec": 14.01,
+    "duration_sec": 2.5,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233353738_s03",
+    "clip_audio": "audio_split/preview-1791233353738/preview-1791233353738_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "A worker is climbing a ladder.",
+    "start_sec": 16.09,
+    "end_sec": 17.81,
+    "duration_sec": 1.72,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233353738_s04",
+    "clip_audio": "audio_split/preview-1791233353738/preview-1791233353738_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "A worker is repairing shelves.",
+    "start_sec": 19.82,
+    "end_sec": 21.43,
+    "duration_sec": 1.61,
+    "text_source": "script_excel"
+  }
+]

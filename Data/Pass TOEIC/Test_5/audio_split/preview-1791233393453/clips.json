@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233393453_s01",
+    "clip_audio": "audio_split/preview-1791233393453/preview-1791233393453_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "What's the estimated budget to renovate the staff breakroom?",
+    "start_sec": 1.76,
+    "end_sec": 4.76,
+    "duration_sec": 3.0,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233393453_s02",
+    "clip_audio": "audio_split/preview-1791233393453/preview-1791233393453_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The traffic on Main Street was terrible today.",
+    "start_sec": 6.68,
+    "end_sec": 9.24,
+    "duration_sec": 2.56,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233393453_s03",
+    "clip_audio": "audio_split/preview-1791233393453/preview-1791233393453_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "About 12,000 dollars.",
+    "start_sec": 11.34,
+    "end_sec": 12.7,
+    "duration_sec": 1.36,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233393453_s04",
+    "clip_audio": "audio_split/preview-1791233393453/preview-1791233393453_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "No, just the kitchen cabinets.",
+    "start_sec": 15.4,
+    "end_sec": 17.08,
+    "duration_sec": 1.68,
+    "text_source": "script_excel"
+  }
+]

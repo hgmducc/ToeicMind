@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233533334_s01",
+    "clip_audio": "audio_split/preview-1791233533334/preview-1791233533334_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Why haven't the electricians arrived yet?",
+    "start_sec": 2.11,
+    "end_sec": 4.26,
+    "duration_sec": 2.15,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233533334_s02",
+    "clip_audio": "audio_split/preview-1791233533334/preview-1791233533334_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The extra tools are in the supply closet.",
+    "start_sec": 5.84,
+    "end_sec": 7.94,
+    "duration_sec": 2.1,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233533334_s03",
+    "clip_audio": "audio_split/preview-1791233533334/preview-1791233533334_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "No, they aren't ready today.",
+    "start_sec": 9.93,
+    "end_sec": 11.63,
+    "duration_sec": 1.7,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233533334_s04",
+    "clip_audio": "audio_split/preview-1791233533334/preview-1791233533334_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "I hear that the main highway is closed.",
+    "start_sec": 13.91,
+    "end_sec": 16.04,
+    "duration_sec": 2.13,
+    "text_source": "script_excel"
+  }
+]

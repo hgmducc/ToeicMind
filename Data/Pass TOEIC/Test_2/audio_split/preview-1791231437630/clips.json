@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791231437630_s01",
+    "clip_audio": "audio_split/preview-1791231437630/preview-1791231437630_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Where's the photography workshop going to take place?",
+    "start_sec": 1.97,
+    "end_sec": 4.86,
+    "duration_sec": 2.89,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791231437630_s02",
+    "clip_audio": "audio_split/preview-1791231437630/preview-1791231437630_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Oh, you can borrow my camera.",
+    "start_sec": 6.42,
+    "end_sec": 7.94,
+    "duration_sec": 1.52,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791231437630_s03",
+    "clip_audio": "audio_split/preview-1791231437630/preview-1791231437630_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "In the local gallery.",
+    "start_sec": 10.22,
+    "end_sec": 11.32,
+    "duration_sec": 1.1,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791231437630_s04",
+    "clip_audio": "audio_split/preview-1791231437630/preview-1791231437630_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "It starts next Monday.",
+    "start_sec": 13.68,
+    "end_sec": 14.92,
+    "duration_sec": 1.24,
+    "text_source": "script_excel"
+  }
+]

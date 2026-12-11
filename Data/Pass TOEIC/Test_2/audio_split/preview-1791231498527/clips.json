@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791231498527_s01",
+    "clip_audio": "audio_split/preview-1791231498527/preview-1791231498527_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 24. Weren't you planning to interview the candidate?",
+    "start_sec": 0.21,
+    "end_sec": 4.2,
+    "duration_sec": 3.99,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791231498527_s02",
+    "clip_audio": "audio_split/preview-1791231498527/preview-1791231498527_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The manager rescheduled the appointment.",
+    "start_sec": 5.97,
+    "end_sec": 8.08,
+    "duration_sec": 2.11,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791231498527_s03",
+    "clip_audio": "audio_split/preview-1791231498527/preview-1791231498527_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I printed the application on the printer.",
+    "start_sec": 10.34,
+    "end_sec": 12.45,
+    "duration_sec": 2.11,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791231498527_s04",
+    "clip_audio": "audio_split/preview-1791231498527/preview-1791231498527_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "The job description seemed very clear.",
+    "start_sec": 14.79,
+    "end_sec": 16.82,
+    "duration_sec": 2.03,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791232788237_s01",
+    "clip_audio": "audio_split/preview-1791232788237/preview-1791232788237_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 17 Who's coming this afternoon to set up the projector for the orientation?",
+    "start_sec": 0.0,
+    "end_sec": 5.44,
+    "duration_sec": 5.44,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791232788237_s02",
+    "clip_audio": "audio_split/preview-1791232788237/preview-1791232788237_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Elena and Brian.",
+    "start_sec": 7.25,
+    "end_sec": 8.3,
+    "duration_sec": 1.05,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791232788237_s03",
+    "clip_audio": "audio_split/preview-1791232788237/preview-1791232788237_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The instruction manual.",
+    "start_sec": 10.56,
+    "end_sec": 11.84,
+    "duration_sec": 1.28,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791232788237_s04",
+    "clip_audio": "audio_split/preview-1791232788237/preview-1791232788237_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "The safety checklist.",
+    "start_sec": 14.17,
+    "end_sec": 15.07,
+    "duration_sec": 0.9,
+    "text_source": "script_excel"
+  }
+]

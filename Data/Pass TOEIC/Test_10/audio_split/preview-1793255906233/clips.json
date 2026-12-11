@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255906233_s01",
+    "clip_audio": "audio_split/preview-1793255906233/preview-1793255906233_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Cade made the banners for the race, didn't he?",
+    "start_sec": 2.13,
+    "end_sec": 4.36,
+    "duration_sec": 2.23,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255906233_s02",
+    "clip_audio": "audio_split/preview-1793255906233/preview-1793255906233_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "His manners are very good.",
+    "start_sec": 5.96,
+    "end_sec": 7.32,
+    "duration_sec": 1.36,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255906233_s03",
+    "clip_audio": "audio_split/preview-1793255906233/preview-1793255906233_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Yes, and they look great.",
+    "start_sec": 9.44,
+    "end_sec": 10.95,
+    "duration_sec": 1.51,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255906233_s04",
+    "clip_audio": "audio_split/preview-1793255906233/preview-1793255906233_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "No, she's working that day.",
+    "start_sec": 13.2,
+    "end_sec": 14.92,
+    "duration_sec": 1.72,
+    "text_source": "script_excel"
+  }
+]

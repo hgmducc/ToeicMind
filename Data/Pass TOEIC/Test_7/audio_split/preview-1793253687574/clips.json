@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793253687574_s01",
+    "clip_audio": "audio_split/preview-1793253687574/preview-1793253687574_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Vijay is handling the holiday schedule, isn't he?",
+    "start_sec": 2.13,
+    "end_sec": 4.86,
+    "duration_sec": 2.73,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793253687574_s02",
+    "clip_audio": "audio_split/preview-1793253687574/preview-1793253687574_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Yes, give your requests to him.",
+    "start_sec": 6.42,
+    "end_sec": 8.42,
+    "duration_sec": 2.0,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793253687574_s03",
+    "clip_audio": "audio_split/preview-1793253687574/preview-1793253687574_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "My old school is near here.",
+    "start_sec": 10.49,
+    "end_sec": 12.13,
+    "duration_sec": 1.64,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793253687574_s04",
+    "clip_audio": "audio_split/preview-1793253687574/preview-1793253687574_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "No, she's on holiday.",
+    "start_sec": 14.19,
+    "end_sec": 15.55,
+    "duration_sec": 1.36,
+    "text_source": "script_excel"
+  }
+]

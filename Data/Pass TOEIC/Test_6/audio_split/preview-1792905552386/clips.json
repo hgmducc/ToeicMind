@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1792905552386_s01",
+    "clip_audio": "audio_split/preview-1792905552386/preview-1792905552386_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "How do you like the new seating layout?",
+    "start_sec": 2.16,
+    "end_sec": 3.86,
+    "duration_sec": 1.7,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1792905552386_s02",
+    "clip_audio": "audio_split/preview-1792905552386/preview-1792905552386_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Around two o'clock.",
+    "start_sec": 5.55,
+    "end_sec": 6.1,
+    "duration_sec": 0.55,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1792905552386_s03",
+    "clip_audio": "audio_split/preview-1792905552386/preview-1792905552386_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I'd rather have a desk in a quiet corner.",
+    "start_sec": 8.5,
+    "end_sec": 10.74,
+    "duration_sec": 2.24,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1792905552386_s04",
+    "clip_audio": "audio_split/preview-1792905552386/preview-1792905552386_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Near the main entrance.",
+    "start_sec": 13.0,
+    "end_sec": 13.98,
+    "duration_sec": 0.98,
+    "text_source": "script_excel"
+  }
+]

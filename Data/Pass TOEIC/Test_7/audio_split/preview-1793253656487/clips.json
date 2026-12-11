@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793253656487_s01",
+    "clip_audio": "audio_split/preview-1793253656487/preview-1793253656487_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Who's writing the job posting for the designer position?",
+    "start_sec": 1.79,
+    "end_sec": 4.74,
+    "duration_sec": 2.95,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793253656487_s02",
+    "clip_audio": "audio_split/preview-1793253656487/preview-1793253656487_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "I went jogging this morning.",
+    "start_sec": 6.38,
+    "end_sec": 7.88,
+    "duration_sec": 1.5,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793253656487_s03",
+    "clip_audio": "audio_split/preview-1793253656487/preview-1793253656487_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Ms. Whitmore has a draft ready.",
+    "start_sec": 9.98,
+    "end_sec": 11.74,
+    "duration_sec": 1.76,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793253656487_s04",
+    "clip_audio": "audio_split/preview-1793253656487/preview-1793253656487_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Sometime next week.",
+    "start_sec": 14.03,
+    "end_sec": 15.14,
+    "duration_sec": 1.11,
+    "text_source": "script_excel"
+  }
+]

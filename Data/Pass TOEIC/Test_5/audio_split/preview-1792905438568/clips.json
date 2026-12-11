@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1792905438568_s01",
+    "clip_audio": "audio_split/preview-1792905438568/preview-1792905438568_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Our kitchen makes the best sandwiches in town.",
+    "start_sec": 2.13,
+    "end_sec": 4.52,
+    "duration_sec": 2.39,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1792905438568_s02",
+    "clip_audio": "audio_split/preview-1792905438568/preview-1792905438568_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Two cups of flour.",
+    "start_sec": 6.18,
+    "end_sec": 7.32,
+    "duration_sec": 1.14,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1792905438568_s03",
+    "clip_audio": "audio_split/preview-1792905438568/preview-1792905438568_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "He fixed the printer yesterday afternoon.",
+    "start_sec": 9.54,
+    "end_sec": 11.54,
+    "duration_sec": 2.0,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1792905438568_s04",
+    "clip_audio": "audio_split/preview-1792905438568/preview-1792905438568_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "They really are delicious.",
+    "start_sec": 13.98,
+    "end_sec": 15.08,
+    "duration_sec": 1.1,
+    "text_source": "script_excel"
+  }
+]

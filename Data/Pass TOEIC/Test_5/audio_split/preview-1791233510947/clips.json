@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233510947_s01",
+    "clip_audio": "audio_split/preview-1791233510947/preview-1791233510947_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Did you decide on the brochure layout?",
+    "start_sec": 2.21,
+    "end_sec": 4.06,
+    "duration_sec": 1.85,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233510947_s02",
+    "clip_audio": "audio_split/preview-1791233510947/preview-1791233510947_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "There are several excellent choices.",
+    "start_sec": 4.9,
+    "end_sec": 7.52,
+    "duration_sec": 2.62,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233510947_s03",
+    "clip_audio": "audio_split/preview-1791233510947/preview-1791233510947_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Lay out the documents on the table.",
+    "start_sec": 9.61,
+    "end_sec": 11.33,
+    "duration_sec": 1.72,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233510947_s04",
+    "clip_audio": "audio_split/preview-1791233510947/preview-1791233510947_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Maybe he'll arrive tomorrow.",
+    "start_sec": 13.52,
+    "end_sec": 14.68,
+    "duration_sec": 1.16,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,2656 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Làm sạch JSON &amp; xuất Excel + phân tích AI – DauTOEIC</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{
+  --bg:#f6f7f9;--card:#fff;--ink:#1c2230;--mut:#667085;--line:#e4e7ec;--soft:#f2f4f7;
+  --acc:#2563eb;--ok:#15803d;--okbg:#e8f6ee;--bad:#dc2626;--badbg:#fdecec;
+  --p1:#0e7490;--p2:#7c3aed;--p3:#2563eb;--p4:#0891b2;--p5:#d97706;--p6:#db2777;--p7:#16a34a;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1218;--card:#181c25;--ink:#e8ebf1;--mut:#97a0b0;--line:#2a3040;--soft:#212633;
+    --acc:#6ea0ff;--ok:#4ade80;--okbg:#12301f;--bad:#f87171;--badbg:#3a1717}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{padding:14px 20px;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:18px;margin:0;flex:1 1 220px}
+.top small{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
+.btn{border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.sm{padding:5px 10px;font-size:13px}
+.empty{max-width:680px;margin:7vh auto;text-align:center;padding:44px 24px;border:2px dashed var(--line);border-radius:16px;background:var(--card)}
+.empty.over{border-color:var(--acc);background:var(--soft)}
+.empty h2{margin:0 0 8px;font-size:20px}
+.empty p{color:var(--mut);margin:6px 0}
+.err{color:var(--bad);margin-top:12px;font-weight:500}
+details.paste{max-width:680px;margin:14px auto 0;text-align:left}
+details.paste summary{cursor:pointer;color:var(--mut);text-align:center}
+textarea#raw{width:100%;height:140px;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font:12.5px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.stats{display:flex;gap:10px;flex-wrap:wrap;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.stat{background:var(--soft);border-radius:10px;padding:6px 14px;min-width:96px}
+.stat b{display:block;font-size:18px;line-height:1.2}
+.stat span{font-size:12px;color:var(--mut)}
+.bar{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.tabs{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tabs button{border:0;background:transparent;padding:6px 14px;cursor:pointer}
+.tabs button.on{background:var(--acc);color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 11px;cursor:pointer;font-size:13px}
+.chip small{color:var(--mut);margin-left:3px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.on small{color:inherit;opacity:.7}
+#search{flex:1 1 200px;min-width:150px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.sw{display:flex;gap:6px;align-items:center;cursor:pointer;user-select:none;font-size:14px}
+.score{margin-left:auto;font-size:13.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;max-width:1280px;margin:0 auto;padding:18px 20px 60px}
+.layout.novoc{grid-template-columns:minmax(0,1fr)}
+.layout.novoc #pal{display:none}
+#pal{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+#pal h4{margin:0 0 8px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:5px}
+.pb{display:block;text-align:center;font-size:12.5px;padding:3px 0;border-radius:6px;background:var(--soft);color:var(--ink);text-decoration:none;border-bottom:3px solid var(--pc);font-variant-numeric:tabular-nums}
+.pb:hover{filter:brightness(.95)}
+.pb.ok{background:var(--okbg);color:var(--ok);font-weight:600}
+.pb.bad{background:var(--badbg);color:var(--bad);font-weight:600}
+.group{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:18px;overflow:hidden}
+.gh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-left:5px solid var(--pc);background:var(--soft)}
+.gh .pt{font-weight:700;color:var(--pc)}
+.gh .nm{color:var(--mut);font-size:13px}
+.tag{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
+.gb{padding:14px 16px}
+.hint{font-size:13px;color:var(--mut);margin:0 0 10px}
+audio{width:100%;margin:2px 0 12px}
+.img{display:block;max-width:100%;max-height:460px;margin:0 auto 12px;border-radius:8px;border:1px solid var(--line);background:#fff}
+a.imgerr{display:block;margin:0 0 12px;color:var(--acc);font-size:13px}
+.passage{border:1px solid var(--line);border-radius:10px;margin:0 0 14px;background:var(--bg)}
+.passage>summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:14px}
+.passage .txt{padding:2px 14px 12px;white-space:normal}
+.q{padding:14px 0;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:0}
+.q{scroll-margin-top:76px}
+.qh{display:flex;gap:10px;align-items:baseline;margin-bottom:8px}
+.qn{flex:none;background:var(--pc);color:#fff;border-radius:6px;padding:0 9px;font-weight:600;font-size:13.5px}
+.qt{font-weight:500;white-space:normal}
+.lv{margin-left:auto;font-size:11.5px;color:var(--mut);white-space:nowrap}
+.opts{display:grid;gap:7px}
+.opt{display:flex;gap:10px;text-align:left;width:100%;padding:8px 12px;border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer;align-items:flex-start}
+.opt:hover{border-color:var(--acc)}
+.opt b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12.5px;margin-top:1px}
+.q.done .opt,.show-all .opt{cursor:default}
+.q.done .opt.correct,.show-all .opt.correct{border-color:var(--ok);background:var(--okbg)}
+.q.done .opt.correct b,.show-all .opt.correct b{background:var(--ok);color:#fff}
+.q.done .opt.picked:not(.correct){border-color:var(--bad);background:var(--badbg)}
+.q.done .opt.picked:not(.correct) b{background:var(--bad);color:#fff}
+.reveal{display:none;margin-top:10px}
+.q.done .reveal,.show-all .reveal{display:block}
+.verdict{font-weight:600;margin-bottom:6px}
+.verdict.ok{color:var(--ok)} .verdict.bad{color:var(--bad)}
+.blk{background:var(--soft);border-radius:10px;padding:9px 12px;margin-top:8px;font-size:14px}
+.blk .lb{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin-bottom:2px}
+details.voc,details.tr{margin-top:10px}
+details.voc>summary,details.tr>summary{cursor:pointer;color:var(--acc);font-size:14px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:8px}
+.vc{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card)}
+.vt{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap}
+.vt i{color:var(--mut);font-size:12.5px}
+.cefr{font-size:11px;font-weight:700;padding:0 6px;border-radius:5px;margin-left:auto}
+.cA1,.cA2{background:#dcf5e5;color:#116b34}.cB1,.cB2{background:#dbe7ff;color:#1d4ed8}.cC1,.cC2{background:#eadcff;color:#6d28d9}
+.ipa{font-size:12.5px;color:var(--mut)}
+.vm{margin:2px 0 4px;font-weight:500}
+.vc details summary{cursor:pointer;font-size:12.5px;color:var(--mut)}
+.vc ul{margin:4px 0 0;padding-left:18px;font-size:13px}
+.vc .sec{font-size:12px;color:var(--mut);margin-top:6px}
+.m{color:var(--mut)}
+.vhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.vhead select{padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.none{padding:40px;text-align:center;color:var(--mut)}
+
+body.drag{outline:3px dashed var(--acc);outline-offset:-8px}
+.report{margin:0;background:var(--card);border-bottom:1px solid var(--line)}
+.report>summary{cursor:pointer;padding:10px 20px;font-weight:600;list-style-position:inside}
+.report>summary small{font-weight:400;color:var(--mut);margin-left:6px}
+.rbody{padding:4px 20px 16px;max-width:1280px;margin:0 auto}
+.rbody h4{margin:14px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+table.ft{border-collapse:collapse;width:100%;font-size:13.5px}
+table.ft th,table.ft td{text-align:left;padding:5px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.ft th{color:var(--mut);font-weight:600;font-size:12px}
+.st{display:inline-block;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600}
+.st.use{background:var(--okbg);color:var(--ok)}
+.st.dup{background:#fff4d6;color:#8a5a00}
+.st.skip{background:var(--badbg);color:var(--bad)}
+@media (prefers-color-scheme:dark){.st.dup{background:#3a2f12;color:#f5c860}}
+ul.chk{list-style:none;margin:0;padding:0;font-size:14px}
+ul.chk li{padding:3px 0;display:flex;gap:8px}
+ul.chk .ic{flex:none;width:18px;text-align:center}
+ul.chk .ok .ic{color:var(--ok)} ul.chk .warn .ic{color:#d97706} ul.chk .info .ic{color:var(--acc)}
+ul.chk small{color:var(--mut);display:block}
+.rbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.txt p{margin:.45em 0}
+.txt table{border-collapse:collapse;margin:8px 0;max-width:100%;display:block;overflow-x:auto}
+.txt td,.txt th{border:1px solid var(--line);padding:4px 9px}
+.txt hr{border:0;border-top:2px dashed var(--line);margin:16px 0}
+.txt ul,.txt ol{margin:.4em 0;padding-left:22px}
+.blank{display:inline-block;min-width:34px;text-align:center;background:var(--pc);color:#fff;border-radius:5px;font-size:12px;font-weight:600;padding:0 7px;margin:0 2px}
+.mark{color:var(--pc);font-weight:700}
+.gap{display:inline-block;width:72px;border-bottom:2px solid var(--pc);margin:0 3px;transform:translateY(-3px)}
+#testSel{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);max-width:260px}
+.tr2{margin-top:10px}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;padding:14px 12px 50px}
+  #pal{position:static;max-height:130px}
+  .bar{padding:8px 12px}
+  .score{margin-left:0}
+}
+.src{background:var(--card);border-bottom:1px solid var(--line);padding:10px 20px}
+.src>summary{cursor:pointer;font-weight:600}
+.src>summary small{font-weight:400;color:var(--mut);margin-left:6px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin-top:10px}
+.slot{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px}
+.sh{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.sname{flex:1 1 90px;min-width:0;border:1px solid transparent;background:transparent;font-weight:600;padding:2px 6px;border-radius:6px}
+.sname:hover,.sname:focus{border-color:var(--line);background:var(--card)}
+.sst{max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.sta{width:100%;height:120px;resize:vertical;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font:12px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.rbtns .chk{display:flex;gap:6px;align-items:center;font-size:13.5px}
+
+/* --- Phân tích AI --- */
+.ai-in{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.ai-progress{font-size:14px;color:var(--mut);min-height:1.4em;margin:8px 0}
+.ai-tags{display:flex;flex-wrap:wrap;gap:4px;margin:-2px 0 8px}
+.badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.bL1{background:#d4edda;color:#155724}.bL2{background:#cce5ff;color:#004085}.bL3{background:#fff3cd;color:#856404}.bL4{background:#ffd9de;color:#8a1230}
+.bgrp{background:var(--card);border:1px solid var(--mut);color:var(--ink)}.btype{background:#e8f4f8;color:#0b4f6c}.bskill{background:#f0e8ff;color:#4a1c8c}.bflag{background:#fff0d6;color:#8a5200}
+@media (prefers-color-scheme:dark){.bL1{background:#12301f;color:#86efac}.bL2{background:#16284a;color:#93c5fd}.bL3{background:#3a2f12;color:#f5c860}.bL4{background:#3a1721;color:#fda4af}.btype{background:#12303a;color:#7dd3fc}.bskill{background:#2a1a45;color:#c4b5fd}.bflag{background:#3a2a12;color:#fdba74}}
+.aim{display:inline-block;margin-left:4px;padding:0 6px;border-radius:5px;background:var(--acc);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:0;text-transform:none;vertical-align:1px}
+.calib{border-collapse:collapse;font-size:13.5px;margin:8px 0}
+.calib th,.calib td{border:1px solid var(--line);padding:3px 10px;text-align:left}
+.calib th{background:var(--soft)}
+.calib__q{font-size:12.5px;max-width:380px}
+.calib__note{color:var(--mut);font-size:12.5px;margin-bottom:6px}
+#aiLogPre{max-height:220px;overflow:auto;font-size:12.5px;white-space:pre-wrap;background:var(--soft);padding:8px;border-radius:8px}
+#aiBox .rbtns{align-items:center}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>Làm sạch JSON &amp; xuất Excel<small id="fname">Dán JSON vào từng ô (hoặc tải file) — dữ liệu hiển thị ngay</small></h1>
+  <button class="btn pri" id="addSlot">+ Thêm ô dán JSON</button>
+  <button class="btn" id="pick">Tải file JSON…</button>
+  <button class="btn" id="xlPick">📥 Chuẩn hóa từ Excel…</button>
+  <input type="file" id="xlFile" accept=".xlsx,.xlsm,.xls" hidden>
+  <button class="btn" id="clear" hidden>Làm mới</button>
+  <input type="file" id="file" accept=".json,.jsonl,application/json,text/plain" multiple hidden>
+</div>
+<details class="report" id="xlBox" hidden open>
+  <summary>📥 Chuẩn hóa file Excel<small id="xlSum"></small></summary>
+  <div class="rbody" id="xlBody"></div>
+</details>
+<details class="src" id="src" open>
+  <summary>Nguồn dữ liệu JSON<small id="srcSum"></small></summary>
+  <div class="slots" id="slots"></div>
+  <p class="hint" style="margin:8px 0 0">Mỗi ô tương đương một tệp: dán file <b>câu hỏi</b>, file <b>đoạn văn</b> hoặc đề <b>định dạng cũ (có parts)</b>. Có thể kéo thả file vào trang. Trang tự nhận dạng, loại trùng, gộp theo <code>id</code> và ghép đoạn văn qua <code>passage_id</code>.</p>
+  <div id="err" class="err" role="alert"></div>
+</details>
+
+<div id="main" hidden>
+  <div class="stats" id="stats"></div>
+  <details class="report" id="report" open><summary>Báo cáo gộp dữ liệu<small id="repSum"></small></summary><div class="rbody" id="repBody"></div></details>
+  <details class="report" id="aiBox">
+    <summary>🤖 Phân tích AI (Gemini Flash)<small id="aiSum"></small></summary>
+    <div class="rbody">
+      <p class="hint">Bấm <b>Phân tích AI</b>: trang tự tải ảnh + audio/video của từng cụm về máy (hoặc đọc từ thư mục local nếu bạn chọn) rồi gửi kèm cho Gemini để (1) phân loại level + chủ đề theo chuẩn, (2) điền các trường còn trống: <code>explanation</code> (giữ nguyên bản gốc, chỉ bổ sung khi thiếu, theo format Bước 1/2/3 + Mẹo), <code>script_en</code>, <code>script_vi</code>; riêng <code>option_explanations</code> luôn do AI viết lại theo 1 format cố định và <b>thay toàn bộ</b> dữ liệu gốc. Giá trị AI điền được đánh dấu <span class="aim">AI</span> và ghi vào đúng cột khi xuất Excel. Mọi lượt gọi dùng đúng model bạn chọn ở ô Model. Cột <code>level</code> giữ giá trị gốc (<code>difficulty_level</code>); chỉ khi dữ liệu gốc trống mới nhờ AI chấm level (1–4); câu đã có <code>difficulty_level</code> thì không gửi AI chấm level và không bị cân chỉnh. Sheet <code>Vocab</code> được chuẩn hóa theo cột base / pos / meaning_base / term / term_meaning_vi / question_no / example_en / example_vi / ipa / cefr, ô nào thiếu thì AI điền.</p>
+      <div class="rbtns">
+        <label>API Key <input class="ai-in" type="password" id="aiKey" placeholder="Gemini API key (AIza…)" style="width:260px"></label>
+        <label>Model <select class="ai-in" id="aiModel"><option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option><option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite</option></select></label>
+        <button class="btn sm" id="bSaveKey">Lưu key</button><span class="m" id="keyStatus"></span>
+      </div>
+      <div class="rbtns">
+        <button class="btn sm" id="bAiMedia">📁 Chọn thư mục media (local)…</button>
+        <input type="file" id="aiMediaIn" webkitdirectory multiple hidden>
+        <span class="m" id="aiMediaSt"></span>
+        <label class="chk"><input type="checkbox" id="cAllowMiss"> Cho phép chạy khi thiếu media</label>
+      </div>
+      <div class="rbtns m">Lượt đã dùng — <span id="qUsed"></span> · giới hạn lượt mỗi model <input class="ai-in" type="number" id="aiMax" min="1" style="width:70px;padding:2px 6px"> · <b id="qPending">0</b> đang chạy · tối đa 10 lượt/phút
+        <button class="btn sm" id="bQuotaReset">Đặt lại bộ đếm</button></div>
+      <div class="rbtns">
+        <label class="chk"><input type="checkbox" id="cClassify" checked> Phân loại level + chủ đề</label>
+        <label class="chk"><input type="checkbox" id="cFill" checked> Điền trường còn thiếu</label>
+        <label class="chk"><input type="checkbox" id="cCalib" checked> Cân chuẩn level theo điểm</label>
+        <label class="chk"><input type="checkbox" id="cAiSheet" checked> Thêm cột group_level, cat_group, cat, special vào sheet Questions</label>
+        <label class="chk"><input type="checkbox" id="cDict"> Kèm sheet Dict (giải nghĩa mã cat)</label>
+      </div>
+      <div class="m" id="aiMissing" style="margin-top:6px"></div>
+      <div class="rbtns">
+        <button class="btn pri" id="bAiRun">▶ Phân tích AI</button>
+        <select class="ai-in" id="aiPartSel"><option value="0">Chọn Part…</option><option value="1">Part 1</option><option value="2">Part 2</option><option value="3">Part 3</option><option value="4">Part 4</option><option value="5">Part 5</option><option value="6">Part 6</option><option value="7">Part 7</option></select>
+        <button class="btn" id="bAiPart">Chỉ Part này</button>
+        <label class="chk" id="wAllTests" hidden><input type="checkbox" id="cAllTests"> Tất cả các đề</label>
+        <button class="btn sm" id="bAiReset">Xoá kết quả AI</button>
+      </div>
+      <div class="ai-progress" id="aiProgress"></div>
+      <div id="aiCalib" style="overflow-x:auto"></div>
+      <details><summary>Nhật ký chi tiết</summary><pre id="aiLogPre"></pre></details>
+    </div>
+  </details>
+  <div class="bar">
+    <select id="testSel" hidden></select>
+    <div class="tabs"><button data-tab="q" class="on">Câu hỏi</button><button data-tab="v">Từ vựng</button></div>
+    <div class="chips" id="chips"></div>
+    <input id="search" type="search" placeholder="Tìm trong câu hỏi, đáp án, bản dịch…">
+    <label class="sw" id="swWrap"><input type="checkbox" id="showAll"> Hiện đáp án</label>
+    <button class="btn sm" id="reset">Làm lại</button>
+    <span class="score" id="score"></span>
+  </div>
+  <div class="layout" id="layout">
+    <aside id="pal"></aside>
+    <div id="content"></div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = s => esc(s).replace(/\n/g, '<br>');
+const LET = ['A','B','C','D'];
+const PART_NAME = {1:'Mô tả tranh',2:'Hỏi – đáp',3:'Đoạn hội thoại',4:'Bài nói ngắn',5:'Điền câu',6:'Điền đoạn văn',7:'Đọc hiểu'};
+const PASSAGE_PARTS = [3,4,6,7];
+const VI = /[ăâđêôơưáàảãạéèẻẽẹíìỉĩịóòỏõọúùủũụýỳỷỹỵ]/i;
+const EMPTY = v => v == null || v === '' || (Array.isArray(v) && !v.length);
+
+const S = {files:[], data:[], map:new Map(), byId:new Map(), tests:[], test:'', rep:null,
+  part:'all', q:'', vq:'', tab:'q', ans:{}, cefr:'all', vlimit:150, vc:null, slots:[], sid:0, first:true};
+
+/* ================= Đọc & nhận dạng file ================= */
+function hash(s){
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < s.length; i++){ const c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+function normalize(j){
+  if (Array.isArray(j)) return j.filter(x => x && typeof x === 'object' && !Array.isArray(x));
+  if (j && typeof j === 'object'){
+    for (const k of Object.keys(j)) if (Array.isArray(j[k]) && j[k].length && typeof j[k][0] === 'object') return j[k];
+    return [j];
+  }
+  return [];
+}
+function classify(rows){
+  const n = rows.length || 1;
+  const has = f => rows.filter(r => !EMPTY(r[f])).length / n;
+  if (has('option_a') > .3 || has('correct_answer') > .3 || has('question_text') > .3) return 'questions';
+  if (has('passage_text') > .3 || has('transcript') > .3 || has('passage_type') > .3 || has('title') > .3) return 'passages';
+  return 'unknown';
+}
+const START = {1:1,2:7,3:32,4:71,5:101,6:131,7:147};
+function oldToFlat(d){   // đề định dạng cũ (parts) -> danh sách câu hỏi phẳng
+  const rows = [], tid = d.slug || d.title || '';
+  [...d.parts].sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0)).forEach((p, pi) => {
+    const qs = [...(p.questions || [])].sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+    const pn = qs[0]?.question?.part || pi + 1;
+    let n = START[pn] || 1;
+    qs.forEach(w => {
+      const Q = w.question || {}, own = {};
+      let en = '', vi = '', html = '';
+      if (pn <= 4){
+        en = (Q.bilingualEn || '').replace(/✔/g, '');
+        vi = (Q.bilingualVi || '').replace(/\{[\d.]+\}/g, '').replace(/✔/g, '');
+        if (pn <= 2) en.split('\n').forEach(l => { const m = /^\(([A-D])\)\s*(.*)$/.exec(l.trim()); if (m) own[m[1]] = m[2]; });
+      } else html = (Q.promptHtml || '').replace(/<style[\s\S]*?<\/style>/g, '');
+      const voc = (Q.vocab || []).map(x => ({word:x.term, lemma:x.base, pos:x.pos, ipa_us:x.ipa, cefr:x.cefr, meaning_vi:x.vi, definition_en:x.en, example_en:x.ex_en, example_vi:x.ex_vi}));
+      [...(Q.items || [])].sort((a, b) => a.itemIndex - b.itemIndex).forEach((it, k) => {
+        let stem = it.stem || '', no;
+        const m = /^\s*(\d{1,3})\.\s*/.exec(stem);
+        if (m){ no = +m[1]; stem = stem.slice(m[0].length); n = no + 1; } else no = n++;
+        const o = {};
+        (it.optionsJson || []).forEach(x => o[x.key] = x.text || own[x.key] || '');
+        rows.push({id:(Q.slug || 'g' + pi) + '#' + no, test_id:tid, part:pn, section:pn <= 4 ? 'listening' : 'reading', question_number:no,
+          passage_id:Q.slug || null, question_text:stem, option_a:o.A ?? '', option_b:o.B ?? '', option_c:o.C ?? '', option_d:o.D ?? '',
+          correct_answer:it.correctKey || Q.correctAnswer || '', explanation_vi:it.explanation || Q.explanation || '',
+          dich_nghia_dap_an:(it.optionExplains || []).map(x => x.key + ': ' + x.note).join('\n'),
+          audio_url:Q.audioUrl || '', image_url:Q.imageUrl || '', difficulty_level:Q.difficulty || '',
+          passage_text:pn >= 5 ? html : (pn >= 3 ? en : ''), transcript:pn <= 4 ? en : '', dich_nghia:vi,
+          tu_vung:k === 0 && voc.length ? {vocabulary:voc} : ''});
+      });
+    });
+  });
+  return rows;
+}
+function ingest(text, name, size, slot){
+  const clean = text.replace(/^\uFEFF/, '');
+  const push = o => S.files.push({name, size, slot, ...o});
+  let j;
+  try{ j = JSON.parse(clean); }
+  catch(e){
+    try{ j = clean.split(/\r?\n/).filter(l => l.trim()).map(l => JSON.parse(l)); }
+    catch(e2){ return push({rows:[], kind:'error', note:'Không đọc được JSON: ' + e.message}); }
+  }
+  const old = j && !Array.isArray(j) && Array.isArray(j.parts);
+  const rows = old ? oldToFlat(j) : normalize(j);
+  if (!rows.length) return push({rows:[], kind:'error', note:'Không tìm thấy danh sách bản ghi'});
+  const kind = old ? 'questions' : classify(rows);
+  const sig = hash(JSON.stringify(rows));
+  const dup = S.files.findIndex(f => f.sig === sig);
+  push({rows, kind, sig, dupOf: dup >= 0 ? dup : null,
+    note: kind === 'unknown' ? 'Không có trường câu hỏi hoặc đoạn văn' : (old ? 'Định dạng cũ (parts) đã chuyển đổi' : '')});
+}
+
+/* ----- Các ô dán JSON (mỗi ô như một tệp) ----- */
+const newSlot = (name, text) => ({id:++S.sid, name:name || 'JSON ' + S.sid, text:text || ''});
+function addSlot(name, text){
+  const b = S.slots.find(s => !s.text.trim());
+  if (b){ b.name = name; b.text = text; } else S.slots.push(newSlot(name, text));
+}
+function renderSlots(){
+  $('#slots').innerHTML = S.slots.map(s => `<div class="slot" data-id="${s.id}">
+    <div class="sh"><input class="sname" value="${esc(s.name)}" aria-label="Tên ô"><span class="sst st"></span><button class="btn sm del" title="Xóa ô">✕</button></div>
+    <textarea class="sta" spellcheck="false" placeholder="Dán JSON vào đây (câu hỏi, đoạn văn, hoặc đề cũ có parts)…">${esc(s.text)}</textarea></div>`).join('');
+  updSlots();
+}
+function updSlots(){
+  document.querySelectorAll('.slot').forEach(el => {
+    const s = S.slots.find(x => x.id == el.dataset.id); if (!s) return;
+    const f = S.files.find(x => x.slot == s.id);
+    let t = 'Trống', c = '';
+    if (s.text.trim()){
+      if (!f || f.kind === 'error'){ t = '✗ ' + (f ? f.note : 'Lỗi'); c = 'skip'; }
+      else if (f.dupOf != null){ t = 'Trùng: ' + S.files[f.dupOf].name; c = 'dup'; }
+      else if (f.kind === 'unknown'){ t = 'Bỏ qua: ' + f.note; c = 'skip'; }
+      else { t = (f.kind === 'questions' ? 'Câu hỏi' : 'Đoạn văn') + ' · ' + f.rows.length + ' dòng'; c = 'use'; }
+    }
+    const st = el.querySelector('.sst'); st.className = 'sst st ' + c; st.textContent = t; st.title = t;
+  });
+  const n = S.slots.filter(s => s.text.trim()).length;
+  $('#srcSum').textContent = ` · ${S.slots.length} ô, ${n} ô có dữ liệu`;
+}
+let syncT;
+function sync(){   // đọc lại toàn bộ ô -> gộp -> hiển thị
+  S.files = [];
+  S.slots.forEach(s => { if (s.text.trim()) ingest(s.text, s.name, s.text.length, s.id); });
+  rebuild(); updSlots();
+}
+async function addFiles(list){
+  for (const f of [...list]){ try{ addSlot(f.name, await f.text()); }catch(e){ addSlot(f.name, ''); } }
+  renderSlots(); sync();
+}
+
+/* ================= Gộp dữ liệu ================= */
+const score = r => Object.values(r).filter(v => !EMPTY(v)).length;
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+let _auto = 0;
+function mergeBy(entries, keyFn, label, conflicts){
+  const groups = new Map();
+  entries.forEach(e => {
+    let k = keyFn(e.r);
+    if (k == null) k = '__row' + (_auto++);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(e);
+  });
+  const out = new Map();
+  groups.forEach((list, k) => {
+    list.sort((a, b) => score(b.r) - score(a.r));
+    const base = {...list[0].r};
+    const from = {};
+    for (const e of list.slice(1)){
+      for (const [f, v] of Object.entries(e.r)){
+        if (EMPTY(v)) continue;
+        if (EMPTY(base[f])){ base[f] = v; from[f] = e.f.name; continue; }
+        if (!same(base[f], v)){
+          const keepName = from[f] || list[0].f.name;
+          if (typeof v === 'string' && typeof base[f] === 'string' && v.length > base[f].length){
+            conflicts.push({label, key:k, field:f, chosen:e.f.name, dropped:keepName});
+            base[f] = v; from[f] = e.f.name;
+          } else conflicts.push({label, key:k, field:f, chosen:keepName, dropped:e.f.name});
+        }
+      }
+    }
+    out.set(k, base);
+  });
+  return out;
+}
+function rebuild(){
+  const use = S.files.filter(f => f.dupOf == null && (f.kind === 'questions' || f.kind === 'passages'));
+  const conflicts = [], qE = [], pE = [];
+  use.forEach(f => f.rows.forEach(r => (f.kind === 'passages' ? pE : qE).push({r, f})));
+  const P = mergeBy(pE, r => r.id != null ? String(r.id) : null, 'đoạn văn', conflicts);
+  const Q = [...mergeBy(qE, r => r.id != null ? String(r.id) : (r.question_number != null ? (r.test_id ?? '') + '|' + r.question_number : null), 'câu hỏi', conflicts).values()];
+  const keepTest = S.test;
+  S.pmap = P;
+  prep(Q, P);
+  if (S.tests.includes(keepTest)) S.test = keepTest;
+  S.rep = {conflicts, nP:P.size};
+  const hasData = S.data.length > 0, filled = S.slots.filter(s => s.text.trim()).length;
+  $('#main').hidden = !hasData;
+  $('#clear').hidden = !filled;
+  $('#fname').textContent = filled ? filled + ' ô JSON có dữ liệu' : 'Dán JSON vào từng ô (hoặc tải file) — dữ liệu hiển thị ngay';
+  $('#err').textContent = (!hasData && S.files.length) ? 'Chưa có dữ liệu câu hỏi hợp lệ — cần ít nhất một ô chứa danh sách câu hỏi.' : '';
+  if (!hasData) return;
+  S.vc = null;
+  if (S.part !== 'all' && !cur().some(x => String(x._part) === S.part)) S.part = 'all';
+  if (typeof aiOnData === 'function') aiOnData();
+  buildTests(); buildReport(); buildStats(); buildChips(); setTab(S.tab);
+}
+function prep(rows, P){
+  const tests = [];
+  const arr = rows.map((x, i) => {
+    let v = [];
+    try{
+      let t = x.tu_vung;
+      if (typeof t === 'string' && t.trim()) t = JSON.parse(t);
+      v = (t && t.vocabulary) || (Array.isArray(t) ? t : []);
+    }catch(e){}
+    const opts = LET.map(L => ({L, t:x['option_' + L.toLowerCase()]})).filter(o => o.t != null && String(o.t) !== '');
+    const p = x.passage_id != null ? P.get(String(x.passage_id)) : null;
+    const tr = [p && p.passage_text_2, p && p.passage_text_3].filter(t => !EMPTY(t));
+    const tid = String(x.test_id ?? '');
+    if (!tests.includes(tid)) tests.push(tid);
+    return {...x, _o:i, _test:tid, _id:String(x.id ?? 'i' + i), _qn:Number(x.question_number ?? x.order_index ?? i + 1),
+      _part:Number(x.part), _v:v, _opts:opts, _ans:String(x.correct_answer || '').trim().toUpperCase(),
+      _p:p || null, _ptxt:(p && p.passage_text) || x.passage_text || null, _pvi:tr[0] || x.passage_text_vi || null, _pvi2:tr[1] || null,
+      _ptr:(p && p.transcript) || x.transcript || null, _ptitle:(p && p.title) || x.passage_title || null, _ptype:(p && p.passage_type) || null,
+      audio_url:x.audio_url || (p && p.audio_url) || null, image_url:x.image_url || (p && p.image_url) || null};
+  });
+  arr.sort((a, b) => tests.indexOf(a._test) - tests.indexOf(b._test) || a._qn - b._qn || a._o - b._o);
+  arr.forEach((x, i) => x._i = i);
+  S.data = arr; S.tests = tests; S.test = tests[0] ?? '';
+  S.map = new Map(arr.map(x => [x._i, x]));
+  S.byId = new Map(arr.map(x => [x._id, x]));
+  if (typeof applyFill === 'function') applyFill();   // áp lại dữ liệu AI đã điền
+}
+const cur = () => S.data.filter(x => x._test === S.test);
+
+/* ================= Báo cáo ================= */
+const kb = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+const nums = (a, n = 12) => a.slice(0, n).join(', ') + (a.length > n ? ` … (+${a.length - n})` : '');
+function audit(){
+  const d = S.data, w = [];
+  const add = (lvl, text, list) => w.push({lvl, text, list});
+  const parts = [...new Set(d.map(x => x._part))].sort((a, b) => a - b);
+  add('ok', `${d.length} câu hỏi · Part ${parts.join(', ')}` + (S.tests.length > 1 ? ` · ${S.tests.length} đề` : ''));
+  const pm = d.filter(x => PASSAGE_PARTS.includes(x._part));
+  const linkedIds = new Set(d.map(x => x.passage_id).filter(Boolean).map(String));
+  const missingP = d.filter(x => x.passage_id && !S._pfound(x)).map(x => x._qn);
+  const orphan = [...S.pmap.keys()].filter(k => !k.startsWith('__row') && !linkedIds.has(k));
+  const withP = d.filter(x => x._p).length;
+  add(missingP.length ? 'warn' : 'ok', `${S.rep.nP} đoạn văn · ${withP}/${d.filter(x => x.passage_id).length} câu có passage_id đã ghép được đoạn văn`,
+    missingP.length ? 'Không tìm thấy đoạn văn cho câu: ' + nums(missingP) : '');
+  if (orphan.length) add('warn', `${orphan.length} đoạn văn không có câu hỏi nào tham chiếu`, nums(orphan.map(i => i.slice(0, 8))));
+  if (S.rep.nP){
+    const noEn = pm.filter(x => EMPTY(x._ptxt)).map(x => x._qn);
+    add(noEn.length ? 'warn' : 'ok', noEn.length ? `${noEn.length} câu Part 3/4/6/7 thiếu văn bản tiếng Anh của đoạn văn` : 'Mọi câu Part 3/4/6/7 đều có văn bản tiếng Anh', noEn.length ? nums(noEn) : '');
+  } else if (pm.length) add('warn', 'Chưa có file đoạn văn: Part 3/4/6/7 chỉ có bản dịch tiếng Việt', 'Thêm file đoạn văn (dạng bosung_v1.json) để có văn bản tiếng Anh/transcript.');
+  const noVi = pm.filter(x => EMPTY(x._pvi) && EMPTY(x.dich_nghia)).map(x => x._qn);
+  if (noVi.length) add('warn', `${noVi.length} câu Part 3/4/6/7 thiếu bản dịch tiếng Việt`, nums(noVi));
+  const noAud = d.filter(x => x._part <= 4 && !x.audio_url).map(x => x._qn);
+  add(noAud.length ? 'warn' : 'ok', noAud.length ? `${noAud.length} câu nghe thiếu audio` : 'Mọi câu nghe đều có audio', noAud.length ? nums(noAud) : '');
+  const badAns = d.filter(x => !x._opts.some(o => o.L === x._ans)).map(x => x._qn);
+  add(badAns.length ? 'warn' : 'ok', badAns.length ? `${badAns.length} câu có đáp án đúng không khớp lựa chọn` : 'Đáp án đúng của mọi câu đều khớp lựa chọn', badAns.length ? nums(badAns) : '');
+  const seen = new Set(), dups = [];
+  d.forEach(x => { const k = x._test + '|' + x._qn; if (seen.has(k)) dups.push(x._qn); seen.add(k); });
+  if (dups.length) add('warn', `${dups.length} số câu bị trùng trong cùng đề`, nums(dups));
+  S.tests.forEach(t => {
+    const q = d.filter(x => x._test === t).map(x => x._qn), set = new Set(q);
+    const lo = Math.min(...q), hi = Math.max(...q), gap = [];
+    for (let i = lo; i <= hi; i++) if (!set.has(i)) gap.push(i);
+    if (gap.length) add('warn', `${S.tests.length > 1 ? 'Đề ' + (S.tests.indexOf(t) + 1) + ': ' : ''}thiếu số câu trong dải ${lo}–${hi}`, nums(gap));
+  });
+  const ne = {};
+  d.filter(x => EMPTY(x.explanation_vi)).forEach(x => (ne[x._part] = ne[x._part] || []).push(x._qn));
+  const nec = Object.values(ne).reduce((s, a) => s + a.length, 0);
+  if (nec) add('info', `${nec} câu chưa có giải thích tiếng Việt (dữ liệu gốc không có)`, Object.entries(ne).map(([p, a]) => `Part ${p}: ${a.length}`).join(' · '));
+  if (typeof missingStats === 'function'){
+    const m = missingStats();
+    if (m.total) add('info', `Còn trống (có thể nhờ AI điền): ${m.total} trường`, `explanation: ${m.explanation} câu · option_explanations: ${m.option_explanations} câu · script_en: ${m.script_en} cụm · script_vi: ${m.script_vi} cụm`);
+  }
+  const c = S.rep.conflicts;
+  add(c.length ? 'info' : 'ok', c.length ? `${c.length} trường mâu thuẫn giữa các file (đã chọn bản đầy đủ hơn)` : 'Không có mâu thuẫn dữ liệu giữa các file',
+    c.slice(0, 8).map(x => `${x.label} ${String(x.key).slice(0, 8)} · ${x.field}: dùng ${x.chosen}, bỏ ${x.dropped}`).join('\n'));
+  return w;
+}
+S._pfound = x => x._p != null;
+function buildReport(){
+  const files = S.files.map(f => {
+    let st;
+    if (f.kind === 'error') st = `<span class="st skip">Lỗi</span> ${esc(f.note)}`;
+    else if (f.dupOf != null) st = `<span class="st dup">Trùng</span> giống hệt <b>${esc(S.files[f.dupOf].name)}</b>, bỏ qua`;
+    else if (f.kind === 'unknown') st = `<span class="st skip">Bỏ qua</span> ${esc(f.note)}`;
+    else st = '<span class="st use">Dùng</span>';
+    const kind = {questions:'Câu hỏi', passages:'Đoạn văn', unknown:'Không rõ', error:'—'}[f.kind];
+    return `<tr><td>${esc(f.name)}</td><td>${kb(f.size)}</td><td>${f.rows.length}</td><td>${kind}</td><td>${st}</td></tr>`;
+  }).join('');
+  const w = audit();
+  const icon = {ok:'✓', warn:'⚠', info:'ℹ'};
+  $('#repBody').innerHTML = `<h4>File đã nạp</h4>
+    <table class="ft"><tr><th>Tên file</th><th>Dung lượng</th><th>Số dòng</th><th>Loại</th><th>Trạng thái</th></tr>${files}</table>
+    <h4>Kết quả gộp và kiểm tra</h4>
+    <ul class="chk">${w.map(i => `<li class="${i.lvl}"><span class="ic">${icon[i.lvl]}</span><span>${esc(i.text)}${i.list ? `<small>${fmt(i.list)}</small>` : ''}</span></li>`).join('')}</ul>
+    <h4>Xuất dữ liệu</h4>
+    <div class="rbtns"><label class="chk">Tên xuất (dùng chung cho JSON, Excel, ZIP, thư mục): <input class="ai-in" type="text" id="exNameIn" value="${esc(S.expName || 'toeic-de-thi')}" placeholder="toeic-de-thi" style="width:260px" autocomplete="off"></label><span class="m" id="exNameHint"></span></div>
+    <div class="rbtns"><button class="btn pri" id="xlsx">Tải Excel (.xlsx)</button><button class="btn pri" id="zip">Tải gói ZIP (Excel + image/ + audio/)</button>
+      <button class="btn" id="dir">Lưu vào thư mục…</button><button class="btn" id="exp">JSON đã gộp</button>
+      <button class="btn sm" id="bat">Script tải media .bat</button><button class="btn sm" id="sh">Script tải media .sh</button></div>
+    <div class="rbtns"><label class="chk"><input type="checkbox" id="cFirst"${S.first ? ' checked' : ''}> Dữ liệu dùng chung (audio, ảnh, đoạn văn, script) chỉ ghi ở dòng đầu mỗi nhóm</label></div>
+    <div class="m" id="xmsg" style="margin-top:8px"></div>`;
+  const nw = w.filter(i => i.lvl === 'warn').length;
+  const used = S.files.filter(f => f.dupOf == null && (f.kind === 'questions' || f.kind === 'passages')).length;
+  const dups = S.files.filter(f => f.dupOf != null).length, bad = S.files.filter(f => f.kind === 'error' || f.kind === 'unknown').length;
+  $('#repSum').textContent = ` · ${used} file được dùng` + (dups ? `, ${dups} trùng` : '') + (bad ? `, ${bad} bị bỏ qua` : '') + ' · ' + (nw ? nw + ' cảnh báo' : 'không có cảnh báo');
+  $('#report').open = nw > 0 || bad > 0;
+}
+function exportJSON(){
+  const out = S.data.map(x => {
+    const o = {};
+    for (const k in x) if (k[0] !== '_') o[k] = x[k];
+    o.passage_title = x._ptitle; o.passage_type = x._ptype;
+    o.passage_text = x._ptxt; o.passage_text_vi = x._pvi; o.transcript = x._ptr;
+    return o;
+  });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], {type:'application/json'}));
+  a.download = exName() + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* ================= Xuất Excel + media ================= */
+const cap = s => String(s ?? '').slice(0, 32000);
+/* Pos chỉ nhận đúng 7 giá trị: n, v, adj, adv, prep, phr.v, phr */
+const POS_VALID = ['n', 'v', 'adj', 'adv', 'prep', 'phr.v', 'phr'];
+const POSMAP = {
+  n:'n', noun:'n', 'danh từ':'n',
+  v:'v', verb:'v', vb:'v', 'động từ':'v',
+  adj:'adj', adjective:'adj', 'tính từ':'adj',
+  adv:'adv', adverb:'adv', 'trạng từ':'adv',
+  prep:'prep', preposition:'prep', 'giới từ':'prep',
+  'phr.v':'phr.v', phrv:'phr.v', 'phr v':'phr.v', 'phrasal verb':'phr.v', 'phrasal_verb':'phr.v', 'phrasal-verb':'phr.v', 'cụm động từ':'phr.v',
+  phr:'phr', phrase:'phr', idiom:'phr', collocation:'phr', 'cụm từ':'phr',
+  /* loại từ ngoài 7 giá trị: quy về giá trị gần nhất */
+  conj:'prep', conjunction:'prep', 'conjunctive adverb':'adv',
+  pron:'phr', pronoun:'phr', det:'phr', determiner:'phr', article:'phr', other:'phr'
+};
+const PHR_PARTICLES = new Set(['up','down','out','in','off','on','over','through','aside','away','back','along','ahead','around','about','across','apart','by','forward','into','onto','for','with','after','against','at','to','from','behind','beyond','under']);
+const isPhrasalBase = b => { const w = String(b ?? '').trim().toLowerCase().split(/\s+/).filter(Boolean); return w.length >= 2 && w.length <= 3 && PHR_PARTICLES.has(w[w.length - 1]); };
+const normPos = (p, base) => {
+  const one = x => { const k = String(x ?? '').trim().toLowerCase().replace(/\.$/, '').replace(/\s+/g, ' '); return POSMAP[k] || ''; };
+  const raw = String(p ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+  const m = raw.match(/^([a-zà-ỹ ]+)\.\s*phr\.?$/);   // dạng "n.phr", "adv.phr", "v.phr"
+  if (m){ const head = one(m[1]); return head === 'v' && isPhrasalBase(base) ? 'phr.v' : 'phr'; }
+  let r = one(p);
+  if (!r) for (const part of String(p ?? '').split(/[,/;|]+/)){ r = one(part); if (r) break; }   // "noun/verb" -> lấy giá trị đầu hợp lệ
+  return POS_VALID.includes(r) ? r : '';   // không hợp lệ -> '' => bị coi là thiếu và nhờ AI điền lại
+};
+const exName = () => {
+  const el = $('#exNameIn'), raw = el ? el.value : (S.expName || '');
+  const n = String(raw).replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').replace(/\s+/g, ' ').trim().replace(/^\.+|[. ]+$/g, '');
+  return n || 'toeic-de-thi';
+};
+const xm = t => { const el = $('#xmsg'); if (el) el.textContent = t || ''; };
+const toHtml = s => /<\/?[a-z][^>]*>/i.test(s) ? cleanHTML(s) : fmt(s);
+function h2t(h){
+  if (h == null || h === '') return '';
+  const doc = new DOMParser().parseFromString(String(h).replace(/_{2,}\s*(\d{3})\s*_{2,}/g, '($1)'), 'text/html');
+  doc.querySelectorAll('style,.tr-bilingual__line--vi').forEach(e => e.remove());
+  doc.querySelectorAll('span').forEach(e => { const t = e.textContent.trim(); if (/^\d{3}$/.test(t)) e.textContent = ' (' + t + ') '; });
+  doc.querySelectorAll('br,p,div,li,tr,h1,h2,h3').forEach(e => e.after('\n'));
+  doc.querySelectorAll('td,th').forEach(e => e.after(' | '));
+  return doc.body.textContent.replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+function collect(){
+  const media = [], rows = [], vocab = [], multi = S.tests.length > 1, first = S.first;
+  const reg = (u, kind) => {
+    if (!u) return '';
+    const key = String(u).split('?')[0];
+    let m = media.find(x => x.key === key);
+    if (!m){
+      let f = key.split('/').pop() || 'file';
+      if (media.some(x => x.kind === kind && x.file === f)) f = (key.split('/').slice(-2, -1)[0] || 'x') + '_' + f;
+      m = {key, url:u, kind, file:f, path:kind + '/' + f}; media.push(m);
+    }
+    return m.path;
+  };
+  S.tests.forEach(t => groupUp(S.data.filter(x => x._test === t)).forEach(g => {
+    const f = g[0], part = f._part, slug = f.passage_id || ('p' + part + '-q' + f._qn);
+    const sA = first && shared(g, 'audio_url'), sI = first && shared(g, 'image_url');
+    const title = part >= 6 ? (f._ptitle || '') : '', ptxt = f._ptxt || '';
+    let pText = '', pHtml = '', en = '';
+    if (part >= 6 && ptxt){ pHtml = (title ? `<p><b>${esc(title)}</b></p>` : '') + toHtml(ptxt); pText = (title ? title + '\n' : '') + h2t(ptxt); }
+    if (part >= 3 && part <= 5) en = h2t(f._ptr || (part <= 4 ? ptxt : ''));
+    else if (part <= 2) en = f._ptr ? h2t(f._ptr) : f._opts.map(o => `(${o.L}) ${o.t}`).join('\n');
+    let vi = String(shared(g, '_pvi') || f._pvi || f.dich_nghia || '').trim();
+    if (/<\/?[a-z][^>]*>/i.test(vi)) vi = h2t(vi);
+    const range = g.length > 1 ? g[0]._qn + '-' + g[g.length - 1]._qn : String(g[0]._qn);
+    g.forEach((x, i) => {
+      const h = !first || i === 0;
+      let stem = x.question_text || '';
+      if (/^Câu\s*\d+$/i.test(stem.trim()) || /^Questions?\s+\d+\s*[-–]\s*\d+/i.test(stem) || stem === x._ptitle) stem = '';
+      const o = Object.fromEntries(x._opts.map(p => [p.L, p.t]));
+      const T = multi ? {test:x._test} : {};
+      rows.push({...T, question_no:x._qn, part, section:x.section || (part <= 4 ? 'listening' : 'reading'), group_id:slug, group_range:range,
+        audio:(h || !sA) ? reg(x.audio_url, 'audio') : '', image:(h || !sI) ? reg(x.image_url, 'image') : '',
+        passage_text:h ? cap(pText) : '', passage_html:h ? cap(pHtml) : '',
+        question:stem, option_a:o.A ?? '', option_b:o.B ?? '', option_c:o.C ?? '', option_d:o.D ?? '',
+        correct_answer:x._ans, explanation:cap([x.explanation_vi, x.explanation_en].filter(Boolean).join('\n\n')),
+        option_explanations:cap(x.dich_nghia_dap_an || ''), script_en:h ? cap(en) : '', script_vi:h ? cap(vi) : '',
+        level:blankv(x.difficulty_level) ? aiLevel(x) : x.difficulty_level, ...aiExtra(x, h)});
+      const fv = (FILL.q[qk(x)] || {}).vocab || {};
+      x._v.forEach((v, vi) => { const a = fv[vi] || {}, g = (k, loc) => blankv(loc) ? (a[k] || '') : String(loc).trim();
+        vocab.push({...T, base:g('base', v.lemma), pos:normPos(g('pos', normPos(v.pos, v.lemma)), g('base', v.lemma)), meaning_base:a.meaning_base || '',
+          term:g('term', v.word), term_meaning_vi:g('term_meaning_vi', v.meaning_vi), question_no:x._qn,
+          example_en:g('example_en', v.example_en), example_vi:g('example_vi', v.example_vi),
+          ipa:g('ipa', v.ipa_us || v.ipa_uk), cefr:g('cefr', v.cefr)}); });
+    });
+  }));
+  return {rows, vocab, media, multi};
+}
+function buildWb(c){
+  const wb = XLSX.utils.book_new(), m = c.multi ? [14] : [];
+  const add = (n, d, w) => { const ws = XLSX.utils.json_to_sheet(d); ws['!cols'] = w.map(x => ({wch:x})); XLSX.utils.book_append_sheet(wb, ws, n); };
+  add('Questions', c.rows, [...m, 11,6,10,26,10,30,26,50,30,40,14,14,14,14,10,50,40,50,50,9, ...(c.rows[0] && 'cat' in c.rows[0] ? [12,18,30,24] : [])]);
+  if (c.vocab.length) add('Vocab', c.vocab, [...m, 18,8,26,20,28,11,44,44,18,7]);
+  if (typeof addAiExtras === 'function') addAiExtras(wb);
+  return wb;
+}
+const needLib = () => !window.XLSX && (xm('Chưa tải được thư viện SheetJS (cần internet lần đầu).'), true);
+function dl(name, data){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], {type:'text/plain;charset=utf-8'}));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function script(kind, list){
+  const bat = kind === 'bat', nl = bat ? '\r\n' : '\n', sep = bat ? '\\' : '/';
+  const head = bat ? ['@echo off', 'chcp 65001 >nul', 'mkdir image 2>nul', 'mkdir audio 2>nul'] : ['#!/bin/sh', 'mkdir -p image audio'];
+  const cmd = (list || collect().media).map(m => `curl${bat ? '.exe' : ''} -L -f -o "${m.kind}${sep}${m.file}" "${m.url}"`);
+  return head.concat(cmd, bat ? ['echo Xong.', 'pause'] : ['echo Xong.']).join(nl) + nl;
+}
+async function pool(items, fn, n = 4){
+  let i = 0;
+  await Promise.all(Array.from({length:n}, async () => { while (i < items.length) await fn(items[i++]); }));
+}
+function exportXlsx(){
+  if (needLib()) return;
+  XLSX.writeFile(buildWb(collect()), exName() + '.xlsx');
+  xm('Đã tải file Excel.');
+}
+async function toZip(){
+  if (needLib()) return;
+  if (!window.JSZip) return xm('Chưa tải được thư viện JSZip (cần internet lần đầu).');
+  const c = collect(), name = exName(), zip = new JSZip(), bad = []; let done = 0;
+  zip.file(name + '.xlsx', XLSX.write(buildWb(c), {type:'array', bookType:'xlsx'}));
+  zip.folder('image'); zip.folder('audio');
+  await pool(c.media, async m => {
+    try{ const b = await getBlob(m.url); if (!b) throw 0; zip.folder(m.kind).file(m.file, b); }catch(e){ bad.push(m); }
+    xm(`Đang tải media ${++done}/${c.media.length}…`);
+  });
+  if (bad.length){ zip.file('tai_media.bat', script('bat', bad)); zip.file('tai_media.sh', script('sh', bad)); }
+  xm('Đang nén…');
+  dl(name + '.zip', await zip.generateAsync({type:'blob'}));
+  xm(bad.length ? `Đã tạo ZIP: ${c.media.length - bad.length}/${c.media.length} media. ${bad.length} file lỗi (thường do CORS) — giải nén rồi chạy tai_media.bat (hoặc .sh) trong thư mục đó để tải bù.`
+    : `Đã tạo ZIP gồm file Excel + image/ + audio/ (${c.media.length} file media).`);
+}
+async function toDir(){
+  if (needLib()) return;
+  if (!window.showDirectoryPicker) return xm('Trình duyệt không hỗ trợ chọn thư mục — hãy dùng Chrome/Edge hoặc nút ZIP.');
+  try{
+    const parent = await showDirectoryPicker({mode:'readwrite'}), c = collect(), name = exName();
+    const root = await parent.getDirectoryHandle(name, {create:true});
+    const put = async (dir, file, data) => { const w = await (await dir.getFileHandle(file, {create:true})).createWritable(); await w.write(data); await w.close(); };
+    await put(root, name + '.xlsx', new Blob([XLSX.write(buildWb(c), {type:'array', bookType:'xlsx'})]));
+    const dir = {image:await root.getDirectoryHandle('image', {create:true}), audio:await root.getDirectoryHandle('audio', {create:true})};
+    const bad = []; let done = 0;
+    await pool(c.media, async m => {
+      try{ const b = await getBlob(m.url); if (!b) throw 0; await put(dir[m.kind], m.file, b); }catch(e){ bad.push(m); }
+      xm(`Đã ghi Excel. Đang tải media ${++done}/${c.media.length}…`);
+    });
+    if (bad.length){ await put(root, 'tai_media.bat', script('bat', bad)); await put(root, 'tai_media.sh', script('sh', bad)); }
+    xm(bad.length ? `Thư mục "${name}": có Excel, tải được ${c.media.length - bad.length}/${c.media.length} media. ${bad.length} file lỗi (có thể do CORS) — chạy tai_media.bat (hoặc .sh) trong thư mục đó để tải bù.`
+      : `Xong! Thư mục "${name}" gồm file Excel + image/ + audio/ (${c.media.length} file media).`);
+  }catch(e){ if (e.name !== 'AbortError') xm('Lỗi: ' + e.message); }
+}
+const ACT = {exp:exportJSON, xlsx:exportXlsx, zip:toZip, dir:toDir, bat:() => dl('tai_media.bat', script('bat')), sh:() => dl('tai_media.sh', script('sh'))};
+
+/* ================= Làm sạch HTML ================= */
+const ALLOW = new Set(['P','BR','STRONG','B','EM','I','U','UL','OL','LI','TABLE','THEAD','TBODY','TR','TD','TH','HR','H1','H2','H3','H4','SPAN','SUP','SUB','DIV','BLOCKQUOTE']);
+const DROP = new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED']);
+function decorate(h){
+  return h.replace(/_{2,}(\d{1,3})_{2,}/g, '<span class="blank">$1</span>').replace(/\[([1-4])\]/g, '<span class="mark">[$1]</span>');
+}
+function cleanHTML(html){
+  const doc = new DOMParser().parseFromString('<body>' + html + '</body>', 'text/html');
+  const walk = n => {
+    let out = '';
+    n.childNodes.forEach(c => {
+      if (c.nodeType === 3) out += esc(c.nodeValue);
+      else if (c.nodeType === 1){
+        const t = c.tagName;
+        if (DROP.has(t)) return;
+        if (ALLOW.has(t)){
+          const tag = t.toLowerCase();
+          out += (tag === 'br' || tag === 'hr') ? `<${tag}>` : `<${tag}>${walk(c)}</${tag}>`;
+        } else out += walk(c);
+      }
+    });
+    return out;
+  };
+  return walk(doc.body);
+}
+const rich = s => /<\/?[a-z][^>]*>/i.test(s || '') ? decorate(cleanHTML(s)) : decorate(fmt(s));
+const plain = s => String(s || '').replace(/<[^>]+>/g, ' ');
+
+/* ================= Thống kê & bộ lọc ================= */
+function buildTests(){
+  const sel = $('#testSel');
+  sel.hidden = S.tests.length < 2;
+  sel.innerHTML = S.tests.map((t, i) => `<option value="${esc(t)}">Đề ${i + 1}${t ? ' · ' + esc(t.slice(0, 8)) : ''} (${S.data.filter(x => x._test === t).length} câu)</option>`).join('');
+  sel.value = S.test;
+}
+function buildStats(){
+  const d = cur();
+  const cnt = k => new Set(d.map(x => x[k]).filter(Boolean)).size;
+  const sec = n => d.filter(x => x.section === n).length;
+  const items = [
+    [d.length, 'câu hỏi'], [sec('listening'), 'câu nghe'], [sec('reading'), 'câu đọc'],
+    [cnt('passage_id'), 'đoạn / nhóm'], [vocabAll().length, 'từ vựng']
+  ];
+  $('#stats').innerHTML = items.map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+}
+function buildChips(){
+  const d = cur();
+  const parts = [...new Set(d.map(x => x._part).filter(n => n > 0))].sort((a, b) => a - b);
+  const c = p => d.filter(x => String(x._part) === String(p)).length;
+  $('#chips').innerHTML =
+    `<button class="chip" data-part="all">Tất cả<small>${d.length}</small></button>` +
+    parts.map(p => `<button class="chip" data-part="${p}">Part ${p}<small>${c(p)}</small></button>`).join('');
+  markChips();
+}
+function markChips(){ document.querySelectorAll('.chip').forEach(b => b.classList.toggle('on', b.dataset.part === S.part)); }
+function hay(x){
+  return x._h || (x._h = [x.question_text, x.option_a, x.option_b, x.option_c, x.option_d, x.dich_nghia,
+    x.explanation_vi, x.explanation_en, plain(x._ptxt), x._qn].join(' ').toLowerCase());
+}
+function filtered(){
+  const q = S.q.trim().toLowerCase();
+  return cur().filter(x => (S.part === 'all' || String(x._part) === S.part) && (!q || hay(x).includes(q)));
+}
+function groupUp(list){
+  const m = new Map();
+  list.forEach(x => {
+    const k = x.passage_id || ('s' + x._i);
+    if (!m.has(k)) m.set(k, []);
+    m.get(k).push(x);
+  });
+  return [...m.values()];
+}
+
+/* ================= Hiển thị câu hỏi ================= */
+function imgTag(u){ return `<img class="img" loading="lazy" src="${esc(u)}" alt="Hình minh họa" onerror="imgErr(this)">`; }
+function imgErr(el){
+  const a = document.createElement('a');
+  a.className = 'imgerr'; a.href = el.src; a.target = '_blank'; a.rel = 'noopener';
+  a.textContent = 'Không tải được ảnh — mở liên kết ảnh';
+  el.replaceWith(a);
+}
+const audTag = u => `<audio controls preload="none" src="${esc(u)}"></audio>`;
+function shared(g, field){
+  const vals = g.map(x => x[field] || '');
+  const u = [...new Set(vals.filter(Boolean))];
+  return (u.length === 1 && vals.every(Boolean)) ? u[0] : '';
+}
+const block = (label, text) => text ? `<div class="blk"><span class="lb">${label}</span>${fmt(text)}</div>` : '';
+function qHTML(x, sharedAud, sharedImg, sharedTr, hdrQ){
+  const done = S.ans[x._id];
+  const qt = x.question_text || '';
+  const skipQT = hdrQ || /^Câu\s*\d+$/i.test(qt.trim());
+  const opts = x._opts.map(o => {
+    const cls = ['opt'];
+    if (o.L === x._ans) cls.push('correct');
+    if (done === o.L) cls.push('picked');
+    return `<button class="${cls.join(' ')}" data-l="${o.L}"><b>${o.L}</b><span>${fmt(o.t)}</span></button>`;
+  }).join('');
+  const trans = (!sharedTr && x.dich_nghia) ? `<details class="tr"><summary>Bản dịch</summary><div class="blk">${fmt(x.dich_nghia)}</div></details>` : '';
+  const enLabel = VI.test(x.explanation_en || '') ? 'Bản dịch câu hỏi và đáp án' : 'Giải thích (EN)';
+  const verdict = done ? (done === x._ans
+    ? `<div class="verdict ok">✓ Chính xác — đáp án ${esc(x._ans)}</div>`
+    : `<div class="verdict bad">✗ Bạn chọn ${esc(done)} — đáp án đúng là ${esc(x._ans)}</div>`)
+    : `<div class="verdict">Đáp án đúng: ${esc(x._ans || '—')}</div>`;
+  const nV = x._v.length;
+  const qtHTML = fmt(qt).replace(/-{3,}/g, '<span class="gap"></span>');
+  return `<article class="q${done ? ' done' : ''}" id="q${x._i}" data-id="${esc(x._id)}" style="--pc:var(--p${x._part})">
+    <div class="qh"><span class="qn">Câu ${x._qn}</span>${skipQT ? '' : `<span class="qt">${qtHTML}</span>`}
+      ${x.difficulty_level ? `<span class="lv">Độ khó ${esc(x.difficulty_level)}</span>` : ''}</div>
+    ${aiTags(x)}
+    ${!sharedAud && x.audio_url ? audTag(x.audio_url) : ''}
+    ${!sharedImg && x.image_url ? imgTag(x.image_url) : ''}
+    <div class="opts">${opts}</div>
+    <div class="reveal">${verdict}
+      ${block('Giải thích' + aiMark(x, 'explanation'), x.explanation_vi)}
+      ${block(enLabel, x.explanation_en)}
+      ${block('Nghĩa các đáp án' + aiMark(x, 'option_explanations'), x.dich_nghia_dap_an)}
+    </div>
+    ${trans}
+    ${nV ? `<details class="voc" data-i="${x._i}"><summary>Từ vựng (${nV})</summary><div class="vgrid"></div></details>` : ''}
+  </article>`;
+}
+function groupHTML(g){
+  const f = g[0], p = f._part;
+  const nums = g.length > 1 ? `Câu ${g[0]._qn}–${g[g.length - 1]._qn}` : `Câu ${f._qn}`;
+  const sAud = shared(g, 'audio_url'), sImg = shared(g, 'image_url');
+  const passageMode = PASSAGE_PARTS.includes(p);
+  const hdrQ = /^Questions?\s+\d+\s*[-–]\s*\d+/i.test(f.question_text || '');
+  const en = shared(g, '_ptxt') || shared(g, 'passage_text');
+  const vi = shared(g, '_pvi'), vi2 = shared(g, '_pvi2');
+  const dn = passageMode ? shared(g, 'dich_nghia') : '';
+  const hasTr = !!(vi || dn);
+  const hint = f._ptitle || (hdrQ ? f.question_text : '');
+  let body = '';
+  if (hint) body += `<p class="hint">${esc(hint)}</p>`;
+  if (sAud) body += audTag(sAud);
+  if (sImg) body += imgTag(sImg);
+  if (en){
+    const isTalk = p <= 4;
+    const open = isTalk ? '' : ' open';
+    const label = isTalk ? 'Transcript (tiếng Anh)' : 'Đoạn văn (tiếng Anh)';
+    body += `<details class="passage"${open}><summary>${label}</summary><div class="txt">${rich(en)}</div></details>`;
+  }
+  if (hasTr){
+    const open = (!en && (p === 6 || p === 7)) ? ' open' : '';
+    const label = (p === 3 || p === 4) ? 'Bản dịch lời thoại / bài nói (tiếng Việt)' : 'Đoạn văn (bản dịch tiếng Việt)';
+    const note = (!en && (p === 6 || p === 7)) ? '<p class="hint">Chưa có văn bản tiếng Anh — hãy nạp thêm file đoạn văn để hiển thị bản gốc.</p>' : '';
+    body += `<details class="passage"${open}><summary>${label}</summary><div class="txt">${note}${vi ? rich(vi) : fmt(dn)}</div></details>`;
+    if (vi2) body += `<details class="passage"><summary>Bản dịch thứ hai</summary><div class="txt">${rich(vi2)}</div></details>`;
+  }
+  body += g.map(x => qHTML(x, !!sAud, !!sImg, hasTr, hdrQ)).join('');
+  const sec = f.section === 'listening' ? 'Nghe' : f.section === 'reading' ? 'Đọc' : (f.section || '');
+  return `<section class="group" style="--pc:var(--p${p})">
+    <div class="gh"><span class="pt">Part ${p}</span><span class="nm">${esc(PART_NAME[p] || '')}</span>
+      <span class="nm">· ${nums}</span>${sec ? `<span class="tag">${esc(sec)}</span>` : ''}${f._ptype ? `<span class="tag">${esc(f._ptype)}</span>` : ''}${f.source ? `<span class="tag">${esc(f.source)}</span>` : ''}</div>
+    <div class="gb">${body}</div></section>`;
+}
+function renderQ(){
+  const list = filtered();
+  $('#content').innerHTML = list.length ? groupUp(list).map(groupHTML).join('') : '<div class="none">Không có câu hỏi nào khớp bộ lọc.</div>';
+  renderPal(list); updScore();
+}
+function renderPal(list){
+  list = list || filtered();
+  $('#pal').innerHTML = `<h4>Danh sách câu (${list.length})</h4><div class="pgrid">` +
+    list.map(x => {
+      const a = S.ans[x._id];
+      const st = a ? (a === x._ans ? 'ok' : 'bad') : '';
+      return `<a class="pb ${st}" href="#q${x._i}" style="--pc:var(--p${x._part})">${x._qn}</a>`;
+    }).join('') + '</div>';
+}
+function updScore(){
+  const d = cur(), ids = d.filter(x => S.ans[x._id]);
+  const right = ids.filter(x => S.ans[x._id] === x._ans).length;
+  $('#score').textContent = ids.length ? `Đã làm ${ids.length}/${d.length} · Đúng ${right}` : `${d.length} câu`;
+}
+
+/* ================= Từ vựng ================= */
+function vocabAll(){
+  if (S.vc) return S.vc;
+  const m = new Map();
+  cur().forEach(x => x._v.forEach(v => {
+    const k = String(v.lemma || v.word || '').toLowerCase();
+    if (!k) return;
+    if (!m.has(k)) m.set(k, {...v, qs:[]});
+    m.get(k).qs.push(x._qn);
+  }));
+  return S.vc = [...m.values()];
+}
+function vcard(v, showQs){
+  const li = (a, f) => Array.isArray(a) && a.length ? a.map(f).join('') : '';
+  const col = li(v.collocations, c => `<li>${esc(c.en)} <span class="m">— ${esc(c.vi)}</span></li>`);
+  const syn = (v.synonym || []).map(c => `${esc(c.en)} <span class="m">(${esc(c.vi)})</span>`).join(', ');
+  const ant = (v.antonym || []).map(c => `${esc(c.en)} <span class="m">(${esc(c.vi)})</span>`).join(', ');
+  const fam = li(v.word_family, c => `<li>${esc(c.word)} <i class="m">${esc(c.pos || '')}</i> <span class="m">— ${esc(c.vi)}</span></li>`);
+  const ipa = v.ipa_us ? `US /${esc(v.ipa_us)}/` + (v.ipa_uk && v.ipa_uk !== v.ipa_us ? ` · UK /${esc(v.ipa_uk)}/` : '') : '';
+  const detail = (v.example_en || col || syn || ant || fam) ? `<details><summary>Chi tiết</summary>
+      ${v.example_en ? `<div class="sec">Ví dụ</div><div>${esc(v.example_en)}<br><span class="m">${esc(v.example_vi || '')}</span></div>` : ''}
+      ${col ? `<div class="sec">Cụm từ</div><ul>${col}</ul>` : ''}
+      ${syn ? `<div class="sec">Đồng nghĩa</div><div>${syn}</div>` : ''}
+      ${ant ? `<div class="sec">Trái nghĩa</div><div>${ant}</div>` : ''}
+      ${fam ? `<div class="sec">Họ từ</div><ul>${fam}</ul>` : ''}
+    </details>` : '';
+  return `<div class="vc"><div class="vt"><b>${esc(v.word)}</b>${v.pos ? `<i>${esc(v.pos)}</i>` : ''}${v.cefr ? `<span class="cefr c${esc(v.cefr)}">${esc(v.cefr)}</span>` : ''}</div>
+    ${ipa ? `<div class="ipa">${ipa}</div>` : ''}<div class="vm">${esc(v.meaning_vi || '')}</div>
+    ${showQs && v.qs ? `<div class="ipa">Câu: ${[...new Set(v.qs)].slice(0, 8).join(', ')}</div>` : ''}${detail}</div>`;
+}
+function renderV(){
+  const all = vocabAll(), q = S.vq.trim().toLowerCase();
+  const list = all.filter(v => (S.cefr === 'all' || v.cefr === S.cefr) &&
+    (!q || [v.word, v.lemma, v.meaning_vi].join(' ').toLowerCase().includes(q)));
+  const cefrs = [...new Set(all.map(v => v.cefr).filter(Boolean))].sort();
+  const shown = list.slice(0, S.vlimit);
+  $('#content').innerHTML = `<div class="vhead"><b>${list.length}/${all.length} từ vựng</b>
+      <select id="cefr"><option value="all">Mọi cấp CEFR</option>${cefrs.map(c => `<option${c === S.cefr ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
+    <div class="vgrid">${shown.map(v => vcard(v, true)).join('')}</div>
+    ${list.length > shown.length ? `<p style="text-align:center"><button class="btn" id="more">Hiện thêm (${list.length - shown.length} từ còn lại)</button></p>` : ''}
+    ${list.length ? '' : '<div class="none">Không có từ nào khớp.</div>'}`;
+}
+
+/* ================= Điều khiển ================= */
+function setTab(t){
+  S.tab = t;
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  const isQ = t === 'q';
+  $('#chips').hidden = !isQ; $('#swWrap').hidden = !isQ; $('#reset').hidden = !isQ;
+  $('#layout').classList.toggle('novoc', !isQ);
+  $('#search').value = isQ ? S.q : S.vq;
+  $('#score').style.visibility = isQ ? 'visible' : 'hidden';
+  isQ ? renderQ() : renderV();
+}
+let timer;
+$('#search').addEventListener('input', e => {
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    if (S.tab === 'q'){ S.q = e.target.value; renderQ(); }
+    else { S.vq = e.target.value; S.vlimit = 150; renderV(); }
+  }, 180);
+});
+$('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTab(b.dataset.tab); });
+$('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; S.part = b.dataset.part; markChips(); renderQ(); });
+$('#testSel').addEventListener('change', e => {
+  S.test = e.target.value; S.part = 'all'; S.q = ''; S.vq = ''; S.vc = null;
+  buildStats(); buildChips(); setTab(S.tab);
+});
+$('#showAll').addEventListener('change', e => $('#content').classList.toggle('show-all', e.target.checked));
+$('#reset').addEventListener('click', () => { cur().forEach(x => delete S.ans[x._id]); renderQ(); });
+
+$('#content').addEventListener('click', e => {
+  const b = e.target.closest('.opt');
+  if (b){
+    const art = b.closest('.q'), id = art.dataset.id;
+    if (S.ans[id]) return;
+    S.ans[id] = b.dataset.l;
+    const x = S.byId.get(id);
+    art.classList.add('done'); b.classList.add('picked');
+    const v = art.querySelector('.verdict');
+    if (v && x){
+      const ok = b.dataset.l === x._ans;
+      v.className = 'verdict ' + (ok ? 'ok' : 'bad');
+      v.textContent = ok ? `✓ Chính xác — đáp án ${x._ans}` : `✗ Bạn chọn ${b.dataset.l} — đáp án đúng là ${x._ans}`;
+    }
+    renderPal(); updScore();
+    return;
+  }
+  if (e.target.id === 'more'){ S.vlimit += 150; renderV(); }
+});
+$('#content').addEventListener('change', e => { if (e.target.id === 'cefr'){ S.cefr = e.target.value; S.vlimit = 150; renderV(); } });
+document.addEventListener('toggle', e => {
+  const d = e.target;
+  if (!d.classList || !d.classList.contains('voc') || !d.open) return;
+  const grid = d.querySelector('.vgrid');
+  if (grid.childElementCount) return;
+  const x = S.map.get(Number(d.dataset.i));
+  if (x) grid.innerHTML = x._v.map(v => vcard(v, false)).join('');
+}, true);
+
+/* ================= Ô dán / chọn file / kéo thả ================= */
+$('#repBody').addEventListener('click', e => { const b = e.target.closest('button'); if (b && ACT[b.id]) ACT[b.id](); });
+$('#repBody').addEventListener('change', e => { if (e.target.id === 'cFirst') S.first = e.target.checked; });
+$('#repBody').addEventListener('input', e => {
+  if (e.target.id !== 'exNameIn') return;
+  S.expName = e.target.value;
+  const h = $('#exNameHint'), n = exName();
+  if (h) h.textContent = `→ ${n}.json · ${n}.xlsx · ${n}.zip · thư mục "${n}"`;
+});
+$('#slots').addEventListener('input', e => {
+  const el = e.target.closest('.slot'); if (!el) return;
+  const s = S.slots.find(x => x.id == el.dataset.id); if (!s) return;
+  if (e.target.classList.contains('sta')) s.text = e.target.value;
+  else if (e.target.classList.contains('sname')) s.name = e.target.value;
+  else return;
+  clearTimeout(syncT); syncT = setTimeout(sync, 350);
+});
+$('#slots').addEventListener('click', e => {
+  if (!e.target.classList.contains('del')) return;
+  const id = e.target.closest('.slot').dataset.id;
+  S.slots = S.slots.filter(x => x.id != id);
+  if (!S.slots.length) S.slots.push(newSlot());
+  renderSlots(); sync();
+});
+$('#addSlot').addEventListener('click', () => {
+  S.slots.push(newSlot()); renderSlots();
+  const t = document.querySelectorAll('.sta'); t[t.length - 1].focus();
+  $('#src').open = true;
+});
+$('#pick').addEventListener('click', () => $('#file').click());
+$('#file').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+$('#clear').addEventListener('click', () => { S.slots = [newSlot(), newSlot()]; S.ans = {}; renderSlots(); sync(); });
+['dragenter', 'dragover'].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); document.body.classList.add('drag'); }));
+['dragleave', 'drop'].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); document.body.classList.remove('drag'); }));
+document.addEventListener('drop', e => {
+  const fl = e.dataTransfer && e.dataTransfer.files;
+  if (fl && fl.length) addFiles(fl);
+});
+S.slots = [newSlot(), newSlot()];
+renderSlots(); sync();
+</script>
+<script>
+/* ===== Chuẩn phân loại + prompt + kiểm định: lấy từ toeic_thi_thu (4).html ===== */
+/* ---------- CHUẨN PHÂN LOẠI (trích nguyên văn từ tài liệu "Phân loại theo cấp độ") ---------- */
+const STD = {
+ "levels": [
+  {
+   "name": "Level 1 – Dưới 200",
+   "range": "Dưới 200"
+  },
+  {
+   "name": "Level 2 – 200–300",
+   "range": "200-300"
+  },
+  {
+   "name": "Level 3 – 300–400",
+   "range": "300-400"
+  },
+  {
+   "name": "Level 4 – 400–495",
+   "range": "400-495"
+  }
+ ],
+ "p5": [
+  {
+   "g": "part_of_speech",
+   "n": "Danh từ",
+   "c": "noun"
+  },
+  {
+   "g": "part_of_speech",
+   "n": "Tính từ",
+   "c": "adjective"
+  },
+  {
+   "g": "part_of_speech",
+   "n": "Trạng từ",
+   "c": "adverb"
+  },
+  {
+   "g": "verb",
+   "n": "Thì",
+   "c": "tense"
+  },
+  {
+   "g": "verb",
+   "n": "Hòa hợp chủ ngữ, động từ",
+   "c": "subject_verb_agreement"
+  },
+  {
+   "g": "verb",
+   "n": "Chủ động – Bị động",
+   "c": "active_passive_voice"
+  },
+  {
+   "g": "verb",
+   "n": "Danh động từ",
+   "c": "gerund"
+  },
+  {
+   "g": "verb",
+   "n": "Câu mệnh lệnh",
+   "c": "imperative"
+  },
+  {
+   "g": "verb",
+   "n": "Dạng động từ",
+   "c": "verb_form"
+  },
+  {
+   "g": "other_grammar",
+   "n": "Đại từ",
+   "c": "pronoun"
+  },
+  {
+   "g": "other_grammar",
+   "n": "So sánh",
+   "c": "comparison"
+  },
+  {
+   "g": "other_grammar",
+   "n": "Liên từ, giới từ",
+   "c": "conjunction_preposition"
+  },
+  {
+   "g": "other_grammar",
+   "n": "Mệnh đề quan hệ",
+   "c": "relative_clause"
+  },
+  {
+   "g": "other_grammar",
+   "n": "Câu điều kiện",
+   "c": "conditional_sentence"
+  },
+  {
+   "g": "other_grammar",
+   "n": "Mệnh đề trạng ngữ",
+   "c": "adverbial_clause"
+  },
+  {
+   "g": "vocabulary",
+   "n": "Danh từ",
+   "c": "vocabulary_noun"
+  },
+  {
+   "g": "vocabulary",
+   "n": "Động từ",
+   "c": "vocabulary_verb"
+  },
+  {
+   "g": "vocabulary",
+   "n": "Trạng từ",
+   "c": "vocabulary_adverb"
+  },
+  {
+   "g": "vocabulary",
+   "n": "Tính từ",
+   "c": "vocabulary_adjective"
+  },
+  {
+   "g": "vocabulary",
+   "n": "Giới từ",
+   "c": "vocabulary_preposition"
+  },
+  {
+   "g": "vocabulary",
+   "n": "Liên từ",
+   "c": "vocabulary_conjunction"
+  },
+  {
+   "g": "vocabulary",
+   "n": "Trạng từ liên kết",
+   "c": "vocabulary_conjunctive_adverb"
+  },
+  {
+   "g": "vocabulary",
+   "n": "Cụm động từ",
+   "c": "vocabulary_phrasal_verb"
+  }
+ ],
+ "p6": [
+  {
+   "n": "Email",
+   "en": "Email",
+   "c": "email"
+  },
+  {
+   "n": "Bài báo",
+   "en": "Article, press release, newsletter",
+   "c": "article"
+  },
+  {
+   "n": "Thông báo",
+   "en": "Notice, announcement",
+   "c": "notice_announcement"
+  },
+  {
+   "n": "Quảng cáo",
+   "en": "Advertisement, flyer, brochure",
+   "c": "advertisement"
+  },
+  {
+   "n": "Thư nội bộ",
+   "en": "Memo",
+   "c": "memo"
+  },
+  {
+   "n": "Hướng dẫn và thông tin",
+   "en": "Information, instructions",
+   "c": "information_instructions"
+  },
+  {
+   "n": "Thư",
+   "en": "Letter",
+   "c": "letter"
+  },
+  {
+   "n": "Trang web và đánh giá",
+   "en": "Web page, review, blog",
+   "c": "web_page_review"
+  }
+ ],
+ "p7": [
+  {
+   "g": "single_passage",
+   "n": "Email",
+   "en": "E-mail",
+   "c": "email"
+  },
+  {
+   "g": "single_passage",
+   "n": "Bài báo",
+   "en": "Article, Press release, Newsletter",
+   "c": "article"
+  },
+  {
+   "g": "single_passage",
+   "n": "Thông báo",
+   "en": "Notice, Announcement, Invitation",
+   "c": "notice_announcement"
+  },
+  {
+   "g": "single_passage",
+   "n": "Tin nhắn",
+   "en": "Text message, Chat",
+   "c": "text_message"
+  },
+  {
+   "g": "single_passage",
+   "n": "Chat trực tuyến",
+   "en": "Online chat, Discussion",
+   "c": "online_chat"
+  },
+  {
+   "g": "single_passage",
+   "n": "Biểu mẫu, lịch & hóa đơn",
+   "en": "Form, Schedule, Invoice, Receipt",
+   "c": "form_schedule_invoice"
+  },
+  {
+   "g": "single_passage",
+   "n": "Quảng cáo",
+   "en": "Advertisement, Brochure, Coupon",
+   "c": "advertisement"
+  },
+  {
+   "g": "single_passage",
+   "n": "Trang web & đánh giá",
+   "en": "Web page, Review, Blog",
+   "c": "web_page_review"
+  },
+  {
+   "g": "single_passage",
+   "n": "Thư",
+   "en": "Letter",
+   "c": "letter"
+  },
+  {
+   "g": "single_passage",
+   "n": "Thư nội bộ",
+   "en": "Memo",
+   "c": "memo"
+  },
+  {
+   "g": "single_passage",
+   "n": "Hướng dẫn & thông tin",
+   "en": "Information, Instructions, Policy",
+   "c": "information_instructions"
+  },
+  {
+   "g": "single_passage",
+   "n": "Tuyển dụng",
+   "en": "Job advertisement, Job posting",
+   "c": "job_posting"
+  },
+  {
+   "g": "double_passage",
+   "n": "Email + Bảng biểu/hóa đơn",
+   "en": "E-mail + form/schedule/invoice",
+   "c": "email_form"
+  },
+  {
+   "g": "double_passage",
+   "n": "Email + Trang web/đánh giá",
+   "en": "E-mail + web page/review",
+   "c": "email_web_page"
+  },
+  {
+   "g": "double_passage",
+   "n": "Email + Thông báo/thư/memo",
+   "en": "E-mail + notice/letter/memo",
+   "c": "email_notice_letter_memo"
+  },
+  {
+   "g": "double_passage",
+   "n": "Email + Bài báo",
+   "en": "E-mail + article",
+   "c": "email_article"
+  },
+  {
+   "g": "double_passage",
+   "n": "Email + Quảng cáo/công tác tuyển dụng",
+   "en": "E-mail + advertisement/job posting",
+   "c": "email_advertisement_job_posting"
+  },
+  {
+   "g": "double_passage",
+   "n": "Email + Email",
+   "en": "E-mails",
+   "c": "email_email"
+  },
+  {
+   "g": "double_passage",
+   "n": "Trang web/đánh giá + văn bản khác",
+   "en": "Web page/review + other text",
+   "c": "web_page_other_text"
+  },
+  {
+   "g": "double_passage",
+   "n": "Kiểu ghép khác",
+   "en": "Other combinations",
+   "c": "double_other_combination"
+  },
+  {
+   "g": "triple_passage",
+   "n": "2 Email + Bảng biểu/hóa đơn",
+   "en": "E-mails + form/schedule/invoice",
+   "c": "two_emails_form"
+  },
+  {
+   "g": "triple_passage",
+   "n": "2 Email + Trang web/đánh giá",
+   "en": "E-mails + web page/review",
+   "c": "two_emails_web_page"
+  },
+  {
+   "g": "triple_passage",
+   "n": "2 Email + văn bản khác",
+   "en": "E-mails + article/notice/...",
+   "c": "two_emails_other_text"
+  },
+  {
+   "g": "triple_passage",
+   "n": "Email + Bảng biểu + Trang web",
+   "en": "E-mail + form + web page",
+   "c": "email_form_web_page"
+  },
+  {
+   "g": "triple_passage",
+   "n": "Email + Bảng biểu + Bài báo",
+   "en": "E-mail + form + article",
+   "c": "email_form_article"
+  },
+  {
+   "g": "triple_passage",
+   "n": "Email + Bảng biểu + văn bản khác",
+   "en": "E-mail + form + other text",
+   "c": "email_form_other_text"
+  },
+  {
+   "g": "triple_passage",
+   "n": "Email + 2 văn bản khác",
+   "en": "1 E-mail + 2 other texts",
+   "c": "email_two_other_texts"
+  },
+  {
+   "g": "triple_passage",
+   "n": "Trang web/đánh giá + văn bản khác",
+   "en": "Web page/review + other texts",
+   "c": "web_page_other_texts"
+  },
+  {
+   "g": "triple_passage",
+   "n": "Kiểu ghép khác",
+   "en": "Other combinations",
+   "c": "triple_other_combination"
+  }
+ ],
+ "p1": [
+  {
+   "c": "single_person",
+   "n": "Tranh một người"
+  },
+  {
+   "c": "multiple_people",
+   "n": "Tranh nhiều người"
+  },
+  {
+   "c": "scene",
+   "n": "Tranh tả cảnh"
+  },
+  {
+   "c": "object",
+   "n": "Tranh tả vật"
+  }
+ ],
+ "p2": [
+  {
+   "g": "wh_question",
+   "n": "Who",
+   "c": "who"
+  },
+  {
+   "g": "wh_question",
+   "n": "When",
+   "c": "when"
+  },
+  {
+   "g": "wh_question",
+   "n": "Where",
+   "c": "where"
+  },
+  {
+   "g": "wh_question",
+   "n": "Why",
+   "c": "why"
+  },
+  {
+   "g": "wh_question",
+   "n": "What",
+   "c": "what"
+  },
+  {
+   "g": "wh_question",
+   "n": "Which",
+   "c": "which"
+  },
+  {
+   "g": "wh_question",
+   "n": "How",
+   "c": "how"
+  },
+  {
+   "g": "yes_no_question",
+   "n": "Be – Do – Have",
+   "c": "be_do_have"
+  },
+  {
+   "g": "yes_no_question",
+   "n": "Model",
+   "c": "modal"
+  },
+  {
+   "g": "yes_no_question",
+   "n": "Phủ định",
+   "c": "negative_question"
+  },
+  {
+   "g": "choice_tag_question",
+   "n": "Lựa chọn",
+   "c": "choice_question"
+  },
+  {
+   "g": "choice_tag_question",
+   "n": "Câu hỏi đuôi",
+   "c": "tag_question"
+  },
+  {
+   "g": "statement",
+   "n": "statement",
+   "c": "statement"
+  }
+ ],
+ "p3sp": [
+  {
+   "c": "chart_or_table",
+   "n": "Có hình hoặc bảng biểu"
+  },
+  {
+   "c": "three_speakers",
+   "n": "Ba người nói"
+  },
+  {
+   "c": "implied_question",
+   "n": "Câu hỏi hàm ý"
+  }
+ ],
+ "p3": [
+  {
+   "c": "appointments",
+   "n": "Lịch hẹn, cuộc họp và tiến độ"
+  },
+  {
+   "c": "orders",
+   "n": "Đơn hàng, kho bãi và giao nhận"
+  },
+  {
+   "c": "shopping",
+   "n": "Mua sắm, cửa hàng và đổi trả"
+  },
+  {
+   "c": "restaurants",
+   "n": "Nhà hàng và ăn uống"
+  },
+  {
+   "c": "home_services",
+   "n": "Nhà ở và dịch vụ đời sống"
+  },
+  {
+   "c": "travel",
+   "n": "Sân bay, khách sạn và du lịch"
+  },
+  {
+   "c": "transportation",
+   "n": "Tàu xe và đi lại hằng ngày"
+  },
+  {
+   "c": "recruitment",
+   "n": "Tuyển dụng, lương và phúc lợi"
+  },
+  {
+   "c": "training",
+   "n": "Đào tạo và nhân viên mới"
+  },
+  {
+   "c": "maintenance",
+   "n": "Sự cố, bảo trì và xây dựng"
+  },
+  {
+   "c": "marketing",
+   "n": "Marketing, bán hàng và khách hàng"
+  },
+  {
+   "c": "accounting",
+   "n": "Kế toán, hóa đơn và ngân sách"
+  },
+  {
+   "c": "technology",
+   "n": "Công nghệ, IT và website"
+  },
+  {
+   "c": "events",
+   "n": "Sự kiện, hội thảo và tiệc"
+  },
+  {
+   "c": "public_services",
+   "n": "Y tế và dịch vụ công"
+  },
+  {
+   "c": "other",
+   "n": "Chủ đề khác"
+  }
+ ],
+ "p4sp": [
+  {
+   "c": "chart_or_table",
+   "n": "Có hình hoặc bảng biểu"
+  },
+  {
+   "c": "implied_question",
+   "n": "Câu hỏi hàm ý"
+  }
+ ],
+ "p4": [
+  {
+   "c": "appointments",
+   "n": "Lịch hẹn, cuộc họp và tiến độ"
+  },
+  {
+   "c": "orders",
+   "n": "Đơn hàng, kho bãi và giao nhận"
+  },
+  {
+   "c": "shopping",
+   "n": "Mua sắm, cửa hàng và đổi trả"
+  },
+  {
+   "c": "restaurants",
+   "n": "Nhà hàng và ăn uống"
+  },
+  {
+   "c": "travel",
+   "n": "Sân bay, khách sạn và du lịch"
+  },
+  {
+   "c": "recruitment",
+   "n": "Tuyển dụng, lương và phúc lợi"
+  },
+  {
+   "c": "training",
+   "n": "Đào tạo và nhân viên mới"
+  },
+  {
+   "c": "maintenance",
+   "n": "Sự cố, bảo trì và xây dựng"
+  },
+  {
+   "c": "marketing",
+   "n": "Marketing, bán hàng và khách hàng"
+  },
+  {
+   "c": "accounting",
+   "n": "Kế toán, hóa đơn và ngân sách"
+  },
+  {
+   "c": "technology",
+   "n": "Công nghệ, IT và website"
+  },
+  {
+   "c": "events",
+   "n": "Sự kiện, hội thảo và tiệc"
+  },
+  {
+   "c": "public_services",
+   "n": "Y tế và dịch vụ công"
+  },
+  {
+   "c": "news",
+   "n": "Bản tin, thời tiết và giao thông"
+  },
+  {
+   "c": "tours",
+   "n": "Tham quan và thông báo tại chỗ"
+  },
+  {
+   "c": "other",
+   "n": "Chủ đề khác"
+  }
+ ]
+};
+
+/* ---------- MENU: đánh số theo thứ tự trong tài liệu chuẩn; AI trả SỐ, code đổi lại đúng chữ của tài liệu ---------- */
+const MENU = {
+  1: STD.p1.map((r, i) => ({ id: i + 1, g: '', code: r.c, v: r.c, n: r.n })),
+  2: STD.p2.map((r, i) => ({ id: i + 1, g: r.g, code: r.c, v: r.c, n: r.n })),
+  3: STD.p3.map((r, i) => ({ id: i + 1, g: '', code: r.c, v: r.c, n: r.n })),
+  4: STD.p4.map((r, i) => ({ id: i + 1, g: '', code: r.c, v: r.c, n: r.n })),
+  5: STD.p5.map((r, i) => ({ id: i + 1, g: r.g, code: r.c, v: r.c, n: r.n })),
+  6: STD.p6.map((r, i) => ({ id: i + 1, g: '', code: r.c, v: r.c, n: r.n, en: r.en })),
+  7: STD.p7.map((r, i) => ({ id: i + 1, g: r.g, code: r.c, v: r.c, n: r.n, en: r.en }))
+};
+const SPECIAL = { 3: STD.p3sp, 4: STD.p4sp };
+const GROUPED = { 3: 1, 4: 1, 6: 1, 7: 1 };      // Part có cụm câu hỏi dùng chung ngữ liệu
+const PER_Q_CAT = { 1: 1, 2: 1, 5: 1 };          // Part phân loại theo từng câu
+const setKindOf = g => g.from >= 186 ? 'triple_passage' : g.from >= 176 ? 'double_passage' : 'single_passage'; // cấu trúc đề chuẩn: 147-175 / 176-185 / 186-200
+const menuFor = g => g.part === 7 ? MENU[7].filter(m => m.g === setKindOf(g)) : MENU[g.part];
+const menuItem = (g, id) => menuFor(g).find(m => m.id === id);
+
+/* ---------- MỨC ĐỘ (4 level trong tài liệu) ---------- */
+const LV = STD.levels.map((l, i) => {
+  const nums = (l.range.match(/\d+/g) || []).map(Number);
+  return { n: i + 1, name: l.name, range: l.range, lo: nums.length > 1 ? nums[0] : 0, hi: nums[nums.length - 1] };
+});
+const levelOfScore = s => (LV.find(l => s < l.hi) || LV[3]).n;
+const bandMid = n => (LV[n - 1].lo + LV[n - 1].hi) / 2;
+// Bảng quy đổi số câu đúng (thang 0–100, chỉ số = số câu đúng) -> điểm phần thi 5–495.
+// Lấy nguyên từ "toeic_conversion_tables.md": bảng MÔ PHỎNG (S-curve), KHÔNG phải bảng chính thức của ETS. Thay mảng này nếu có dữ liệu equating thật.
+const CONV_RAW = {
+  L: [5, 5, 5, 5, 10, 10, 10, 10, 10, 15, 15, 15, 20, 20, 20, 25, 25, 30, 30, 35, 35, 40, 45, 45, 50, 55, 60, 65, 70, 75, 80, 85, 95, 100, 105, 115, 125, 130, 140, 150, 155, 165, 175, 185, 195, 205, 215, 230, 240, 250, 260, 270, 280, 290, 300, 310, 320, 330, 340, 350, 360, 370, 375, 385, 390, 400, 405, 410, 420, 425, 430, 435, 440, 445, 450, 450, 455, 460, 460, 465, 470, 470, 475, 475, 475, 480, 480, 480, 485, 485, 485, 490, 490, 490, 490, 490, 490, 495, 495, 495, 495],
+  R: [5, 5, 5, 5, 10, 10, 10, 10, 10, 15, 15, 15, 15, 20, 20, 20, 25, 25, 30, 30, 35, 35, 40, 40, 45, 50, 50, 55, 60, 65, 70, 75, 80, 85, 90, 100, 105, 110, 120, 125, 135, 140, 150, 155, 165, 175, 185, 195, 205, 215, 225, 230, 240, 250, 260, 270, 280, 290, 300, 310, 320, 330, 340, 345, 355, 365, 370, 380, 385, 395, 400, 405, 415, 420, 425, 430, 435, 440, 445, 450, 450, 455, 460, 465, 465, 470, 470, 475, 475, 480, 480, 485, 485, 485, 490, 490, 490, 490, 495, 495, 495]};
+const CONV = { L: CONV_RAW.L.map((s, i) => [i, s]), R: CONV_RAW.R.map((s, i) => [i, s]) };
+const SEC_NAME = { L: 'Nghe', R: 'Đọc' };
+const secOf = part => part <= 4 ? 'L' : 'R';
+const DEFAULT_OPTS = { 1:4, 2:3, 3:4, 4:4, 5:4, 6:4, 7:4 };
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+function interp(table, x) {
+  if (x <= table[0][0]) return table[0][1];
+  for (let i = 1; i < table.length; i++) if (x <= table[i][0]) {
+    const a = table[i - 1], b = table[i];
+    return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]);
+  }
+  return table[table.length - 1][1];
+}
+const scoreOfRaw = (sec, raw) => interp(CONV[sec], raw);
+function guessRate(items) { // xác suất đoán mò trung bình = 1 / số đáp án
+  let s = 0;
+  items.forEach(x => { const k = Object.keys(x.it.o || {}).length || DEFAULT_OPTS[x.part] || 4; s += 1 / k; });
+  return items.length ? s / items.length : .25;
+}
+/* ---------- KẾT QUẢ ---------- */
+// AI.results[no] = {lv, sc, c, im}   (từng câu)      g.ai = {glv, gsc, c, sp, gx}   (cả cụm)
+const groupReady = g => g.items.length > 0 && g.items.every(it => AI.results[it.key]) && (!GROUPED[g.part] || (g.ai && g.ai.glv));
+function groupSpecial(g) { // dạng câu đặc biệt (Part 3, 4) -> mảng category_code theo tài liệu
+  if (!SPECIAL[g.part] || !g.ai) return [];
+  const out = [];
+  if (g.ai.gx || g.img) out.push('chart_or_table');
+  if (g.part === 3 && g.ai.sp >= 3) out.push('three_speakers');
+  if (g.items.some(it => AI.results[it.key]?.im)) out.push('implied_question');
+  return out;
+}
+function categoryOf(g, it) { // {group, value} theo đúng chữ trong tài liệu
+  const r = AI.results[it.key];
+  const id = PER_Q_CAT[g.part] ? r?.c : g.ai?.c;
+  const m = id && menuItem(g, id);
+  return m ? { group: m.g, code: m.code || '', value: m.v, name: m.n } : { group: '', code: '', value: '', name: '' };
+}
+/* ---------- ĐẢM BẢO ĐỦ 4 LEVEL TRONG MỖI PART ---------- */
+// list: [{lv, sc}] ; chỉ chuyển ít câu nhất có thể: lấy câu có điểm AI ước lượng gần giữa dải của level còn thiếu
+function ensureCoverage(list) {
+  if (list.length < 4) return 0;
+  const need = Math.max(1, Math.round(list.length * 0.08));
+  let moved = 0;
+  for (let guard = 0; guard < 6; guard++) {
+    const cnt = [0, 0, 0, 0, 0];
+    list.forEach(x => cnt[x.lv]++);
+    const k = [1, 2, 3, 4].find(n => cnt[n] === 0);
+    if (!k) break;
+    const mid = bandMid(k);
+    const cand = list.filter(x => cnt[x.lv] > need).sort((a, b) => Math.abs(a.sc - mid) - Math.abs(b.sc - mid));
+    cand.slice(0, need).forEach(x => { x.lv = k; moved++; });
+    if (!cand.length) break;
+  }
+  return moved;
+}
+let FINAL = { q: new Map(), g: new Map(), moved: 0 };
+const calibOn = () => { const e = $('#cCalib'); return !e || e.checked !== false; };
+function computeFinal(groups) {
+  const q = new Map(), gm = new Map(); let moved = 0;
+  const ready = groups.filter(groupReady);
+  const rows = [];
+  ready.forEach(g => g.items.forEach(it => { const r = AI.results[it.key]; rows.push({ no: it.no, key: it.key, part: g.part, it, lv: r.lv, sc: r.sc, src: !!r.src }); }));
+  rows.filter(x => x.src).forEach(x => { x.final = x.lv; });   // level gốc từ JSON: giữ nguyên
+  ['L', 'R'].forEach(sec => {
+    const xs = rows.filter(x => secOf(x.part) === sec);
+    if (!xs.length) return;
+    if (xs.some(x => x.src)) { xs.forEach(x => { if (!x.src) x.final = x.lv; }); return; }   // lẫn level gốc: không cân chuẩn
+    if (calibOn()) { // cân chuẩn: Level k = nhóm câu mà người ở dải điểm k mới bắt đầu làm đúng chắc chắn (có trừ đoán mò)
+      const N = xs.length, gu = guessRate(xs);
+      xs.slice().sort((a, b) => a.lv - b.lv || a.sc - b.sc || a.no - b.no).forEach((x, i) => {
+        x.final = levelOfScore(scoreOfRaw(sec, 100 * (gu + (1 - gu) * (i + .5) / N)));
+      });
+    } else xs.forEach(x => x.final = x.lv);
+  });
+  for (let p = 1; p <= 7; p++) { // mỗi Part phải đủ L1–L4
+    const pr = rows.filter(x => x.part === p);
+    if (pr.some(x => x.src)) continue;   // part có level gốc: không ép đủ 4 level
+    const ps = pr.map(x => ({ x, get lv() { return x.final; }, set lv(v) { x.final = v; }, sc: x.sc }));
+    moved += ensureCoverage(ps);
+  }
+  rows.forEach(x => { if (x.final) q.set(x.key, x.final); });
+  Object.keys(GROUPED).map(Number).forEach(p => { // mức của cả cụm: AI đánh giá độc lập, không lấy trung bình
+    const gs = ready.filter(g => g.part === p).map(g => ({ g, lv: g.ai.glv, sc: g.ai.gsc }));
+    moved += ensureCoverage(gs);
+    gs.forEach(x => gm.set(x.g, x.lv));
+  });
+  return { q, g: gm, moved };
+}
+
+/* ---------- BÁO CÁO KIỂM ĐỊNH ---------- */
+function calibReport() {
+  const rep = [];
+  ['L', 'R'].forEach(sec => {
+    const xs = [];
+    curAX().filter(g => secOf(g.part) === sec).forEach(g => g.items.forEach(it => { if (FINAL.q.has(it.key)) xs.push({ no: it.no, part: g.part, it, lv: FINAL.q.get(it.key) }); }));
+    if (!xs.length) return;
+    const N = xs.length, gu = guessRate(xs), cnt = [0, 0, 0, 0], qs = [[], [], [], []];
+    xs.forEach(x => { cnt[x.lv - 1]++; qs[x.lv - 1].push(x.no); });
+    let cum = 0;
+    LV.forEach((L, i) => {
+      cum += cnt[i];
+      rep.push({ sec, level: L.n, n: cnt[i], pct: 100 * cnt[i] / N, qs: qs[i], score: Math.round(scoreOfRaw(sec, 100 * (gu + (1 - gu) * cum / N)) / 5) * 5 });
+    });
+  });
+  return rep;
+}
+function coverageReport() { // số câu / số cụm theo từng Part và Level
+  const out = [];
+  for (let p = 1; p <= 7; p++) {
+    const gs = curAX().filter(g => g.part === p), q = [0, 0, 0, 0], gl = [0, 0, 0, 0];
+    gs.forEach(g => { g.items.forEach(it => { const l = FINAL.q.get(it.key); if (l) q[l - 1]++; }); const l = FINAL.g.get(g); if (l) gl[l - 1]++; });
+    if (q.some(Boolean)) out.push({ part: p, q, gl: GROUPED[p] ? gl : null });
+  }
+  return out;
+}
+/* ---------- AI: PROMPT (gửi trọn vẹn nội dung, không cắt) ---------- */
+const bandText = n => `${LV[n - 1].lo || 5}-${n === 4 ? 495 : LV[n - 1].hi - 1}`;
+const LEVEL_RULES = `DIFFICULTY (lv, 1-4). The four levels of the standard: ${LV.map(l => `${l.n} = ${l.name}`).join('; ')} (TOEIC section score: Listening for Parts 1-4, Reading for Parts 5-7).
+An item's level = the score band of the test-taker who starts to answer it correctly beyond guessing: a level-1 item is answered by test-takers below 200, a level-4 item only by test-takers at 400+.
+Judge from the REAL material (the picture you see, the audio you hear, the text): speech speed, accent, number of speakers, noise, paraphrase distance, distractor traps, vocabulary frequency, sentence structure, number of inference steps, cross-referencing between documents or with a graphic.
+SPREAD: this is ONE full TOEIC test, so inside EVERY part you receive use ALL FOUR levels, from the easiest items (1) to the hardest (4), about a quarter of the questions each (a part with few questions still needs at least one of every level). First order the questions of this batch from easiest to hardest, then assign levels.
+sc = your estimate (integer) of the section score at which the item is answered correctly beyond guessing. It must lie inside the band of lv (${[1, 2, 3, 4].map(n => `${n}: ${bandText(n)}`).join(', ')}) and it orders items inside a level.`;
+const GROUP_RULES = `GROUP LEVEL (glv 1-4, gsc): for parts made of groups, on the FIRST question of every group also give glv/gsc = the difficulty of the WHOLE set (audio or passage together with all its questions) judged independently and objectively. It is NOT the average of the question levels: a very fast or dense audio/passage can make a set harder than each single question, and one hard question does not make the whole set hard. Questions of one group may have different lv.`;
+function fmtMenu(list) {
+  const lines = []; let cur = null;
+  list.forEach(m => {
+    const label = m.n + (m.v && m.v !== m.n ? ` [${m.v}]` : '') + (m.en && m.en !== m.n ? ` (${m.en})` : '');
+    if (m.g !== cur) { cur = m.g; lines.push(m.g ? `${m.g}: ` : ''); }
+    lines[lines.length - 1] += `${m.id} = ${label} | `;
+  });
+  return lines.map(l => l.replace(/ \| $/, '')).join('\n');
+}
+const PART_RULES = {
+  1: na => `PART 1 (photo). Look at the attached picture and ${na ? 'read the OPTIONS script (the audio is not attached)' : 'listen to the audio'}. c = picture type (exactly one):\n${fmtMenu(MENU[1])}\nSingle question per item.`,
+  2: na => `PART 2 (question-response). ${na ? 'Read the OPTIONS script, which is the exact transcript of the audio (the audio is not attached).' : 'Listen to the audio.'} c = type of the question heard (exactly one):\n${fmtMenu(MENU[2])}\nDecide by the question form: Who/When/Where/Why/What/Which/How questions are wh_question; questions opening with be/do/have/modal verbs are yes_no_question (a negative question is "Phủ định"); "A or B" offers and tag questions are choice_tag_question; a sentence that is not a question is "statement".`,
+  3: na => `PART 3 (conversation, 3 questions per group; ${na ? 'read the SCRIPT, the exact transcript of the audio, ' : 'listen to the audio, '}and look at any attached graphic). On the FIRST question of each group give c = conversation topic, sp = number of distinct speakers ${na ? 'in the script' : 'you hear'}, gx = 1 if a chart/table/graphic is attached and needed (else 0). On EVERY question give im = 1 if it asks what a speaker implies or means by a quoted sentence ("What does the man imply/mean when he says ...?", "Why does the woman say ...?"), else 0.\nTopics:\n${fmtMenu(MENU[3])}`,
+  4: na => `PART 4 (talk, 3 questions per group; ${na ? 'read the SCRIPT, the exact transcript of the audio, ' : 'listen to the audio, '}and look at any attached graphic). On the FIRST question of each group give c = talk topic and gx = 1 if a chart/table/graphic is attached and needed (else 0). On EVERY question give im = 1 if it asks what the speaker implies or means by a quoted sentence ("What does the speaker mean when she says ...?", "Why does the speaker say ...?"), else 0.\nTopics:\n${fmtMenu(MENU[4])}`,
+  5: na => `PART 5 (single sentence). Use the correct answer and the explanation. c = one category (exactly one):\n${fmtMenu(MENU[5])}\nAll groups except "vocabulary" are GRAMMAR. "vocabulary" differs from "part_of_speech" even when the names match (e.g. Danh từ): in vocabulary the four options are DIFFERENT words and the answer is chosen by meaning/collocation (e.g. "...the effective ___ of Drinkever's first beverage": service / promotion / response / information), and the category is the part of speech of the correct word (Cụm động từ = phrasal verb); in part_of_speech the four options are FORMS OF ONE WORD and the blank needs a specific part of speech (e.g. "___ of the garments will begin ...": Product / Produce / Produced / Production -> Danh từ). verb = tense, agreement, voice, gerund, imperative, verb form. other_grammar = pronoun, comparison, preposition-vs-conjunction structure ("Liên từ, giới từ"), relative clause, conditional, adverbial clause.`,
+  6: na => `PART 6 (passage with blanks). On the FIRST question of each passage give c = text type of the passage:\n${fmtMenu(MENU[6])}`,
+  7: na => `PART 7 (reading). On the FIRST question of each set give c = the combination of documents, taken from the list of the set's kind (the group header says which kind):\n${fmtMenu(MENU[7])}`
+};
+const EXAMPLES = {
+  1: '{"q":1,"c":2,"lv":2,"sc":240}', 2: '{"q":7,"c":2,"lv":1,"sc":120}',
+  3: '{"q":32,"c":1,"sp":2,"gx":0,"glv":2,"gsc":260,"lv":2,"sc":240,"im":0} {"q":33,"lv":3,"sc":330,"im":1}',
+  4: '{"q":71,"c":3,"gx":0,"glv":2,"gsc":250,"lv":1,"sc":150,"im":0} {"q":72,"lv":3,"sc":340,"im":0}',
+  5: '{"q":101,"c":4,"lv":2,"sc":250}', 6: '{"q":131,"c":1,"glv":3,"gsc":340,"lv":3,"sc":320}', 7: '{"q":147,"c":1,"glv":2,"gsc":230,"lv":2,"sc":220}'
+};
+const MEDIA_NOTE = `MEDIA: pictures and audio clips are attached after the text, each preceded by a label such as [P3 Q32-34 audio]. LOOK at every picture and LISTEN to every clip; the transcript is only an aid and may be missing or imperfect.`;
+const MEDIA_NOTE_NA = `MEDIA: any pictures are attached after the text, each preceded by a label such as [P3 Q32-34 image]; LOOK at every picture. The audio is NOT attached: the OPTIONS/SCRIPT text of each listening group is its exact transcript, so judge listening items from that text and ignore delivery factors (speed, accent, noise) that you cannot observe.`;
+
+function groupBlock(g, att) {
+  const p = g.part;
+  let h = `\n[GROUP P${p} Q${rangeOf(g)}${p === 7 ? ' | ' + setKindOf(g).toUpperCase().replace('_', ' ') + ': c from the ' + setKindOf(g) + ' list' : ''}]\n`;
+  const attached = ['audio', 'image'].filter(k => att && att.has(`P${p} Q${rangeOf(g)} ${k}`));
+  if (attached.length) h += `ATTACHED MEDIA: ${attached.join(' + ')}\n`;
+  if (p >= 6 && g.pText) h += `TEXT:\n${g.pText}\n`;
+  if (p <= 4 && g.en) h += `${p <= 2 ? 'OPTIONS' : 'SCRIPT'}:\n${g.en}\n`;
+  g.items.forEach(it => {
+    h += `Q${it.no}`;
+    if (it.lvSrc) h += ' [level given in source: do NOT output lv/sc for this question]';
+    if (p >= 3) {
+      h += `: ${it.stem || '(see text)'}\n`;
+      Object.entries(it.o).forEach(([k, v]) => { if (v) h += ` (${k}) ${v}\n`; });
+    } else h += '\n';
+    if (it.ans) h += ` ans=${it.ans}\n`;
+    const ex = [it.expl, it.optExpl].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+    if (ex) h += ` why: ${ex}\n`;
+  });
+  return h;
+}
+function buildPrompt(batch, note, att, noAudio) {
+  const parts = [...new Set(batch.groups.map(g => g.part))].sort((a, b) => a - b);
+  const grouped = parts.some(p => GROUPED[p]);
+  const needLv = batch.groups.some(g => g.items.some(it => !it.lvSrc));
+  return `You are an expert TOEIC item analyst. Classify every question below strictly with the fixed menus (reply with the menu NUMBER)${needLv ? ', and give its difficulty level' : ''}. Do not invent categories.
+
+${needLv ? LEVEL_RULES + '\nOnly questions WITHOUT the mark "level given in source" need lv/sc; apply the SPREAD rule only among those questions.' : 'Difficulty levels of the questions are already given in the source: do NOT output lv or sc for any question.'}
+${grouped ? '\n' + GROUP_RULES + '\n' : ''}
+${parts.map(p => PART_RULES[p](noAudio)).join('\n\n')}
+
+OUTPUT: ONLY a JSON array (no markdown, no commentary), one object per question, in order, never skipping a question. Keys: q on every question; lv, sc on every question EXCEPT those marked "level given in source" (omit lv/sc for them); c on every question of Parts 1, 2, 5; c/sp/gx/glv/gsc only on the first question of a group as described; im on every question of Parts 3-4. Example objects: ${parts.map(p => EXAMPLES[p]).join(' ')}
+${noAudio ? (att && att.size) || parts.some(p => p <= 4) ? '\n' + MEDIA_NOTE_NA + '\n' : '' : att && att.size ? '\n' + MEDIA_NOTE + '\n' : ''}${note ? '\nNOTE: ' + note + '\n' : ''}
+QUESTIONS:${batch.groups.map(g => groupBlock(g, att)).join('')}`;
+}
+const groupWeight = g => Math.ceil(groupBlock(g).length / 3.6) + 40 * g.items.length;
+/* ---------- AI: KIỂM TRA ĐẦU RA ---------- */
+const lvOf = x => { const n = Math.round(+x); return n >= 1 && n <= 4 ? n : 0; };
+const scOf = (x, lv) => { let s = Math.round(+x); if (!Number.isFinite(s)) s = bandMid(lv); return clamp(s, lv === 1 ? 5 : LV[lv - 1].lo, lv === 4 ? 495 : LV[lv - 1].hi - 1); };
+const intOf = x => { const n = Math.round(+x); return Number.isFinite(n) ? n : 0; };
+// Trả về { ok:[nhóm đã nạp], bad:[nhóm cần làm lại] }
+function ingestAI(groups, arr) {
+  const byQ = new Map((Array.isArray(arr) ? arr : []).filter(x => x && x.q != null).map(x => [+x.q, x]));
+  const ok = [], bad = [];
+  groups.forEach(g => {
+    const tmp = {}; let good = true; const ga = {};
+    g.items.forEach(it => {
+      const raw = byQ.get(it.no), lv = raw && lvOf(raw.lv);
+      if (!raw || (!lv && !it.lvSrc)) { good = false; return; }
+      const o = it.lvSrc ? { lv: it.lvNum, sc: 0, src: 1, im: GROUPED[g.part] && intOf(raw.im) ? 1 : 0 }   // level lấy từ difficulty_level trong JSON, AI không chấm
+        : { lv, sc: scOf(raw.sc, lv), im: GROUPED[g.part] && intOf(raw.im) ? 1 : 0 };
+      if (PER_Q_CAT[g.part]) { const id = intOf(raw.c); if (!menuItem(g, id)) { good = false; return; } o.c = id; }
+      tmp[it.no] = o;
+      if (GROUPED[g.part]) {
+        if (!ga.c && menuItem(g, intOf(raw.c))) ga.c = intOf(raw.c);
+        if (!ga.glv && lvOf(raw.glv)) { ga.glv = lvOf(raw.glv); ga.gsc = scOf(raw.gsc, ga.glv); }
+        if (!ga.sp && intOf(raw.sp) >= 2) ga.sp = intOf(raw.sp) >= 3 ? 3 : 2;
+        if (intOf(raw.gx)) ga.gx = 1;
+      }
+    });
+    if (good && GROUPED[g.part] && (!ga.c || !ga.glv)) good = false;
+    if (!good) { bad.push(g); return; }
+    g.items.forEach(it => { AI.results[it.key] = tmp[it.no]; });
+    if (GROUPED[g.part]){ g.ai = Object.assign({ sp: 2, gx: 0 }, ga); AI.groupRes[g.gkey] = g.ai; }
+    ok.push(g);
+  });
+  return { ok, bad };
+}
+// Agent không hỗ trợ JSON schema → tự bóc mảng JSON từ văn bản
+function fixJsonText(s) {
+  let out = '', inStr = false, esc = false;
+  for (const ch of s) {
+    if (inStr) {
+      if (esc) { out += ch; esc = false; }
+      else if (ch === '\\') { out += ch; esc = true; }
+      else if (ch === '"') { out += ch; inStr = false; }
+      else if (ch === '\n') out += '\\n';
+      else if (ch === '\r') { /* bỏ */ }
+      else if (ch === '\t') out += '\\t';
+      else out += ch;
+    } else { if (ch === '"') inStr = true; out += ch; }
+  }
+  return out.replace(/,(\s*[\]}])/g, '$1');
+}
+function tryJsonText(s) {
+  try { return JSON.parse(s); } catch (e) {}
+  try { return JSON.parse(fixJsonText(s)); } catch (e) {}
+  return undefined;
+}
+function scanBalancedArray(s, start) {
+  let depth = 0, inStr = false, esc = false;
+  for (let i = start; i < s.length; i++) {
+    const ch = s[i];
+    if (inStr) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === '"') inStr = false; continue; }
+    if (ch === '"') inStr = true;
+    else if (ch === '[') depth++;
+    else if (ch === ']' && --depth === 0) return i;
+  }
+  return -1;
+}
+function pickArray(v) {
+  if (Array.isArray(v)) return v;
+  if (v && typeof v === 'object') {
+    const k = Object.keys(v).find(x => Array.isArray(v[x]));
+    if (k) return v[k];
+  }
+  return null;
+}
+function extractJsonArray(text) {
+  if (!text) return null;
+  const s = text.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```\s*$/, '');
+  let arr = pickArray(tryJsonText(s));
+  if (arr && arr.length) return arr;
+  let from = 0;
+  for (let n = 0; n < 6; n++) {
+    const start = s.indexOf('[', from);
+    if (start < 0) break;
+    const end = scanBalancedArray(s, start);
+    if (end > start) {
+      arr = pickArray(tryJsonText(s.slice(start, end + 1)));
+      if (arr && arr.length) return arr;
+    }
+    from = start + 1;
+  }
+  return salvageObjects(s);
+}
+function salvageObjects(s) { // phản hồi bị cắt: vớt từng object {...} hoàn chỉnh
+  const out = []; let depth = 0, st = -1, inStr = false, esc = false;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (inStr) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === '"') inStr = false; continue; }
+    if (ch === '"') inStr = true;
+    else if (ch === '{') { if (depth++ === 0) st = i; }
+    else if (ch === '}' && depth > 0 && --depth === 0) { const o = tryJsonText(s.slice(st, i + 1)); if (o && typeof o === 'object') out.push(o); }
+  }
+  return out.length ? out : null;
+}
+const BATCH_TARGET = 7000, BATCH_MAX_Q = 45;
+const PLAN = { 1:[1,1], 2:[1,1], 3:[2,2], 4:[2,2], 5:[1,1], 6:[1,2], 7:[2,3] }; // [ít nhất, nhiều nhất] số lượt gọi mỗi Part
+const SPLIT_TOKENS = 6000;
+function splitEven(groups, n) { // chia LIÊN TIẾP theo cụm (nguyên cụm) thành n phần có tải đều nhau nhất
+  n = Math.min(n, groups.length);
+  if (n <= 1) return [groups];
+  const w = groups.map(groupWeight), q = groups.map(g => g.items.length);
+  const pw = [0], pq = [0];
+  w.forEach((x, i) => { pw.push(pw[i] + x); pq.push(pq[i] + q[i]); });
+  const cost = (a, b) => (pq[b] - pq[a] > BATCH_MAX_Q ? 1e6 : 0) + Math.pow((pw[b] - pw[a]) / BATCH_TARGET, 2);
+  const m = groups.length, INF = 1e18;
+  const dp = Array.from({ length: n + 1 }, () => Array(m + 1).fill(INF)), cut = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0));
+  dp[0][0] = 0;
+  for (let j = 1; j <= n; j++) for (let i = j; i <= m; i++) for (let k = j - 1; k < i; k++) {
+    const c = dp[j - 1][k] + cost(k, i);
+    if (c < dp[j][i]) { dp[j][i] = c; cut[j][i] = k; }
+  }
+  const out = []; let i = m;
+  for (let j = n; j >= 1; j--) { const k = cut[j][i]; out.unshift(groups.slice(k, i)); i = k; }
+  return out.filter(a => a.length);
+}
+function qRanges(a) { // [1,2,3,7,8] -> "1–3, 7–8"
+  a = [...a].sort((x, y) => x - y);
+  if (!a.length) return '—';
+  const o = []; let s = a[0], p = a[0];
+  for (let i = 1; i <= a.length; i++) {
+    if (a[i] === p + 1) { p = a[i]; continue; }
+    o.push(s === p ? '' + s : s + '–' + p); s = a[i]; p = a[i];
+  }
+  return o.join(', ');
+}
+function renderCalib() {
+  const box = $('#aiCalib'); if (!box) return;
+  const rep = calibReport();
+  if (!rep.length) { box.innerHTML = ''; return; }
+  const total = curAX().reduce((a, g) => a + g.items.length, 0), got = curAX().reduce((a, g) => a + g.items.filter(it => FINAL.q.has(it.key)).length, 0);
+  let h = `<table class="calib"><tr><th>Phần</th><th>Level</th><th>Số câu</th><th>Các câu thuộc level (trong đề này)</th><th>Làm đúng hết đến level này ≈</th></tr>`;
+  rep.forEach(x => {
+    h += `<tr><td>${x.level === 1 ? SEC_NAME[x.sec] : ''}</td><td><span class="badge badge-L${x.level}">${LV[x.level - 1].name}</span></td><td>${x.n} (${x.pct.toFixed(0)}%)</td><td class="calib__q">${qRanges(x.qs)}</td><td><b>${x.score}</b> điểm</td></tr>`;
+  });
+  h += `</table>`;
+  const cov = coverageReport();
+  h += `<table class="calib"><tr><th>Part</th><th colspan="4">Số câu theo level (L1 / L2 / L3 / L4)</th><th colspan="4">Số cụm theo level</th><th>Đủ 4 level</th></tr>`;
+  cov.forEach(c => {
+    const okQ = c.q.every(Boolean), okG = !c.gl || c.gl.reduce((a, b) => a + b, 0) < 4 || c.gl.every(Boolean);
+    h += `<tr><td>Part ${c.part}</td>${c.q.map(n => `<td>${n}</td>`).join('')}${c.gl ? c.gl.map(n => `<td>${n}</td>`).join('') : '<td colspan="4">—</td>'}<td>${okQ && okG ? '✓' : '⚠'}</td></tr>`;
+  });
+  h += `</table><div class="calib__note">${got < total ? `⚠ Mới phân loại ${got}/${total} câu nên số liệu chỉ là tạm tính. ` : ''}Level theo tài liệu chuẩn (Dưới 200 / 200–300 / 300–400 / 400–495). Người ở mốc điểm k chỉ chắc chắn làm đúng các câu từ Level 1 đến Level k; làm đúng hết các câu đó (phần còn lại đoán mò) thì đạt khoảng điểm ở cột cuối. Level của cụm do AI đánh giá riêng, không phải trung bình các câu.</div>`;
+  box.innerHTML = h;
+}
+function dictRows() { // từ điển lấy nguyên văn từ tài liệu chuẩn
+  const r = [];
+  STD.levels.forEach((l, i) => r.push({ part: 'all', field: 'level', cat_group: '', value: i + 1, name: l.name, english: l.range }));
+  STD.p1.forEach(x => r.push({ part: 1, field: 'cat', cat_group: '', value: x.c, name: x.n, english: '' }));
+  STD.p2.forEach(x => r.push({ part: 2, field: 'cat', cat_group: x.g, value: x.c, name: x.n, english: '' }));
+  [3, 4].forEach(p => {
+    STD['p' + p].forEach(x => r.push({ part: p, field: 'cat', cat_group: '', value: x.c, name: x.n, english: '' }));
+    STD['p' + p + 'sp'].forEach(x => r.push({ part: p, field: 'special', cat_group: '', value: x.c, name: x.n, english: '' }));
+  });
+  STD.p5.forEach(x => r.push({ part: 5, field: 'cat', cat_group: x.g, value: x.c, name: x.n, english: '' }));
+  STD.p6.forEach(x => r.push({ part: 6, field: 'cat', cat_group: '', value: x.c, name: x.n, english: x.en }));
+  STD.p7.forEach(x => r.push({ part: 7, field: 'cat', cat_group: x.g, value: x.c, name: x.n, english: x.en }));
+  return r;
+}
+
+/* ================= PHÂN TÍCH AI — chỉ dùng Gemini Flash ================= */
+const lsGet = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, String(v)); } catch (e) {} };
+const AI = {
+  key: lsGet('gemini_key'),
+  model: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'].includes(lsGet('gemini_model')) ? lsGet('gemini_model') : 'gemini-3.5-flash-lite',   // 1 trong 2 model do người dùng chọn
+  used: (() => { try{ return JSON.parse(lsGet('toeic_ai_used2')) || {}; }catch(e){ return {}; } })(),
+  MAX_TOTAL: +lsGet('toeic_ai_max') || 60,   // giới hạn lượt gọi cho MỖI model
+  pending: 0, results: {}, groupRes: {}
+};
+const AX = { groups: [] };            // cụm câu hỏi dạng dùng cho AI (dựng lại mỗi lần dữ liệu đổi)
+let AXI = new Map();                  // key câu -> {g, it}
+const FILL = { q: {}, g: {} };        // dữ liệu AI đã điền: q[test|số câu] = {explanation, option_explanations}; g[gkey] = {script_en, script_vi}
+const MAX_OUT = 32768, FILL_OUT = 12000, FILL_Q = 30;
+const LIMITS = { perMinute: 10, parallel: 6 };   // perMinute tính riêng cho từng model
+const models = () => [AI.model];   // chỉ dùng đúng model đang chọn
+const usedOf = m => AI.used[m] || 0;
+const saveUsed = () => lsSet('toeic_ai_used2', JSON.stringify(AI.used));
+const MEDIA = { cache: new Map(), capBytes: 12 * 1024 * 1024 };
+const BLOBS = new Map(), LOCAL = new Map();
+const EXT_MIME = { mp3:'audio/mp3', wav:'audio/wav', m4a:'audio/m4a', aac:'audio/aac', ogg:'audio/ogg', flac:'audio/flac', opus:'audio/opus',
+  mp4:'video/mp4', webm:'video/webm', mov:'video/quicktime', mpeg:'video/mpeg', mpg:'video/mpg',
+  png:'image/png', jpg:'image/jpeg', jpeg:'image/jpeg', webp:'image/webp', gif:'image/gif', svg:'image/svg+xml' };
+
+const MULTI = () => S.tests.length > 1;
+const qk = x => x._test + '|' + x._qn;
+const gkeyOf = rows => rows[0]._test + '|' + (rows[0].passage_id || 'q' + rows[0]._qn);
+const blankv = v => EMPTY(v) || /^\s*(null|none|n\/a|undefined)?\s*$/i.test(String(v));
+const curAX = () => AX.groups.filter(g => g.test === S.test);
+const rangeOf = g => g.from === g.to ? g.from : g.from + '-' + g.to;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const aiProgress = t => { $('#aiProgress').textContent = t || ''; };
+function aiLog(t){ const pre = $('#aiLogPre'); pre.textContent += '[' + new Date().toLocaleTimeString() + '] ' + t + '\n'; pre.scrollTop = pre.scrollHeight; }
+function updateQuota(){ $('#qUsed').textContent = models().map(m => `${m}: ${usedOf(m)}/${AI.MAX_TOTAL}`).join(' · '); $('#qPending').textContent = AI.pending; $('#aiMax').value = AI.MAX_TOTAL; }
+async function promisePool(tasks, n){ let i = 0; await Promise.all(Array.from({length:Math.min(n, tasks.length)}, async () => { while (i < tasks.length) await tasks[i++](); })); }
+
+/* ----- Nhận biết trường còn thiếu (đúng theo cách collect() tạo cột xuất Excel) ----- */
+const VOC_REQ = ['base', 'pos', 'meaning_base', 'term_meaning_vi'];   // thiếu các cột này thì cụm bị coi là chưa xong (gọi lại)
+function vocabMissing(v, a){
+  a = a || {}; const f = [], no = (loc, k) => blankv(loc) && blankv(a[k]);
+  if (no(v.lemma, 'base')) f.push('base');
+  if (no(normPos(v.pos, v.lemma), 'pos')) f.push('pos');
+  if (blankv(a.meaning_base)) f.push('meaning_base');   // dữ liệu gốc không có cột này: luôn nhờ AI
+  if (no(v.word, 'term')) f.push('term');
+  if (no(v.meaning_vi, 'term_meaning_vi')) f.push('term_meaning_vi');
+  if (no(v.ipa_us || v.ipa_uk, 'ipa')) f.push('ipa');
+  if (no(v.cefr, 'cefr')) f.push('cefr');
+  if (no(v.example_en, 'example_en')) f.push('example_en');
+  if (no(v.example_vi, 'example_vi')) f.push('example_vi');
+  return f;
+}
+const vocabNeed = x => { const fv = (FILL.q[qk(x)] || {}).vocab || {}; return (x._v || []).map((v, i) => ({i, f:vocabMissing(v, fv[i])})).filter(a => a.f.length); };
+function needOf(rows){
+  const f = rows[0], p = f._part, n = {items:{}}; let any = false;
+  const hasAud = rows.some(x => x.audio_url);
+  const noScript = p <= 4 && blankv(p <= 2 ? f._ptr : (f._ptr || f._ptxt));
+  if (noScript && hasAud){ n.script_en = true; any = true; }
+  const vi = shared(rows, '_pvi') || f._pvi || f.dich_nghia;
+  const canTr = p <= 4 ? (!noScript || hasAud) : p === 5 ? !blankv(f.question_text) : (!blankv(f._ptxt) || rows.some(x => x.image_url));
+  if (blankv(vi) && canTr){ n.script_vi = true; any = true; }
+  rows.forEach(x => {
+    const it = {};
+    if (blankv(x.explanation_vi) && blankv(x.explanation_en)) it.explanation = true;
+    if (!(FILL.q[qk(x)] || {}).option_explanations) it.option_explanations = true;   // luôn nhờ AI viết lại, bỏ dữ liệu gốc
+    const vn = vocabNeed(x); if (vn.length) it.vocab = vn;
+    if (it.explanation || it.option_explanations || it.vocab){ n.items[x._qn] = it; any = true; }
+  });
+  return any ? n : null;
+}
+function missingStats(){
+  const m = {explanation:0, option_explanations:0, script_en:0, script_vi:0, vocab:0};
+  S.tests.forEach(t => groupUp(S.data.filter(x => x._test === t)).forEach(rows => {
+    if (!(rows[0]._part >= 1 && rows[0]._part <= 7)) return;
+    const n = needOf(rows); if (!n) return;
+    if (n.script_en) m.script_en++;
+    if (n.script_vi) m.script_vi++;
+    Object.values(n.items).forEach(i => { if (i.explanation) m.explanation++; if (i.option_explanations) m.option_explanations++; if (i.vocab) m.vocab += i.vocab.length; });
+  }));
+  m.total = m.explanation + m.option_explanations + m.script_en + m.script_vi + m.vocab;
+  return m;
+}
+function updMissing(){
+  const m = missingStats();
+  $('#aiMissing').textContent = m.total
+    ? `Còn thiếu dữ liệu: explanation ${m.explanation} câu · option_explanations ${m.option_explanations} câu · script_en ${m.script_en} cụm · script_vi ${m.script_vi} cụm · vocab ${m.vocab} từ.`
+    : 'Không còn trường nào thiếu (explanation, option_explanations, script_en, script_vi, vocab).';
+  const doneQ = curAX().reduce((a, g) => a + g.items.filter(it => FINAL.q.has(it.key)).length, 0);
+  $('#aiSum').textContent = ` · ${doneQ} câu đã phân loại · ${m.total ? m.total + ' trường thiếu' : 'đủ dữ liệu'}`;
+}
+
+/* ----- Ghi dữ liệu AI điền vào các dòng (chạy lại sau mỗi lần dữ liệu được dựng lại) ----- */
+function applyFill(){
+  S.tests.forEach(t => groupUp(S.data.filter(x => x._test === t)).forEach(rows => {
+    const gf = FILL.g[gkeyOf(rows)];
+    rows.forEach(x => {
+      if (gf){
+        if (gf.script_en && x._part <= 4 && blankv(x._ptr)){ x._ptr = gf.script_en; if (blankv(x._ptxt)) x._ptxt = gf.script_en; }
+        if (gf.script_vi && blankv(x._pvi)) x._pvi = gf.script_vi;
+      }
+      const qf = FILL.q[qk(x)];
+      if (qf){
+        if (qf.explanation && blankv(x.explanation_vi) && blankv(x.explanation_en)) x.explanation_vi = qf.explanation;
+        if (qf.option_explanations) x.dich_nghia_dap_an = qf.option_explanations;   // AI là chuẩn: ghi đè cả dữ liệu gốc
+      }
+    });
+  }));
+}
+
+/* ----- Dựng cụm câu hỏi cho AI ----- */
+function aiBuildGroups(){
+  AX.groups = []; AXI = new Map();
+  const uniq = a => [...new Set(a.filter(Boolean))];
+  S.tests.forEach(t => groupUp(S.data.filter(x => x._test === t)).forEach(rows => {
+    const f = rows[0], p = f._part;
+    if (!(p >= 1 && p <= 7)) return;
+    const items = rows.map(x => {
+      let stem = String(x.question_text || '');
+      if (/^Câu\s*\d+$/i.test(stem.trim()) || /^Questions?\s+\d+\s*[-–]/i.test(stem)) stem = '';
+      const lvSrc = !blankv(x.difficulty_level), lvM = String(x.difficulty_level == null ? '' : x.difficulty_level).match(/[1-4]/);
+      return {no:x._qn, key:qk(x), stem, ans:x._ans, lvSrc, lvNum:lvSrc && lvM ? +lvM[0] : 0, expl:[x.explanation_vi, x.explanation_en].filter(Boolean).join(' '),
+        optExpl:x.dich_nghia_dap_an || '', voc:(x._v || []).map(v => ({term:v.word, base:v.lemma, pos:normPos(v.pos, v.lemma), vi:v.meaning_vi, ipa:v.ipa_us || v.ipa_uk, cefr:v.cefr, en:v.example_en, ev:v.example_vi})), o:Object.fromEntries(x._opts.map(o => [o.L, String(o.t)]))};
+    });
+    const real = p <= 2 ? h2t(f._ptr) : p <= 4 ? h2t(f._ptr || f._ptxt) : '';
+    const g = {test:t, part:p, rows, gkey:gkeyOf(rows), items, from:items[0].no, to:items[items.length - 1].no,
+      audioUrls:uniq(rows.map(x => x.audio_url)), imgUrls:uniq(rows.map(x => x.image_url)),
+      pText:p >= 6 && f._ptxt ? (f._ptitle ? f._ptitle + '\n' : '') + h2t(f._ptxt) : '',
+      scriptReal:real, en:real || (p <= 2 ? f._opts.map(o => `(${o.L}) ${o.t}`).join('\n') : '')};
+    g.img = g.imgUrls[0] || ''; g.ai = AI.groupRes[g.gkey];
+    AX.groups.push(g); items.forEach(it => AXI.set(it.key, {g, it}));
+  }));
+}
+function refreshLevels(){
+  const q = new Map(), gm = new Map(); let moved = 0;
+  S.tests.forEach(t => { const r = computeFinal(AX.groups.filter(g => g.test === t)); r.q.forEach((v, k) => q.set(k, v)); r.g.forEach((v, k) => gm.set(k, v)); moved += r.moved; });
+  FINAL = {q, g:gm, moved}; renderCalib();
+}
+function aiOnData(){
+  aiBuildGroups(); refreshLevels(); updMissing();
+  $('#wAllTests').hidden = !MULTI();
+}
+
+/* ----- Nhãn AI trong danh sách câu hỏi ----- */
+function aiTags(x){
+  const e = AXI.get(qk(x)); if (!e) return '';
+  const r = AI.results[e.it.key], lv = FINAL.q.get(e.it.key); if (!r || !lv) return '';
+  const g = e.g, cat = categoryOf(g, e.it), gl = FINAL.g.get(g);
+  let h = `<span class="badge bL${lv}" title="${r.src ? 'Level lấy từ difficulty_level trong JSON' : 'AI chấm L' + r.lv + ', điểm ước lượng ' + r.sc}">${esc(LV[lv - 1].name)}</span>`;
+  if (gl) h += `<span class="badge bgrp" title="Mức độ của cả cụm">Cụm: Level ${gl}</span>`;
+  if (cat.group) h += `<span class="badge bskill">${esc(cat.group)}</span>`;
+  if (cat.name) h += `<span class="badge btype">${esc(cat.name)}</span>`;
+  groupSpecial(g).forEach(c => h += `<span class="badge bflag">${esc((SPECIAL[g.part].find(s => s.c === c) || {}).n || c)}</span>`);
+  return `<div class="ai-tags">${h}</div>`;
+}
+const aiMark = (x, f) => (FILL.q[qk(x)] || {})[f] ? ' <span class="aim">AI</span>' : '';
+
+/* ================= MEDIA: tự tải về máy (hoặc đọc thư mục local) rồi gửi cho AI ================= */
+const extOf = u => { const m = /\.([a-z0-9]{2,5})$/i.exec(String(u).split('?')[0].split('#')[0]); return m ? m[1].toLowerCase() : ''; };
+const blobToB64 = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => rej(r.error); r.readAsDataURL(b); });
+const loadImg = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('Không đọc được ảnh')); im.src = src; });
+function findLocal(url){
+  if (!LOCAL.size) return null;
+  let parts; try{ parts = decodeURIComponent(String(url).split('?')[0].split('#')[0]).replace(/\\/g, '/').toLowerCase().split('/'); }catch(e){ return null; }
+  const base = parts.pop();
+  return LOCAL.get(parts.slice(-1)[0] + '/' + base) || LOCAL.get(base) || null;
+}
+function pickLocal(list){
+  LOCAL.clear();
+  [...list].forEach(f => {
+    const p = (f.webkitRelativePath || f.name).replace(/\\/g, '/').toLowerCase().split('/');
+    LOCAL.set(p[p.length - 1], f);
+    if (p.length > 1) LOCAL.set(p.slice(-2).join('/'), f);
+  });
+  $('#aiMediaSt').textContent = list.length ? `Đã chọn thư mục media: ${list.length} file (ưu tiên dùng file local, không tải mạng)` : '';
+}
+function getBlob(url){   // thứ tự: file local -> tải từ URL
+  if (!BLOBS.has(url)){
+    BLOBS.set(url, (async () => {
+      const lf = findLocal(url); if (lf) return lf;
+      try{ const r = await fetch(url); if (!r.ok) throw 0; return await r.blob(); }catch(e){ return null; }
+    })().then(b => { if (!b) BLOBS.delete(url); return b; }));
+  }
+  return BLOBS.get(url);
+}
+async function normImage(blob, mime){   // AI chỉ nhận PNG/JPEG/WEBP: SVG vẽ lại thành PNG, ảnh lớn thu nhỏ
+  const isSvg = mime === 'image/svg+xml';
+  if (!isSvg && blob.size <= 500 * 1024 && /^image\/(png|jpeg|webp)$/.test(mime)) return {blob, mime};
+  const u = URL.createObjectURL(blob.type === mime ? blob : new Blob([blob], {type:mime}));
+  try{
+    const im = await loadImg(u);
+    let w = im.naturalWidth || 1024, h = im.naturalHeight || 768;
+    const sc = isSvg ? Math.min(2, 1600 / Math.max(w, h)) : Math.min(1, 1280 / Math.max(w, h));
+    w = Math.max(1, Math.round(w * sc)); h = Math.max(1, Math.round(h * sc));
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(im, 0, 0, w, h);
+    const out = isSvg ? 'image/png' : 'image/jpeg';
+    const b = await new Promise(r => c.toBlob(r, out, .88));
+    if (!b) throw new Error('Không chuyển được ảnh');
+    return {blob:b, mime:out};
+  }finally{ URL.revokeObjectURL(u); }
+}
+function loadMedia(url, kind){
+  if (MEDIA.cache.has(url)) return MEDIA.cache.get(url);
+  const job = (async () => {
+    const blob = await getBlob(url); if (!blob) return null;
+    const mime = EXT_MIME[extOf(url)] || blob.type || (kind === 'image' ? 'image/jpeg' : 'audio/mp3');
+    if (kind === 'image'){ const n = await normImage(blob, mime); return {mime:n.mime, blob:n.blob, bytes:n.blob.size}; }
+    return {mime, blob, bytes:blob.size};
+  })().catch(() => null).then(r => { if (!r) MEDIA.cache.delete(url); return r; });
+  MEDIA.cache.set(url, job); return job;
+}
+function groupMedia(g){
+  const base = `P${g.part} Q${rangeOf(g)}`, out = [];
+  [['audio', g.audioUrls], ['image', g.imgUrls]].forEach(([k, list]) => list.forEach((u, i) =>
+    out.push({url:u, k, label:`${base} ${k}${list.length > 1 ? ' #' + (i + 1) : ''}`, base:`${base} ${k}`})));
+  return out;
+}
+async function batchMedia(batch){
+  const got = await Promise.all(batch.groups.flatMap(g => groupMedia(g)).map(m => loadMedia(m.url, m.k).then(r => ({r, m}))));
+  const items = [];
+  for (const x of got) if (x.r) items.push({label:x.m.label, base:x.m.base, mime:x.r.mime, bytes:x.r.bytes, b64:await blobToB64(x.r.blob)});
+  return {items, miss:got.filter(x => !x.r).map(x => x.m.url), bytes:items.reduce((a, m) => a + m.bytes, 0)};
+}
+async function preload(groups){
+  const list = [], seen = new Set();
+  groups.forEach(g => groupMedia(g).forEach(m => { if (!seen.has(m.url)){ seen.add(m.url); list.push(m); } }));
+  if (!list.length) return true;
+  let done = 0; const bad = [];
+  await promisePool(list.map(m => async () => {
+    if (!await loadMedia(m.url, m.k)) bad.push(m);
+    aiProgress(`Đang tải ảnh/audio về máy ${++done}/${list.length}…`);
+  }), 6);
+  aiLog(`Media: tải được ${list.length - bad.length}/${list.length} file.`);
+  if (!bad.length) return true;
+  aiLog('✗ Không tải được: ' + bad.slice(0, 5).map(m => m.url).join(', ') + (bad.length > 5 ? '…' : ''));
+  if ($('#cAllowMiss').checked) return true;
+  aiProgress(`⚠ Không tải được ${bad.length}/${list.length} file media (thường do CORS). Hãy bấm "Chọn thư mục media…" (thư mục có image/ + audio/, tạo bằng nút ZIP / Lưu vào thư mục / script tải media), hoặc tích "Cho phép chạy khi thiếu media".`);
+  return false;
+}
+
+/* ================= Gọi Gemini ================= */
+const useQuota = m => {
+  if (usedOf(m) >= AI.MAX_TOTAL){ const e = new Error(`${m}: đã dùng hết ${AI.MAX_TOTAL} lượt (đổi giới hạn hoặc đặt lại bộ đếm).`); e.noRetry = true; throw e; }
+  AI.used[m] = usedOf(m) + 1; saveUsed(); updateQuota();
+};
+const refundQuota = m => { if (usedOf(m) > 0){ AI.used[m]--; saveUsed(); updateQuota(); } };
+const callStarts = {};
+async function throttle(m){
+  const cs = callStarts[m] = callStarts[m] || [];
+  for (;;){
+    const now = Date.now();
+    while (cs.length && now - cs[0] >= 60000) cs.shift();
+    if (cs.length < LIMITS.perMinute){ cs.push(now); return; }
+    const w = 60000 - (now - cs[0]) + 50;
+    if (w > 3000) aiLog(`⏳ ${m}: đã đủ ${LIMITS.perMinute} lượt/phút, đợi ${Math.ceil(w / 1000)}s.`);
+    await sleep(w);
+  }
+}
+async function callGemini(model, prompt, media){
+  const parts = [{text:prompt}].concat((media.items || []).flatMap(m => [{text:`[${m.label}]`}, {inline_data:{mime_type:m.mime, data:m.b64}}]));
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 300000);
+  let resp;
+  try{
+    resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+      method:'POST', signal:ctl.signal, headers:{'Content-Type':'application/json', 'x-goog-api-key':AI.key},
+      body:JSON.stringify({contents:[{parts}], generationConfig:{temperature:0, maxOutputTokens:MAX_OUT, responseMimeType:'application/json'}})});
+  }catch(e){ throw new Error(e.name === 'AbortError' ? model + ' không phản hồi sau 5 phút.' : 'Lỗi mạng: ' + e.message); }
+  finally{ clearTimeout(tm); }
+  if (!resp.ok){
+    const t = await resp.text(); let m = t.slice(0, 300); try{ m = JSON.parse(t).error?.message || m; }catch(e){}
+    const er = new Error(`${model} HTTP ${resp.status}: ${m}`); er.status = resp.status;
+    if ([400, 401, 403, 404].includes(resp.status)) er.noRetry = true;
+    throw er;
+  }
+  const data = await resp.json(), cand = data.candidates?.[0];
+  const text = (cand?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('');
+  if (cand?.finishReason === 'MAX_TOKENS') aiLog('⚠ Phản hồi bị cắt vì chạm giới hạn token — phần còn thiếu sẽ được làm lại ở vòng bù.');
+  const arr = extractJsonArray(text);
+  if (!arr) throw new Error(model + ': không bóc được JSON từ phản hồi: ' + text.slice(0, 200));
+  return arr;
+}
+async function callModel(model, prompt, media){   // 1 model: thử lại tối đa 3 lần với lỗi 429/5xx/mạng
+  let last;
+  for (let a = 0; a < 3; a++){
+    await throttle(model); useQuota(model);
+    try{ return await callGemini(model, prompt, media); }
+    catch(e){
+      last = e;
+      if (e.status >= 400 && e.status < 500 && e.status !== 429){ refundQuota(model); throw e; }
+      if (e.noRetry || a === 2) throw e;
+      const w = (e.status === 429 ? 20000 : 6000) * (a + 1);
+      aiLog(`↻ ${String(e.message).slice(0, 120)} — thử lại sau ${w / 1000}s.`); await sleep(w);
+    }
+  }
+  throw last;
+}
+async function callAI(prompt, media){   // luôn dùng đúng model người dùng đã chọn
+  return {arr:await callModel(AI.model, prompt, media), model:AI.model};
+}
+
+/* ================= Prompt điền dữ liệu thiếu ================= */
+const FILL_RULES = `You are an expert TOEIC teacher. The questions below belong to ONE TOEIC test and some of their fields are missing. Fill ONLY the fields named on the NEED lines, using the REAL material: LOOK at every attached picture, LISTEN to every attached audio clip, read the text. Never invent content that is not in the material.
+
+FIELDS
+- script_en (listening groups, Parts 1-4): the exact transcript of the audio in English, word for word as spoken. Part 1: the statements as "(A) ...", "(B) ...", "(C) ...", "(D) ...", one per line. Part 2: first line = the question or statement heard, then "(A) ...", "(B) ...", "(C) ...", one per line. Part 3: one line per turn starting with the speaker ("Man:", "Woman:", "Man 2:", "Woman 2:" ...). Part 4: the whole talk, with a blank line where the topic shifts. If no audio is attached to the group, return "" (do not guess).
+- script_vi: the Vietnamese translation of the same text, same line structure. Listening groups: translate the transcript (the one you write for script_en, or the given SCRIPT). Part 5: translate the sentence with the blank filled by the correct answer. Part 6: translate the whole passage with every blank filled by its correct answer (keep the blank number in parentheses, e.g. "(131)"). Part 7: translate every document of the set in order, separated by a blank line.
+- explanation (per question; ONLY when named on the NEED line, i.e. the source has none; never rewrite an explanation that is given): Vietnamese, ONE paragraph in this fixed format: "Bước 1: Xác định dạng câu hỏi. ... Bước 2: Phân tích câu. ... Bước 3: Chọn đáp án <letter> (<Vietnamese meaning>). Mẹo: <one short tip>." Step 2 must explain why the correct answer (ans) is right and why the others are wrong, quoting the key English words heard, seen or read (Listening: key words of the transcript or picture; Part 5: the grammar or vocabulary point; Part 6-7: the sentence or detail in the text that proves it). If ans is missing, work it out yourself.
+- option_explanations (per question; named on EVERY NEED line; ALL earlier option explanations are discarded, write them fresh from the material): a JSON object with one key per option listed in the NEED line ("A", "B", ...), every value in exactly this fixed format: "<Vietnamese meaning or translation of the option; for Part 5/6 add the word class, e.g. thoroughly (adv): một cách kỹ lưỡng> — Đúng. <short reason>" for the correct option, or "<...> — Sai. <short reason>" for a wrong one. Exactly one option is Đúng (the ans). Keep the English words of the option in English; each value is one sentence, no line breaks.
+- vocab (per question, only for the VOCAB lines): for every VOCAB line give an object {"i":<index>, ...} with ONLY the keys listed after NEED. Keys: base = lemma (dictionary form, lowercase); pos = EXACTLY one of these 7 codes and nothing else: n (noun), v (verb), adj (adjective), adv (adverb), prep (preposition), phr.v (phrasal verb, e.g. \"carry out\"), phr (any other multi-word phrase/collocation/idiom). Never output conj, pron, det, other or any other value: a conjunction -> prep, pronoun/determiner/anything else that fits none -> phr; meaning_base = short Vietnamese core meaning of the base word for that pos, senses separated by commas (e.g. "cầm, giữ"); term = the surface form as it appears in the question; term_meaning_vi = the Vietnamese meaning of the TERM as it is used in THIS question's sentence/passage (e.g. term "holding" -> "đang cầm"; term "held" in an event sentence -> "tổ chức"), so it may differ from meaning_base; ipa = US IPA without slashes; cefr = A1-C2; example_en = one short natural business-English sentence using the term in that same form; example_vi = its Vietnamese translation. Never invent a word that is not on a VOCAB line.
+
+STYLE: natural Vietnamese for TOEIC learners; keep the English words of the material in English; plain text only (no markdown, no HTML).
+
+OUTPUT: ONLY a JSON array, no commentary. For every group that needs script_en or script_vi: {"g":<first question number of the group>,"script_en":"...","script_vi":"..."} (only the keys needed). For every question that needs explanation or option_explanations: {"q":<question number>,"explanation":"...","option_explanations":{"A":"...","B":"..."},"vocab":[{"i":0,"base":"...","meaning_base":"..."}]} (only the keys needed; explanation only when named on the NEED line; vocab only when the question has VOCAB lines). Cover EVERY item with a NEED line; never skip one.`;
+function fillBlock(g, att){
+  const p = g.part, n = g.need, rg = `P${p} Q${rangeOf(g)}`;
+  let h = `\n[GROUP ${rg}]\n`;
+  const at = ['audio', 'image'].filter(k => att && att.has(`${rg} ${k}`));
+  h += at.length ? `ATTACHED MEDIA: ${at.join(' + ')}\n` : (p <= 4 ? 'ATTACHED MEDIA: none\n' : '');
+  if (p >= 6 && g.pText) h += `TEXT:\n${g.pText}\n`;
+  if (p <= 4 && g.scriptReal) h += `SCRIPT (exact transcript, given):\n${g.scriptReal}\n`;
+  const gn = ['script_en', 'script_vi'].filter(f => n[f]);
+  if (gn.length) h += `NEED (group, "g": ${g.from}): ${gn.join(', ')}\n`;
+  g.items.forEach(it => {
+    h += `Q${it.no}: ${it.stem || '(see material)'}\n`;
+    Object.entries(it.o).forEach(([k, v]) => { if (v) h += ` (${k}) ${v}\n`; });
+    if (it.ans) h += ` ans=${it.ans}\n`;
+    const nd = n.items[it.no];
+    if (nd && nd.option_explanations && it.expl) h += ` EXPLANATION (given, context only): ${it.expl.slice(0, 700)}\n`;
+    if (nd){
+      const L = Object.keys(it.o).length ? Object.keys(it.o) : (p === 2 ? ['A', 'B', 'C'] : ['A', 'B', 'C', 'D']);
+      h += ` NEED ("q": ${it.no}): ${['explanation', 'option_explanations'].filter(f => nd[f]).join(', ')}${nd.option_explanations ? ' — options: ' + L.join(', ') : ''}\n`;
+      if (nd.vocab) nd.vocab.forEach(({i, f}) => { const v = it.voc[i] || {}; h += ` VOCAB (q ${it.no}, i ${i}): term="${v.term || ''}" base="${v.base || ''}" pos="${v.pos || ''}" meaning_vi="${v.vi || ''}" ipa="${v.ipa || ''}" cefr="${v.cefr || ''}" example_en="${v.en || ''}" example_vi="${v.ev || ''}" — NEED: ${f.join(', ')}\n`; });
+    }
+  });
+  return h;
+}
+function buildFillPrompt(batch, note, att){
+  return `${FILL_RULES}\n${att && att.size ? '\n' + MEDIA_NOTE + '\n' : '\nMEDIA: no picture or audio is attached.\n'}${note ? '\nNOTE: ' + note + '\n' : ''}\nITEMS:${batch.groups.map(g => fillBlock(g, att)).join('')}`;
+}
+const cl = v => { if (Array.isArray(v)) v = v.join('\n'); v = typeof v === 'string' ? v.replace(/\r/g, '').trim() : ''; return blankv(v) ? '' : v; };
+function fmtOpt(v){
+  if (Array.isArray(v)) v = v.map(x => typeof x === 'string' ? x : (x && (x.key || x.option) ? `${x.key || x.option}: ${x.text || x.note || x.explanation || ''}` : '')).join('\n');
+  else if (v && typeof v === 'object') v = Object.entries(v).map(([k, t]) => `${k}: ${t}`).join('\n');
+  return cl(v);
+}
+function ingestFill(groups, arr){
+  const byG = new Map(), byQ = new Map();
+  (Array.isArray(arr) ? arr : []).forEach(o => { if (!o || typeof o !== 'object') return; if (o.g != null) byG.set(+o.g, o); if (o.q != null) byQ.set(+o.q, o); });
+  const ok = [], bad = [];
+  groups.forEach(g => {
+    const n = g.need; if (!n) return;
+    let left = 0; const go = Object.assign({}, byQ.get(g.from), byG.get(g.from));
+    ['script_en', 'script_vi'].forEach(f => { if (!n[f]) return; const v = cl(go[f]); if (v) (FILL.g[g.gkey] = FILL.g[g.gkey] || {})[f] = v; else left++; });
+    g.items.forEach(it => {
+      const nd = n.items[it.no]; if (!nd) return; const o = byQ.get(it.no) || {};
+      ['explanation', 'option_explanations'].forEach(f => {
+        if (!nd[f]) return;
+        const v = f === 'explanation' ? cl(o[f]) : fmtOpt(o[f]);
+        if (v) (FILL.q[it.key] = FILL.q[it.key] || {})[f] = v; else left++;
+      });
+      if (nd.vocab){
+        const by = new Map((Array.isArray(o.vocab) ? o.vocab : []).map(a => [+(a && a.i), a || {}]));
+        nd.vocab.forEach(({i, f}) => f.forEach(k => {
+          let val = cl((by.get(i) || {})[k]); if (k === 'pos') val = normPos(val);
+          if (val){ const q = FILL.q[it.key] = FILL.q[it.key] || {}; q.vocab = q.vocab || {}; (q.vocab[i] = q.vocab[i] || {})[k] = val; }
+          else if (VOC_REQ.includes(k)) left++;
+        }));
+      }
+    });
+    (left ? bad : ok).push(g);
+  });
+  applyFill();
+  return {ok, bad};
+}
+const outTok = g => {
+  const n = g.need; if (!n) return 0; let t = 0; const p = g.part;
+  if (n.script_en) t += p <= 2 ? 80 : p === 3 ? 450 : 350;
+  if (n.script_vi) t += p <= 2 ? 80 : p === 3 ? 450 : p === 4 ? 350 : p === 5 ? 60 : Math.ceil((g.pText || '').length / 3.2) + 50;
+  Object.values(n.items).forEach(i => { if (i.explanation) t += 130; if (i.option_explanations) t += 240; if (i.vocab) t += i.vocab.length * 90; });
+  return t;
+};
+
+/* ================= Kế hoạch gọi & chạy ================= */
+const mkBatch = (a, kind) => ({kind, groups:a, parts:[...new Set(a.map(g => g.part))], nq:a.reduce((s, g) => s + g.items.length, 0), w:a.reduce((s, g) => s + groupWeight(g), 0)});
+const byTest = groups => { const m = new Map(); groups.forEach(g => { if (!m.has(g.test)) m.set(g.test, []); m.get(g.test).push(g); }); return [...m.values()]; };
+function planRuns(groups, repair){   // phân loại: mỗi Part 1–3 lượt, không tách cụm
+  const bp = {}, out = [];
+  groups.forEach(g => (bp[g.part] = bp[g.part] || []).push(g));
+  Object.keys(bp).map(Number).sort((a, b) => a - b).forEach(p => {
+    const gs = bp[p], [lo, hi] = PLAN[p] || [1, 1];
+    const W = gs.reduce((s, g) => s + groupWeight(g), 0), Q = gs.reduce((s, g) => s + g.items.length, 0);
+    const need = Math.max(Math.ceil(W / SPLIT_TOKENS), Math.ceil(Q / BATCH_MAX_Q));
+    splitEven(gs, clamp(need, repair ? 1 : lo, Math.max(hi, Math.ceil(Q / BATCH_MAX_Q)))).forEach(a => out.push(mkBatch(a, 'cls')));
+  });
+  return out;
+}
+const planCls = (groups, repair) => byTest(groups).flatMap(gs => planRuns(gs, repair));
+function planFill(groups){
+  const out = [];
+  byTest(groups).forEach(gs => {
+    const bp = {}; gs.forEach(g => (bp[g.part] = bp[g.part] || []).push(g));
+    Object.keys(bp).map(Number).sort((a, b) => a - b).forEach(p => {
+      let cur = [], o = 0, q = 0;
+      bp[p].forEach(g => {
+        const go = outTok(g), gq = Object.keys(g.need.items).length || 1;
+        if (cur.length && (o + go > FILL_OUT || q + gq > FILL_Q)){ out.push(mkBatch(cur, 'fill')); cur = []; o = 0; q = 0; }
+        cur.push(g); o += go; q += gq;
+      });
+      if (cur.length) out.push(mkBatch(cur, 'fill'));
+    });
+  });
+  return out;
+}
+const batchLabel = b => `${b.kind === 'fill' ? 'Điền thiếu' : 'Phân loại'} P${b.parts.join('+P')} (câu ${b.groups[0].from}-${b.groups[b.groups.length - 1].to})`;
+async function runBatch(batch, note){
+  const media = await batchMedia(batch);
+  if (media.miss.length && !$('#cAllowMiss').checked){
+    const e = new Error(`thiếu ${media.miss.length} file media (${media.miss.slice(0, 2).join(', ')})`); e.noRetry = true; throw e;
+  }
+  if (media.bytes > MEDIA.capBytes && batch.groups.length > 1){   // quá trần dung lượng request -> tách đôi theo cụm
+    aiLog(`${batchLabel(batch)}: media ${(media.bytes / 1048576).toFixed(1)}MB vượt trần, tách đôi.`);
+    const ok = [], bad = [];
+    for (const h of splitEven(batch.groups, 2).map(a => mkBatch(a, batch.kind))){ const r = await runBatch(h, note); ok.push(...r.ok); bad.push(...r.bad); }
+    return {ok, bad, media:ok.length};
+  }
+  if (media.bytes * 1.34 > 19 * 1048576){   // 1 cụm vẫn quá lớn: bỏ audio/video lớn nhất
+    media.items.filter(m => /^(audio|video)/.test(m.mime)).sort((a, b) => b.bytes - a.bytes).forEach(m => {
+      if (media.bytes * 1.34 > 19 * 1048576){ media.bytes -= m.bytes; m.drop = true; aiLog(`⚠ Bỏ ${m.label} (${(m.bytes / 1048576).toFixed(1)}MB) vì vượt trần request.`); }
+    });
+    media.items = media.items.filter(m => !m.drop);
+  }
+  AI.pending++; updateQuota();
+  try{
+    const att = new Set(media.items.map(m => m.base));
+    const res = await callAI(batch.kind === 'fill' ? buildFillPrompt(batch, note, att) : buildPrompt(batch, note, att, false), media);
+    const r = batch.kind === 'fill' ? ingestFill(batch.groups, res.arr) : ingestAI(batch.groups, res.arr);
+    r.media = media.items.length; r.model = res.model; return r;
+  }finally{ AI.pending--; updateQuota(); }
+}
+let RUNNING = false;
+const lock = on => { RUNNING = on; ['bAiRun', 'bAiPart', 'bAiReset'].forEach(id => $('#' + id).disabled = on); };
+const clsTodo = g => g.items.some(it => !AI.results[it.key]) || (GROUPED[g.part] && !g.ai);
+function rerender(full){ refreshLevels(); updMissing(); if (full) buildReport(); setTab(S.tab); }
+async function runAI(targets){
+  if (RUNNING) return;
+  if (!AI.key) return aiProgress('⚠ Vui lòng nhập và lưu API Key trước.');
+  if (!targets.length) return aiProgress('⚠ Chưa có dữ liệu câu hỏi.');
+  const doC = $('#cClassify').checked, doF = $('#cFill').checked;
+  if (!doC && !doF) return aiProgress('⚠ Hãy tích ít nhất một việc: phân loại hoặc điền dữ liệu thiếu.');
+  lock(true);
+  try{
+    targets.forEach(g => { g.need = doF ? needOf(g.rows) : null; });
+    const C = doC ? targets.filter(clsTodo) : [], F = doF ? targets.filter(g => g.need) : [];
+    if (!C.length && !F.length) return aiProgress('✓ Không còn gì cần phân tích.');
+    if (!await preload([...new Set([...C, ...F])])) return;
+    const remainingAll = () => models().reduce((a, m) => a + Math.max(0, AI.MAX_TOTAL - usedOf(m)), 0);
+    const batches = planCls(C).concat(planFill(F));
+    if (batches.length > remainingAll()) return aiProgress(`⚠ Cần khoảng ${batches.length} lượt nhưng chỉ còn ${remainingAll()} lượt (tăng giới hạn hoặc đặt lại bộ đếm).`);
+    aiLog(`Model: ${AI.model}. Bắt đầu ${batches.length} lượt: ${batches.map(b => batchLabel(b) + ' ' + b.nq + 'q').join('; ')}.`);
+    let done = 0, failed = 0, bad = [];
+    const exec = (b, note) => async () => {
+      try{
+        const r = await runBatch(b, note); done++; bad = bad.concat(r.bad);
+        aiLog(`✓ ${batchLabel(b)}: ${r.ok.length}/${b.groups.length} cụm hợp lệ, ${r.media || 0} media, ${r.model}${r.bad.length ? ', ' + r.bad.length + ' cụm cần làm lại' : ''}.`);
+      }catch(e){
+        failed++; if (!e.noRetry) bad = bad.concat(b.groups.map(g => ({g, kind:b.kind})).map(x => x.g));
+        aiLog(`✗ ${batchLabel(b)} lỗi: ${e.message}`);
+      }finally{ aiProgress(`Hoàn thành ${done + failed}/${batches.length} lượt (${done} OK, ${failed} lỗi)…`); rerender(false); }
+    };
+    await promisePool(batches.map(b => exec(b)), LIMITS.parallel);
+    // vòng bù: gửi lại nguyên các cụm còn thiếu
+    aiBuildGroups(); const keep = new Set(targets.map(g => g.gkey)), T2 = AX.groups.filter(g => keep.has(g.gkey));
+    T2.forEach(g => { g.need = doF ? needOf(g.rows) : null; });
+    const C2 = doC ? T2.filter(clsTodo) : [], F2 = doF ? T2.filter(g => g.need) : [];
+    const rb = planCls(C2, true).concat(planFill(F2)).slice(0, remainingAll());
+    if (rb.length){
+      aiLog(`Vòng bù: ${rb.length} lượt.`); aiProgress(`Vòng bù ${rb.length} lượt cho các cụm còn thiếu…`);
+      await promisePool(rb.map(b => exec(b, 'Your previous reply was missing or invalid for these items. Answer EVERY item exactly as specified.')), LIMITS.parallel);
+    }
+    aiBuildGroups();
+    const left = AX.groups.filter(g => keep.has(g.gkey)).reduce((a, g) => a + (doC ? g.items.filter(it => !AI.results[it.key]).length : 0), 0);
+    const m = missingStats();
+    const text = `${left || m.total ? '⚠' : '✓'} Xong. ${doC ? `Còn ${left} câu chưa phân loại. ` : ''}${doF ? `Còn ${m.total} trường thiếu dữ liệu. ` : ''}Lượt đã dùng: ${models().map(m => m + ' ' + usedOf(m)).join(', ')}${FINAL.moved ? `; đã điều chỉnh ${FINAL.moved} nhãn để mỗi Part đủ 4 level` : ''}.`;
+    aiProgress(text); aiLog(text);
+  }catch(e){ aiProgress('✗ ' + e.message); aiLog('✗ ' + e.message); }
+  finally{ lock(false); rerender(true); }
+}
+
+/* ================= Xuất Excel: level AI -> cột level, phân loại gộp thẳng vào sheet Questions ================= */
+function aiCols(x){
+  const e = AXI.get(qk(x)); if (!e) return null;
+  const lv = FINAL.q.get(e.it.key); if (!lv) return null;
+  const cat = categoryOf(e.g, e.it);
+  return {level:lv, group_level:GROUPED[e.g.part] ? (FINAL.g.get(e.g) || '') : '', cat_group:cat.group, cat:cat.value, special:groupSpecial(e.g).join(','), grouped:!!GROUPED[e.g.part]};
+}
+const aiLevel = x => { const c = aiCols(x); return c ? c.level : ''; };   // level = level AI, chỉ dùng khi dữ liệu gốc không có level
+function aiExtra(x, first){   // 4 cột phân loại thêm vào Questions (dữ liệu của cả cụm chỉ ghi ở dòng đầu khi bật "dùng chung")
+  if (!FINAL.q.size || !$('#cAiSheet').checked) return {};
+  const c = aiCols(x), o = {group_level:'', cat_group:'', cat:'', special:''};
+  if (c && (first || !c.grouped)) { o.group_level = c.group_level; o.cat_group = c.cat_group; o.cat = c.cat; o.special = c.special; }
+  return o;
+}
+function addAiExtras(wb){   // chỉ còn sheet Dict (giải nghĩa mã loại) và chỉ khi được tích
+  if (!$('#cDict').checked) return;
+  const wd = XLSX.utils.json_to_sheet(dictRows(), {header:['part', 'field', 'cat_group', 'value', 'name', 'english']});
+  wd['!cols'] = [6, 8, 18, 30, 36, 36].map(w => ({wch:w}));
+  XLSX.utils.book_append_sheet(wb, wd, 'Dict');
+}
+
+/* ================= Giao diện ================= */
+$('#bSaveKey').onclick = () => {
+  const k = $('#aiKey').value.trim();
+  if (!k){ $('#keyStatus').textContent = '⚠ Chưa nhập key'; return; }
+  AI.key = k; lsSet('gemini_key', k); $('#keyStatus').textContent = '✓ Đã lưu (…' + k.slice(-6) + ')';
+};
+$('#aiMax').onchange = e => { AI.MAX_TOTAL = Math.max(1, +e.target.value || 60); lsSet('toeic_ai_max', AI.MAX_TOTAL); updateQuota(); };
+$('#bQuotaReset').onclick = () => { if (confirm('Đặt lại bộ đếm lượt gọi của các model về 0?')){ AI.used = {}; saveUsed(); updateQuota(); } };
+$('#bAiMedia').onclick = () => $('#aiMediaIn').click();
+$('#aiMediaIn').onchange = e => { pickLocal(e.target.files); e.target.value = ''; };
+$('#cCalib').onchange = () => rerender(false);
+const aiScope = () => $('#cAllTests').checked ? AX.groups : curAX();
+$('#bAiRun').onclick = () => runAI(aiScope());
+$('#bAiPart').onclick = () => {
+  const p = +$('#aiPartSel').value;
+  if (!p) return aiProgress('⚠ Hãy chọn Part cần phân tích.');
+  runAI(aiScope().filter(g => g.part === p));
+};
+$('#bAiReset').onclick = () => {
+  if (!confirm('Xoá kết quả phân loại AI và toàn bộ dữ liệu AI đã điền (explanation, option_explanations, script_en, script_vi)?')) return;
+  AI.results = {}; AI.groupRes = {}; FILL.q = {}; FILL.g = {}; MEDIA.cache.clear();
+  $('#aiLogPre').textContent = ''; aiProgress('Đã xoá kết quả AI (bộ đếm lượt gọi giữ nguyên).');
+  sync();
+};
+$('#testSel').addEventListener('change', () => { renderCalib(); updMissing(); });
+$('#aiKey').value = AI.key; $('#aiModel').value = AI.model;
+$('#aiModel').onchange = e => { AI.model = e.target.value; lsSet('gemini_model', AI.model); updateQuota(); };
+if (AI.key) $('#keyStatus').textContent = '✓ Key đã lưu (…' + AI.key.slice(-6) + ')';
+updateQuota();
+
+</script>
+
+<script>
+/* ===== Chuẩn hóa lại file Excel (đã xuất từ trang này) ===== */
+const XL = {wb:null, handle:null, name:'', fixes:[], unres:[], warns:[], trims:0, cefrFix:0};
+const CEFR_OK = ['A1','A2','B1','B2','C1','C2'];
+function xlHeaderMap(ws){
+  const rng = XLSX.utils.decode_range(ws['!ref'] || 'A1:A1'), map = {};
+  for (let c = rng.s.c; c <= rng.e.c; c++){ const cell = ws[XLSX.utils.encode_cell({r:rng.s.r, c})]; if (cell && cell.v != null) map[String(cell.v).trim().toLowerCase()] = c; }
+  return {map, rng};
+}
+function xlNormalize(wb){
+  XL.fixes = []; XL.unres = []; XL.warns = []; XL.trims = 0; XL.cefrFix = 0;
+  const ws = wb.Sheets['Vocab'];
+  if (!ws){ XL.warns.push('Không có sheet "Vocab" — không có gì để chuẩn hóa.'); return; }
+  const {map, rng} = xlHeaderMap(ws);
+  if (map.pos == null){ XL.warns.push('Sheet Vocab thiếu cột "pos".'); return; }
+  const qs = new Set();
+  if (wb.Sheets['Questions']){
+    const q = wb.Sheets['Questions'], h = xlHeaderMap(q);
+    if (h.map.question_no != null) for (let r = h.rng.s.r + 1; r <= h.rng.e.r; r++){ const c = q[XLSX.utils.encode_cell({r, c:h.map.question_no})]; if (c && c.v != null) qs.add(String(c.v).trim()); }
+  }
+  const get = (r, k) => { const c = map[k] != null ? ws[XLSX.utils.encode_cell({r, c:map[k]})] : null; return c ? c : null; };
+  const orphan = [];
+  for (let r = rng.s.r + 1; r <= rng.e.r; r++){
+    // cắt khoảng trắng thừa ở các cột chữ
+    for (const k of ['base','pos','term','cefr']){ const c = get(r, k); if (c && typeof c.v === 'string'){ const t = c.v.replace(/\s+/g, ' ').trim(); if (t !== c.v){ c.v = t; delete c.w; XL.trims++; } } }
+    const pc = get(r, 'pos'), bc = get(r, 'base'), tc = get(r, 'term');
+    const base = bc ? String(bc.v ?? '') : '', old = pc ? String(pc.v ?? '') : '';
+    const nv = normPos(old, base);
+    if (nv && nv !== old){ pc.v = nv; pc.t = 's'; delete pc.w; XL.fixes.push({row:r + 1, base, old, nv}); }
+    else if (!nv){ XL.unres.push({row:r + 1, r, base, term: tc ? String(tc.v ?? '') : '', old}); }
+    const cc = get(r, 'cefr');
+    if (cc && cc.v != null){ const u = String(cc.v).trim().toUpperCase(); if (CEFR_OK.includes(u)){ if (u !== cc.v){ cc.v = u; delete cc.w; XL.cefrFix++; } } else XL.warns.push(`Dòng ${r + 1}: cefr "${cc.v}" không thuộc A1–C2.`); }
+    const qc = get(r, 'question_no');
+    if (qs.size && qc && qc.v != null && !qs.has(String(qc.v).trim())) orphan.push(r + 1);
+  }
+  if (orphan.length) XL.warns.push(`${orphan.length} dòng Vocab có question_no không tồn tại trong sheet Questions (dòng ${orphan.slice(0, 10).join(', ')}${orphan.length > 10 ? '…' : ''}).`);
+}
+function xlRender(){
+  const box = $('#xlBox'), body = $('#xlBody'); box.hidden = false; box.open = true;
+  const groups = {}; XL.fixes.forEach(f => { const k = f.old + ' → ' + f.nv; (groups[k] = groups[k] || []).push(f); });
+  $('#xlSum').textContent = ` — ${XL.name}: ${XL.fixes.length} pos đã sửa · ${XL.unres.length} cần chọn tay`;
+  let h = `<div class="rbtns"><button class="btn pri" id="xlDl">💾 Lưu đè vào file gốc</button>
+    <span class="m">Chỉ sheet Vocab bị thay đổi; Questions và Audio_Segments giữ nguyên.</span> <b class="m" id="xlMsg"></b></div>`;
+  h += `<p class="m" style="margin:8px 0">Đã cắt khoảng trắng thừa: ${XL.trims} ô · chuẩn hóa cefr (viết hoa): ${XL.cefrFix} ô</p>`;
+  if (XL.unres.length){
+    h += `<h4 style="margin:12px 0 4px">⚠ ${XL.unres.length} dòng có pos không hợp lệ — chọn 1 trong 7 giá trị</h4><table class="calib"><tr><th>Dòng</th><th>base</th><th>term</th><th>pos hiện tại</th><th>Chọn</th></tr>`;
+    XL.unres.forEach((u, i) => { h += `<tr><td>${u.row}</td><td>${esc(u.base)}</td><td>${esc(u.term)}</td><td>${esc(u.old) || '<i>(trống)</i>'}</td><td><select class="ai-in xlSel" data-i="${i}"><option value="">Chọn…</option>${POS_VALID.map(v => `<option>${v}</option>`).join('')}</select></td></tr>`; });
+    h += `</table>`;
+  } else h += `<p style="color:var(--ok);font-weight:600">✓ Tất cả pos đều nằm trong 7 giá trị hợp lệ.</p>`;
+  if (XL.fixes.length){
+    h += `<h4 style="margin:12px 0 4px">Đã tự sửa</h4><table class="calib"><tr><th>Thay đổi</th><th>Số dòng</th><th>Ví dụ</th></tr>`;
+    Object.entries(groups).sort((a, b) => b[1].length - a[1].length).forEach(([k, a]) => { h += `<tr><td>${esc(k)}</td><td>${a.length}</td><td>${[...new Set(a.map(x => x.base))].slice(0, 5).map(esc).join(', ')}</td></tr>`; });
+    h += `</table><p class="m">Quy ước: <b>x.phr</b> → <b>phr</b>; riêng <b>v.phr</b> dạng động từ + tiểu từ (go through, set aside…) → <b>phr.v</b>; conj → prep; pron/det/other → phr.</p>`;
+  }
+  XL.warns.forEach(w => { h += `<div class="err" style="font-weight:400">⚠ ${esc(w)}</div>`; });
+  body.innerHTML = h;
+  $('#xlDl').onclick = xlDownload;
+  body.querySelectorAll('.xlSel').forEach(sel => sel.onchange = () => {
+    const u = XL.unres[+sel.dataset.i], ws = XL.wb.Sheets['Vocab'], {map} = xlHeaderMap(ws), addr = XLSX.utils.encode_cell({r:u.r, c:map.pos});
+    ws[addr] = {t:'s', v:sel.value}; u.chosen = sel.value;
+  });
+}
+async function xlDownload(){
+  const left = XL.unres.filter(u => !u.chosen).length;
+  if (left && !confirm(`Còn ${left} dòng pos chưa hợp lệ. Vẫn lưu file?`)) return;
+  const out = XLSX.write(XL.wb, {type:'array', bookType:'xlsx'});
+  const blob = new Blob([out], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const msg = t => { const el = $('#xlMsg'); if (el) el.textContent = t; };
+  if (XL.handle){   // ghi đè trực tiếp file gốc, đúng thư mục đã mở
+    try{
+      if ((await XL.handle.queryPermission({mode:'readwrite'})) !== 'granted' && (await XL.handle.requestPermission({mode:'readwrite'})) !== 'granted') throw new Error('Chưa được cấp quyền ghi file');
+      const w = await XL.handle.createWritable(); await w.write(blob); await w.close();
+      msg(`✓ Đã ghi đè "${XL.name}" tại vị trí gốc.`); return;
+    }catch(e){ msg(`Không ghi đè được (${e.message || e}) — chuyển sang tải xuống.`); }
+  }
+  dl(XL.name, blob);   // dự phòng: tải về với đúng tên gốc
+  if (!XL.handle) msg('Trình duyệt không hỗ trợ ghi đè trực tiếp: đã tải về với tên gốc — hãy chép đè vào thư mục cũ.');
+}
+async function xlLoad(file, handle){
+  try{
+    XL.name = file.name; XL.handle = handle || null; XL.wb = XLSX.read(await file.arrayBuffer(), {type:'array'});
+    xlNormalize(XL.wb); xlRender();
+  }catch(e){ const b = $('#xlBox'); b.hidden = false; $('#xlBody').innerHTML = `<div class="err">Không đọc được file Excel: ${esc(e.message || e)}</div>`; }
+}
+$('#xlPick').onclick = async () => {
+  if (window.showOpenFilePicker){
+    try{
+      const [h] = await showOpenFilePicker({types:[{description:'Excel', accept:{'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':['.xlsx','.xlsm']}}]});
+      return xlLoad(await h.getFile(), h);
+    }catch(e){ if (e && e.name === 'AbortError') return; }
+  }
+  $('#xlFile').click();
+};
+$('#xlFile').onchange = e => { const f = e.target.files[0]; if (f) xlLoad(f, null); e.target.value = ''; };
+</script>
+</body>
+</html>

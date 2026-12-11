@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793253771442_s01",
+    "clip_audio": "audio_split/preview-1793253771442/preview-1793253771442_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "How long will bowling night last?",
+    "start_sec": 2.22,
+    "end_sec": 3.88,
+    "duration_sec": 1.66,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793253771442_s02",
+    "clip_audio": "audio_split/preview-1793253771442/preview-1793253771442_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Mr. Langdon booked the lanes.",
+    "start_sec": 5.51,
+    "end_sec": 7.2,
+    "duration_sec": 1.69,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793253771442_s03",
+    "clip_audio": "audio_split/preview-1793253771442/preview-1793253771442_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "It's a long way from the office.",
+    "start_sec": 9.43,
+    "end_sec": 11.0,
+    "duration_sec": 1.57,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793253771442_s04",
+    "clip_audio": "audio_split/preview-1793253771442/preview-1793253771442_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "At eight o'clock.",
+    "start_sec": 13.33,
+    "end_sec": 13.73,
+    "duration_sec": 0.4,
+    "text_source": "script_excel"
+  }
+]

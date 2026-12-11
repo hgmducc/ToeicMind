@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793253776782_s01",
+    "clip_audio": "audio_split/preview-1793253776782/preview-1793253776782_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "We should fill up the car before the trip, shouldn't we?",
+    "start_sec": 2.04,
+    "end_sec": 4.6,
+    "duration_sec": 2.56,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793253776782_s02",
+    "clip_audio": "audio_split/preview-1793253776782/preview-1793253776782_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "I feel much better than yesterday.",
+    "start_sec": 6.17,
+    "end_sec": 7.76,
+    "duration_sec": 1.59,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793253776782_s03",
+    "clip_audio": "audio_split/preview-1793253776782/preview-1793253776782_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Yes, the stations there close early.",
+    "start_sec": 9.99,
+    "end_sec": 12.13,
+    "duration_sec": 2.14,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793253776782_s04",
+    "clip_audio": "audio_split/preview-1793253776782/preview-1793253776782_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, she's a very careful driver.",
+    "start_sec": 14.39,
+    "end_sec": 16.19,
+    "duration_sec": 1.8,
+    "text_source": "script_excel"
+  }
+]

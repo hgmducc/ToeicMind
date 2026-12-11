@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791232819665_s01",
+    "clip_audio": "audio_split/preview-1791232819665/preview-1791232819665_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 21 Who's going to the workshop this afternoon?",
+    "start_sec": 0.0,
+    "end_sec": 4.0,
+    "duration_sec": 4.0,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791232819665_s02",
+    "clip_audio": "audio_split/preview-1791232819665/preview-1791232819665_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "For about three hours.",
+    "start_sec": 5.74,
+    "end_sec": 6.9,
+    "duration_sec": 1.16,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791232819665_s03",
+    "clip_audio": "audio_split/preview-1791232819665/preview-1791232819665_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I'm heading over in ten minutes.",
+    "start_sec": 8.98,
+    "end_sec": 10.54,
+    "duration_sec": 1.56,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791232819665_s04",
+    "clip_audio": "audio_split/preview-1791232819665/preview-1791232819665_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "The office coffee machine.",
+    "start_sec": 12.76,
+    "end_sec": 14.16,
+    "duration_sec": 1.4,
+    "text_source": "script_excel"
+  }
+]

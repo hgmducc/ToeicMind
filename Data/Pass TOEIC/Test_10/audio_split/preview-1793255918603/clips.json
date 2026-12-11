@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255918603_s01",
+    "clip_audio": "audio_split/preview-1793255918603/preview-1793255918603_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "When should we submit our mileage logs?",
+    "start_sec": 1.76,
+    "end_sec": 3.78,
+    "duration_sec": 2.02,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255918603_s02",
+    "clip_audio": "audio_split/preview-1793255918603/preview-1793255918603_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "On the first of the month.",
+    "start_sec": 5.41,
+    "end_sec": 6.64,
+    "duration_sec": 1.23,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255918603_s03",
+    "clip_audio": "audio_split/preview-1793255918603/preview-1793255918603_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I grew up in a small village.",
+    "start_sec": 8.78,
+    "end_sec": 10.37,
+    "duration_sec": 1.59,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255918603_s04",
+    "clip_audio": "audio_split/preview-1793255918603/preview-1793255918603_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "To the accounts team.",
+    "start_sec": 12.58,
+    "end_sec": 13.76,
+    "duration_sec": 1.18,
+    "text_source": "script_excel"
+  }
+]

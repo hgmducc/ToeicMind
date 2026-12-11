@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234143758_s01",
+    "clip_audio": "audio_split/preview-1791234143758/preview-1791234143758_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Should I send the package by mail or by courier?",
+    "start_sec": 1.91,
+    "end_sec": 4.62,
+    "duration_sec": 2.71,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234143758_s02",
+    "clip_audio": "audio_split/preview-1791234143758/preview-1791234143758_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "A stack of shipping labels.",
+    "start_sec": 5.37,
+    "end_sec": 7.84,
+    "duration_sec": 2.47,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234143758_s03",
+    "clip_audio": "audio_split/preview-1791234143758/preview-1791234143758_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "No, I haven't received the package yet.",
+    "start_sec": 9.99,
+    "end_sec": 12.37,
+    "duration_sec": 2.38,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234143758_s04",
+    "clip_audio": "audio_split/preview-1791234143758/preview-1791234143758_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "By courier is faster.",
+    "start_sec": 14.52,
+    "end_sec": 15.96,
+    "duration_sec": 1.44,
+    "text_source": "script_excel"
+  }
+]

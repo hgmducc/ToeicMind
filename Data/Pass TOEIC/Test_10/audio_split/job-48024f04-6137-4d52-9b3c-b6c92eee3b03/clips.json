@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-48024f04-6137-4d52-9b3c-b6c92eee3b03_s01",
+    "clip_audio": "audio_split/job-48024f04-6137-4d52-9b3c-b6c92eee3b03/job-48024f04-6137-4d52-9b3c-b6c92eee3b03_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Good afternoon. Today we're opening our new maker room here at Dulvarra School.",
+    "start_sec": 5.18,
+    "end_sec": 10.58,
+    "duration_sec": 5.4,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-48024f04-6137-4d52-9b3c-b6c92eee3b03_s02",
+    "clip_audio": "audio_split/job-48024f04-6137-4d52-9b3c-b6c92eee3b03/job-48024f04-6137-4d52-9b3c-b6c92eee3b03_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "This room gives our students a place to design and build their own projects, with equipment like sewing machines and 3-D printers.",
+    "start_sec": 11.39,
+    "end_sec": 19.94,
+    "duration_sec": 8.55,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-48024f04-6137-4d52-9b3c-b6c92eee3b03_s03",
+    "clip_audio": "audio_split/job-48024f04-6137-4d52-9b3c-b6c92eee3b03/job-48024f04-6137-4d52-9b3c-b6c92eee3b03_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "This was only possible because local businesses donated the equipment, and we're very grateful to each of them.",
+    "start_sec": 20.87,
+    "end_sec": 28.18,
+    "duration_sec": 7.31,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-48024f04-6137-4d52-9b3c-b6c92eee3b03_s04",
+    "clip_audio": "audio_split/job-48024f04-6137-4d52-9b3c-b6c92eee3b03/job-48024f04-6137-4d52-9b3c-b6c92eee3b03_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Our technology club will keep the room open every lunch hour, so all students can use it, not just club members.",
+    "start_sec": 28.97,
+    "end_sec": 36.64,
+    "duration_sec": 7.67,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-48024f04-6137-4d52-9b3c-b6c92eee3b03_s05",
+    "clip_audio": "audio_split/job-48024f04-6137-4d52-9b3c-b6c92eee3b03/job-48024f04-6137-4d52-9b3c-b6c92eee3b03_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "In a moment, two students will show you how they made the lamp on this table, from first drawing to finished product.",
+    "start_sec": 37.46,
+    "end_sec": 45.76,
+    "duration_sec": 8.3,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-48024f04-6137-4d52-9b3c-b6c92eee3b03_s06",
+    "clip_audio": "audio_split/job-48024f04-6137-4d52-9b3c-b6c92eee3b03/job-48024f04-6137-4d52-9b3c-b6c92eee3b03_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Afterward, please join us for snacks in the library across the hall.",
+    "start_sec": 46.64,
+    "end_sec": 51.86,
+    "duration_sec": 5.22,
+    "text_source": "script_excel"
+  }
+]

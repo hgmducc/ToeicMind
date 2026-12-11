@@ -1,0 +1,67 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255835629_s01",
+    "clip_audio": "audio_split/preview-1793255835629/preview-1793255835629_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number Three. Look at the picture marked number three in your test book.",
+    "start_sec": 0.22,
+    "end_sec": 4.78,
+    "duration_sec": 4.56,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255835629_s02",
+    "clip_audio": "audio_split/preview-1793255835629/preview-1793255835629_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "They're feeding a giraffe.",
+    "start_sec": 7.2,
+    "end_sec": 8.16,
+    "duration_sec": 0.96,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255835629_s03",
+    "clip_audio": "audio_split/preview-1793255835629/preview-1793255835629_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "They're standing at a railing.",
+    "start_sec": 10.3,
+    "end_sec": 11.66,
+    "duration_sec": 1.36,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255835629_s04",
+    "clip_audio": "audio_split/preview-1793255835629/preview-1793255835629_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "They're strolling along a path.",
+    "start_sec": 13.57,
+    "end_sec": 15.04,
+    "duration_sec": 1.47,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "preview-1793255835629_s05",
+    "clip_audio": "audio_split/preview-1793255835629/preview-1793255835629_s05.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "One of them is taking a picture.",
+    "start_sec": 16.76,
+    "end_sec": 18.36,
+    "duration_sec": 1.6,
+    "text_source": "script_excel"
+  }
+]

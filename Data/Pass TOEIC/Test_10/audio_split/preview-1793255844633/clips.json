@@ -1,0 +1,67 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255844633_s01",
+    "clip_audio": "audio_split/preview-1793255844633/preview-1793255844633_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number Five. Look at the picture marked number five in your test book.",
+    "start_sec": 0.0,
+    "end_sec": 4.8,
+    "duration_sec": 4.8,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255844633_s02",
+    "clip_audio": "audio_split/preview-1793255844633/preview-1793255844633_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Some glass cases contain old cameras.",
+    "start_sec": 7.18,
+    "end_sec": 9.56,
+    "duration_sec": 2.38,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255844633_s03",
+    "clip_audio": "audio_split/preview-1793255844633/preview-1793255844633_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "A visitor is resting on a bench.",
+    "start_sec": 11.43,
+    "end_sec": 13.14,
+    "duration_sec": 1.71,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255844633_s04",
+    "clip_audio": "audio_split/preview-1793255844633/preview-1793255844633_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Some framed photos are being put up.",
+    "start_sec": 15.04,
+    "end_sec": 16.92,
+    "duration_sec": 1.88,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "preview-1793255844633_s05",
+    "clip_audio": "audio_split/preview-1793255844633/preview-1793255844633_s05.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "Some shelves are empty.",
+    "start_sec": 18.64,
+    "end_sec": 19.76,
+    "duration_sec": 1.12,
+    "text_source": "script_excel"
+  }
+]

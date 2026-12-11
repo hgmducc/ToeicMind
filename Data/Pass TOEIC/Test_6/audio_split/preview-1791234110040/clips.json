@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234110040_s01",
+    "clip_audio": "audio_split/preview-1791234110040/preview-1791234110040_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "How far away is the nearest pharmacy?",
+    "start_sec": 2.21,
+    "end_sec": 4.06,
+    "duration_sec": 1.85,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234110040_s02",
+    "clip_audio": "audio_split/preview-1791234110040/preview-1791234110040_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "No, I haven't been there yet.",
+    "start_sec": 5.67,
+    "end_sec": 7.02,
+    "duration_sec": 1.35,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234110040_s03",
+    "clip_audio": "audio_split/preview-1791234110040/preview-1791234110040_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "It's only two blocks down the road.",
+    "start_sec": 9.18,
+    "end_sec": 10.79,
+    "duration_sec": 1.61,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234110040_s04",
+    "clip_audio": "audio_split/preview-1791234110040/preview-1791234110040_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Around fifteen dollars.",
+    "start_sec": 12.9,
+    "end_sec": 13.76,
+    "duration_sec": 0.86,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1792905638938_s01",
+    "clip_audio": "audio_split/preview-1792905638938/preview-1792905638938_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Shouldn't this item be returned to the supplier?",
+    "start_sec": 2.15,
+    "end_sec": 4.42,
+    "duration_sec": 2.27,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1792905638938_s02",
+    "clip_audio": "audio_split/preview-1792905638938/preview-1792905638938_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "A delivery label from the Post Office.",
+    "start_sec": 5.25,
+    "end_sec": 8.24,
+    "duration_sec": 2.99,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1792905638938_s03",
+    "clip_audio": "audio_split/preview-1792905638938/preview-1792905638938_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Yes, it has to go back to their warehouse by Friday.",
+    "start_sec": 10.43,
+    "end_sec": 13.44,
+    "duration_sec": 3.01,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1792905638938_s04",
+    "clip_audio": "audio_split/preview-1792905638938/preview-1792905638938_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Didn't he return from his business trip on Monday?",
+    "start_sec": 15.78,
+    "end_sec": 18.22,
+    "duration_sec": 2.44,
+    "text_source": "script_excel"
+  }
+]

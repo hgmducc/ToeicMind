@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793253741195_s01",
+    "clip_audio": "audio_split/preview-1793253741195/preview-1793253741195_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Have you taken care of this month's phone bill yet?",
+    "start_sec": 2.21,
+    "end_sec": 4.56,
+    "duration_sec": 2.35,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793253741195_s02",
+    "clip_audio": "audio_split/preview-1793253741195/preview-1793253741195_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "It comes out of my account automatically.",
+    "start_sec": 6.16,
+    "end_sec": 8.08,
+    "duration_sec": 1.92,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793253741195_s03",
+    "clip_audio": "audio_split/preview-1793253741195/preview-1793253741195_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I took a pill for my headache.",
+    "start_sec": 10.45,
+    "end_sec": 11.89,
+    "duration_sec": 1.44,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793253741195_s04",
+    "clip_audio": "audio_split/preview-1793253741195/preview-1793253741195_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "About sixty dollars.",
+    "start_sec": 14.06,
+    "end_sec": 14.86,
+    "duration_sec": 0.8,
+    "text_source": "script_excel"
+  }
+]

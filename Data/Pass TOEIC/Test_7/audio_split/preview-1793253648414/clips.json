@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793253648414_s01",
+    "clip_audio": "audio_split/preview-1793253648414/preview-1793253648414_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "A golf cart is being driven along a path.",
+    "start_sec": 7.27,
+    "end_sec": 9.9,
+    "duration_sec": 2.63,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793253648414_s02",
+    "clip_audio": "audio_split/preview-1793253648414/preview-1793253648414_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Some golf balls are lying in the sand.",
+    "start_sec": 11.64,
+    "end_sec": 13.96,
+    "duration_sec": 2.32,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793253648414_s03",
+    "clip_audio": "audio_split/preview-1793253648414/preview-1793253648414_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "A lawnmower has been left beside a bench.",
+    "start_sec": 15.94,
+    "end_sec": 18.46,
+    "duration_sec": 2.52,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793253648414_s04",
+    "clip_audio": "audio_split/preview-1793253648414/preview-1793253648414_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "A flag marks a hole on a golf course.",
+    "start_sec": 20.44,
+    "end_sec": 22.96,
+    "duration_sec": 2.52,
+    "text_source": "option_labels"
+  }
+]

@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-b86c21dd-0a6c-44d2-8210-000efdc99b7c_s01",
+    "clip_audio": "audio_split/job-b86c21dd-0a6c-44d2-8210-000efdc99b7c/job-b86c21dd-0a6c-44d2-8210-000efdc99b7c_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M",
+    "text": "Hello. I bought two tickets for Saturday's basketball game, but I can't come that night.",
+    "start_sec": 5.57,
+    "end_sec": 11.04,
+    "duration_sec": 5.47,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-b86c21dd-0a6c-44d2-8210-000efdc99b7c_s02",
+    "clip_audio": "audio_split/job-b86c21dd-0a6c-44d2-8210-000efdc99b7c/job-b86c21dd-0a6c-44d2-8210-000efdc99b7c_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M",
+    "text": "Is it possible to use them on Sunday instead?",
+    "start_sec": 11.75,
+    "end_sec": 14.12,
+    "duration_sec": 2.37,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-b86c21dd-0a6c-44d2-8210-000efdc99b7c_s03",
+    "clip_audio": "audio_split/job-b86c21dd-0a6c-44d2-8210-000efdc99b7c/job-b86c21dd-0a6c-44d2-8210-000efdc99b7c_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "Of course. Sunday's game still has plenty of seats available.",
+    "start_sec": 14.99,
+    "end_sec": 18.8,
+    "duration_sec": 3.81,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-b86c21dd-0a6c-44d2-8210-000efdc99b7c_s04",
+    "clip_audio": "audio_split/job-b86c21dd-0a6c-44d2-8210-000efdc99b7c/job-b86c21dd-0a6c-44d2-8210-000efdc99b7c_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M",
+    "text": "Great. Sunday works better anyway.",
+    "start_sec": 19.44,
+    "end_sec": 21.7,
+    "duration_sec": 2.26,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-b86c21dd-0a6c-44d2-8210-000efdc99b7c_s05",
+    "clip_audio": "audio_split/job-b86c21dd-0a6c-44d2-8210-000efdc99b7c/job-b86c21dd-0a6c-44d2-8210-000efdc99b7c_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M",
+    "text": "Nadia Kovac joined the team last month, and I'd like to see her play.",
+    "start_sec": 22.26,
+    "end_sec": 26.38,
+    "duration_sec": 4.12,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-b86c21dd-0a6c-44d2-8210-000efdc99b7c_s06",
+    "clip_audio": "audio_split/job-b86c21dd-0a6c-44d2-8210-000efdc99b7c/job-b86c21dd-0a6c-44d2-8210-000efdc99b7c_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "She's been drawing big crowds.",
+    "start_sec": 26.38,
+    "end_sec": 28.66,
+    "duration_sec": 2.28,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-b86c21dd-0a6c-44d2-8210-000efdc99b7c_s07",
+    "clip_audio": "audio_split/job-b86c21dd-0a6c-44d2-8210-000efdc99b7c/job-b86c21dd-0a6c-44d2-8210-000efdc99b7c_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "One thing — you're required to bring the original tickets, so please don't forget them.",
+    "start_sec": 28.98,
+    "end_sec": 33.7,
+    "duration_sec": 4.72,
+    "text_source": "script_excel"
+  }
+]

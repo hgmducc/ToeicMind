@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234066288_s01",
+    "clip_audio": "audio_split/preview-1791234066288/preview-1791234066288_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "A woman is resting her arm on a railing.",
+    "start_sec": 7.18,
+    "end_sec": 9.56,
+    "duration_sec": 2.38,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234066288_s02",
+    "clip_audio": "audio_split/preview-1791234066288/preview-1791234066288_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "A woman is examining a map on a board.",
+    "start_sec": 11.32,
+    "end_sec": 13.52,
+    "duration_sec": 2.2,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234066288_s03",
+    "clip_audio": "audio_split/preview-1791234066288/preview-1791234066288_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "A woman is serving a traveler near security.",
+    "start_sec": 15.45,
+    "end_sec": 17.76,
+    "duration_sec": 2.31,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234066288_s04",
+    "clip_audio": "audio_split/preview-1791234066288/preview-1791234066288_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "A woman is standing at a service counter.",
+    "start_sec": 19.78,
+    "end_sec": 21.64,
+    "duration_sec": 1.86,
+    "text_source": "script_excel"
+  }
+]

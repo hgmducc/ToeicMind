@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255949390_s01",
+    "clip_audio": "audio_split/preview-1793255949390/preview-1793255949390_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Q25: We're almost out of gift ribbon.",
+    "start_sec": 0.36,
+    "end_sec": 3.7,
+    "duration_sec": 3.34,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255949390_s02",
+    "clip_audio": "audio_split/preview-1793255949390/preview-1793255949390_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "These ribs are delicious.",
+    "start_sec": 5.41,
+    "end_sec": 6.5,
+    "duration_sec": 1.09,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255949390_s03",
+    "clip_audio": "audio_split/preview-1793255949390/preview-1793255949390_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "She bought a scarf.",
+    "start_sec": 8.83,
+    "end_sec": 9.68,
+    "duration_sec": 0.85,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255949390_s04",
+    "clip_audio": "audio_split/preview-1793255949390/preview-1793255949390_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "More rolls arrived yesterday.",
+    "start_sec": 11.81,
+    "end_sec": 13.37,
+    "duration_sec": 1.56,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-3ad5ca3d-69ab-4d10-bff4-abd742fd395a_s01",
+    "clip_audio": "audio_split/job-3ad5ca3d-69ab-4d10-bff4-abd742fd395a/job-3ad5ca3d-69ab-4d10-bff4-abd742fd395a_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Hello. You've reached the visitor center at Cedar Hollow, where our walking trails and picnic areas are open year-round.",
+    "start_sec": 5.68,
+    "end_sec": 13.66,
+    "duration_sec": 7.98,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-3ad5ca3d-69ab-4d10-bff4-abd742fd395a_s02",
+    "clip_audio": "audio_split/job-3ad5ca3d-69ab-4d10-bff4-abd742fd395a/job-3ad5ca3d-69ab-4d10-bff4-abd742fd395a_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I'm currently away from my desk and unable to take your call.",
+    "start_sec": 14.85,
+    "end_sec": 18.6,
+    "duration_sec": 3.75,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-3ad5ca3d-69ab-4d10-bff4-abd742fd395a_s03",
+    "clip_audio": "audio_split/job-3ad5ca3d-69ab-4d10-bff4-abd742fd395a/job-3ad5ca3d-69ab-4d10-bff4-abd742fd395a_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Please note that the campground will be closed throughout September while volunteers plant new trees along the eastern slope.",
+    "start_sec": 19.4,
+    "end_sec": 27.68,
+    "duration_sec": 8.28,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-3ad5ca3d-69ab-4d10-bff4-abd742fd395a_s04",
+    "clip_audio": "audio_split/job-3ad5ca3d-69ab-4d10-bff4-abd742fd395a/job-3ad5ca3d-69ab-4d10-bff4-abd742fd395a_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Also, if you're calling about our bird-watching class, please check the events page on our Web site.",
+    "start_sec": 28.07,
+    "end_sec": 34.08,
+    "duration_sec": 6.01,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-3ad5ca3d-69ab-4d10-bff4-abd742fd395a_s05",
+    "clip_audio": "audio_split/job-3ad5ca3d-69ab-4d10-bff4-abd742fd395a/job-3ad5ca3d-69ab-4d10-bff4-abd742fd395a_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "We genuinely appreciate the enthusiasm of our regular visitors.",
+    "start_sec": 34.63,
+    "end_sec": 39.1,
+    "duration_sec": 4.47,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-3ad5ca3d-69ab-4d10-bff4-abd742fd395a_s06",
+    "clip_audio": "audio_split/job-3ad5ca3d-69ab-4d10-bff4-abd742fd395a/job-3ad5ca3d-69ab-4d10-bff4-abd742fd395a_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "For all other questions about the visitor center, please leave a message after the tone.",
+    "start_sec": 39.99,
+    "end_sec": 45.62,
+    "duration_sec": 5.63,
+    "text_source": "script_excel"
+  }
+]

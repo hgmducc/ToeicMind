@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793253760739_s01",
+    "clip_audio": "audio_split/preview-1793253760739/preview-1793253760739_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Which headline did the editor choose for the front-page article?",
+    "start_sec": 2.18,
+    "end_sec": 5.18,
+    "duration_sec": 3.0,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793253760739_s02",
+    "clip_audio": "audio_split/preview-1793253760739/preview-1793253760739_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The one the reporter wrote.",
+    "start_sec": 6.92,
+    "end_sec": 8.32,
+    "duration_sec": 1.4,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793253760739_s03",
+    "clip_audio": "audio_split/preview-1793253760739/preview-1793253760739_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The deadline is this Friday.",
+    "start_sec": 10.36,
+    "end_sec": 12.14,
+    "duration_sec": 1.78,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793253760739_s04",
+    "clip_audio": "audio_split/preview-1793253760739/preview-1793253760739_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Around noon tomorrow.",
+    "start_sec": 14.4,
+    "end_sec": 15.52,
+    "duration_sec": 1.12,
+    "text_source": "script_excel"
+  }
+]

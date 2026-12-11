@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-762e8a46-8f70-4c50-bb94-aa2201a16b0c_s01",
+    "clip_audio": "audio_split/job-762e8a46-8f70-4c50-bb94-aa2201a16b0c/job-762e8a46-8f70-4c50-bb94-aa2201a16b0c_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Hello! Welcome to Green Hour—a podcast all about gardening for people with very little space.",
+    "start_sec": 4.76,
+    "end_sec": 12.64,
+    "duration_sec": 7.88,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-762e8a46-8f70-4c50-bb94-aa2201a16b0c_s02",
+    "clip_audio": "audio_split/job-762e8a46-8f70-4c50-bb94-aa2201a16b0c/job-762e8a46-8f70-4c50-bb94-aa2201a16b0c_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Before we get into today's episode, I want to correct something from last week's show: I gave the wrong address for the Riverside Plant Swap.",
+    "start_sec": 13.36,
+    "end_sec": 23.0,
+    "duration_sec": 9.64,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-762e8a46-8f70-4c50-bb94-aa2201a16b0c_s03",
+    "clip_audio": "audio_split/job-762e8a46-8f70-4c50-bb94-aa2201a16b0c/job-762e8a46-8f70-4c50-bb94-aa2201a16b0c_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "The event is being held at 40 Palmer Street, not 14.",
+    "start_sec": 23.36,
+    "end_sec": 27.46,
+    "duration_sec": 4.1,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-762e8a46-8f70-4c50-bb94-aa2201a16b0c_s04",
+    "clip_audio": "audio_split/job-762e8a46-8f70-4c50-bb94-aa2201a16b0c/job-762e8a46-8f70-4c50-bb94-aa2201a16b0c_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "My apologies for the confusion.",
+    "start_sec": 27.98,
+    "end_sec": 30.04,
+    "duration_sec": 2.06,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-762e8a46-8f70-4c50-bb94-aa2201a16b0c_s05",
+    "clip_audio": "audio_split/job-762e8a46-8f70-4c50-bb94-aa2201a16b0c/job-762e8a46-8f70-4c50-bb94-aa2201a16b0c_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "All right, let's turn to today's guest.",
+    "start_sec": 30.62,
+    "end_sec": 33.38,
+    "duration_sec": 2.76,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-762e8a46-8f70-4c50-bb94-aa2201a16b0c_s06",
+    "clip_audio": "audio_split/job-762e8a46-8f70-4c50-bb94-aa2201a16b0c/job-762e8a46-8f70-4c50-bb94-aa2201a16b0c_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Ms. Ana Cortez is the owner of a seed company that supplies shops across the region.",
+    "start_sec": 33.8,
+    "end_sec": 40.08,
+    "duration_sec": 6.28,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-762e8a46-8f70-4c50-bb94-aa2201a16b0c_s07",
+    "clip_audio": "audio_split/job-762e8a46-8f70-4c50-bb94-aa2201a16b0c/job-762e8a46-8f70-4c50-bb94-aa2201a16b0c_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Under her leadership, the business has grown from a single stall into a well-known brand.",
+    "start_sec": 40.54,
+    "end_sec": 46.44,
+    "duration_sec": 5.9,
+    "text_source": "script_excel"
+  }
+]

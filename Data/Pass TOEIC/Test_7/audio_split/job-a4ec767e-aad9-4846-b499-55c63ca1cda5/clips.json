@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-a4ec767e-aad9-4846-b499-55c63ca1cda5_s01",
+    "clip_audio": "audio_split/job-a4ec767e-aad9-4846-b499-55c63ca1cda5/job-a4ec767e-aad9-4846-b499-55c63ca1cda5_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Welcome to Bluefinch Sound Studios.",
+    "start_sec": 6.2,
+    "end_sec": 8.28,
+    "duration_sec": 2.08,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-a4ec767e-aad9-4846-b499-55c63ca1cda5_s02",
+    "clip_audio": "audio_split/job-a4ec767e-aad9-4846-b499-55c63ca1cda5/job-a4ec767e-aad9-4846-b499-55c63ca1cda5_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Please stay with the group throughout the visit, since musicians use the building every day.",
+    "start_sec": 8.76,
+    "end_sec": 13.82,
+    "duration_sec": 5.06,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-a4ec767e-aad9-4846-b499-55c63ca1cda5_s03",
+    "clip_audio": "audio_split/job-a4ec767e-aad9-4846-b499-55c63ca1cda5/job-a4ec767e-aad9-4846-b499-55c63ca1cda5_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "For over forty years, artists from many countries have recorded albums here.",
+    "start_sec": 14.31,
+    "end_sec": 18.84,
+    "duration_sec": 4.53,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-a4ec767e-aad9-4846-b499-55c63ca1cda5_s04",
+    "clip_audio": "audio_split/job-a4ec767e-aad9-4846-b499-55c63ca1cda5/job-a4ec767e-aad9-4846-b499-55c63ca1cda5_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Our first stop is Studio A, the biggest room, where some microphones from the nineteen-eighties are in use.",
+    "start_sec": 19.16,
+    "end_sec": 26.98,
+    "duration_sec": 7.82,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-a4ec767e-aad9-4846-b499-55c63ca1cda5_s05",
+    "clip_audio": "audio_split/job-a4ec767e-aad9-4846-b499-55c63ca1cda5/job-a4ec767e-aad9-4846-b499-55c63ca1cda5_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Next, you'll get to try out a drum kit that's been played on dozens of hit records.",
+    "start_sec": 27.64,
+    "end_sec": 32.5,
+    "duration_sec": 4.86,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-a4ec767e-aad9-4846-b499-55c63ca1cda5_s06",
+    "clip_audio": "audio_split/job-a4ec767e-aad9-4846-b499-55c63ca1cda5/job-a4ec767e-aad9-4846-b499-55c63ca1cda5_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Please note that photos aren't allowed in Studio B, because it's being set up for a live radio broadcast this evening.",
+    "start_sec": 33.06,
+    "end_sec": 40.36,
+    "duration_sec": 7.3,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-a4ec767e-aad9-4846-b499-55c63ca1cda5_s07",
+    "clip_audio": "audio_split/job-a4ec767e-aad9-4846-b499-55c63ca1cda5/job-a4ec767e-aad9-4846-b499-55c63ca1cda5_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "And before you go, you'll each receive a free download of a song recorded here.",
+    "start_sec": 40.64,
+    "end_sec": 45.82,
+    "duration_sec": 5.18,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793253621965_s01",
+    "clip_audio": "audio_split/preview-1793253621965/preview-1793253621965_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "They're putting on their gloves.",
+    "start_sec": 7.35,
+    "end_sec": 8.57,
+    "duration_sec": 1.22,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793253621965_s02",
+    "clip_audio": "audio_split/preview-1793253621965/preview-1793253621965_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "They're skating on the ice.",
+    "start_sec": 10.53,
+    "end_sec": 11.81,
+    "duration_sec": 1.28,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793253621965_s03",
+    "clip_audio": "audio_split/preview-1793253621965/preview-1793253621965_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "They're kneeling on the ice.",
+    "start_sec": 13.82,
+    "end_sec": 15.07,
+    "duration_sec": 1.25,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793253621965_s04",
+    "clip_audio": "audio_split/preview-1793253621965/preview-1793253621965_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "A gate is being closed.",
+    "start_sec": 17.03,
+    "end_sec": 18.25,
+    "duration_sec": 1.22,
+    "text_source": "option_labels"
+  }
+]

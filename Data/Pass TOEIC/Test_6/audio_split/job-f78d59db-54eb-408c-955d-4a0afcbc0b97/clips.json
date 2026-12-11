@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-f78d59db-54eb-408c-955d-4a0afcbc0b97_s01",
+    "clip_audio": "audio_split/job-f78d59db-54eb-408c-955d-4a0afcbc0b97/job-f78d59db-54eb-408c-955d-4a0afcbc0b97_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "And our last news item today is the Fenwick Traditional Craft Fair taking place this weekend.",
+    "start_sec": 6.41,
+    "end_sec": 12.28,
+    "duration_sec": 5.87,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-f78d59db-54eb-408c-955d-4a0afcbc0b97_s02",
+    "clip_audio": "audio_split/job-f78d59db-54eb-408c-955d-4a0afcbc0b97/job-f78d59db-54eb-408c-955d-4a0afcbc0b97_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Fenwick is home to several workshops that have been in the same families for generations.",
+    "start_sec": 12.64,
+    "end_sec": 17.62,
+    "duration_sec": 4.98,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-f78d59db-54eb-408c-955d-4a0afcbc0b97_s03",
+    "clip_audio": "audio_split/job-f78d59db-54eb-408c-955d-4a0afcbc0b97/job-f78d59db-54eb-408c-955d-4a0afcbc0b97_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "If you've ever wondered how a clay bowl is shaped, here's your chance to find out.",
+    "start_sec": 17.9,
+    "end_sec": 22.7,
+    "duration_sec": 4.8,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-f78d59db-54eb-408c-955d-4a0afcbc0b97_s04",
+    "clip_audio": "audio_split/job-f78d59db-54eb-408c-955d-4a0afcbc0b97/job-f78d59db-54eb-408c-955d-4a0afcbc0b97_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "In fact, there'll be a special demonstration where you can watch a potter work at the wheel.",
+    "start_sec": 22.9,
+    "end_sec": 27.66,
+    "duration_sec": 4.76,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-f78d59db-54eb-408c-955d-4a0afcbc0b97_s05",
+    "clip_audio": "audio_split/job-f78d59db-54eb-408c-955d-4a0afcbc0b97/job-f78d59db-54eb-408c-955d-4a0afcbc0b97_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "The demonstration will be held on the open ground directly behind the town theater.",
+    "start_sec": 27.66,
+    "end_sec": 32.68,
+    "duration_sec": 5.02,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-f78d59db-54eb-408c-955d-4a0afcbc0b97_s06",
+    "clip_audio": "audio_split/job-f78d59db-54eb-408c-955d-4a0afcbc0b97/job-f78d59db-54eb-408c-955d-4a0afcbc0b97_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "As for getting there, I recommend that you simply take the bus—parking near the square is very limited.",
+    "start_sec": 33.53,
+    "end_sec": 39.84,
+    "duration_sec": 6.31,
+    "text_source": "script_excel"
+  }
+]

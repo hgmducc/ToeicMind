@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-f7e92992-143d-4115-8a24-4521cd8b1f02_s01",
+    "clip_audio": "audio_split/job-f7e92992-143d-4115-8a24-4521cd8b1f02/job-f7e92992-143d-4115-8a24-4521cd8b1f02_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "Hi, Marco. I've been going through the comments on our fitness app, and users keep asking for a running mode.",
+    "start_sec": 5.39,
+    "end_sec": 11.7,
+    "duration_sec": 6.31,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-f7e92992-143d-4115-8a24-4521cd8b1f02_s02",
+    "clip_audio": "audio_split/job-f7e92992-143d-4115-8a24-4521cd8b1f02/job-f7e92992-143d-4115-8a24-4521cd8b1f02_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "Could we add one before the next release in June?",
+    "start_sec": 12.0,
+    "end_sec": 14.76,
+    "duration_sec": 2.76,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-f7e92992-143d-4115-8a24-4521cd8b1f02_s03",
+    "clip_audio": "audio_split/job-f7e92992-143d-4115-8a24-4521cd8b1f02/job-f7e92992-143d-4115-8a24-4521cd8b1f02_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M/W",
+    "text": "Good timing. I reviewed the user survey yesterday, and a running mode was the top request by far. Oh, really?",
+    "start_sec": 15.5,
+    "end_sec": 22.8,
+    "duration_sec": 7.3,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-f7e92992-143d-4115-8a24-4521cd8b1f02_s04",
+    "clip_audio": "audio_split/job-f7e92992-143d-4115-8a24-4521cd8b1f02/job-f7e92992-143d-4115-8a24-4521cd8b1f02_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M",
+    "text": "The trouble is the map feature.",
+    "start_sec": 23.59,
+    "end_sec": 25.06,
+    "duration_sec": 1.47,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-f7e92992-143d-4115-8a24-4521cd8b1f02_s05",
+    "clip_audio": "audio_split/job-f7e92992-143d-4115-8a24-4521cd8b1f02/job-f7e92992-143d-4115-8a24-4521cd8b1f02_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M/W",
+    "text": "It would need weeks of testing, and our deadline is in June.",
+    "start_sec": 25.3,
+    "end_sec": 29.76,
+    "duration_sec": 4.46,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-f7e92992-143d-4115-8a24-4521cd8b1f02_s06",
+    "clip_audio": "audio_split/job-f7e92992-143d-4115-8a24-4521cd8b1f02/job-f7e92992-143d-4115-8a24-4521cd8b1f02_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "Yuki built the map feature for our last app.",
+    "start_sec": 30.42,
+    "end_sec": 33.16,
+    "duration_sec": 2.74,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-f7e92992-143d-4115-8a24-4521cd8b1f02_s07",
+    "clip_audio": "audio_split/job-f7e92992-143d-4115-8a24-4521cd8b1f02/job-f7e92992-143d-4115-8a24-4521cd8b1f02_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "Why don't you go over the details with her?",
+    "start_sec": 33.81,
+    "end_sec": 35.68,
+    "duration_sec": 1.87,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793253636388_s01",
+    "clip_audio": "audio_split/preview-1793253636388/preview-1793253636388_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "He's sweeping the sidewalk.",
+    "start_sec": 7.49,
+    "end_sec": 8.86,
+    "duration_sec": 1.37,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793253636388_s02",
+    "clip_audio": "audio_split/preview-1793253636388/preview-1793253636388_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "A shutter is being pulled down.",
+    "start_sec": 10.74,
+    "end_sec": 12.38,
+    "duration_sec": 1.64,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793253636388_s03",
+    "clip_audio": "audio_split/preview-1793253636388/preview-1793253636388_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Some postcards are displayed on a metal rack.",
+    "start_sec": 14.34,
+    "end_sec": 16.94,
+    "duration_sec": 2.6,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793253636388_s04",
+    "clip_audio": "audio_split/preview-1793253636388/preview-1793253636388_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "Some newspapers are lying on the sidewalk.",
+    "start_sec": 18.74,
+    "end_sec": 21.04,
+    "duration_sec": 2.3,
+    "text_source": "option_labels"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255286607_s01",
+    "clip_audio": "audio_split/preview-1793255286607/preview-1793255286607_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "They're building a parking garage across the street.",
+    "start_sec": 2.18,
+    "end_sec": 4.88,
+    "duration_sec": 2.7,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255286607_s02",
+    "clip_audio": "audio_split/preview-1793255286607/preview-1793255286607_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The garbage goes out tonight.",
+    "start_sec": 6.56,
+    "end_sec": 7.94,
+    "duration_sec": 1.38,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255286607_s03",
+    "clip_audio": "audio_split/preview-1793255286607/preview-1793255286607_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Finding a spot will be easier, then.",
+    "start_sec": 10.12,
+    "end_sec": 12.06,
+    "duration_sec": 1.94,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255286607_s04",
+    "clip_audio": "audio_split/preview-1793255286607/preview-1793255286607_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, gi built it myself.",
+    "start_sec": 14.18,
+    "end_sec": 15.7,
+    "duration_sec": 1.52,
+    "text_source": "script_excel"
+  }
+]

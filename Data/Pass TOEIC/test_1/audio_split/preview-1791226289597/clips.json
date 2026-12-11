@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791226289597_s01",
+    "clip_audio": "audio_split/preview-1791226289597/preview-1791226289597_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Can't you update the server today?",
+    "start_sec": 2.25,
+    "end_sec": 3.78,
+    "duration_sec": 1.53,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791226289597_s02",
+    "clip_audio": "audio_split/preview-1791226289597/preview-1791226289597_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "I completed it this morning.",
+    "start_sec": 5.41,
+    "end_sec": 6.82,
+    "duration_sec": 1.41,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791226289597_s03",
+    "clip_audio": "audio_split/preview-1791226289597/preview-1791226289597_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The screen is clean.",
+    "start_sec": 9.1,
+    "end_sec": 10.11,
+    "duration_sec": 1.01,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791226289597_s04",
+    "clip_audio": "audio_split/preview-1791226289597/preview-1791226289597_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "No, the IT manager.",
+    "start_sec": 12.28,
+    "end_sec": 13.58,
+    "duration_sec": 1.3,
+    "text_source": "script_excel"
+  }
+]

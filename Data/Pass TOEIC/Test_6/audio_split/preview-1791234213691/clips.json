@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234213691_s01",
+    "clip_audio": "audio_split/preview-1791234213691/preview-1791234213691_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "The new server has been set up, hasn't it?",
+    "start_sec": 2.16,
+    "end_sec": 3.98,
+    "duration_sec": 1.82,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234213691_s02",
+    "clip_audio": "audio_split/preview-1791234213691/preview-1791234213691_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "I'll order the shipping boxes.",
+    "start_sec": 5.56,
+    "end_sec": 7.1,
+    "duration_sec": 1.54,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234213691_s03",
+    "clip_audio": "audio_split/preview-1791234213691/preview-1791234213691_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "No, the mechanic worked very slowly.",
+    "start_sec": 9.31,
+    "end_sec": 11.75,
+    "duration_sec": 2.44,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234213691_s04",
+    "clip_audio": "audio_split/preview-1791234213691/preview-1791234213691_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "They're completing the installation this morning.",
+    "start_sec": 14.18,
+    "end_sec": 16.27,
+    "duration_sec": 2.09,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255229254_s01",
+    "clip_audio": "audio_split/preview-1793255229254/preview-1793255229254_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 12. How do I swap shifts with a coworker?",
+    "start_sec": 0.22,
+    "end_sec": 4.1,
+    "duration_sec": 3.88,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255229254_s02",
+    "clip_audio": "audio_split/preview-1793255229254/preview-1793255229254_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "These shirts are on sale today.",
+    "start_sec": 5.65,
+    "end_sec": 7.34,
+    "duration_sec": 1.69,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255229254_s03",
+    "clip_audio": "audio_split/preview-1793255229254/preview-1793255229254_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "On Thursdays, mostly.",
+    "start_sec": 9.57,
+    "end_sec": 10.74,
+    "duration_sec": 1.17,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255229254_s04",
+    "clip_audio": "audio_split/preview-1793255229254/preview-1793255229254_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "I've never had to do that.",
+    "start_sec": 13.07,
+    "end_sec": 14.18,
+    "duration_sec": 1.11,
+    "text_source": "script_excel"
+  }
+]

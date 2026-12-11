@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233413700_s01",
+    "clip_audio": "audio_split/preview-1791233413700/preview-1791233413700_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "We're taking new investors to the Grand Hotel tonight.",
+    "start_sec": 1.99,
+    "end_sec": 4.64,
+    "duration_sec": 2.65,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233413700_s02",
+    "clip_audio": "audio_split/preview-1791233413700/preview-1791233413700_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "He already called back.",
+    "start_sec": 6.34,
+    "end_sec": 7.38,
+    "duration_sec": 1.04,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233413700_s03",
+    "clip_audio": "audio_split/preview-1791233413700/preview-1791233413700_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I'll book a shuttle.",
+    "start_sec": 9.5,
+    "end_sec": 10.22,
+    "duration_sec": 0.72,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233413700_s04",
+    "clip_audio": "audio_split/preview-1791233413700/preview-1791233413700_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "From the Seattle office.",
+    "start_sec": 12.42,
+    "end_sec": 13.66,
+    "duration_sec": 1.24,
+    "text_source": "script_excel"
+  }
+]

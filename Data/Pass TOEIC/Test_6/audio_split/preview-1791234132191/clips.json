@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234132191_s01",
+    "clip_audio": "audio_split/preview-1791234132191/preview-1791234132191_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "How many client calls are scheduled for this afternoon?",
+    "start_sec": 2.09,
+    "end_sec": 4.56,
+    "duration_sec": 2.47,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234132191_s02",
+    "clip_audio": "audio_split/preview-1791234132191/preview-1791234132191_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Some promotional brochures.",
+    "start_sec": 6.26,
+    "end_sec": 7.76,
+    "duration_sec": 1.5,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234132191_s03",
+    "clip_audio": "audio_split/preview-1791234132191/preview-1791234132191_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Currently, we have four.",
+    "start_sec": 9.83,
+    "end_sec": 11.23,
+    "duration_sec": 1.4,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234132191_s04",
+    "clip_audio": "audio_split/preview-1791234132191/preview-1791234132191_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Can you turn on the air conditioner?",
+    "start_sec": 13.38,
+    "end_sec": 14.86,
+    "duration_sec": 1.48,
+    "text_source": "script_excel"
+  }
+]

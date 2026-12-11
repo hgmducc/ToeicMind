@@ -1,0 +1,67 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255831077_s01",
+    "clip_audio": "audio_split/preview-1793255831077/preview-1793255831077_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number Two. Look at the picture marked number two in your test book.",
+    "start_sec": 0.21,
+    "end_sec": 4.88,
+    "duration_sec": 4.67,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255831077_s02",
+    "clip_audio": "audio_split/preview-1793255831077/preview-1793255831077_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "He's stepping onto a bus.",
+    "start_sec": 7.3,
+    "end_sec": 8.73,
+    "duration_sec": 1.43,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255831077_s03",
+    "clip_audio": "audio_split/preview-1793255831077/preview-1793255831077_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "He's zipping up a backpack.",
+    "start_sec": 10.65,
+    "end_sec": 11.97,
+    "duration_sec": 1.32,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255831077_s04",
+    "clip_audio": "audio_split/preview-1793255831077/preview-1793255831077_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "He's sitting with his legs crossed.",
+    "start_sec": 14.11,
+    "end_sec": 15.81,
+    "duration_sec": 1.7,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "preview-1793255831077_s05",
+    "clip_audio": "audio_split/preview-1793255831077/preview-1793255831077_s05.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "He's holding a paper cup.",
+    "start_sec": 17.81,
+    "end_sec": 19.19,
+    "duration_sec": 1.38,
+    "text_source": "script_excel"
+  }
+]

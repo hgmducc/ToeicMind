@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255922656_s01",
+    "clip_audio": "audio_split/preview-1793255922656/preview-1793255922656_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Why is the queue at the grill so long today?",
+    "start_sec": 2.13,
+    "end_sec": 4.14,
+    "duration_sec": 2.01,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255922656_s02",
+    "clip_audio": "audio_split/preview-1793255922656/preview-1793255922656_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Because only one cook is working.",
+    "start_sec": 5.86,
+    "end_sec": 7.58,
+    "duration_sec": 1.72,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255922656_s03",
+    "clip_audio": "audio_split/preview-1793255922656/preview-1793255922656_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "That girl is my niece.",
+    "start_sec": 9.68,
+    "end_sec": 10.96,
+    "duration_sec": 1.28,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255922656_s04",
+    "clip_audio": "audio_split/preview-1793255922656/preview-1793255922656_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Burgers and fries.",
+    "start_sec": 13.2,
+    "end_sec": 14.16,
+    "duration_sec": 0.96,
+    "text_source": "script_excel"
+  }
+]

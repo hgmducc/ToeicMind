@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791226173208_s01",
+    "clip_audio": "audio_split/preview-1791226173208/preview-1791226173208_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Where is the training workshop being held?",
+    "start_sec": 0.48,
+    "end_sec": 3.54,
+    "duration_sec": 3.06,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791226173208_s02",
+    "clip_audio": "audio_split/preview-1791226173208/preview-1791226173208_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Next Thursday afternoon.",
+    "start_sec": 5.11,
+    "end_sec": 6.32,
+    "duration_sec": 1.21,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791226173208_s03",
+    "clip_audio": "audio_split/preview-1791226173208/preview-1791226173208_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "In the main auditorium.",
+    "start_sec": 8.69,
+    "end_sec": 9.94,
+    "duration_sec": 1.25,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791226173208_s04",
+    "clip_audio": "audio_split/preview-1791226173208/preview-1791226173208_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Near the loading dock.",
+    "start_sec": 12.15,
+    "end_sec": 13.09,
+    "duration_sec": 0.94,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255962209_s01",
+    "clip_audio": "audio_split/preview-1793255962209/preview-1793255962209_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Q28: Should we restart the server now or tonight?",
+    "start_sec": 0.34,
+    "end_sec": 4.1,
+    "duration_sec": 3.76,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255962209_s02",
+    "clip_audio": "audio_split/preview-1793255962209/preview-1793255962209_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "They serve lunch at noon.",
+    "start_sec": 5.82,
+    "end_sec": 7.2,
+    "duration_sec": 1.38,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255962209_s03",
+    "clip_audio": "audio_split/preview-1793255962209/preview-1793255962209_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Keaton needs it running all afternoon.",
+    "start_sec": 9.34,
+    "end_sec": 10.98,
+    "duration_sec": 1.64,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255962209_s04",
+    "clip_audio": "audio_split/preview-1793255962209/preview-1793255962209_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, it's free to download.",
+    "start_sec": 13.2,
+    "end_sec": 14.78,
+    "duration_sec": 1.58,
+    "text_source": "script_excel"
+  }
+]

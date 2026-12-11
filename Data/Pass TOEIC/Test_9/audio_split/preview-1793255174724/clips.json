@@ -1,0 +1,67 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255174724_s01",
+    "clip_audio": "audio_split/preview-1793255174724/preview-1793255174724_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number Three Look at the picture marked number three in your test book.",
+    "start_sec": 0.22,
+    "end_sec": 4.78,
+    "duration_sec": 4.56,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255174724_s02",
+    "clip_audio": "audio_split/preview-1793255174724/preview-1793255174724_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "He's trying on a ring.",
+    "start_sec": 7.19,
+    "end_sec": 8.28,
+    "duration_sec": 1.09,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255174724_s03",
+    "clip_audio": "audio_split/preview-1793255174724/preview-1793255174724_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "He's paying at the register.",
+    "start_sec": 10.12,
+    "end_sec": 11.36,
+    "duration_sec": 1.24,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255174724_s04",
+    "clip_audio": "audio_split/preview-1793255174724/preview-1793255174724_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "He's pointing at a necklace.",
+    "start_sec": 13.39,
+    "end_sec": 14.66,
+    "duration_sec": 1.27,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "preview-1793255174724_s05",
+    "clip_audio": "audio_split/preview-1793255174724/preview-1793255174724_s05.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "A gift is being wrapped.",
+    "start_sec": 16.69,
+    "end_sec": 17.98,
+    "duration_sec": 1.29,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-de9031b3-6a59-489e-8755-a4988e3c8a5b_s01",
+    "clip_audio": "audio_split/job-de9031b3-6a59-489e-8755-a4988e3c8a5b/job-de9031b3-6a59-489e-8755-a4988e3c8a5b_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Let's start this week's meeting with a change to the warehouse layout.",
+    "start_sec": 6.02,
+    "end_sec": 9.68,
+    "duration_sec": 3.66,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-de9031b3-6a59-489e-8755-a4988e3c8a5b_s02",
+    "clip_audio": "audio_split/job-de9031b3-6a59-489e-8755-a4988e3c8a5b/job-de9031b3-6a59-489e-8755-a4988e3c8a5b_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Starting Monday, the products we ship most often will be stored on the shelves right next to the packing tables.",
+    "start_sec": 9.96,
+    "end_sec": 16.2,
+    "duration_sec": 6.24,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-de9031b3-6a59-489e-8755-a4988e3c8a5b_s03",
+    "clip_audio": "audio_split/job-de9031b3-6a59-489e-8755-a4988e3c8a5b/job-de9031b3-6a59-489e-8755-a4988e3c8a5b_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I know most of you can find every item in here without even thinking, though, so the first few days may feel a little slower.",
+    "start_sec": 16.46,
+    "end_sec": 23.58,
+    "duration_sec": 7.12,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-de9031b3-6a59-489e-8755-a4988e3c8a5b_s04",
+    "clip_audio": "audio_split/job-de9031b3-6a59-489e-8755-a4988e3c8a5b/job-de9031b3-6a59-489e-8755-a4988e3c8a5b_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "But right now, our three best sellers are in the farthest corner of the building.",
+    "start_sec": 24.13,
+    "end_sec": 28.42,
+    "duration_sec": 4.29,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-de9031b3-6a59-489e-8755-a4988e3c8a5b_s05",
+    "clip_audio": "audio_split/job-de9031b3-6a59-489e-8755-a4988e3c8a5b/job-de9031b3-6a59-489e-8755-a4988e3c8a5b_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Damiano has printed maps of the new layout, and he'll hand them out after lunch.",
+    "start_sec": 29.08,
+    "end_sec": 33.68,
+    "duration_sec": 4.6,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-de9031b3-6a59-489e-8755-a4988e3c8a5b_s06",
+    "clip_audio": "audio_split/job-de9031b3-6a59-489e-8755-a4988e3c8a5b/job-de9031b3-6a59-489e-8755-a4988e3c8a5b_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Please keep one in your pocket all next week, until everything feels familiar again.",
+    "start_sec": 34.0,
+    "end_sec": 38.92,
+    "duration_sec": 4.92,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791226303937_s01",
+    "clip_audio": "audio_split/preview-1791226303937/preview-1791226303937_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Have all the quarterly reports been submitted?",
+    "start_sec": 2.22,
+    "end_sec": 4.16,
+    "duration_sec": 1.94,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791226303937_s02",
+    "clip_audio": "audio_split/preview-1791226303937/preview-1791226303937_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Please submit your application by Friday.",
+    "start_sec": 5.91,
+    "end_sec": 8.16,
+    "duration_sec": 2.25,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791226303937_s03",
+    "clip_audio": "audio_split/preview-1791226303937/preview-1791226303937_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The finance department is nearly done.",
+    "start_sec": 10.35,
+    "end_sec": 12.61,
+    "duration_sec": 2.26,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791226303937_s04",
+    "clip_audio": "audio_split/preview-1791226303937/preview-1791226303937_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Our manager does not need a copy.",
+    "start_sec": 14.9,
+    "end_sec": 16.74,
+    "duration_sec": 1.84,
+    "text_source": "script_excel"
+  }
+]

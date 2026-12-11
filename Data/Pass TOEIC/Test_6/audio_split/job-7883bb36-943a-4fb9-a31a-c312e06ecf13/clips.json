@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-7883bb36-943a-4fb9-a31a-c312e06ecf13_s01",
+    "clip_audio": "audio_split/job-7883bb36-943a-4fb9-a31a-c312e06ecf13/job-7883bb36-943a-4fb9-a31a-c312e06ecf13_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "Dev, we've been getting some complaints from our guests about breakfast.",
+    "start_sec": 5.73,
+    "end_sec": 9.58,
+    "duration_sec": 3.85,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-7883bb36-943a-4fb9-a31a-c312e06ecf13_s02",
+    "clip_audio": "audio_split/job-7883bb36-943a-4fb9-a31a-c312e06ecf13/job-7883bb36-943a-4fb9-a31a-c312e06ecf13_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "Several people said the dining area closes too early, so they miss it before they check out.",
+    "start_sec": 10.51,
+    "end_sec": 15.62,
+    "duration_sec": 5.11,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-7883bb36-943a-4fb9-a31a-c312e06ecf13_s03",
+    "clip_audio": "audio_split/job-7883bb36-943a-4fb9-a31a-c312e06ecf13/job-7883bb36-943a-4fb9-a31a-c312e06ecf13_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W/M",
+    "text": "They arrive at nine and everything is already put away. Oh.",
+    "start_sec": 16.44,
+    "end_sec": 20.66,
+    "duration_sec": 4.22,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-7883bb36-943a-4fb9-a31a-c312e06ecf13_s04",
+    "clip_audio": "audio_split/job-7883bb36-943a-4fb9-a31a-c312e06ecf13/job-7883bb36-943a-4fb9-a31a-c312e06ecf13_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M",
+    "text": "Well, I'll start serving breakfast an hour later from now on.",
+    "start_sec": 21.7,
+    "end_sec": 25.64,
+    "duration_sec": 3.94,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-7883bb36-943a-4fb9-a31a-c312e06ecf13_s05",
+    "clip_audio": "audio_split/job-7883bb36-943a-4fb9-a31a-c312e06ecf13/job-7883bb36-943a-4fb9-a31a-c312e06ecf13_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M",
+    "text": "The hours are printed on the welcome card in every room, but people don't always read it.",
+    "start_sec": 26.47,
+    "end_sec": 32.06,
+    "duration_sec": 5.59,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-7883bb36-943a-4fb9-a31a-c312e06ecf13_s06",
+    "clip_audio": "audio_split/job-7883bb36-943a-4fb9-a31a-c312e06ecf13/job-7883bb36-943a-4fb9-a31a-c312e06ecf13_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "Thanks, Dev. Also, remember the maintenance crew is coming by next week to clean the lobby carpets.",
+    "start_sec": 32.71,
+    "end_sec": 39.22,
+    "duration_sec": 6.51,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-7883bb36-943a-4fb9-a31a-c312e06ecf13_s07",
+    "clip_audio": "audio_split/job-7883bb36-943a-4fb9-a31a-c312e06ecf13/job-7883bb36-943a-4fb9-a31a-c312e06ecf13_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "We should move the luggage cart first.",
+    "start_sec": 39.67,
+    "end_sec": 41.46,
+    "duration_sec": 1.79,
+    "text_source": "script_excel"
+  }
+]

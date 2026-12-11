@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255871284_s01",
+    "clip_audio": "audio_split/preview-1793255871284/preview-1793255871284_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "What does this desk lamp cost?",
+    "start_sec": 1.9,
+    "end_sec": 3.48,
+    "duration_sec": 1.58,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255871284_s02",
+    "clip_audio": "audio_split/preview-1793255871284/preview-1793255871284_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Forty dollars, plus tax.",
+    "start_sec": 4.26,
+    "end_sec": 6.86,
+    "duration_sec": 2.6,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255871284_s03",
+    "clip_audio": "audio_split/preview-1793255871284/preview-1793255871284_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The towels are still damp.",
+    "start_sec": 8.97,
+    "end_sec": 10.49,
+    "duration_sec": 1.52,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255871284_s04",
+    "clip_audio": "audio_split/preview-1793255871284/preview-1793255871284_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, it comes in white.",
+    "start_sec": 12.67,
+    "end_sec": 14.19,
+    "duration_sec": 1.52,
+    "text_source": "script_excel"
+  }
+]

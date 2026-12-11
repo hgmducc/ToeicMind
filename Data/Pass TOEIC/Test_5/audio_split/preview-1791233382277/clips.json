@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233382277_s01",
+    "clip_audio": "audio_split/preview-1791233382277/preview-1791233382277_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Where did you file the receipt from Apex Supplies?",
+    "start_sec": 1.84,
+    "end_sec": 4.44,
+    "duration_sec": 2.6,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233382277_s02",
+    "clip_audio": "audio_split/preview-1791233382277/preview-1791233382277_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "No, not yet.",
+    "start_sec": 5.99,
+    "end_sec": 6.94,
+    "duration_sec": 0.95,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233382277_s03",
+    "clip_audio": "audio_split/preview-1791233382277/preview-1791233382277_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "In the top drawer.",
+    "start_sec": 9.0,
+    "end_sec": 10.0,
+    "duration_sec": 1.0,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233382277_s04",
+    "clip_audio": "audio_split/preview-1791233382277/preview-1791233382277_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "The receipt seems very accurate.",
+    "start_sec": 12.2,
+    "end_sec": 14.0,
+    "duration_sec": 1.8,
+    "text_source": "script_excel"
+  }
+]

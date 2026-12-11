@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233441175_s01",
+    "clip_audio": "audio_split/preview-1791233441175/preview-1791233441175_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Could you help Mr. Vance update the training schedule?",
+    "start_sec": 2.08,
+    "end_sec": 4.7,
+    "duration_sec": 2.62,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233441175_s02",
+    "clip_audio": "audio_split/preview-1791233441175/preview-1791233441175_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The office cafeteria closes at three.",
+    "start_sec": 6.39,
+    "end_sec": 8.64,
+    "duration_sec": 2.25,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233441175_s03",
+    "clip_audio": "audio_split/preview-1791233441175/preview-1791233441175_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I scheduled a dentist appointment.",
+    "start_sec": 10.95,
+    "end_sec": 12.57,
+    "duration_sec": 1.62,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233441175_s04",
+    "clip_audio": "audio_split/preview-1791233441175/preview-1791233441175_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "I'll have time right after my conference call.",
+    "start_sec": 14.99,
+    "end_sec": 17.15,
+    "duration_sec": 2.16,
+    "text_source": "script_excel"
+  }
+]

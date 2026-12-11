@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791232746812_s01",
+    "clip_audio": "audio_split/preview-1791232746812/preview-1791232746812_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 10 Why did you choose to study architecture?",
+    "start_sec": 0.0,
+    "end_sec": 3.54,
+    "duration_sec": 3.54,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791232746812_s02",
+    "clip_audio": "audio_split/preview-1791232746812/preview-1791232746812_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Is there free parking in this building?",
+    "start_sec": 5.3,
+    "end_sec": 7.2,
+    "duration_sec": 1.9,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791232746812_s03",
+    "clip_audio": "audio_split/preview-1791232746812/preview-1791232746812_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I love designing houses.",
+    "start_sec": 9.46,
+    "end_sec": 10.77,
+    "duration_sec": 1.31,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791232746812_s04",
+    "clip_audio": "audio_split/preview-1791232746812/preview-1791232746812_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "He lives near the Central Station.",
+    "start_sec": 13.24,
+    "end_sec": 14.71,
+    "duration_sec": 1.47,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791231367284_s01",
+    "clip_audio": "audio_split/preview-1791231367284/preview-1791231367284_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "A man is adjusting a desk lamp.",
+    "start_sec": 7.42,
+    "end_sec": 9.44,
+    "duration_sec": 2.02,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791231367284_s02",
+    "clip_audio": "audio_split/preview-1791231367284/preview-1791231367284_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "A man is putting away some folders in a cabinet.",
+    "start_sec": 11.23,
+    "end_sec": 14.0,
+    "duration_sec": 2.77,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791231367284_s03",
+    "clip_audio": "audio_split/preview-1791231367284/preview-1791231367284_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "A man is replacing a bulb in the fixture.",
+    "start_sec": 16.04,
+    "end_sec": 18.44,
+    "duration_sec": 2.4,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791231367284_s04",
+    "clip_audio": "audio_split/preview-1791231367284/preview-1791231367284_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "A man is repairing office chairs.",
+    "start_sec": 20.51,
+    "end_sec": 22.56,
+    "duration_sec": 2.05,
+    "text_source": "option_labels"
+  }
+]

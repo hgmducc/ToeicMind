@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397_s01",
+    "clip_audio": "audio_split/job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397/job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "Hello, Mr. Okafor.",
+    "start_sec": 5.42,
+    "end_sec": 6.66,
+    "duration_sec": 1.24,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397_s02",
+    "clip_audio": "audio_split/job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397/job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "Here are the three novels you reserved for your literature class.",
+    "start_sec": 7.2,
+    "end_sec": 10.66,
+    "duration_sec": 3.46,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397_s03",
+    "clip_audio": "audio_split/job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397/job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "I've also renewed the two books that were overdue.",
+    "start_sec": 11.33,
+    "end_sec": 14.12,
+    "duration_sec": 2.79,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397_s04",
+    "clip_audio": "audio_split/job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397/job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M",
+    "text": "Thank you. A colleague mentioned that the library also rents out study rooms.",
+    "start_sec": 14.8,
+    "end_sec": 19.1,
+    "duration_sec": 4.3,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397_s05",
+    "clip_audio": "audio_split/job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397/job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "Yes! We offer that service through our library Web site.",
+    "start_sec": 19.77,
+    "end_sec": 23.6,
+    "duration_sec": 3.83,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397_s06",
+    "clip_audio": "audio_split/job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397/job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "All you have to do is fill out a short form and enter the code printed on your card.",
+    "start_sec": 23.82,
+    "end_sec": 29.32,
+    "duration_sec": 5.5,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397_s07",
+    "clip_audio": "audio_split/job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397/job-cdcd32c7-bfc8-44a9-a8f1-27c47462f397_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M",
+    "text": "That's great. I run a reading circle every Thursday, so having a quiet space will be convenient.",
+    "start_sec": 30.0,
+    "end_sec": 35.9,
+    "duration_sec": 5.9,
+    "text_source": "script_excel"
+  }
+]

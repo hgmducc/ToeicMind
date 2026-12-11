@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791225779811_s01",
+    "clip_audio": "audio_split/preview-1791225779811/preview-1791225779811_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The woman is wiping off the dining table.",
+    "start_sec": 7.27,
+    "end_sec": 9.6,
+    "duration_sec": 2.33,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791225779811_s02",
+    "clip_audio": "audio_split/preview-1791225779811/preview-1791225779811_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The woman is holding a glass.",
+    "start_sec": 11.53,
+    "end_sec": 13.18,
+    "duration_sec": 1.65,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791225779811_s03",
+    "clip_audio": "audio_split/preview-1791225779811/preview-1791225779811_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "The woman is pouring a beverage.",
+    "start_sec": 15.19,
+    "end_sec": 16.68,
+    "duration_sec": 1.49,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791225779811_s04",
+    "clip_audio": "audio_split/preview-1791225779811/preview-1791225779811_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "The woman is paying the bill.",
+    "start_sec": 18.86,
+    "end_sec": 20.2,
+    "duration_sec": 1.34,
+    "text_source": "option_labels"
+  }
+]

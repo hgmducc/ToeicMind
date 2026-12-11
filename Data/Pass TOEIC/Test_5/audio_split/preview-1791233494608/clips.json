@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233494608_s01",
+    "clip_audio": "audio_split/preview-1791233494608/preview-1791233494608_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "How did the sales presentation go yesterday?",
+    "start_sec": 2.26,
+    "end_sec": 4.36,
+    "duration_sec": 2.1,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233494608_s02",
+    "clip_audio": "audio_split/preview-1791233494608/preview-1791233494608_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Thanks, I'll have a cup of coffee.",
+    "start_sec": 6.09,
+    "end_sec": 8.02,
+    "duration_sec": 1.93,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233494608_s03",
+    "clip_audio": "audio_split/preview-1791233494608/preview-1791233494608_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "How can I attend the next presentation?",
+    "start_sec": 10.02,
+    "end_sec": 12.1,
+    "duration_sec": 2.08,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233494608_s04",
+    "clip_audio": "audio_split/preview-1791233494608/preview-1791233494608_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "The meeting was rescheduled.",
+    "start_sec": 14.59,
+    "end_sec": 15.93,
+    "duration_sec": 1.34,
+    "text_source": "script_excel"
+  }
+]

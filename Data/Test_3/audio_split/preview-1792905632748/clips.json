@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1792905632748_s01",
+    "clip_audio": "audio_split/preview-1792905632748/preview-1792905632748_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 15. Your office looks really spacious now that it's painted light blue.",
+    "start_sec": 0.0,
+    "end_sec": 5.14,
+    "duration_sec": 5.14,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1792905632748_s02",
+    "clip_audio": "audio_split/preview-1792905632748/preview-1792905632748_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Five copies in blue, please.",
+    "start_sec": 6.85,
+    "end_sec": 8.42,
+    "duration_sec": 1.57,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1792905632748_s03",
+    "clip_audio": "audio_split/preview-1792905632748/preview-1792905632748_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Dinner will be ready in twenty minutes.",
+    "start_sec": 10.59,
+    "end_sec": 12.35,
+    "duration_sec": 1.76,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1792905632748_s04",
+    "clip_audio": "audio_split/preview-1792905632748/preview-1792905632748_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, it really opens up the space.",
+    "start_sec": 14.51,
+    "end_sec": 16.87,
+    "duration_sec": 2.36,
+    "text_source": "script_excel"
+  }
+]

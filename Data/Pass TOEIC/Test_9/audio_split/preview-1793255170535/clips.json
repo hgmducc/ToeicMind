@@ -1,0 +1,67 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255170535_s01",
+    "clip_audio": "audio_split/preview-1793255170535/preview-1793255170535_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number Two Look at the picture marked number two in your test book.",
+    "start_sec": 0.22,
+    "end_sec": 4.88,
+    "duration_sec": 4.66,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255170535_s02",
+    "clip_audio": "audio_split/preview-1793255170535/preview-1793255170535_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Some cable cars are hanging from a cable.",
+    "start_sec": 7.25,
+    "end_sec": 9.55,
+    "duration_sec": 2.3,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255170535_s03",
+    "clip_audio": "audio_split/preview-1793255170535/preview-1793255170535_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "They're taking off their backpacks.",
+    "start_sec": 11.37,
+    "end_sec": 13.09,
+    "duration_sec": 1.72,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255170535_s04",
+    "clip_audio": "audio_split/preview-1793255170535/preview-1793255170535_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "They're buying some tickets.",
+    "start_sec": 15.03,
+    "end_sec": 16.21,
+    "duration_sec": 1.18,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "preview-1793255170535_s05",
+    "clip_audio": "audio_split/preview-1793255170535/preview-1793255170535_s05.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "A bench is being cleaned.",
+    "start_sec": 18.05,
+    "end_sec": 19.57,
+    "duration_sec": 1.52,
+    "text_source": "script_excel"
+  }
+]

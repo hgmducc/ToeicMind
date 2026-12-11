@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791231396435_s01",
+    "clip_audio": "audio_split/preview-1791231396435/preview-1791231396435_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Would you like the schedule to be posted or emailed?",
+    "start_sec": 1.82,
+    "end_sec": 4.32,
+    "duration_sec": 2.5,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791231396435_s02",
+    "clip_audio": "audio_split/preview-1791231396435/preview-1791231396435_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "A copy of the schedule.",
+    "start_sec": 5.22,
+    "end_sec": 7.24,
+    "duration_sec": 2.02,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791231396435_s03",
+    "clip_audio": "audio_split/preview-1791231396435/preview-1791231396435_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The main office.",
+    "start_sec": 9.38,
+    "end_sec": 10.3,
+    "duration_sec": 0.92,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791231396435_s04",
+    "clip_audio": "audio_split/preview-1791231396435/preview-1791231396435_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Either one works for me.",
+    "start_sec": 12.49,
+    "end_sec": 13.73,
+    "duration_sec": 1.24,
+    "text_source": "script_excel"
+  }
+]

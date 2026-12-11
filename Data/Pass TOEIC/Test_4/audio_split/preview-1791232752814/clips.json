@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791232752814_s01",
+    "clip_audio": "audio_split/preview-1791232752814/preview-1791232752814_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 11 Have you always traveled by bus?",
+    "start_sec": 0.0,
+    "end_sec": 3.52,
+    "duration_sec": 3.52,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791232752814_s02",
+    "clip_audio": "audio_split/preview-1791232752814/preview-1791232752814_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The business class starts at nine.",
+    "start_sec": 5.19,
+    "end_sec": 7.06,
+    "duration_sec": 1.87,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791232752814_s03",
+    "clip_audio": "audio_split/preview-1791232752814/preview-1791232752814_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The Bus Terminal is near Central Park.",
+    "start_sec": 9.44,
+    "end_sec": 11.7,
+    "duration_sec": 2.26,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791232752814_s04",
+    "clip_audio": "audio_split/preview-1791232752814/preview-1791232752814_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, because I don't like driving.",
+    "start_sec": 13.74,
+    "end_sec": 15.66,
+    "duration_sec": 1.92,
+    "text_source": "script_excel"
+  }
+]

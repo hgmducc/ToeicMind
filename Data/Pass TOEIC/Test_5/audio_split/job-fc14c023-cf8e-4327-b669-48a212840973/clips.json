@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-fc14c023-cf8e-4327-b669-48a212840973_s01",
+    "clip_audio": "audio_split/job-fc14c023-cf8e-4327-b669-48a212840973/job-fc14c023-cf8e-4327-b669-48a212840973_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "The Harlow Prize is named after Dorothy Harlow, the founder of Harlow Homes.",
+    "start_sec": 4.87,
+    "end_sec": 9.56,
+    "duration_sec": 4.69,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-fc14c023-cf8e-4327-b669-48a212840973_s02",
+    "clip_audio": "audio_split/job-fc14c023-cf8e-4327-b669-48a212840973/job-fc14c023-cf8e-4327-b669-48a212840973_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "It is presented each year to a firm that has made an outstanding contribution to the construction industry.",
+    "start_sec": 9.74,
+    "end_sec": 15.82,
+    "duration_sec": 6.08,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-fc14c023-cf8e-4327-b669-48a212840973_s03",
+    "clip_audio": "audio_split/job-fc14c023-cf8e-4327-b669-48a212840973/job-fc14c023-cf8e-4327-b669-48a212840973_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "The company selected this year was troubled by the amount of material left behind on its building sites and decided to act.",
+    "start_sec": 16.43,
+    "end_sec": 24.18,
+    "duration_sec": 7.75,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-fc14c023-cf8e-4327-b669-48a212840973_s04",
+    "clip_audio": "audio_split/job-fc14c023-cf8e-4327-b669-48a212840973/job-fc14c023-cf8e-4327-b669-48a212840973_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Redstone Group's reuse program has saved thousands of doors, bricks, and windows from being thrown away.",
+    "start_sec": 24.18,
+    "end_sec": 31.76,
+    "duration_sec": 7.58,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-fc14c023-cf8e-4327-b669-48a212840973_s05",
+    "clip_audio": "audio_split/job-fc14c023-cf8e-4327-b669-48a212840973/job-fc14c023-cf8e-4327-b669-48a212840973_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "In fact, dozens of builders nationwide have adopted the same approach.",
+    "start_sec": 32.27,
+    "end_sec": 36.94,
+    "duration_sec": 4.67,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-fc14c023-cf8e-4327-b669-48a212840973_s06",
+    "clip_audio": "audio_split/job-fc14c023-cf8e-4327-b669-48a212840973/job-fc14c023-cf8e-4327-b669-48a212840973_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Before I hand over the prize, please turn your attention to the screen for a short film about their work.",
+    "start_sec": 37.26,
+    "end_sec": 43.58,
+    "duration_sec": 6.32,
+    "text_source": "script_excel"
+  }
+]

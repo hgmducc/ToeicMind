@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-83906248-1f84-49a4-bdc7-0855a9a44601_s01",
+    "clip_audio": "audio_split/job-83906248-1f84-49a4-bdc7-0855a9a44601/job-83906248-1f84-49a4-bdc7-0855a9a44601_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Ostervale is holding its first citywide yard sale this spring.",
+    "start_sec": 5.16,
+    "end_sec": 9.42,
+    "duration_sec": 4.26,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-83906248-1f84-49a4-bdc7-0855a9a44601_s02",
+    "clip_audio": "audio_split/job-83906248-1f84-49a4-bdc7-0855a9a44601/job-83906248-1f84-49a4-bdc7-0855a9a44601_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "On the last weekend in April, homeowners across the city will sell used items from their front yards.",
+    "start_sec": 9.74,
+    "end_sec": 16.56,
+    "duration_sec": 6.82,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-83906248-1f84-49a4-bdc7-0855a9a44601_s03",
+    "clip_audio": "audio_split/job-83906248-1f84-49a4-bdc7-0855a9a44601/job-83906248-1f84-49a4-bdc7-0855a9a44601_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "City officials say the event will give old furniture, books, and toys a second life and keep a lot of household waste out of the trash.",
+    "start_sec": 16.88,
+    "end_sec": 26.18,
+    "duration_sec": 9.3,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-83906248-1f84-49a4-bdc7-0855a9a44601_s04",
+    "clip_audio": "audio_split/job-83906248-1f84-49a4-bdc7-0855a9a44601/job-83906248-1f84-49a4-bdc7-0855a9a44601_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "To take part, register through the city Web site by the end of March.",
+    "start_sec": 27.01,
+    "end_sec": 31.48,
+    "duration_sec": 4.47,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-83906248-1f84-49a4-bdc7-0855a9a44601_s05",
+    "clip_audio": "audio_split/job-83906248-1f84-49a4-bdc7-0855a9a44601/job-83906248-1f84-49a4-bdc7-0855a9a44601_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Each household that registers will receive a printed sign for its front yard, and every sale will be shown on an online map.",
+    "start_sec": 32.23,
+    "end_sec": 41.3,
+    "duration_sec": 9.07,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-83906248-1f84-49a4-bdc7-0855a9a44601_s06",
+    "clip_audio": "audio_split/job-83906248-1f84-49a4-bdc7-0855a9a44601/job-83906248-1f84-49a4-bdc7-0855a9a44601_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "In return, sellers must agree to clear any unsold items from the sidewalk by Sunday evening.",
+    "start_sec": 41.91,
+    "end_sec": 49.2,
+    "duration_sec": 7.29,
+    "text_source": "script_excel"
+  }
+]

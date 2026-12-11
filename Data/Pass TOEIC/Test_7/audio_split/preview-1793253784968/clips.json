@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793253784968_s01",
+    "clip_audio": "audio_split/preview-1793253784968/preview-1793253784968_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Let's order new mugs with our name on them.",
+    "start_sec": 2.07,
+    "end_sec": 4.28,
+    "duration_sec": 2.21,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793253784968_s02",
+    "clip_audio": "audio_split/preview-1793253784968/preview-1793253784968_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The rugs need cleaning.",
+    "start_sec": 5.93,
+    "end_sec": 7.1,
+    "duration_sec": 1.17,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793253784968_s03",
+    "clip_audio": "audio_split/preview-1793253784968/preview-1793253784968_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I drink tea every morning.",
+    "start_sec": 9.39,
+    "end_sec": 10.58,
+    "duration_sec": 1.19,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793253784968_s04",
+    "clip_audio": "audio_split/preview-1793253784968/preview-1793253784968_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "How many should we get?",
+    "start_sec": 12.88,
+    "end_sec": 13.73,
+    "duration_sec": 0.85,
+    "text_source": "script_excel"
+  }
+]

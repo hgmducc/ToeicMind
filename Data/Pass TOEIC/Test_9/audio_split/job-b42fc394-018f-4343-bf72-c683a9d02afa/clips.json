@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-b42fc394-018f-4343-bf72-c683a9d02afa_s01",
+    "clip_audio": "audio_split/job-b42fc394-018f-4343-bf72-c683a9d02afa/job-b42fc394-018f-4343-bf72-c683a9d02afa_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "And now for some news from the local arts scene.",
+    "start_sec": 6.08,
+    "end_sec": 8.82,
+    "duration_sec": 2.74,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-b42fc394-018f-4343-bf72-c683a9d02afa_s02",
+    "clip_audio": "audio_split/job-b42fc394-018f-4343-bf72-c683a9d02afa/job-b42fc394-018f-4343-bf72-c683a9d02afa_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "If you're curious about what happens before a concert, this story's for you.",
+    "start_sec": 9.04,
+    "end_sec": 13.48,
+    "duration_sec": 4.44,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-b42fc394-018f-4343-bf72-c683a9d02afa_s03",
+    "clip_audio": "audio_split/job-b42fc394-018f-4343-bf72-c683a9d02afa/job-b42fc394-018f-4343-bf72-c683a9d02afa_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "This month, the Feldrin Chamber Orchestra is opening its Thursday evening rehearsals to the public.",
+    "start_sec": 13.94,
+    "end_sec": 20.46,
+    "duration_sec": 6.52,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-b42fc394-018f-4343-bf72-c683a9d02afa_s04",
+    "clip_audio": "audio_split/job-b42fc394-018f-4343-bf72-c683a9d02afa/job-b42fc394-018f-4343-bf72-c683a9d02afa_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "At a rehearsal, the musicians stop, repeat difficult passages, and listen to the conductor's advice, so you can hear how a concert really comes together.",
+    "start_sec": 21.2,
+    "end_sec": 31.6,
+    "duration_sec": 10.4,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-b42fc394-018f-4343-bf72-c683a9d02afa_s05",
+    "clip_audio": "audio_split/job-b42fc394-018f-4343-bf72-c683a9d02afa/job-b42fc394-018f-4343-bf72-c683a9d02afa_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Admission is free, and after each rehearsal, the musicians stay for twenty minutes to show the audience their instruments up close.",
+    "start_sec": 32.53,
+    "end_sec": 41.2,
+    "duration_sec": 8.67,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-b42fc394-018f-4343-bf72-c683a9d02afa_s06",
+    "clip_audio": "audio_split/job-b42fc394-018f-4343-bf72-c683a9d02afa/job-b42fc394-018f-4343-bf72-c683a9d02afa_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Rehearsals begin at seven o'clock in the orchestra's practice hall downtown.",
+    "start_sec": 42.06,
+    "end_sec": 46.94,
+    "duration_sec": 4.88,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-b42fc394-018f-4343-bf72-c683a9d02afa_s07",
+    "clip_audio": "audio_split/job-b42fc394-018f-4343-bf72-c683a9d02afa/job-b42fc394-018f-4343-bf72-c683a9d02afa_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "The full list of dates is printed in the orchestra's monthly newsletter.",
+    "start_sec": 47.99,
+    "end_sec": 52.18,
+    "duration_sec": 4.19,
+    "text_source": "script_excel"
+  }
+]

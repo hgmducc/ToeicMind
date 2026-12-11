@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791231378498_s01",
+    "clip_audio": "audio_split/preview-1791231378498/preview-1791231378498_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "He's wiping an outdoor table.",
+    "start_sec": 7.29,
+    "end_sec": 8.94,
+    "duration_sec": 1.65,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791231378498_s02",
+    "clip_audio": "audio_split/preview-1791231378498/preview-1791231378498_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "He's writing on a menu board.",
+    "start_sec": 10.89,
+    "end_sec": 12.3,
+    "duration_sec": 1.41,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791231378498_s03",
+    "clip_audio": "audio_split/preview-1791231378498/preview-1791231378498_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "He's cleaning a window near the entrance.",
+    "start_sec": 14.22,
+    "end_sec": 16.02,
+    "duration_sec": 1.8,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791231378498_s04",
+    "clip_audio": "audio_split/preview-1791231378498/preview-1791231378498_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "He's carrying a tray upstairs.",
+    "start_sec": 18.16,
+    "end_sec": 19.52,
+    "duration_sec": 1.36,
+    "text_source": "option_labels"
+  }
+]

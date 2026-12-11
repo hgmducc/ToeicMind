@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-9104e071-f85f-47bc-a625-cc878158b9e3_s01",
+    "clip_audio": "audio_split/job-9104e071-f85f-47bc-a625-cc878158b9e3/job-9104e071-f85f-47bc-a625-cc878158b9e3_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Good afternoon, everyone, and welcome to the twelfth annual Marlow Craft Fair.",
+    "start_sec": 7.11,
+    "end_sec": 11.92,
+    "duration_sec": 4.81,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-9104e071-f85f-47bc-a625-cc878158b9e3_s02",
+    "clip_audio": "audio_split/job-9104e071-f85f-47bc-a625-cc878158b9e3/job-9104e071-f85f-47bc-a625-cc878158b9e3_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "The money raised at this year's fair will help our town replace the leaking roof on the Ashcroft Community Hall, which badly needs attention.",
+    "start_sec": 12.86,
+    "end_sec": 21.34,
+    "duration_sec": 8.48,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-9104e071-f85f-47bc-a625-cc878158b9e3_s03",
+    "clip_audio": "audio_split/job-9104e071-f85f-47bc-a625-cc878158b9e3/job-9104e071-f85f-47bc-a625-cc878158b9e3_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "First, please take a look at the map so you can work out which stalls to visit.",
+    "start_sec": 22.33,
+    "end_sec": 26.92,
+    "duration_sec": 4.59,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-9104e071-f85f-47bc-a625-cc878158b9e3_s04",
+    "clip_audio": "audio_split/job-9104e071-f85f-47bc-a625-cc878158b9e3/job-9104e071-f85f-47bc-a625-cc878158b9e3_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Remember, there's a food stand located between the library and the fire station, so you can grab a snack while you browse.",
+    "start_sec": 26.92,
+    "end_sec": 35.46,
+    "duration_sec": 8.54,
+    "text_source": "script_excel"
+  }
+]

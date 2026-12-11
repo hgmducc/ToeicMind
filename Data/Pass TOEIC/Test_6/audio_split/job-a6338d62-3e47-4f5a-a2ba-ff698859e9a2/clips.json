@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2_s01",
+    "clip_audio": "audio_split/job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2/job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Hi, Ravi. This is Daniel Ortiz from Brightleaf Coffee Shops calling about the application you sent in.",
+    "start_sec": 6.0,
+    "end_sec": 12.36,
+    "duration_sec": 6.36,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2_s02",
+    "clip_audio": "audio_split/job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2/job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I was very impressed with your résumé and your successful completion of the staff training program at Marlow Roasters.",
+    "start_sec": 12.68,
+    "end_sec": 19.44,
+    "duration_sec": 6.76,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2_s03",
+    "clip_audio": "audio_split/job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2/job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I understand the program covered ordering beans, cups, and napkins each week.",
+    "start_sec": 19.8,
+    "end_sec": 25.02,
+    "duration_sec": 5.22,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2_s04",
+    "clip_audio": "audio_split/job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2/job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "That would be a real advantage in our shops.",
+    "start_sec": 25.4,
+    "end_sec": 27.58,
+    "duration_sec": 2.18,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2_s05",
+    "clip_audio": "audio_split/job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2/job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Also, your supervisor at Marlow spoke very highly of your performance behind the counter.",
+    "start_sec": 27.58,
+    "end_sec": 33.44,
+    "duration_sec": 5.86,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2_s06",
+    "clip_audio": "audio_split/job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2/job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "So, I guess you have other options.",
+    "start_sec": 33.9,
+    "end_sec": 36.04,
+    "duration_sec": 2.14,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2_s07",
+    "clip_audio": "audio_split/job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2/job-a6338d62-3e47-4f5a-a2ba-ff698859e9a2_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Please call me back at your earliest convenience at 555-0142.",
+    "start_sec": 36.69,
+    "end_sec": 40.34,
+    "duration_sec": 3.65,
+    "text_source": "script_excel"
+  }
+]

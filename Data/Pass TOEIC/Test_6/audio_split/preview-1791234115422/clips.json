@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234115422_s01",
+    "clip_audio": "audio_split/preview-1791234115422/preview-1791234115422_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Do we have the training materials ready for the new employees?",
+    "start_sec": 2.02,
+    "end_sec": 4.94,
+    "duration_sec": 2.92,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234115422_s02",
+    "clip_audio": "audio_split/preview-1791234115422/preview-1791234115422_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Some extra office supplies.",
+    "start_sec": 6.63,
+    "end_sec": 8.3,
+    "duration_sec": 1.67,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234115422_s03",
+    "clip_audio": "audio_split/preview-1791234115422/preview-1791234115422_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Yes, I prepared them.",
+    "start_sec": 10.34,
+    "end_sec": 11.62,
+    "duration_sec": 1.28,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234115422_s04",
+    "clip_audio": "audio_split/preview-1791234115422/preview-1791234115422_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "The main lobby closes at five.",
+    "start_sec": 13.75,
+    "end_sec": 15.57,
+    "duration_sec": 1.82,
+    "text_source": "script_excel"
+  }
+]

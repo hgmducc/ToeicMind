@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791226185933_s01",
+    "clip_audio": "audio_split/preview-1791226185933/preview-1791226185933_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "There's a bus station nearby, right?",
+    "start_sec": 1.81,
+    "end_sec": 3.42,
+    "duration_sec": 1.61,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791226185933_s02",
+    "clip_audio": "audio_split/preview-1791226185933/preview-1791226185933_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Did you buy a ticket at the terminal?",
+    "start_sec": 5.1,
+    "end_sec": 6.52,
+    "duration_sec": 1.42,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791226185933_s03",
+    "clip_audio": "audio_split/preview-1791226185933/preview-1791226185933_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Yes, it's right across from the main hotel.",
+    "start_sec": 8.72,
+    "end_sec": 11.1,
+    "duration_sec": 2.38,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791226185933_s04",
+    "clip_audio": "audio_split/preview-1791226185933/preview-1791226185933_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Bus schedules are posted inside the terminal.",
+    "start_sec": 13.29,
+    "end_sec": 15.65,
+    "duration_sec": 2.36,
+    "text_source": "script_excel"
+  }
+]

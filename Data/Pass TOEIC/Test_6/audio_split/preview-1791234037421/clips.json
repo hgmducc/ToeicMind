@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234037421_s01",
+    "clip_audio": "audio_split/preview-1791234037421/preview-1791234037421_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "He's operating a photocopier.",
+    "start_sec": 7.3,
+    "end_sec": 9.05,
+    "duration_sec": 1.75,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234037421_s02",
+    "clip_audio": "audio_split/preview-1791234037421/preview-1791234037421_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "He's unplugging a power cord.",
+    "start_sec": 10.89,
+    "end_sec": 12.49,
+    "duration_sec": 1.6,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234037421_s03",
+    "clip_audio": "audio_split/preview-1791234037421/preview-1791234037421_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "He's opening a paper tray.",
+    "start_sec": 14.38,
+    "end_sec": 15.77,
+    "duration_sec": 1.39,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234037421_s04",
+    "clip_audio": "audio_split/preview-1791234037421/preview-1791234037421_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "He's fixing a scanner with a screwdriver.",
+    "start_sec": 17.76,
+    "end_sec": 19.65,
+    "duration_sec": 1.89,
+    "text_source": "script_excel"
+  }
+]

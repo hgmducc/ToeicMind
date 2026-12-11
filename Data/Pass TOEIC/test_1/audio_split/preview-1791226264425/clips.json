@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791226264425_s01",
+    "clip_audio": "audio_split/preview-1791226264425/preview-1791226264425_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "What's the process for submitting travel receipts?",
+    "start_sec": 2.13,
+    "end_sec": 5.06,
+    "duration_sec": 2.93,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791226264425_s02",
+    "clip_audio": "audio_split/preview-1791226264425/preview-1791226264425_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "You upload them to the online portal.",
+    "start_sec": 6.69,
+    "end_sec": 8.54,
+    "duration_sec": 1.85,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791226264425_s03",
+    "clip_audio": "audio_split/preview-1791226264425/preview-1791226264425_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "By the end of every month.",
+    "start_sec": 10.78,
+    "end_sec": 11.91,
+    "duration_sec": 1.13,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791226264425_s04",
+    "clip_audio": "audio_split/preview-1791226264425/preview-1791226264425_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "The policy is very clear.",
+    "start_sec": 14.18,
+    "end_sec": 15.56,
+    "duration_sec": 1.38,
+    "text_source": "script_excel"
+  }
+]

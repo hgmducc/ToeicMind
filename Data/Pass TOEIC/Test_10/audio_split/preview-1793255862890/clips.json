@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255862890_s01",
+    "clip_audio": "audio_split/preview-1793255862890/preview-1793255862890_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "When are you going hiking in the mountains?",
+    "start_sec": 1.75,
+    "end_sec": 3.4,
+    "duration_sec": 1.65,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255862890_s02",
+    "clip_audio": "audio_split/preview-1793255862890/preview-1793255862890_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "I'm biking to work today.",
+    "start_sec": 5.22,
+    "end_sec": 6.54,
+    "duration_sec": 1.32,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255862890_s03",
+    "clip_audio": "audio_split/preview-1793255862890/preview-1793255862890_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Sometime in late August.",
+    "start_sec": 8.67,
+    "end_sec": 9.87,
+    "duration_sec": 1.2,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255862890_s04",
+    "clip_audio": "audio_split/preview-1793255862890/preview-1793255862890_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "With two friends from college.",
+    "start_sec": 12.25,
+    "end_sec": 13.54,
+    "duration_sec": 1.29,
+    "text_source": "script_excel"
+  }
+]

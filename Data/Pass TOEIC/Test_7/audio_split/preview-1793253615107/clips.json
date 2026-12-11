@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793253615107_s01",
+    "clip_audio": "audio_split/preview-1793253615107/preview-1793253615107_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "She's washing a dog.",
+    "start_sec": 7.17,
+    "end_sec": 8.34,
+    "duration_sec": 1.17,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793253615107_s02",
+    "clip_audio": "audio_split/preview-1793253615107/preview-1793253615107_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "She's hanging up a leash.",
+    "start_sec": 10.12,
+    "end_sec": 11.34,
+    "duration_sec": 1.22,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793253615107_s03",
+    "clip_audio": "audio_split/preview-1793253615107/preview-1793253615107_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "She's picking up a brush.",
+    "start_sec": 13.22,
+    "end_sec": 14.5,
+    "duration_sec": 1.28,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793253615107_s04",
+    "clip_audio": "audio_split/preview-1793253615107/preview-1793253615107_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "She's emptying a bucket.",
+    "start_sec": 16.44,
+    "end_sec": 17.52,
+    "duration_sec": 1.08,
+    "text_source": "option_labels"
+  }
+]

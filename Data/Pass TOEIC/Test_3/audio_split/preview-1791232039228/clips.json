@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791232039228_s01",
+    "clip_audio": "audio_split/preview-1791232039228/preview-1791232039228_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "A man is putting on a heavy jacket.",
+    "start_sec": 7.16,
+    "end_sec": 9.1,
+    "duration_sec": 1.94,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791232039228_s02",
+    "clip_audio": "audio_split/preview-1791232039228/preview-1791232039228_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "A man is holding an umbrella.",
+    "start_sec": 10.93,
+    "end_sec": 12.36,
+    "duration_sec": 1.43,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791232039228_s03",
+    "clip_audio": "audio_split/preview-1791232039228/preview-1791232039228_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "A man is zipping up his backpack.",
+    "start_sec": 14.36,
+    "end_sec": 16.1,
+    "duration_sec": 1.74,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791232039228_s04",
+    "clip_audio": "audio_split/preview-1791232039228/preview-1791232039228_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "A man is looking at a small camera in his hands.",
+    "start_sec": 18.16,
+    "end_sec": 20.86,
+    "duration_sec": 2.7,
+    "text_source": "script_excel"
+  }
+]

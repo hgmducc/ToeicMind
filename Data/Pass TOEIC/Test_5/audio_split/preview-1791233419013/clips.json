@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233419013_s01",
+    "clip_audio": "audio_split/preview-1791233419013/preview-1791233419013_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "When's your financial report due?",
+    "start_sec": 1.92,
+    "end_sec": 3.74,
+    "duration_sec": 1.82,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233419013_s02",
+    "clip_audio": "audio_split/preview-1791233419013/preview-1791233419013_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "It was very expensive.",
+    "start_sec": 5.45,
+    "end_sec": 6.56,
+    "duration_sec": 1.11,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233419013_s03",
+    "clip_audio": "audio_split/preview-1791233419013/preview-1791233419013_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I don't need additional funding.",
+    "start_sec": 8.86,
+    "end_sec": 10.37,
+    "duration_sec": 1.51,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233419013_s04",
+    "clip_audio": "audio_split/preview-1791233419013/preview-1791233419013_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "By Friday before five o'clock.",
+    "start_sec": 12.74,
+    "end_sec": 14.04,
+    "duration_sec": 1.3,
+    "text_source": "script_excel"
+  }
+]

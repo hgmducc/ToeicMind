@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233347895_s01",
+    "clip_audio": "audio_split/preview-1791233347895/preview-1791233347895_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "She's carrying a heavy box across the room.",
+    "start_sec": 7.22,
+    "end_sec": 9.58,
+    "duration_sec": 2.36,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233347895_s02",
+    "clip_audio": "audio_split/preview-1791233347895/preview-1791233347895_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "She's writing notes on a large wall calendar.",
+    "start_sec": 11.37,
+    "end_sec": 13.92,
+    "duration_sec": 2.55,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233347895_s03",
+    "clip_audio": "audio_split/preview-1791233347895/preview-1791233347895_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "She's arranging some office folders.",
+    "start_sec": 15.93,
+    "end_sec": 17.72,
+    "duration_sec": 1.79,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233347895_s04",
+    "clip_audio": "audio_split/preview-1791233347895/preview-1791233347895_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "She's hanging a framed picture on top of a bookshelf.",
+    "start_sec": 19.78,
+    "end_sec": 22.6,
+    "duration_sec": 2.82,
+    "text_source": "script_excel"
+  }
+]

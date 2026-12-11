@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255884679_s01",
+    "clip_audio": "audio_split/preview-1793255884679/preview-1793255884679_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Can you proofread my cover letter this morning?",
+    "start_sec": 0.94,
+    "end_sec": 3.94,
+    "duration_sec": 3.0,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255884679_s02",
+    "clip_audio": "audio_split/preview-1793255884679/preview-1793255884679_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "There's no lettuce in this salad.",
+    "start_sec": 4.96,
+    "end_sec": 7.3,
+    "duration_sec": 2.34,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255884679_s03",
+    "clip_audio": "audio_split/preview-1793255884679/preview-1793255884679_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "It's for a sales position.",
+    "start_sec": 8.8,
+    "end_sec": 10.78,
+    "duration_sec": 1.98,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255884679_s04",
+    "clip_audio": "audio_split/preview-1793255884679/preview-1793255884679_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "I'm in a training session until noon.",
+    "start_sec": 12.32,
+    "end_sec": 14.68,
+    "duration_sec": 2.36,
+    "text_source": "script_excel"
+  }
+]

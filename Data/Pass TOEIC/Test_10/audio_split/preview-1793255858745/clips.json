@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255858745_s01",
+    "clip_audio": "audio_split/preview-1793255858745/preview-1793255858745_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Who's making the posters for the spring fair?",
+    "start_sec": 1.79,
+    "end_sec": 3.84,
+    "duration_sec": 2.05,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255858745_s02",
+    "clip_audio": "audio_split/preview-1793255858745/preview-1793255858745_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The toaster in the kitchen is broken.",
+    "start_sec": 5.48,
+    "end_sec": 7.3,
+    "duration_sec": 1.82,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255858745_s03",
+    "clip_audio": "audio_split/preview-1793255858745/preview-1793255858745_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Ms. Harwood offered to do them.",
+    "start_sec": 9.43,
+    "end_sec": 11.31,
+    "duration_sec": 1.88,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255858745_s04",
+    "clip_audio": "audio_split/preview-1793255858745/preview-1793255858745_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Toward the end of May.",
+    "start_sec": 13.56,
+    "end_sec": 14.76,
+    "duration_sec": 1.2,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-8d4eb81e-7e46-4cb7-aeff-6d3f73a56600_s01",
+    "clip_audio": "audio_split/job-8d4eb81e-7e46-4cb7-aeff-6d3f73a56600/job-8d4eb81e-7e46-4cb7-aeff-6d3f73a56600_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Bellfield Personnel has a network of qualified candidates ready to meet your hiring needs.",
+    "start_sec": 5.76,
+    "end_sec": 10.94,
+    "duration_sec": 5.18,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-8d4eb81e-7e46-4cb7-aeff-6d3f73a56600_s02",
+    "clip_audio": "audio_split/job-8d4eb81e-7e46-4cb7-aeff-6d3f73a56600/job-8d4eb81e-7e46-4cb7-aeff-6d3f73a56600_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Give us a call and let us take the search off your hands.",
+    "start_sec": 11.26,
+    "end_sec": 14.36,
+    "duration_sec": 3.1,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-8d4eb81e-7e46-4cb7-aeff-6d3f73a56600_s03",
+    "clip_audio": "audio_split/job-8d4eb81e-7e46-4cb7-aeff-6d3f73a56600/job-8d4eb81e-7e46-4cb7-aeff-6d3f73a56600_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "We are the fastest recruiting agency in the area, with most positions filled within two weeks.",
+    "start_sec": 14.85,
+    "end_sec": 20.84,
+    "duration_sec": 5.99,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-8d4eb81e-7e46-4cb7-aeff-6d3f73a56600_s04",
+    "clip_audio": "audio_split/job-8d4eb81e-7e46-4cb7-aeff-6d3f73a56600/job-8d4eb81e-7e46-4cb7-aeff-6d3f73a56600_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "So let Bellfield Personnel find the right person while you focus on running your business!",
+    "start_sec": 21.58,
+    "end_sec": 27.4,
+    "duration_sec": 5.82,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-8d4eb81e-7e46-4cb7-aeff-6d3f73a56600_s05",
+    "clip_audio": "audio_split/job-8d4eb81e-7e46-4cb7-aeff-6d3f73a56600/job-8d4eb81e-7e46-4cb7-aeff-6d3f73a56600_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Visit our website today, and book a consultation there to receive ten percent off your first placement fee.",
+    "start_sec": 28.06,
+    "end_sec": 35.12,
+    "duration_sec": 7.06,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791231373003_s01",
+    "clip_audio": "audio_split/preview-1791231373003/preview-1791231373003_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "She's washing some knives in a sink.",
+    "start_sec": 7.16,
+    "end_sec": 9.12,
+    "duration_sec": 1.96,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791231373003_s02",
+    "clip_audio": "audio_split/preview-1791231373003/preview-1791231373003_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "She's opening the door of an oven.",
+    "start_sec": 10.95,
+    "end_sec": 12.6,
+    "duration_sec": 1.65,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791231373003_s03",
+    "clip_audio": "audio_split/preview-1791231373003/preview-1791231373003_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "She's chopping vegetables on a counter.",
+    "start_sec": 14.56,
+    "end_sec": 16.58,
+    "duration_sec": 2.02,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791231373003_s04",
+    "clip_audio": "audio_split/preview-1791231373003/preview-1791231373003_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "She's pouring water into a kettle.",
+    "start_sec": 18.61,
+    "end_sec": 20.46,
+    "duration_sec": 1.85,
+    "text_source": "option_labels"
+  }
+]

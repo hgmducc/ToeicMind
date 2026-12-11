@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793253693191_s01",
+    "clip_audio": "audio_split/preview-1793253693191/preview-1793253693191_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "How many devices can I use with one account?",
+    "start_sec": 2.03,
+    "end_sec": 4.24,
+    "duration_sec": 2.21,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793253693191_s02",
+    "clip_audio": "audio_split/preview-1793253693191/preview-1793253693191_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Thanks for the advice.",
+    "start_sec": 5.87,
+    "end_sec": 6.8,
+    "duration_sec": 0.93,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793253693191_s03",
+    "clip_audio": "audio_split/preview-1793253693191/preview-1793253693191_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Up to five at once.",
+    "start_sec": 8.93,
+    "end_sec": 10.03,
+    "duration_sec": 1.1,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793253693191_s04",
+    "clip_audio": "audio_split/preview-1793253693191/preview-1793253693191_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, it's easy to set up.",
+    "start_sec": 12.16,
+    "end_sec": 13.62,
+    "duration_sec": 1.46,
+    "text_source": "script_excel"
+  }
+]

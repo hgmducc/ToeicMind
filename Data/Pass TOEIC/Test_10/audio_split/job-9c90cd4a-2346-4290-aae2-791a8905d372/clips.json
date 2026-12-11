@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-9c90cd4a-2346-4290-aae2-791a8905d372_s01",
+    "clip_audio": "audio_split/job-9c90cd4a-2346-4290-aae2-791a8905d372/job-9c90cd4a-2346-4290-aae2-791a8905d372_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Before today's meeting begins, a quick word about the refrigerator in the staff kitchen.",
+    "start_sec": 6.28,
+    "end_sec": 11.7,
+    "duration_sec": 5.42,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-9c90cd4a-2346-4290-aae2-791a8905d372_s02",
+    "clip_audio": "audio_split/job-9c90cd4a-2346-4290-aae2-791a8905d372/job-9c90cd4a-2346-4290-aae2-791a8905d372_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "It's become so crowded that some people can't fit their lunch inside.",
+    "start_sec": 12.21,
+    "end_sec": 16.32,
+    "duration_sec": 4.11,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-9c90cd4a-2346-4290-aae2-791a8905d372_s03",
+    "clip_audio": "audio_split/job-9c90cd4a-2346-4290-aae2-791a8905d372/job-9c90cd4a-2346-4290-aae2-791a8905d372_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "And much of the food in there has been sitting on the shelves for weeks.",
+    "start_sec": 16.94,
+    "end_sec": 20.76,
+    "duration_sec": 3.82,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-9c90cd4a-2346-4290-aae2-791a8905d372_s04",
+    "clip_audio": "audio_split/job-9c90cd4a-2346-4290-aae2-791a8905d372/job-9c90cd4a-2346-4290-aae2-791a8905d372_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "So from this week on, the cleaners will empty the refrigerator every Wednesday evening.",
+    "start_sec": 20.76,
+    "end_sec": 27.26,
+    "duration_sec": 6.5,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-9c90cd4a-2346-4290-aae2-791a8905d372_s05",
+    "clip_audio": "audio_split/job-9c90cd4a-2346-4290-aae2-791a8905d372/job-9c90cd4a-2346-4290-aae2-791a8905d372_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Anything still inside will be thrown out, so please take your containers home before then.",
+    "start_sec": 27.26,
+    "end_sec": 33.84,
+    "duration_sec": 6.58,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-9c90cd4a-2346-4290-aae2-791a8905d372_s06",
+    "clip_audio": "audio_split/job-9c90cd4a-2346-4290-aae2-791a8905d372/job-9c90cd4a-2346-4290-aae2-791a8905d372_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Also, please keep cans and bottles on the bottom shelf only, to leave more space for lunches.",
+    "start_sec": 34.24,
+    "end_sec": 41.2,
+    "duration_sec": 6.96,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-9c90cd4a-2346-4290-aae2-791a8905d372_s07",
+    "clip_audio": "audio_split/job-9c90cd4a-2346-4290-aae2-791a8905d372/job-9c90cd4a-2346-4290-aae2-791a8905d372_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "All right, let's move on to this month's sales figures.",
+    "start_sec": 41.82,
+    "end_sec": 45.92,
+    "duration_sec": 4.1,
+    "text_source": "script_excel"
+  }
+]

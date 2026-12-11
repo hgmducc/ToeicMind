@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791232836072_s01",
+    "clip_audio": "audio_split/preview-1791232836072/preview-1791232836072_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Let me find a store clerk to assist you.",
+    "start_sec": 2.16,
+    "end_sec": 4.24,
+    "duration_sec": 2.08,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791232836072_s02",
+    "clip_audio": "audio_split/preview-1791232836072/preview-1791232836072_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "At the customer service desk near the entrance.",
+    "start_sec": 5.83,
+    "end_sec": 8.08,
+    "duration_sec": 2.25,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791232836072_s03",
+    "clip_audio": "audio_split/preview-1791232836072/preview-1791232836072_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The document needs to be translated.",
+    "start_sec": 10.26,
+    "end_sec": 12.16,
+    "duration_sec": 1.9,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791232836072_s04",
+    "clip_audio": "audio_split/preview-1791232836072/preview-1791232836072_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "I just got what I needed.",
+    "start_sec": 14.58,
+    "end_sec": 15.8,
+    "duration_sec": 1.22,
+    "text_source": "script_excel"
+  }
+]

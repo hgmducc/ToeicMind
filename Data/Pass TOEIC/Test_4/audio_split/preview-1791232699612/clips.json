@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791232699612_s01",
+    "clip_audio": "audio_split/preview-1791232699612/preview-1791232699612_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "A woman is walking behind a man in a hallway.",
+    "start_sec": 7.18,
+    "end_sec": 9.48,
+    "duration_sec": 2.3,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791232699612_s02",
+    "clip_audio": "audio_split/preview-1791232699612/preview-1791232699612_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "A woman is loading paper into a copier.",
+    "start_sec": 11.53,
+    "end_sec": 13.68,
+    "duration_sec": 2.15,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791232699612_s03",
+    "clip_audio": "audio_split/preview-1791232699612/preview-1791232699612_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "A man is moving a computer monitor.",
+    "start_sec": 15.61,
+    "end_sec": 17.6,
+    "duration_sec": 1.99,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791232699612_s04",
+    "clip_audio": "audio_split/preview-1791232699612/preview-1791232699612_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "A man is replacing a wall clock.",
+    "start_sec": 19.58,
+    "end_sec": 21.36,
+    "duration_sec": 1.78,
+    "text_source": "script_excel"
+  }
+]

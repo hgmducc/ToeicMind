@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255893630_s01",
+    "clip_audio": "audio_split/preview-1793255893630/preview-1793255893630_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Should we advertise the sale on the radio or on billboards?",
+    "start_sec": 1.95,
+    "end_sec": 5.18,
+    "duration_sec": 3.23,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255893630_s02",
+    "clip_audio": "audio_split/preview-1793255893630/preview-1793255893630_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Our e-mail list reaches more people.",
+    "start_sec": 6.82,
+    "end_sec": 8.86,
+    "duration_sec": 2.04,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255893630_s03",
+    "clip_audio": "audio_split/preview-1793255893630/preview-1793255893630_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Turn the radio down, please.",
+    "start_sec": 11.12,
+    "end_sec": 12.56,
+    "duration_sec": 1.44,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255893630_s04",
+    "clip_audio": "audio_split/preview-1793255893630/preview-1793255893630_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, starting next Monday.",
+    "start_sec": 14.74,
+    "end_sec": 16.46,
+    "duration_sec": 1.72,
+    "text_source": "script_excel"
+  }
+]

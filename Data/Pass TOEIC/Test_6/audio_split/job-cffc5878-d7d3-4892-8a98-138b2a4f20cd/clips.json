@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-cffc5878-d7d3-4892-8a98-138b2a4f20cd_s01",
+    "clip_audio": "audio_split/job-cffc5878-d7d3-4892-8a98-138b2a4f20cd/job-cffc5878-d7d3-4892-8a98-138b2a4f20cd_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Currently, you're all working on our design project for the Halden Hotel group.",
+    "start_sec": 5.29,
+    "end_sec": 9.82,
+    "duration_sec": 4.53,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-cffc5878-d7d3-4892-8a98-138b2a4f20cd_s02",
+    "clip_audio": "audio_split/job-cffc5878-d7d3-4892-8a98-138b2a4f20cd/job-cffc5878-d7d3-4892-8a98-138b2a4f20cd_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "They've approved the drawings you submitted last month, including the plan to brighten the lobby with wider windows.",
+    "start_sec": 10.53,
+    "end_sec": 17.04,
+    "duration_sec": 6.51,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-cffc5878-d7d3-4892-8a98-138b2a4f20cd_s03",
+    "clip_audio": "audio_split/job-cffc5878-d7d3-4892-8a98-138b2a4f20cd/job-cffc5878-d7d3-4892-8a98-138b2a4f20cd_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "That's excellent news, since they rarely accept a first draft.",
+    "start_sec": 17.81,
+    "end_sec": 22.28,
+    "duration_sec": 4.47,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-cffc5878-d7d3-4892-8a98-138b2a4f20cd_s04",
+    "clip_audio": "audio_split/job-cffc5878-d7d3-4892-8a98-138b2a4f20cd/job-cffc5878-d7d3-4892-8a98-138b2a4f20cd_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Also, a crew from a business magazine is coming to the office this Wednesday to film us at work.",
+    "start_sec": 23.12,
+    "end_sec": 29.18,
+    "duration_sec": 6.06,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-cffc5878-d7d3-4892-8a98-138b2a4f20cd_s05",
+    "clip_audio": "audio_split/job-cffc5878-d7d3-4892-8a98-138b2a4f20cd/job-cffc5878-d7d3-4892-8a98-138b2a4f20cd_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "But when I walked through the office yesterday, I counted eleven dirty mugs in the break room.",
+    "start_sec": 29.18,
+    "end_sec": 35.5,
+    "duration_sec": 6.32,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-cffc5878-d7d3-4892-8a98-138b2a4f20cd_s06",
+    "clip_audio": "audio_split/job-cffc5878-d7d3-4892-8a98-138b2a4f20cd/job-cffc5878-d7d3-4892-8a98-138b2a4f20cd_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Please remember that we'll be on display all day.",
+    "start_sec": 36.14,
+    "end_sec": 39.16,
+    "duration_sec": 3.02,
+    "text_source": "script_excel"
+  }
+]

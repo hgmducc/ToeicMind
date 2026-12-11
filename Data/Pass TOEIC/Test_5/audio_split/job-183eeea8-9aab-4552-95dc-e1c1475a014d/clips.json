@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-183eeea8-9aab-4552-95dc-e1c1475a014d_s01",
+    "clip_audio": "audio_split/job-183eeea8-9aab-4552-95dc-e1c1475a014d/job-183eeea8-9aab-4552-95dc-e1c1475a014d_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "In local news, the opening of the Fairhill Community Sports Centre this Saturday has drawn widespread interest.",
+    "start_sec": 5.73,
+    "end_sec": 12.64,
+    "duration_sec": 6.91,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-183eeea8-9aab-4552-95dc-e1c1475a014d_s02",
+    "clip_audio": "audio_split/job-183eeea8-9aab-4552-95dc-e1c1475a014d/job-183eeea8-9aab-4552-95dc-e1c1475a014d_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "This modern centre holds four separate pools.",
+    "start_sec": 13.43,
+    "end_sec": 16.28,
+    "duration_sec": 2.85,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-183eeea8-9aab-4552-95dc-e1c1475a014d_s03",
+    "clip_audio": "audio_split/job-183eeea8-9aab-4552-95dc-e1c1475a014d/job-183eeea8-9aab-4552-95dc-e1c1475a014d_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "The architect won a prize for the building's glass roof.",
+    "start_sec": 17.11,
+    "end_sec": 20.24,
+    "duration_sec": 3.13,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-183eeea8-9aab-4552-95dc-e1c1475a014d_s04",
+    "clip_audio": "audio_split/job-183eeea8-9aab-4552-95dc-e1c1475a014d/job-183eeea8-9aab-4552-95dc-e1c1475a014d_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "It has narrow panels that let daylight reach the pools below without any glare.",
+    "start_sec": 20.72,
+    "end_sec": 25.58,
+    "duration_sec": 4.86,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-183eeea8-9aab-4552-95dc-e1c1475a014d_s05",
+    "clip_audio": "audio_split/job-183eeea8-9aab-4552-95dc-e1c1475a014d/job-183eeea8-9aab-4552-95dc-e1c1475a014d_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "On top of this, the changing rooms are spacious.",
+    "start_sec": 25.84,
+    "end_sec": 28.72,
+    "duration_sec": 2.88,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-183eeea8-9aab-4552-95dc-e1c1475a014d_s06",
+    "clip_audio": "audio_split/job-183eeea8-9aab-4552-95dc-e1c1475a014d/job-183eeea8-9aab-4552-95dc-e1c1475a014d_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "If you'd like to see some photos, browse upcoming classes, and plan your visit, go to the centre's Web site.",
+    "start_sec": 28.72,
+    "end_sec": 35.72,
+    "duration_sec": 7.0,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-183eeea8-9aab-4552-95dc-e1c1475a014d_s07",
+    "clip_audio": "audio_split/job-183eeea8-9aab-4552-95dc-e1c1475a014d/job-183eeea8-9aab-4552-95dc-e1c1475a014d_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "We warn you, though—many classes are already fully booked!",
+    "start_sec": 35.98,
+    "end_sec": 39.92,
+    "duration_sec": 3.94,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1792905563664_s01",
+    "clip_audio": "audio_split/preview-1792905563664/preview-1792905563664_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Is the vendor local or international?",
+    "start_sec": 2.15,
+    "end_sec": 4.16,
+    "duration_sec": 2.01,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1792905563664_s02",
+    "clip_audio": "audio_split/preview-1792905563664/preview-1792905563664_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Yes, on an international flight.",
+    "start_sec": 5.99,
+    "end_sec": 8.08,
+    "duration_sec": 2.09,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1792905563664_s03",
+    "clip_audio": "audio_split/preview-1792905563664/preview-1792905563664_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "They have locations across the country.",
+    "start_sec": 10.16,
+    "end_sec": 12.32,
+    "duration_sec": 2.16,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1792905563664_s04",
+    "clip_audio": "audio_split/preview-1792905563664/preview-1792905563664_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "The train leaves at seven o'clock.",
+    "start_sec": 14.68,
+    "end_sec": 16.1,
+    "duration_sec": 1.42,
+    "text_source": "script_excel"
+  }
+]

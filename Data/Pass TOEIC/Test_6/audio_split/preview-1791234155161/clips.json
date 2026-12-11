@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234155161_s01",
+    "clip_audio": "audio_split/preview-1791234155161/preview-1791234155161_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Isn't the office network running a bit slowly?",
+    "start_sec": 1.78,
+    "end_sec": 3.74,
+    "duration_sec": 1.96,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234155161_s02",
+    "clip_audio": "audio_split/preview-1791234155161/preview-1791234155161_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "To increase server capacity.",
+    "start_sec": 5.45,
+    "end_sec": 7.0,
+    "duration_sec": 1.55,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234155161_s03",
+    "clip_audio": "audio_split/preview-1791234155161/preview-1791234155161_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I prefer to walk during lunch.",
+    "start_sec": 9.23,
+    "end_sec": 10.74,
+    "duration_sec": 1.51,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234155161_s04",
+    "clip_audio": "audio_split/preview-1791234155161/preview-1791234155161_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "An IT specialist's on the way.",
+    "start_sec": 12.95,
+    "end_sec": 14.73,
+    "duration_sec": 1.78,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234207926_s01",
+    "clip_audio": "audio_split/preview-1791234207926/preview-1791234207926_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Where do you store the extra envelopes?",
+    "start_sec": 1.98,
+    "end_sec": 3.8,
+    "duration_sec": 1.82,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234207926_s02",
+    "clip_audio": "audio_split/preview-1791234207926/preview-1791234207926_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Some order forms and folders.",
+    "start_sec": 5.34,
+    "end_sec": 6.9,
+    "duration_sec": 1.56,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234207926_s03",
+    "clip_audio": "audio_split/preview-1791234207926/preview-1791234207926_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I think they're very convenient.",
+    "start_sec": 9.09,
+    "end_sec": 10.71,
+    "duration_sec": 1.62,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234207926_s04",
+    "clip_audio": "audio_split/preview-1791234207926/preview-1791234207926_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "There aren't any left.",
+    "start_sec": 13.18,
+    "end_sec": 14.21,
+    "duration_sec": 1.03,
+    "text_source": "script_excel"
+  }
+]

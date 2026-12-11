@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234077803_s01",
+    "clip_audio": "audio_split/preview-1791234077803/preview-1791234077803_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "How long will the floor repairs take?",
+    "start_sec": 1.91,
+    "end_sec": 3.78,
+    "duration_sec": 1.87,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234077803_s02",
+    "clip_audio": "audio_split/preview-1791234077803/preview-1791234077803_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Around three weeks.",
+    "start_sec": 5.45,
+    "end_sec": 6.66,
+    "duration_sec": 1.21,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234077803_s03",
+    "clip_audio": "audio_split/preview-1791234077803/preview-1791234077803_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The new wooden tiles.",
+    "start_sec": 8.78,
+    "end_sec": 9.98,
+    "duration_sec": 1.2,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234077803_s04",
+    "clip_audio": "audio_split/preview-1791234077803/preview-1791234077803_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "I ordered the office supplies yesterday.",
+    "start_sec": 12.34,
+    "end_sec": 14.2,
+    "duration_sec": 1.86,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793253728101_s01",
+    "clip_audio": "audio_split/preview-1793253728101/preview-1793253728101_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Who's planning the route for Saturday's bus trip to the museum?",
+    "start_sec": 2.15,
+    "end_sec": 5.48,
+    "duration_sec": 3.33,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793253728101_s02",
+    "clip_audio": "audio_split/preview-1793253728101/preview-1793253728101_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Melis offered to.",
+    "start_sec": 7.04,
+    "end_sec": 8.02,
+    "duration_sec": 0.98,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793253728101_s03",
+    "clip_audio": "audio_split/preview-1793253728101/preview-1793253728101_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Carrots are a root vegetable.",
+    "start_sec": 10.05,
+    "end_sec": 11.75,
+    "duration_sec": 1.7,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793253728101_s04",
+    "clip_audio": "audio_split/preview-1793253728101/preview-1793253728101_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "In about an hour.",
+    "start_sec": 14.17,
+    "end_sec": 14.93,
+    "duration_sec": 0.76,
+    "text_source": "script_excel"
+  }
+]

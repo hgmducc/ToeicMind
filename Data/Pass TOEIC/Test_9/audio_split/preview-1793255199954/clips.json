@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255199954_s01",
+    "clip_audio": "audio_split/preview-1793255199954/preview-1793255199954_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 9. Who's filming our new TV ad?",
+    "start_sec": 0.23,
+    "end_sec": 3.42,
+    "duration_sec": 3.19,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255199954_s02",
+    "clip_audio": "audio_split/preview-1793255199954/preview-1793255199954_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "A crew the agency hired.",
+    "start_sec": 4.17,
+    "end_sec": 6.54,
+    "duration_sec": 2.37,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255199954_s03",
+    "clip_audio": "audio_split/preview-1793255199954/preview-1793255199954_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I'm filling out a form.",
+    "start_sec": 8.76,
+    "end_sec": 9.94,
+    "duration_sec": 1.18,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255199954_s04",
+    "clip_audio": "audio_split/preview-1793255199954/preview-1793255199954_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Early next week.",
+    "start_sec": 12.01,
+    "end_sec": 13.05,
+    "duration_sec": 1.04,
+    "text_source": "script_excel"
+  }
+]

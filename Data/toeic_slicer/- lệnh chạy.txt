@@ -1,0 +1,13 @@
+- lệnh chạy: 
+	- venv\Scripts\activate
+	- python toeic_audio_splitter.py
+
+
+# Xem trước script sẽ xử lý những thư mục nào
+python toeic_excel_audio_splitter.py --root "C:\Users\Admin\OneDrive\PROJECT_TOEIC\Data\Pass TOEIC" --dry-run
+
+# Chạy toàn bộ (nên thêm --resume để bị ngắt thì chạy lại không mất công)
+python toeic_excel_audio_splitter.py --root "C:\Users\Admin\OneDrive\PROJECT_TOEIC\Data\Pass TOEIC" --resume
+
+# Chỉ Part 3, 4 và ghi đè luôn file Excel (tự sao lưu .bak.xlsx trong từng thư mục)
+python toeic_excel_audio_splitter.py --root "D:\Downloads\test_1" --parts 3,4 --inplace

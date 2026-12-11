@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1792905557686_s01",
+    "clip_audio": "audio_split/preview-1792905557686/preview-1792905557686_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Could you examine the revised contract later?",
+    "start_sec": 2.22,
+    "end_sec": 4.4,
+    "duration_sec": 2.18,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1792905557686_s02",
+    "clip_audio": "audio_split/preview-1792905557686/preview-1792905557686_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "A legal document.",
+    "start_sec": 5.24,
+    "end_sec": 7.1,
+    "duration_sec": 1.86,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1792905557686_s03",
+    "clip_audio": "audio_split/preview-1792905557686/preview-1792905557686_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The contractor arrived late.",
+    "start_sec": 9.35,
+    "end_sec": 10.9,
+    "duration_sec": 1.55,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1792905557686_s04",
+    "clip_audio": "audio_split/preview-1792905557686/preview-1792905557686_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "I can check it now.",
+    "start_sec": 13.22,
+    "end_sec": 14.02,
+    "duration_sec": 0.8,
+    "text_source": "script_excel"
+  }
+]

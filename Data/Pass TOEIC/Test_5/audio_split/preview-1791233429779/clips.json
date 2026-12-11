@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233429779_s01",
+    "clip_audio": "audio_split/preview-1791233429779/preview-1791233429779_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Are you planning to buy a car in Seattle?",
+    "start_sec": 1.98,
+    "end_sec": 4.0,
+    "duration_sec": 2.02,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233429779_s02",
+    "clip_audio": "audio_split/preview-1791233429779/preview-1791233429779_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "A carpet cleaning service.",
+    "start_sec": 4.83,
+    "end_sec": 7.04,
+    "duration_sec": 2.21,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233429779_s03",
+    "clip_audio": "audio_split/preview-1791233429779/preview-1791233429779_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I don't need to drive.",
+    "start_sec": 9.22,
+    "end_sec": 10.23,
+    "duration_sec": 1.01,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233429779_s04",
+    "clip_audio": "audio_split/preview-1791233429779/preview-1791233429779_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "He'll be working at the library.",
+    "start_sec": 12.65,
+    "end_sec": 13.92,
+    "duration_sec": 1.27,
+    "text_source": "script_excel"
+  }
+]

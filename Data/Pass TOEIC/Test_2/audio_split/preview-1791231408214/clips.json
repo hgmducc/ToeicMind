@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791231408214_s01",
+    "clip_audio": "audio_split/preview-1791231408214/preview-1791231408214_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "How often does this store restock its inventory?",
+    "start_sec": 1.96,
+    "end_sec": 4.3,
+    "duration_sec": 2.34,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791231408214_s02",
+    "clip_audio": "audio_split/preview-1791231408214/preview-1791231408214_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "A brand-new clothing line.",
+    "start_sec": 5.14,
+    "end_sec": 7.58,
+    "duration_sec": 2.44,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791231408214_s03",
+    "clip_audio": "audio_split/preview-1791231408214/preview-1791231408214_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Sure, you can pay with credit.",
+    "start_sec": 9.72,
+    "end_sec": 11.45,
+    "duration_sec": 1.73,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791231408214_s04",
+    "clip_audio": "audio_split/preview-1791231408214/preview-1791231408214_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Twice a month.",
+    "start_sec": 13.73,
+    "end_sec": 14.49,
+    "duration_sec": 0.76,
+    "text_source": "script_excel"
+  }
+]

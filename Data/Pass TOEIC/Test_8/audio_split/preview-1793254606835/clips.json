@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793254606835_s01",
+    "clip_audio": "audio_split/preview-1793254606835/preview-1793254606835_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Could you give me a hand with these filing boxes?",
+    "start_sec": 1.83,
+    "end_sec": 4.0,
+    "duration_sec": 2.17,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793254606835_s02",
+    "clip_audio": "audio_split/preview-1793254606835/preview-1793254606835_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "I'm doing fine, thanks.",
+    "start_sec": 5.83,
+    "end_sec": 7.16,
+    "duration_sec": 1.33,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793254606835_s03",
+    "clip_audio": "audio_split/preview-1793254606835/preview-1793254606835_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Blue folders, please.",
+    "start_sec": 9.27,
+    "end_sec": 10.35,
+    "duration_sec": 1.08,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793254606835_s04",
+    "clip_audio": "audio_split/preview-1793254606835/preview-1793254606835_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Sure—where do they need to go?",
+    "start_sec": 13.25,
+    "end_sec": 14.49,
+    "duration_sec": 1.24,
+    "text_source": "script_excel"
+  }
+]

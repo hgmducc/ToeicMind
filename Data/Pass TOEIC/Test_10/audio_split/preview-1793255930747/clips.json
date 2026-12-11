@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255930747_s01",
+    "clip_audio": "audio_split/preview-1793255930747/preview-1793255930747_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Q23: What's the seminar on Friday about?",
+    "start_sec": 0.34,
+    "end_sec": 4.0,
+    "duration_sec": 3.66,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255930747_s02",
+    "clip_audio": "audio_split/preview-1793255930747/preview-1793255930747_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Let me check the invitation.",
+    "start_sec": 5.65,
+    "end_sec": 6.86,
+    "duration_sec": 1.21,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255930747_s03",
+    "clip_audio": "audio_split/preview-1793255930747/preview-1793255930747_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The cinema's in town.",
+    "start_sec": 9.07,
+    "end_sec": 10.29,
+    "duration_sec": 1.22,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255930747_s04",
+    "clip_audio": "audio_split/preview-1793255930747/preview-1793255930747_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "From two until four o'clock.",
+    "start_sec": 12.48,
+    "end_sec": 14.0,
+    "duration_sec": 1.52,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255183199_s01",
+    "clip_audio": "audio_split/preview-1793255183199/preview-1793255183199_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number Five Look at the picture marked number five in your test book.",
+    "start_sec": 0.0,
+    "end_sec": 4.8,
+    "duration_sec": 4.8,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255183199_s02",
+    "clip_audio": "audio_split/preview-1793255183199/preview-1793255183199_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Some hikers are standing on a footbridge.",
+    "start_sec": 7.19,
+    "end_sec": 9.44,
+    "duration_sec": 2.25,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255183199_s03",
+    "clip_audio": "audio_split/preview-1793255183199/preview-1793255183199_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Water is flowing over some rocks into a pool.",
+    "start_sec": 11.22,
+    "end_sec": 14.08,
+    "duration_sec": 2.86,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255183199_s04",
+    "clip_audio": "audio_split/preview-1793255183199/preview-1793255183199_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "A wooden bench is being painted.",
+    "start_sec": 15.95,
+    "end_sec": 17.7,
+    "duration_sec": 1.75,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "preview-1793255183199_s05",
+    "clip_audio": "audio_split/preview-1793255183199/preview-1793255183199_s05.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "Some logs are blocking a path.",
+    "start_sec": 19.52,
+    "end_sec": 21.28,
+    "duration_sec": 1.76,
+    "text_source": "script_excel"
+  }
+]

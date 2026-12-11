@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255971417_s01",
+    "clip_audio": "audio_split/preview-1793255971417/preview-1793255971417_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Q30: Could you collect signatures for the farewell card?",
+    "start_sec": 0.32,
+    "end_sec": 4.4,
+    "duration_sec": 4.08,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255971417_s02",
+    "clip_audio": "audio_split/preview-1793255971417/preview-1793255971417_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The signs are near the exit.",
+    "start_sec": 6.06,
+    "end_sec": 7.44,
+    "duration_sec": 1.38,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255971417_s03",
+    "clip_audio": "audio_split/preview-1793255971417/preview-1793255971417_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Sure, I'll pass it around today.",
+    "start_sec": 9.54,
+    "end_sec": 11.24,
+    "duration_sec": 1.7,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255971417_s04",
+    "clip_audio": "audio_split/preview-1793255971417/preview-1793255971417_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "She's starting a new job.",
+    "start_sec": 13.4,
+    "end_sec": 14.86,
+    "duration_sec": 1.46,
+    "text_source": "script_excel"
+  }
+]

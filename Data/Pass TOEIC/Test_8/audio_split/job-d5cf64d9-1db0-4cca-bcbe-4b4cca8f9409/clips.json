@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409_s01",
+    "clip_audio": "audio_split/job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409/job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "As you're aware, the town's leaf collection season begins tomorrow.",
+    "start_sec": 6.7,
+    "end_sec": 10.52,
+    "duration_sec": 3.82,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409_s02",
+    "clip_audio": "audio_split/job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409/job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "And this autumn, we've got a vacuum truck that picks up leaves far faster than our old one did, so the work should go smoothly.",
+    "start_sec": 10.52,
+    "end_sec": 18.32,
+    "duration_sec": 7.8,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409_s03",
+    "clip_audio": "audio_split/job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409/job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Now, the map shows this week's route.",
+    "start_sec": 18.82,
+    "end_sec": 21.42,
+    "duration_sec": 2.6,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409_s04",
+    "clip_audio": "audio_split/job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409/job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Normally, we'd start where the route begins.",
+    "start_sec": 21.86,
+    "end_sec": 24.7,
+    "duration_sec": 2.84,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409_s05",
+    "clip_audio": "audio_split/job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409/job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "But tomorrow is the school's open day, and parents' cars will line the streets around it.",
+    "start_sec": 24.7,
+    "end_sec": 31.06,
+    "duration_sec": 6.36,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409_s06",
+    "clip_audio": "audio_split/job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409/job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "So let's begin at the stop beside the pond, well away from the school, and leave the streets near the school until the afternoon.",
+    "start_sec": 31.65,
+    "end_sec": 39.44,
+    "duration_sec": 7.79,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409_s07",
+    "clip_audio": "audio_split/job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409/job-d5cf64d9-1db0-4cca-bcbe-4b4cca8f9409_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Please let the drivers know about this change before your shift ends today.",
+    "start_sec": 40.13,
+    "end_sec": 44.5,
+    "duration_sec": 4.37,
+    "text_source": "script_excel"
+  }
+]

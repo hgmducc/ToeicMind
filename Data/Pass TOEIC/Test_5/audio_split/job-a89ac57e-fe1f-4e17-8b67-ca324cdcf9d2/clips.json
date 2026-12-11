@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2_s01",
+    "clip_audio": "audio_split/job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2/job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Hi. It's Nadia. I'm calling about the new curtain fabrics that your team submitted.",
+    "start_sec": 5.52,
+    "end_sec": 11.18,
+    "duration_sec": 5.66,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2_s02",
+    "clip_audio": "audio_split/job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2/job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "We all really like the striped samples.",
+    "start_sec": 11.73,
+    "end_sec": 13.72,
+    "duration_sec": 1.99,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2_s03",
+    "clip_audio": "audio_split/job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2/job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I'm almost certain that every one of them will be approved for production in a few different shades.",
+    "start_sec": 14.34,
+    "end_sec": 19.16,
+    "duration_sec": 4.82,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2_s04",
+    "clip_audio": "audio_split/job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2/job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "And the fabrics you designed for children's bedrooms are so imaginative.",
+    "start_sec": 19.74,
+    "end_sec": 23.86,
+    "duration_sec": 4.12,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2_s05",
+    "clip_audio": "audio_split/job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2/job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "You have some truly original people on your design team.",
+    "start_sec": 24.43,
+    "end_sec": 27.66,
+    "duration_sec": 3.23,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2_s06",
+    "clip_audio": "audio_split/job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2/job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "However, the plain grey samples you sent—the thing is, we have a full supply of those in stock.",
+    "start_sec": 28.02,
+    "end_sec": 34.58,
+    "duration_sec": 6.56,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2_s07",
+    "clip_audio": "audio_split/job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2/job-a89ac57e-fe1f-4e17-8b67-ca324cdcf9d2_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Call me back so we can go over it.",
+    "start_sec": 35.13,
+    "end_sec": 37.0,
+    "duration_sec": 1.87,
+    "text_source": "script_excel"
+  }
+]

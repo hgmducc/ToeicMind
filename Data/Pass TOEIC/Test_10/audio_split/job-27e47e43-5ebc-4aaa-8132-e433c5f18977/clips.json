@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-27e47e43-5ebc-4aaa-8132-e433c5f18977_s01",
+    "clip_audio": "audio_split/job-27e47e43-5ebc-4aaa-8132-e433c5f18977/job-27e47e43-5ebc-4aaa-8132-e433c5f18977_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Thanks for phoning Ambrevo Food Hall, home to small kitchens from around the world under one roof.",
+    "start_sec": 6.7,
+    "end_sec": 12.56,
+    "duration_sec": 5.86,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-27e47e43-5ebc-4aaa-8132-e433c5f18977_s02",
+    "clip_audio": "audio_split/job-27e47e43-5ebc-4aaa-8132-e433c5f18977/job-27e47e43-5ebc-4aaa-8132-e433c5f18977_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "We serve lunch and evening meals daily, with seating on both floors.",
+    "start_sec": 12.76,
+    "end_sec": 17.0,
+    "duration_sec": 4.24,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-27e47e43-5ebc-4aaa-8132-e433c5f18977_s03",
+    "clip_audio": "audio_split/job-27e47e43-5ebc-4aaa-8132-e433c5f18977/job-27e47e43-5ebc-4aaa-8132-e433c5f18977_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Please note that on Friday evenings, the upstairs seating area is set aside for families, with games and craft tables for young children.",
+    "start_sec": 17.42,
+    "end_sec": 26.38,
+    "duration_sec": 8.96,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-27e47e43-5ebc-4aaa-8132-e433c5f18977_s04",
+    "clip_audio": "audio_split/job-27e47e43-5ebc-4aaa-8132-e433c5f18977/job-27e47e43-5ebc-4aaa-8132-e433c5f18977_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Not every kitchen opens every day, so to find out which ones are serving, just check the sign beside our front door.",
+    "start_sec": 26.38,
+    "end_sec": 34.54,
+    "duration_sec": 8.16,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-27e47e43-5ebc-4aaa-8132-e433c5f18977_s05",
+    "clip_audio": "audio_split/job-27e47e43-5ebc-4aaa-8132-e433c5f18977/job-27e47e43-5ebc-4aaa-8132-e433c5f18977_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Parking in our car park is free for up to three hours.",
+    "start_sec": 35.23,
+    "end_sec": 38.62,
+    "duration_sec": 3.39,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-27e47e43-5ebc-4aaa-8132-e433c5f18977_s06",
+    "clip_audio": "audio_split/job-27e47e43-5ebc-4aaa-8132-e433c5f18977/job-27e47e43-5ebc-4aaa-8132-e433c5f18977_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Just bring your ticket to the information desk, and we'll stamp it for you.",
+    "start_sec": 38.94,
+    "end_sec": 43.14,
+    "duration_sec": 4.2,
+    "text_source": "script_excel"
+  }
+]

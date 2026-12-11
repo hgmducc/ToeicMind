@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 1200 1500">
+  <rect width="1200" height="1500" fill="#fff"/>
+  <rect x="42" y="42" width="1116" height="1416" fill="none" stroke="#111" stroke-width="15"/>
+  <rect x="65" y="65" width="1070" height="1370" fill="none" stroke="#111" stroke-width="3"/>
+  <g fill="#111">
+    <text x="600" y="170" text-anchor="middle" font-family="Georgia,serif" font-size="68" font-weight="700" letter-spacing="3">STAFF CAFETERIA</text>
+    <text x="600" y="224" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" letter-spacing="8">LUNCH MENU</text>
+  </g>
+  <path d="M90 272H1110" stroke="#111" stroke-width="9"/>
+  <rect x="92" y="292" width="1016" height="535" fill="#efefef" stroke="#111" stroke-width="6"/>
+  <g stroke="#222" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M270 640c-46-80-47-188 0-296"/>
+    <path d="M930 640c46-80 47-188 0-296"/>
+    <path d="M270 430c-42-28-66-62-72-102M267 495c-48-10-80-32-96-67M273 560c-49 5-85-10-111-42M930 430c42-28 66-62 72-102M933 495c48-10 80-32 96-67M927 560c49 5 85-10 111-42"/>
+  </g>
+  <g fill="#222">
+    <ellipse cx="189" cy="349" rx="17" ry="43" transform="rotate(-43 189 349)"/><ellipse cx="216" cy="443" rx="18" ry="45" transform="rotate(-67 216 443)"/><ellipse cx="191" cy="530" rx="18" ry="47" transform="rotate(-82 191 530)"/>
+    <ellipse cx="1011" cy="349" rx="17" ry="43" transform="rotate(43 1011 349)"/><ellipse cx="984" cy="443" rx="18" ry="45" transform="rotate(67 984 443)"/><ellipse cx="1009" cy="530" rx="18" ry="47" transform="rotate(82 1009 530)"/>
+  </g>
+  <g fill="none" stroke="#252722" stroke-linecap="round">
+    <path d="M535 392c-48-54 44-79 0-137M600 404c-48-54 44-79 0-137M665 392c-48-54 44-79 0-137" stroke-width="13"/>
+    <ellipse cx="600" cy="666" rx="270" ry="52" fill="#111" opacity=".18" stroke="none"/>
+    <path d="M445 512h310v164c0 70-50 112-155 112s-155-42-155-112z" fill="#222" stroke-width="12"/>
+    <path d="M754 555c110-20 128 140 25 152" stroke-width="18"/>
+    <path d="M494 720c55 25 154 30 214-5" stroke="#fff" stroke-width="8" opacity=".9"/>
+  </g>
+  <path d="M90 848H1110" stroke="#111" stroke-width="9"/>
+  <g font-family="Georgia,serif" fill="#111">
+    <text x="174" y="972" font-size="57">Soup of the Day</text><text x="1026" y="972" text-anchor="end" font-size="57">$5.00</text>
+    <text x="174" y="1092" font-size="57">Garden Plate</text><text x="1026" y="1092" text-anchor="end" font-size="57">$8.50</text>
+    <text x="174" y="1212" font-size="57">Grilled Sandwich</text><text x="1026" y="1212" text-anchor="end" font-size="57">$9.75</text>
+    <text x="174" y="1332" font-size="57">Chef’s Special</text><text x="1026" y="1332" text-anchor="end" font-size="57">$11.00</text>
+  </g>
+  <g stroke="#111" stroke-width="3"><path d="M130 1012H1070"/><path d="M130 1132H1070"/><path d="M130 1252H1070"/></g>
+  <text x="600" y="1402" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#111" letter-spacing="5">SIMPLE · FRESH · MADE TODAY</text>
+</svg>

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233377159_s01",
+    "clip_audio": "audio_split/preview-1791233377159/preview-1791233377159_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "One of the vans is parked near a stop sign.",
+    "start_sec": 7.24,
+    "end_sec": 9.6,
+    "duration_sec": 2.36,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233377159_s02",
+    "clip_audio": "audio_split/preview-1791233377159/preview-1791233377159_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Some crates are placed beside a fence.",
+    "start_sec": 11.28,
+    "end_sec": 13.3,
+    "duration_sec": 2.02,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233377159_s03",
+    "clip_audio": "audio_split/preview-1791233377159/preview-1791233377159_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Some benches are being painted.",
+    "start_sec": 15.21,
+    "end_sec": 16.6,
+    "duration_sec": 1.39,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233377159_s04",
+    "clip_audio": "audio_split/preview-1791233377159/preview-1791233377159_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "A ladder is near a doorway.",
+    "start_sec": 18.44,
+    "end_sec": 19.86,
+    "duration_sec": 1.42,
+    "text_source": "script_excel"
+  }
+]

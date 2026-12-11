@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255952825_s01",
+    "clip_audio": "audio_split/preview-1793255952825/preview-1793255952825_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Q26: You'll rent a cabin for your summer break, won't you?",
+    "start_sec": 2.28,
+    "end_sec": 4.66,
+    "duration_sec": 2.38,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255952825_s02",
+    "clip_audio": "audio_split/preview-1793255952825/preview-1793255952825_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Yes, one near the lake.",
+    "start_sec": 6.22,
+    "end_sec": 7.96,
+    "duration_sec": 1.74,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255952825_s03",
+    "clip_audio": "audio_split/preview-1793255952825/preview-1793255952825_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The cabs are waiting outside.",
+    "start_sec": 10.21,
+    "end_sec": 11.72,
+    "duration_sec": 1.51,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255952825_s04",
+    "clip_audio": "audio_split/preview-1793255952825/preview-1793255952825_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "No, he drives a van.",
+    "start_sec": 13.95,
+    "end_sec": 15.51,
+    "duration_sec": 1.56,
+    "text_source": "script_excel"
+  }
+]

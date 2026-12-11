@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233527593_s01",
+    "clip_audio": "audio_split/preview-1791233527593/preview-1791233527593_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Our store's running a special promotion today, isn't it?",
+    "start_sec": 1.98,
+    "end_sec": 4.8,
+    "duration_sec": 2.82,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233527593_s02",
+    "clip_audio": "audio_split/preview-1791233527593/preview-1791233527593_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Sure, you can borrow my calculator.",
+    "start_sec": 6.34,
+    "end_sec": 8.52,
+    "duration_sec": 2.18,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233527593_s03",
+    "clip_audio": "audio_split/preview-1791233527593/preview-1791233527593_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I really enjoyed that promotion.",
+    "start_sec": 10.8,
+    "end_sec": 12.3,
+    "duration_sec": 1.5,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233527593_s04",
+    "clip_audio": "audio_split/preview-1791233527593/preview-1791233527593_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "It's only for select items.",
+    "start_sec": 14.69,
+    "end_sec": 16.11,
+    "duration_sec": 1.42,
+    "text_source": "script_excel"
+  }
+]

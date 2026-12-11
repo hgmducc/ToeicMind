@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791225787711_s01",
+    "clip_audio": "audio_split/preview-1791225787711/preview-1791225787711_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Some people are sitting near an office building entrance.",
+    "start_sec": 7.26,
+    "end_sec": 9.99,
+    "duration_sec": 2.73,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791225787711_s02",
+    "clip_audio": "audio_split/preview-1791225787711/preview-1791225787711_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Some people are typing on a computer.",
+    "start_sec": 11.71,
+    "end_sec": 13.63,
+    "duration_sec": 1.92,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791225787711_s03",
+    "clip_audio": "audio_split/preview-1791225787711/preview-1791225787711_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Some people are cleaning a whiteboard.",
+    "start_sec": 15.62,
+    "end_sec": 17.41,
+    "duration_sec": 1.79,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791225787711_s04",
+    "clip_audio": "audio_split/preview-1791225787711/preview-1791225787711_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "Some people are examining a printed document.",
+    "start_sec": 19.21,
+    "end_sec": 21.57,
+    "duration_sec": 2.36,
+    "text_source": "option_labels"
+  }
+]

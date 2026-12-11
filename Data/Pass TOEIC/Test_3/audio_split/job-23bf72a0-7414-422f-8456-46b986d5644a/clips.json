@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-23bf72a0-7414-422f-8456-46b986d5644a_s01",
+    "clip_audio": "audio_split/job-23bf72a0-7414-422f-8456-46b986d5644a/job-23bf72a0-7414-422f-8456-46b986d5644a_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Hi, Nadia. I was going over last week's orders, and I noticed that many guests had our chocolate cookies with their coffee. Yeah.",
+    "start_sec": 5.44,
+    "end_sec": 13.34,
+    "duration_sec": 7.9,
+    "text_source": "whisper"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-23bf72a0-7414-422f-8456-46b986d5644a_s02",
+    "clip_audio": "audio_split/job-23bf72a0-7414-422f-8456-46b986d5644a/job-23bf72a0-7414-422f-8456-46b986d5644a_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "They've become a real favorite with our regulars.",
+    "start_sec": 14.15,
+    "end_sec": 16.72,
+    "duration_sec": 2.57,
+    "text_source": "whisper"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-23bf72a0-7414-422f-8456-46b986d5644a_s03",
+    "clip_audio": "audio_split/job-23bf72a0-7414-422f-8456-46b986d5644a/job-23bf72a0-7414-422f-8456-46b986d5644a_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "In fact, I'd like to add them to the lunch menu permanently.",
+    "start_sec": 17.34,
+    "end_sec": 21.0,
+    "duration_sec": 3.66,
+    "text_source": "whisper"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-23bf72a0-7414-422f-8456-46b986d5644a_s04",
+    "clip_audio": "audio_split/job-23bf72a0-7414-422f-8456-46b986d5644a/job-23bf72a0-7414-422f-8456-46b986d5644a_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Good idea. Chocolate prices change a lot in winter, though, so let's keep that in mind when we decide what to charge for a box.",
+    "start_sec": 21.83,
+    "end_sec": 28.78,
+    "duration_sec": 6.95,
+    "text_source": "whisper"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-23bf72a0-7414-422f-8456-46b986d5644a_s05",
+    "clip_audio": "audio_split/job-23bf72a0-7414-422f-8456-46b986d5644a/job-23bf72a0-7414-422f-8456-46b986d5644a_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I'll get in touch with our supplier too.",
+    "start_sec": 30.51,
+    "end_sec": 32.6,
+    "duration_sec": 2.09,
+    "text_source": "whisper"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-23bf72a0-7414-422f-8456-46b986d5644a_s06",
+    "clip_audio": "audio_split/job-23bf72a0-7414-422f-8456-46b986d5644a/job-23bf72a0-7414-422f-8456-46b986d5644a_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "We have to be sure they can send us enough ingredients each week.",
+    "start_sec": 33.36,
+    "end_sec": 36.88,
+    "duration_sec": 3.52,
+    "text_source": "whisper"
+  }
+]

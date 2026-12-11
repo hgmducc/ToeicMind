@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-7fd9de5d-d33b-4ea3-9932-f02cdc7910d6_s01",
+    "clip_audio": "audio_split/job-7fd9de5d-d33b-4ea3-9932-f02cdc7910d6/job-7fd9de5d-d33b-4ea3-9932-f02cdc7910d6_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Welcome. I'm delighted to be leading another outdoor workshop at Marlin Point, a wildlife reserve beside the lake.",
+    "start_sec": 5.28,
+    "end_sec": 13.68,
+    "duration_sec": 8.4,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-7fd9de5d-d33b-4ea3-9932-f02cdc7910d6_s02",
+    "clip_audio": "audio_split/job-7fd9de5d-d33b-4ea3-9932-f02cdc7910d6/job-7fd9de5d-d33b-4ea3-9932-f02cdc7910d6_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "The photographs that participants captured here last spring were remarkable—there's nothing like calm water for clear reflections.",
+    "start_sec": 14.65,
+    "end_sec": 22.32,
+    "duration_sec": 7.67,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-7fd9de5d-d33b-4ea3-9932-f02cdc7910d6_s03",
+    "clip_audio": "audio_split/job-7fd9de5d-d33b-4ea3-9932-f02cdc7910d6/job-7fd9de5d-d33b-4ea3-9932-f02cdc7910d6_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Now, remember that your registration fee does include hot tea and coffee at the boathouse.",
+    "start_sec": 23.32,
+    "end_sec": 28.74,
+    "duration_sec": 5.42,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-7fd9de5d-d33b-4ea3-9932-f02cdc7910d6_s04",
+    "clip_audio": "audio_split/job-7fd9de5d-d33b-4ea3-9932-f02cdc7910d6/job-7fd9de5d-d33b-4ea3-9932-f02cdc7910d6_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "And I see you've all found spots along the shore with your own cameras and tripods.",
+    "start_sec": 28.74,
+    "end_sec": 34.06,
+    "duration_sec": 5.32,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-7fd9de5d-d33b-4ea3-9932-f02cdc7910d6_s05",
+    "clip_audio": "audio_split/job-7fd9de5d-d33b-4ea3-9932-f02cdc7910d6/job-7fd9de5d-d33b-4ea3-9932-f02cdc7910d6_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "That's perfect, since we don't supply any equipment.",
+    "start_sec": 34.79,
+    "end_sec": 38.12,
+    "duration_sec": 3.33,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-7fd9de5d-d33b-4ea3-9932-f02cdc7910d6_s06",
+    "clip_audio": "audio_split/job-7fd9de5d-d33b-4ea3-9932-f02cdc7910d6/job-7fd9de5d-d33b-4ea3-9932-f02cdc7910d6_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Before we get started, let's move down to the far end of the dock, where the light is better for photographs.",
+    "start_sec": 39.32,
+    "end_sec": 45.88,
+    "duration_sec": 6.56,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-87417fcb-976a-49f9-b7da-b33e96a93898_s01",
+    "clip_audio": "audio_split/job-87417fcb-976a-49f9-b7da-b33e96a93898/job-87417fcb-976a-49f9-b7da-b33e96a93898_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "OK, everyone, let's go over last month's sales numbers for our appliance stores.",
+    "start_sec": 6.15,
+    "end_sec": 11.26,
+    "duration_sec": 5.11,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-87417fcb-976a-49f9-b7da-b33e96a93898_s02",
+    "clip_audio": "audio_split/job-87417fcb-976a-49f9-b7da-b33e96a93898/job-87417fcb-976a-49f9-b7da-b33e96a93898_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Unfortunately, fewer customers are buying refrigerators and washing machines.",
+    "start_sec": 11.68,
+    "end_sec": 16.56,
+    "duration_sec": 4.88,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-87417fcb-976a-49f9-b7da-b33e96a93898_s03",
+    "clip_audio": "audio_split/job-87417fcb-976a-49f9-b7da-b33e96a93898/job-87417fcb-976a-49f9-b7da-b33e96a93898_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Our director has proposed offering a home installation service to bring in more buyers.",
+    "start_sec": 16.78,
+    "end_sec": 22.0,
+    "duration_sec": 5.22,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-87417fcb-976a-49f9-b7da-b33e96a93898_s04",
+    "clip_audio": "audio_split/job-87417fcb-976a-49f9-b7da-b33e96a93898/job-87417fcb-976a-49f9-b7da-b33e96a93898_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "And that's something our customers keep asking for.",
+    "start_sec": 22.0,
+    "end_sec": 25.0,
+    "duration_sec": 3.0,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-87417fcb-976a-49f9-b7da-b33e96a93898_s05",
+    "clip_audio": "audio_split/job-87417fcb-976a-49f9-b7da-b33e96a93898/job-87417fcb-976a-49f9-b7da-b33e96a93898_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "You can expect more details at a future meeting.",
+    "start_sec": 25.22,
+    "end_sec": 28.22,
+    "duration_sec": 3.0,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-87417fcb-976a-49f9-b7da-b33e96a93898_s06",
+    "clip_audio": "audio_split/job-87417fcb-976a-49f9-b7da-b33e96a93898/job-87417fcb-976a-49f9-b7da-b33e96a93898_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Next on the agenda, Devi will explain the new scheduling software we'll be using for home visits.",
+    "start_sec": 28.68,
+    "end_sec": 34.98,
+    "duration_sec": 6.3,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234202504_s01",
+    "clip_audio": "audio_split/preview-1791234202504/preview-1791234202504_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Who will select the prospective candidates?",
+    "start_sec": 2.23,
+    "end_sec": 4.38,
+    "duration_sec": 2.15,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234202504_s02",
+    "clip_audio": "audio_split/preview-1791234202504/preview-1791234202504_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The committee will announce that tomorrow.",
+    "start_sec": 6.01,
+    "end_sec": 7.94,
+    "duration_sec": 1.93,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234202504_s03",
+    "clip_audio": "audio_split/preview-1791234202504/preview-1791234202504_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "She'd like some hot coffee.",
+    "start_sec": 10.2,
+    "end_sec": 11.43,
+    "duration_sec": 1.23,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234202504_s04",
+    "clip_audio": "audio_split/preview-1791234202504/preview-1791234202504_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "The printer should be near the desk.",
+    "start_sec": 13.76,
+    "end_sec": 15.23,
+    "duration_sec": 1.47,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233483014_s01",
+    "clip_audio": "audio_split/preview-1791233483014/preview-1791233483014_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "The flower shop is still selling red roses, isn't it?",
+    "start_sec": 2.21,
+    "end_sec": 5.2,
+    "duration_sec": 2.99,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233483014_s02",
+    "clip_audio": "audio_split/preview-1791233483014/preview-1791233483014_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "No, I don't need any help.",
+    "start_sec": 6.69,
+    "end_sec": 8.22,
+    "duration_sec": 1.53,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233483014_s03",
+    "clip_audio": "audio_split/preview-1791233483014/preview-1791233483014_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "There's a seating area by the lobby.",
+    "start_sec": 10.27,
+    "end_sec": 11.91,
+    "duration_sec": 1.64,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233483014_s04",
+    "clip_audio": "audio_split/preview-1791233483014/preview-1791233483014_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, I picked up some earlier today.",
+    "start_sec": 14.09,
+    "end_sec": 16.35,
+    "duration_sec": 2.26,
+    "text_source": "script_excel"
+  }
+]

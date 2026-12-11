@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234137575_s01",
+    "clip_audio": "audio_split/preview-1791234137575/preview-1791234137575_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "When was the last time you visited the Sydney branch for business?",
+    "start_sec": 2.08,
+    "end_sec": 5.06,
+    "duration_sec": 2.98,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234137575_s02",
+    "clip_audio": "audio_split/preview-1791234137575/preview-1791234137575_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Nearly two years ago.",
+    "start_sec": 6.75,
+    "end_sec": 8.02,
+    "duration_sec": 1.27,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234137575_s03",
+    "clip_audio": "audio_split/preview-1791234137575/preview-1791234137575_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I always pack my laptop.",
+    "start_sec": 10.13,
+    "end_sec": 11.33,
+    "duration_sec": 1.2,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234137575_s04",
+    "clip_audio": "audio_split/preview-1791234137575/preview-1791234137575_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "The cafeteria serves hot soup.",
+    "start_sec": 13.68,
+    "end_sec": 15.47,
+    "duration_sec": 1.79,
+    "text_source": "script_excel"
+  }
+]

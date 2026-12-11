@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791226270514_s01",
+    "clip_audio": "audio_split/preview-1791226270514/preview-1791226270514_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Do you deliver these packages locally or to other cities?",
+    "start_sec": 2.19,
+    "end_sec": 5.34,
+    "duration_sec": 3.15,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791226270514_s02",
+    "clip_audio": "audio_split/preview-1791226270514/preview-1791226270514_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "For about five boxes.",
+    "start_sec": 7.1,
+    "end_sec": 8.32,
+    "duration_sec": 1.22,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791226270514_s03",
+    "clip_audio": "audio_split/preview-1791226270514/preview-1791226270514_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The new product catalogue.",
+    "start_sec": 10.58,
+    "end_sec": 11.68,
+    "duration_sec": 1.1,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791226270514_s04",
+    "clip_audio": "audio_split/preview-1791226270514/preview-1791226270514_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Mostly locally.",
+    "start_sec": 14.1,
+    "end_sec": 14.96,
+    "duration_sec": 0.86,
+    "text_source": "script_excel"
+  }
+]

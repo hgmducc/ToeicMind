@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234172730_s01",
+    "clip_audio": "audio_split/preview-1791234172730/preview-1791234172730_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Isn't the budget committee meeting today?",
+    "start_sec": 2.08,
+    "end_sec": 3.86,
+    "duration_sec": 1.78,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234172730_s02",
+    "clip_audio": "audio_split/preview-1791234172730/preview-1791234172730_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Thanks, but I'd prefer to walk.",
+    "start_sec": 5.61,
+    "end_sec": 7.58,
+    "duration_sec": 1.97,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234172730_s03",
+    "clip_audio": "audio_split/preview-1791234172730/preview-1791234172730_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The division manager leads that team.",
+    "start_sec": 9.63,
+    "end_sec": 11.87,
+    "duration_sec": 2.24,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234172730_s04",
+    "clip_audio": "audio_split/preview-1791234172730/preview-1791234172730_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Did you receive the updated schedule?",
+    "start_sec": 14.07,
+    "end_sec": 15.99,
+    "duration_sec": 1.92,
+    "text_source": "script_excel"
+  }
+]

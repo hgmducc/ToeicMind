@@ -1,0 +1,67 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-1e7123c6-7e98-4e47-ae6a-9a4183b43e2a_s01",
+    "clip_audio": "audio_split/job-1e7123c6-7e98-4e47-ae6a-9a4183b43e2a/job-1e7123c6-7e98-4e47-ae6a-9a4183b43e2a_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "In today's meeting, we'll review where we stand in the software development process for Greenmart Stores.",
+    "start_sec": 7.32,
+    "end_sec": 13.38,
+    "duration_sec": 6.06,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-1e7123c6-7e98-4e47-ae6a-9a4183b43e2a_s02",
+    "clip_audio": "audio_split/job-1e7123c6-7e98-4e47-ae6a-9a4183b43e2a/job-1e7123c6-7e98-4e47-ae6a-9a4183b43e2a_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Careful user research will help us build a shopping app that shoppers actually enjoy.",
+    "start_sec": 14.16,
+    "end_sec": 19.46,
+    "duration_sec": 5.3,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-1e7123c6-7e98-4e47-ae6a-9a4183b43e2a_s03",
+    "clip_audio": "audio_split/job-1e7123c6-7e98-4e47-ae6a-9a4183b43e2a/job-1e7123c6-7e98-4e47-ae6a-9a4183b43e2a_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Priya will start by telling us about her research into Greenmart's regular shoppers.",
+    "start_sec": 19.98,
+    "end_sec": 25.36,
+    "duration_sec": 5.38,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-1e7123c6-7e98-4e47-ae6a-9a4183b43e2a_s04",
+    "clip_audio": "audio_split/job-1e7123c6-7e98-4e47-ae6a-9a4183b43e2a/job-1e7123c6-7e98-4e47-ae6a-9a4183b43e2a_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Which items do they buy most often, and how quickly do they want them delivered?",
+    "start_sec": 25.88,
+    "end_sec": 30.86,
+    "duration_sec": 4.98,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-1e7123c6-7e98-4e47-ae6a-9a4183b43e2a_s05",
+    "clip_audio": "audio_split/job-1e7123c6-7e98-4e47-ae6a-9a4183b43e2a/job-1e7123c6-7e98-4e47-ae6a-9a4183b43e2a_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "But before Priya begins her presentation, let me remind you that the office will close at four o'clock on Fridays from June, so we'll be moving our weekly meeting to Friday mornings.",
+    "start_sec": 31.77,
+    "end_sec": 43.2,
+    "duration_sec": 11.43,
+    "text_source": "script_excel"
+  }
+]

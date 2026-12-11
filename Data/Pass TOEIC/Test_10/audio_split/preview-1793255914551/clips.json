@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255914551_s01",
+    "clip_audio": "audio_split/preview-1793255914551/preview-1793255914551_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Isn't the library's new wing finished yet?",
+    "start_sec": 2.07,
+    "end_sec": 4.2,
+    "duration_sec": 2.13,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255914551_s02",
+    "clip_audio": "audio_split/preview-1793255914551/preview-1793255914551_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "We had a book sale there yesterday.",
+    "start_sec": 5.83,
+    "end_sec": 7.34,
+    "duration_sec": 1.51,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255914551_s03",
+    "clip_audio": "audio_split/preview-1793255914551/preview-1793255914551_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The phone didn't ring.",
+    "start_sec": 9.54,
+    "end_sec": 10.56,
+    "duration_sec": 1.02,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255914551_s04",
+    "clip_audio": "audio_split/preview-1793255914551/preview-1793255914551_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, she reads a lot of history books.",
+    "start_sec": 12.75,
+    "end_sec": 14.73,
+    "duration_sec": 1.98,
+    "text_source": "script_excel"
+  }
+]

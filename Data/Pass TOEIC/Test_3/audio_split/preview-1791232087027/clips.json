@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791232087027_s01",
+    "clip_audio": "audio_split/preview-1791232087027/preview-1791232087027_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 10. Who can fix the printer issue?",
+    "start_sec": 0.0,
+    "end_sec": 3.2,
+    "duration_sec": 3.2,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791232087027_s02",
+    "clip_audio": "audio_split/preview-1791232087027/preview-1791232087027_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "I use that printer quite often.",
+    "start_sec": 4.85,
+    "end_sec": 6.46,
+    "duration_sec": 1.61,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791232087027_s03",
+    "clip_audio": "audio_split/preview-1791232087027/preview-1791232087027_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Mark said he could handle it.",
+    "start_sec": 8.66,
+    "end_sec": 9.88,
+    "duration_sec": 1.22,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791232087027_s04",
+    "clip_audio": "audio_split/preview-1791232087027/preview-1791232087027_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "The back door's always locked.",
+    "start_sec": 11.98,
+    "end_sec": 13.62,
+    "duration_sec": 1.64,
+    "text_source": "script_excel"
+  }
+]

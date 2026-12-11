@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233424587_s01",
+    "clip_audio": "audio_split/preview-1791233424587/preview-1791233424587_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Who can I speak to about extending my stay at the Oakwood Hotel?",
+    "start_sec": 2.24,
+    "end_sec": 5.6,
+    "duration_sec": 3.36,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233424587_s02",
+    "clip_audio": "audio_split/preview-1791233424587/preview-1791233424587_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "A standard cancellation fee.",
+    "start_sec": 6.43,
+    "end_sec": 8.9,
+    "duration_sec": 2.47,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233424587_s03",
+    "clip_audio": "audio_split/preview-1791233424587/preview-1791233424587_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The new reservation system.",
+    "start_sec": 11.16,
+    "end_sec": 12.52,
+    "duration_sec": 1.36,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233424587_s04",
+    "clip_audio": "audio_split/preview-1791233424587/preview-1791233424587_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "The manager can assist you with that request.",
+    "start_sec": 14.81,
+    "end_sec": 16.88,
+    "duration_sec": 2.07,
+    "text_source": "script_excel"
+  }
+]

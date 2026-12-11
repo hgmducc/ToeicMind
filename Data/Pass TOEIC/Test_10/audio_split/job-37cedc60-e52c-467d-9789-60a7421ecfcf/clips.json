@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-37cedc60-e52c-467d-9789-60a7421ecfcf_s01",
+    "clip_audio": "audio_split/job-37cedc60-e52c-467d-9789-60a7421ecfcf/job-37cedc60-e52c-467d-9789-60a7421ecfcf_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Let's spend a few minutes going over the blood pressure monitors we've just installed in our exam rooms.",
+    "start_sec": 5.6,
+    "end_sec": 11.06,
+    "duration_sec": 5.46,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-37cedc60-e52c-467d-9789-60a7421ecfcf_s02",
+    "clip_audio": "audio_split/job-37cedc60-e52c-467d-9789-60a7421ecfcf/job-37cedc60-e52c-467d-9789-60a7421ecfcf_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Each monitor takes a series of readings, and then it displays the average on the screen.",
+    "start_sec": 11.85,
+    "end_sec": 16.92,
+    "duration_sec": 5.07,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-37cedc60-e52c-467d-9789-60a7421ecfcf_s03",
+    "clip_audio": "audio_split/job-37cedc60-e52c-467d-9789-60a7421ecfcf/job-37cedc60-e52c-467d-9789-60a7421ecfcf_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Before you begin, the patient's arm should rest on a table, level with the heart, and both feet should be flat on the floor.",
+    "start_sec": 17.81,
+    "end_sec": 25.78,
+    "duration_sec": 7.97,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-37cedc60-e52c-467d-9789-60a7421ecfcf_s04",
+    "clip_audio": "audio_split/job-37cedc60-e52c-467d-9789-60a7421ecfcf/job-37cedc60-e52c-467d-9789-60a7421ecfcf_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Also, the cuff should always go on bare skin, never over a sleeve.",
+    "start_sec": 25.78,
+    "end_sec": 31.78,
+    "duration_sec": 6.0,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-37cedc60-e52c-467d-9789-60a7421ecfcf_s05",
+    "clip_audio": "audio_split/job-37cedc60-e52c-467d-9789-60a7421ecfcf/job-37cedc60-e52c-467d-9789-60a7421ecfcf_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I realise that's quite a bit to remember on a busy morning.",
+    "start_sec": 32.95,
+    "end_sec": 36.28,
+    "duration_sec": 3.33,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-37cedc60-e52c-467d-9789-60a7421ecfcf_s06",
+    "clip_audio": "audio_split/job-37cedc60-e52c-467d-9789-60a7421ecfcf/job-37cedc60-e52c-467d-9789-60a7421ecfcf_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "But there's a card with all of these steps hanging beside every monitor.",
+    "start_sec": 37.26,
+    "end_sec": 41.5,
+    "duration_sec": 4.24,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-37cedc60-e52c-467d-9789-60a7421ecfcf_s07",
+    "clip_audio": "audio_split/job-37cedc60-e52c-467d-9789-60a7421ecfcf/job-37cedc60-e52c-467d-9789-60a7421ecfcf_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Right, let's split into pairs and practise taking readings on each other.",
+    "start_sec": 42.6,
+    "end_sec": 47.3,
+    "duration_sec": 4.7,
+    "text_source": "script_excel"
+  }
+]

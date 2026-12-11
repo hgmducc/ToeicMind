@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754_s01",
+    "clip_audio": "audio_split/job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754/job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Are the plants in your office looking tired and dusty?",
+    "start_sec": 5.66,
+    "end_sec": 8.46,
+    "duration_sec": 2.8,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754_s02",
+    "clip_audio": "audio_split/job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754/job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Verdell Plant Care can help.",
+    "start_sec": 9.22,
+    "end_sec": 11.06,
+    "duration_sec": 1.84,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754_s03",
+    "clip_audio": "audio_split/job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754/job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Healthy plants make any office brighter and more pleasant, and they can even help your staff feel more relaxed.",
+    "start_sec": 11.58,
+    "end_sec": 18.12,
+    "duration_sec": 6.54,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754_s04",
+    "clip_audio": "audio_split/job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754/job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Our trained gardeners stop by your workplace weekly to water, clean, and trim your plants, so they always look their best.",
+    "start_sec": 18.85,
+    "end_sec": 26.78,
+    "duration_sec": 7.93,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754_s05",
+    "clip_audio": "audio_split/job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754/job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "And unlike other plant services, we'll replace any plant that doesn't recover, free of charge.",
+    "start_sec": 26.78,
+    "end_sec": 33.86,
+    "duration_sec": 7.08,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754_s06",
+    "clip_audio": "audio_split/job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754/job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Sign up before the end of June, and you won't pay anything for your first four visits.",
+    "start_sec": 34.62,
+    "end_sec": 39.94,
+    "duration_sec": 5.32,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754_s07",
+    "clip_audio": "audio_split/job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754/job-97aa466a-3f4e-4c28-b5d3-3d53a5ca1754_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Book a consultation online at a time that suits you, and an expert will come and look at your space.",
+    "start_sec": 40.87,
+    "end_sec": 46.96,
+    "duration_sec": 6.09,
+    "text_source": "script_excel"
+  }
+]

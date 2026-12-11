@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233466219_s01",
+    "clip_audio": "audio_split/preview-1791233466219/preview-1791233466219_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Isn't the project proposal due today?",
+    "start_sec": 2.06,
+    "end_sec": 4.04,
+    "duration_sec": 1.98,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233466219_s02",
+    "clip_audio": "audio_split/preview-1791233466219/preview-1791233466219_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Here's the brochure for the new printer.",
+    "start_sec": 5.72,
+    "end_sec": 7.44,
+    "duration_sec": 1.72,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233466219_s03",
+    "clip_audio": "audio_split/preview-1791233466219/preview-1791233466219_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "No, it's due next Friday.",
+    "start_sec": 9.53,
+    "end_sec": 11.11,
+    "duration_sec": 1.58,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233466219_s04",
+    "clip_audio": "audio_split/preview-1791233466219/preview-1791233466219_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "The copy room is on the second floor.",
+    "start_sec": 13.48,
+    "end_sec": 15.18,
+    "duration_sec": 1.7,
+    "text_source": "script_excel"
+  }
+]

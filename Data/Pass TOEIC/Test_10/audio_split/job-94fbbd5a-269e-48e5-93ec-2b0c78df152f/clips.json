@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-94fbbd5a-269e-48e5-93ec-2b0c78df152f_s01",
+    "clip_audio": "audio_split/job-94fbbd5a-269e-48e5-93ec-2b0c78df152f/job-94fbbd5a-269e-48e5-93ec-2b0c78df152f_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "This is Business Notes, our weekly look at the local companies that make our area special.",
+    "start_sec": 5.92,
+    "end_sec": 11.18,
+    "duration_sec": 5.26,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-94fbbd5a-269e-48e5-93ec-2b0c78df152f_s02",
+    "clip_audio": "audio_split/job-94fbbd5a-269e-48e5-93ec-2b0c78df152f/job-94fbbd5a-269e-48e5-93ec-2b0c78df152f_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Today's story is about Dalvenco Maps, a family business that draws maps of our city by hand.",
+    "start_sec": 12.27,
+    "end_sec": 18.8,
+    "duration_sec": 6.53,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-94fbbd5a-269e-48e5-93ec-2b0c78df152f_s03",
+    "clip_audio": "audio_split/job-94fbbd5a-269e-48e5-93ec-2b0c78df152f/job-94fbbd5a-269e-48e5-93ec-2b0c78df152f_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "For many years, the maps sold slowly in just a few bookshops in the town centre.",
+    "start_sec": 19.66,
+    "end_sec": 24.72,
+    "duration_sec": 5.06,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-94fbbd5a-269e-48e5-93ec-2b0c78df152f_s04",
+    "clip_audio": "audio_split/job-94fbbd5a-269e-48e5-93ec-2b0c78df152f/job-94fbbd5a-269e-48e5-93ec-2b0c78df152f_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "But last summer, visitors began posting photos of the maps online, and since then, orders have tripled.",
+    "start_sec": 24.72,
+    "end_sec": 32.74,
+    "duration_sec": 8.02,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-94fbbd5a-269e-48e5-93ec-2b0c78df152f_s05",
+    "clip_audio": "audio_split/job-94fbbd5a-269e-48e5-93ec-2b0c78df152f/job-94fbbd5a-269e-48e5-93ec-2b0c78df152f_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "The family has now printed its most popular map on tea towels, and you can find them in the gift shop at the town hall.",
+    "start_sec": 33.67,
+    "end_sec": 41.28,
+    "duration_sec": 7.61,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-94fbbd5a-269e-48e5-93ec-2b0c78df152f_s06",
+    "clip_audio": "audio_split/job-94fbbd5a-269e-48e5-93ec-2b0c78df152f/job-94fbbd5a-269e-48e5-93ec-2b0c78df152f_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "After the traffic report, I'll be talking with the owner, Ms. Beekman, about how she and her brothers got started.",
+    "start_sec": 42.26,
+    "end_sec": 49.22,
+    "duration_sec": 6.96,
+    "text_source": "script_excel"
+  }
+]

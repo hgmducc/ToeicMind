@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234072356_s01",
+    "clip_audio": "audio_split/preview-1791234072356/preview-1791234072356_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Some large cushions are piled on a stool.",
+    "start_sec": 7.26,
+    "end_sec": 9.64,
+    "duration_sec": 2.38,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234072356_s02",
+    "clip_audio": "audio_split/preview-1791234072356/preview-1791234072356_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Some metal chairs are placed around a table.",
+    "start_sec": 11.38,
+    "end_sec": 13.9,
+    "duration_sec": 2.52,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234072356_s03",
+    "clip_audio": "audio_split/preview-1791234072356/preview-1791234072356_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "There are lamps lighting a display shelf.",
+    "start_sec": 15.9,
+    "end_sec": 18.08,
+    "duration_sec": 2.18,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234072356_s04",
+    "clip_audio": "audio_split/preview-1791234072356/preview-1791234072356_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "There are blinds covering a doorway.",
+    "start_sec": 19.99,
+    "end_sec": 21.74,
+    "duration_sec": 1.75,
+    "text_source": "script_excel"
+  }
+]

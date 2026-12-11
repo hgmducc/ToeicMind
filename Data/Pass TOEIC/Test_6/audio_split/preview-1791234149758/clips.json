@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234149758_s01",
+    "clip_audio": "audio_split/preview-1791234149758/preview-1791234149758_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Where should I pick up my visitor badge?",
+    "start_sec": 2.06,
+    "end_sec": 3.9,
+    "duration_sec": 1.84,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234149758_s02",
+    "clip_audio": "audio_split/preview-1791234149758/preview-1791234149758_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "I submitted the online request yesterday.",
+    "start_sec": 5.54,
+    "end_sec": 7.9,
+    "duration_sec": 2.36,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234149758_s03",
+    "clip_audio": "audio_split/preview-1791234149758/preview-1791234149758_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "About thirty copies twice a month.",
+    "start_sec": 10.11,
+    "end_sec": 12.19,
+    "duration_sec": 2.08,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234149758_s04",
+    "clip_audio": "audio_split/preview-1791234149758/preview-1791234149758_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "There's a registration counter in the main lobby.",
+    "start_sec": 14.35,
+    "end_sec": 16.93,
+    "duration_sec": 2.58,
+    "text_source": "script_excel"
+  }
+]

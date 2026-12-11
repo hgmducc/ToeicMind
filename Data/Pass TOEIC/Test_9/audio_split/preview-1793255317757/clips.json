@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255317757_s01",
+    "clip_audio": "audio_split/preview-1793255317757/preview-1793255317757_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Nobody uses the old fax machine anymore.",
+    "start_sec": 1.73,
+    "end_sec": 4.16,
+    "duration_sec": 2.43,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255317757_s02",
+    "clip_audio": "audio_split/preview-1793255317757/preview-1793255317757_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "We could give it to a charity.",
+    "start_sec": 5.81,
+    "end_sec": 7.1,
+    "duration_sec": 1.29,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255317757_s03",
+    "clip_audio": "audio_split/preview-1793255317757/preview-1793255317757_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Mostly facts and figures.",
+    "start_sec": 9.27,
+    "end_sec": 10.93,
+    "duration_sec": 1.66,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255317757_s04",
+    "clip_audio": "audio_split/preview-1793255317757/preview-1793255317757_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "It came with a free stand.",
+    "start_sec": 13.25,
+    "end_sec": 14.37,
+    "duration_sec": 1.12,
+    "text_source": "script_excel"
+  }
+]

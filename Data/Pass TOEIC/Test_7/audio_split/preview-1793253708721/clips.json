@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793253708721_s01",
+    "clip_audio": "audio_split/preview-1793253708721/preview-1793253708721_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Why is the third floor so quiet this morning?",
+    "start_sec": 2.11,
+    "end_sec": 4.42,
+    "duration_sec": 2.31,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793253708721_s02",
+    "clip_audio": "audio_split/preview-1793253708721/preview-1793253708721_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "We're out of flour.",
+    "start_sec": 6.11,
+    "end_sec": 6.94,
+    "duration_sec": 0.83,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793253708721_s03",
+    "clip_audio": "audio_split/preview-1793253708721/preview-1793253708721_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Because the sales reps are traveling.",
+    "start_sec": 8.97,
+    "end_sec": 10.69,
+    "duration_sec": 1.72,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793253708721_s04",
+    "clip_audio": "audio_split/preview-1793253708721/preview-1793253708721_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Just off to nine.",
+    "start_sec": 12.94,
+    "end_sec": 13.86,
+    "duration_sec": 0.92,
+    "text_source": "script_excel"
+  }
+]

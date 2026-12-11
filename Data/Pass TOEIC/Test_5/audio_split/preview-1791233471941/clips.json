@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233471941_s01",
+    "clip_audio": "audio_split/preview-1791233471941/preview-1791233471941_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Would you like some assistance setting up the printer?",
+    "start_sec": 1.84,
+    "end_sec": 4.12,
+    "duration_sec": 2.28,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233471941_s02",
+    "clip_audio": "audio_split/preview-1791233471941/preview-1791233471941_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "No, I mailed the package yesterday.",
+    "start_sec": 5.81,
+    "end_sec": 7.96,
+    "duration_sec": 2.15,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233471941_s03",
+    "clip_audio": "audio_split/preview-1791233471941/preview-1791233471941_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Thanks, but I know how to handle this.",
+    "start_sec": 10.13,
+    "end_sec": 12.07,
+    "duration_sec": 1.94,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233471941_s04",
+    "clip_audio": "audio_split/preview-1791233471941/preview-1791233471941_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "He can type very accurately.",
+    "start_sec": 14.32,
+    "end_sec": 15.83,
+    "duration_sec": 1.51,
+    "text_source": "script_excel"
+  }
+]

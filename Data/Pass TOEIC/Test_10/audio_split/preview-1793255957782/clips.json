@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255957782_s01",
+    "clip_audio": "audio_split/preview-1793255957782/preview-1793255957782_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Q27: How should the sales report be formatted?",
+    "start_sec": 0.34,
+    "end_sec": 4.04,
+    "duration_sec": 3.7,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255957782_s02",
+    "clip_audio": "audio_split/preview-1793255957782/preview-1793255957782_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Those forms are all filled out.",
+    "start_sec": 5.74,
+    "end_sec": 7.64,
+    "duration_sec": 1.9,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255957782_s03",
+    "clip_audio": "audio_split/preview-1793255957782/preview-1793255957782_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "About an hour long.",
+    "start_sec": 9.7,
+    "end_sec": 10.84,
+    "duration_sec": 1.14,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255957782_s04",
+    "clip_audio": "audio_split/preview-1793255957782/preview-1793255957782_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Is it for the board or just our team?",
+    "start_sec": 13.13,
+    "end_sec": 14.99,
+    "duration_sec": 1.86,
+    "text_source": "script_excel"
+  }
+]

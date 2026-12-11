@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791231492553_s01",
+    "clip_audio": "audio_split/preview-1791231492553/preview-1791231492553_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 23. Why's the agency updating the catalog?",
+    "start_sec": 0.0,
+    "end_sec": 4.14,
+    "duration_sec": 4.14,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791231492553_s02",
+    "clip_audio": "audio_split/preview-1791231492553/preview-1791231492553_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The online version is out of date.",
+    "start_sec": 5.93,
+    "end_sec": 7.84,
+    "duration_sec": 1.91,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791231492553_s03",
+    "clip_audio": "audio_split/preview-1791231492553/preview-1791231492553_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Every two months on Thursday.",
+    "start_sec": 9.88,
+    "end_sec": 11.56,
+    "duration_sec": 1.68,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791231492553_s04",
+    "clip_audio": "audio_split/preview-1791231492553/preview-1791231492553_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "How far is the main office?",
+    "start_sec": 13.81,
+    "end_sec": 15.17,
+    "duration_sec": 1.36,
+    "text_source": "script_excel"
+  }
+]

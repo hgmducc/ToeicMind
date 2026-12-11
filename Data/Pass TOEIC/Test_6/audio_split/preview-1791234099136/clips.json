@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234099136_s01",
+    "clip_audio": "audio_split/preview-1791234099136/preview-1791234099136_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Why is the presentation at a different venue?",
+    "start_sec": 1.9,
+    "end_sec": 4.1,
+    "duration_sec": 2.2,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234099136_s02",
+    "clip_audio": "audio_split/preview-1791234099136/preview-1791234099136_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Let's print some extra copies of the agenda.",
+    "start_sec": 5.74,
+    "end_sec": 8.24,
+    "duration_sec": 2.5,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234099136_s03",
+    "clip_audio": "audio_split/preview-1791234099136/preview-1791234099136_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Because the main hall was too small.",
+    "start_sec": 10.61,
+    "end_sec": 12.49,
+    "duration_sec": 1.88,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234099136_s04",
+    "clip_audio": "audio_split/preview-1791234099136/preview-1791234099136_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, I send the weekly updates to everyone every Monday.",
+    "start_sec": 14.54,
+    "end_sec": 17.72,
+    "duration_sec": 3.18,
+    "text_source": "script_excel"
+  }
+]

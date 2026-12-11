@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233365375_s01",
+    "clip_audio": "audio_split/preview-1791233365375/preview-1791233365375_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The window of a market shop has been pushed open.",
+    "start_sec": 7.43,
+    "end_sec": 10.0,
+    "duration_sec": 2.57,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233365375_s02",
+    "clip_audio": "audio_split/preview-1791233365375/preview-1791233365375_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Customers are waiting in line at a counter.",
+    "start_sec": 11.74,
+    "end_sec": 14.06,
+    "duration_sec": 2.32,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233365375_s03",
+    "clip_audio": "audio_split/preview-1791233365375/preview-1791233365375_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "One of the visitors is putting on a scarf.",
+    "start_sec": 16.02,
+    "end_sec": 18.12,
+    "duration_sec": 2.1,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233365375_s04",
+    "clip_audio": "audio_split/preview-1791233365375/preview-1791233365375_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "Handbags are displayed outside on stands.",
+    "start_sec": 20.06,
+    "end_sec": 22.32,
+    "duration_sec": 2.26,
+    "text_source": "script_excel"
+  }
+]

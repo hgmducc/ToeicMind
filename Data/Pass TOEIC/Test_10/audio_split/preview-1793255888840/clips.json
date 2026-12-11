@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255888840_s01",
+    "clip_audio": "audio_split/preview-1793255888840/preview-1793255888840_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "How often does the company replace our laptops?",
+    "start_sec": 2.2,
+    "end_sec": 4.72,
+    "duration_sec": 2.52,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255888840_s02",
+    "clip_audio": "audio_split/preview-1793255888840/preview-1793255888840_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "I'll accompany you there.",
+    "start_sec": 6.4,
+    "end_sec": 7.62,
+    "duration_sec": 1.22,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255888840_s03",
+    "clip_audio": "audio_split/preview-1793255888840/preview-1793255888840_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "At the IT help desk.",
+    "start_sec": 9.82,
+    "end_sec": 11.14,
+    "duration_sec": 1.32,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255888840_s04",
+    "clip_audio": "audio_split/preview-1793255888840/preview-1793255888840_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Every three years.",
+    "start_sec": 13.34,
+    "end_sec": 14.36,
+    "duration_sec": 1.02,
+    "text_source": "script_excel"
+  }
+]

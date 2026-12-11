@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soạn đề thi tiếng Anh</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{--bg:#eef1f5;--pn:#fff;--ink:#16202e;--mut:#667386;--acc:#0e7490;--accl:#d9f0f5;--line:#d5dbe3;--ok:#15803d;--bad:#b91c1c;--badl:#fde8e8}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 "Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:var(--ink);color:#fff}
+#code{width:170px}
+header h1{font-size:16px;margin:0 8px 0 0}
+#stat{margin-left:auto;font-size:13px;opacity:.85}
+.btn,button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:5px 12px;border-radius:6px}
+header .btn,header button{background:var(--acc);border-color:var(--acc);color:#fff}
+header button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.wrap{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 54px)}
+#side{padding:12px;background:var(--pn);border-right:1px solid var(--line);overflow:auto;max-height:calc(100vh - 54px);position:sticky;top:54px}
+#side input{width:100%;margin-bottom:8px}
+#side h4{margin:14px 0 6px;font-size:13px}
+.gl{display:flex;flex-wrap:wrap;gap:5px}
+.gl button{padding:3px 8px;font-size:12px}
+.gl button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.gl button.bad{border-color:var(--bad);color:var(--bad)}
+.gl button.on.bad{background:var(--bad);color:#fff}
+#main{padding:16px;max-width:900px}
+.card{background:var(--pn);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:14px}
+.card h2,.card h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
+.card h3 button{margin-left:auto;color:var(--bad)}
+label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:8px 0 3px}
+input[type=text],input:not([type]),textarea,select{width:100%;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+textarea{resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr 110px 1fr;gap:10px}
+.opt{display:flex;align-items:center;gap:8px;margin:4px 0}
+.opt b{width:16px}
+.opt input[type=radio]{accent-color:var(--ok);width:18px;height:18px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+code{font-size:12px;color:var(--mut)}
+img{max-width:100%;max-height:260px;border-radius:6px;border:1px solid var(--line)}
+audio{width:100%}
+.bad{color:var(--bad)}.mut{color:var(--mut)}
+.warn{background:var(--badl);color:var(--bad);padding:3px 8px;border-radius:5px;font-size:12px;margin:0 6px 6px 0;display:inline-block}
+#pv{margin-top:6px;padding:10px;border:1px dashed var(--line);border-radius:6px;background:#fafbfc}
+details{margin-top:8px}summary{cursor:pointer;color:var(--acc);font-weight:600}
+.seg{display:grid;grid-template-columns:70px 1fr 250px;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line);font-size:13px}
+.vr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.vr .v-example_en,.vr .v-example_vi{grid-column:span 2}
+.empty{padding:60px 10px;text-align:center;color:var(--mut)}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}#side{position:static;max-height:240px}.g2{grid-template-columns:1fr 1fr}.seg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Soạn đề thi tiếng Anh</h1>
+  <label class="btn" style="margin:0;font-size:14px;color:#fff;font-weight:400">Chọn thư mục đề<input id="dir" type="file" webkitdirectory multiple hidden></label>
+  <button id="addG" disabled>Thêm nhóm câu</button>
+  <button id="chk" disabled>Kiểm tra toàn bộ</button><input id="code" placeholder="Mã đề, vd ETStest1" title="Mã đề dùng để đặt tên file media"><button id="js" disabled>Xuất JSON</button><button id="mz" disabled>Xuất media đã đặt tên</button><button id="xl" disabled>Xuất Excel</button>
+  <button id="zp" disabled>Xuất ZIP (Excel + media)</button>
+  <span id="stat">Chưa mở thư mục</span>
+</header>
+<div class="wrap">
+  <aside id="side"><input id="q" placeholder="Tìm trong đề..." type="search"><div id="gl"></div></aside>
+  <main id="main"><p class="empty">Bấm “Chọn thư mục đề” và chọn thư mục gốc chứa file .xlsx cùng các thư mục audio, image, audio_split.</p></main>
+</div>
+<script>
+let wb,Q=[],H=[],S=[],D=[],V=[],F={},U={},sel=null,dirty=0,name='de-thi';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PN={1:'Mô tả tranh',2:'Hỏi – đáp',3:'Hội thoại',4:'Bài nói ngắn',5:'Điền câu',6:'Điền đoạn văn',7:'Đọc hiểu'};
+const url=p=>F[p]?(U[p]||(U[p]=URL.createObjectURL(F[p]))):'';
+const G=()=>{const m=new Map();Q.forEach(r=>{if(!m.has(r.group_id))m.set(r.group_id,[]);m.get(r.group_id).push(r)});return m};
+const blank=()=>Object.fromEntries(H.map(h=>[h,null]));
+
+function issues(r,head){
+  const e=[],n=r.part==2?'abc':'abcd';
+  if(!r.correct_answer)e.push('Chưa chọn đáp án đúng');
+  else if(!r['option_'+String(r.correct_answer).toLowerCase()])e.push('Đáp án đúng trỏ tới lựa chọn trống');
+  n.split('').forEach(c=>{if(!r['option_'+c])e.push('Thiếu option_'+c)});
+  if([2,3,4,5,7].includes(+r.part)&&!r.question)e.push('Thiếu nội dung câu hỏi');
+  if(head){
+    if(r.section==='listening'&&!r.audio)e.push('Thiếu audio');
+    if(r.audio&&!F[r.audio])e.push('Không thấy file '+r.audio);
+    if(r.image&&!F[r.image])e.push('Không thấy file '+r.image);
+    if(r.part==1&&!r.image)e.push('Part 1 thiếu hình');
+    if(r.part>=6&&!r.passage_text)e.push('Thiếu đoạn văn');
+  }
+  const m=pe(r),ks=KS(r);
+  if(r.correct_answer&&!ks.includes(r.correct_answer))e.push('Đáp án đúng không hợp lệ: '+r.correct_answer);
+  if(![1,2,3,4].includes(+r.level))e.push('Level phải từ 1 đến 4');
+  if((r.part<=4)!==(r.section==='listening'))e.push('Section không khớp Part');
+  if(r.option_explanations){
+    ks.forEach(k=>{if(!m[k])e.push('Giải thích đáp án '+k+' thiếu hoặc sai định dạng "X: ... — Đúng/Sai. ..."')});
+    const ca=r.correct_answer;
+    if(m[ca]&&!m[ca].ok)e.push(`Đáp án đúng là ${ca} nhưng giải thích ghi ${ca} là Sai`);
+    ks.forEach(k=>{if(k!==ca&&m[k]&&m[k].ok)e.push(`Đáp án đúng là ${ca} nhưng giải thích ghi ${k} là Đúng`)});
+  }else e.push('Thiếu giải thích từng đáp án');
+  const mm=String(r.explanation||'').match(/(?:[Cc]họn(?: đáp án)?|[Đđ]áp án)\s*\(?([A-D])\)?(?![\wÀ-ỹ])/);
+  if(mm&&mm[1]!==r.correct_answer)e.push('Giải thích nhắc đáp án '+mm[1]+' khác đáp án '+r.correct_answer);
+  if(r.part<=2&&r.script_en)ks.forEach(k=>{const o=r['option_'+k.toLowerCase()];if(o&&!r.script_en.includes(o))e.push('Script không chứa option '+k)});
+  if(head&&r.part==6)G().get(r.group_id).forEach(x=>{if(!new RegExp('_+\\s*'+x.question_no+'\\s*_+').test(r.passage_html||'')&&!String(r.passage_text||'').includes('('+x.question_no+')'))e.push('Đoạn văn thiếu chỗ trống '+x.question_no)});
+  V.forEach(v=>{
+    if(v._q!==r)return;
+    if(!v.base||!v.meaning_base||!v.term)e.push('Từ vựng thiếu base/nghĩa/term: '+(v.base||'?'));
+    else{
+      if(v.cefr&&!/^[ABC][12]$/.test(v.cefr))e.push('CEFR sai ở từ '+v.base);
+    }
+  });
+  return e;
+}
+
+$('#dir').onchange=async e=>{
+  const fs=[...e.target.files];F={};U={};let xf=null;
+  fs.forEach(f=>{
+    const p=f.webkitRelativePath.split('/').slice(1).join('/');
+    if(/\.xlsx$/i.test(p)&&!p.includes('/')&&!/^~\$/.test(p)){if(!xf)xf=f}
+    else if(/\.(mp3|wav|m4a|ogg|png|jpe?g|gif|webp|svg)$/i.test(p))F[p]=f;
+  });
+  if(!xf)return alert('Không tìm thấy file .xlsx ở thư mục gốc.');
+  name=xf.name.replace(/\.xlsx$/i,'');$('#code').value=name.replace(/[^A-Za-z0-9]/g,'');
+  wb=XLSX.read(await xf.arrayBuffer());
+  if(!wb.Sheets.Questions)return alert('File Excel không có sheet "Questions".');
+  H=XLSX.utils.sheet_to_json(wb.Sheets.Questions,{header:1})[0];
+  Q=XLSX.utils.sheet_to_json(wb.Sheets.Questions,{defval:null});
+  Q.forEach(r=>r._o=r.question_no);
+  S=wb.Sheets.Audio_Segments?XLSX.utils.sheet_to_json(wb.Sheets.Audio_Segments,{defval:null}):[];
+  D=wb.Sheets.Dict?XLSX.utils.sheet_to_json(wb.Sheets.Dict,{defval:null}):[];
+  V=wb.Sheets.Vocab?XLSX.utils.sheet_to_json(wb.Sheets.Vocab,{defval:null}):[];
+  V.forEach(v=>v._q=Q.find(r=>r._o==v.question_no));
+  document.querySelectorAll('header button').forEach(b=>b.disabled=false);
+  sel=Q[0]?.group_id;dirty=0;list();editor();stats();
+};
+
+function stats(){
+  const m=G();let bad=0;m.forEach(g=>g.forEach((r,k)=>{if(issues(r,!k).length)bad++}));
+  $('#stat').textContent=`${Q.length} câu, ${m.size} nhóm, ${Object.keys(F).length} file media, ${bad} câu cần xem lại`;
+  list();
+}
+
+function list(){
+  if(!Q.length)return;
+  const q=($('#q').value||'').toLowerCase().trim();let s='';
+  for(let p=1;p<=7;p++){
+    const gs=[...G().values()].filter(g=>g[0].part==p);if(!gs.length)continue;
+    s+=`<h4>Part ${p}: ${PN[p]} (${gs.reduce((a,g)=>a+g.length,0)} câu)</h4><div class="gl">`;
+    gs.forEach(g=>{
+      const h=g[0];
+      if(q&&!g.some(r=>H.some(k=>String(r[k]??'').toLowerCase().includes(q))))return;
+      const bad=g.some((r,k)=>issues(r,!k).length);
+      s+=`<button data-g="${esc(h.group_id)}" class="${h.group_id===sel?'on ':''}${bad?'bad':''}">${esc(h.group_range)}</button>`;
+    });
+    s+='</div>';
+  }
+  $('#gl').innerHTML=s;
+}
+$('#q').oninput=list;
+
+const fl=(i,f,lb,rows)=>`<label>${lb}</label>`+(rows?`<textarea rows="${rows}" data-f="${f}" data-i="${i}">${esc(Q[i][f])}</textarea>`:`<input type="text" data-f="${f}" data-i="${i}" value="${esc(Q[i][f])}">`);
+
+const OE=/^([A-D])\s*:\s*(.*?)\s+[—–-]\s+(Đúng|Sai)\.?\s*(.*)$/;
+const KS=r=>(r.part==2?'ABC':'ABCD').split('');
+const VF=['base','pos','meaning_base','term','term_meaning_vi','ipa','cefr','example_en','example_vi'];
+function pe(r){const m={};String(r.option_explanations||'').split('\n').forEach(l=>{const x=l.trim().match(OE);if(x)m[x[1]]={t:x[2],ok:x[3]==='Đúng',n:x[4]}});return m}
+function vHtml(r,i){
+  const vs=V.map((v,j)=>[v,j]).filter(a=>a[0]._q===r);
+  return `<details><summary>Từ vựng (${vs.length})</summary>${vs.map(a=>`<div class="vr">${VF.map(f=>`<input type="text" class="v-${f}" data-v="${a[1]}" data-vf="${f}" value="${esc(a[0][f])}" placeholder="${f}" title="${f}">`).join('')}<button data-vdel="${a[1]}">Xoá từ</button></div>`).join('')}<button data-vadd="${i}">Thêm từ</button></details>`;
+}
+function editor(){
+  const g=G().get(sel);
+  if(!g){$('#main').innerHTML='<p class="empty">Chọn một nhóm câu ở danh sách bên trái.</p>';return}
+  const h=g[0],hi=Q.indexOf(h),L=h.section==='listening';
+  const cats=D.filter(d=>d.field==='cat'&&(d.part==h.part)).map(d=>`<option value="${esc(d.value)}">${esc(d.name)}</option>`).join('');
+  const mp=f=>{
+    const p=h[f],u=p&&url(p),au=f==='audio';
+    return `<label>${au?'Audio':'Hình ảnh'}</label>`+
+      (p?(u?(au?`<audio controls src="${u}"></audio>`:`<img src="${u}" alt="">`):`<p class="bad">Không thấy file trong thư mục: ${esc(p)}</p>`):'<p class="mut">Chưa có</p>')+
+      `<div class="row"><code>${esc(p||'')}</code><label class="btn" style="margin:0;font-weight:400;color:inherit">Chọn file<input type="file" hidden accept="${au?'audio/*':'image/*'}" data-m="${f}" data-i="${hi}"></label>${p?`<button data-clr="${f}" data-i="${hi}">Gỡ</button>`:''}</div>`;
+  };
+  let x=`<div class="card"><h2>Câu ${esc(h.group_range)} – Part ${h.part}: ${PN[h.part]||''}</h2>
+    ${L?mp('audio'):''}${mp('image')}
+    ${h.part>=6||h.passage_text?fl(hi,'passage_text','Đoạn văn / đề bài chung',8)+fl(hi,'passage_html','HTML của đoạn văn',5)+`<div id="pv">${h.passage_html||''}</div>`:''}
+    <datalist id="cats">${cats}</datalist>
+    <div class="g2"><div>${fl(hi,'cat_group','Nhóm chủ đề (cat_group)')}</div>
+    <div><label>Chủ đề (cat)</label><input list="cats" type="text" data-f="cat" data-i="${hi}" value="${esc(h.cat)}"></div>
+    <div><label>Level nhóm</label><input type="number" data-f="group_level" data-i="${hi}" value="${esc(h.group_level)}"></div>
+    <div><label>Đặc biệt</label><select data-f="special" data-i="${hi}">${['','three_speakers','implied_question','chart_or_table'].map(v=>`<option ${h.special==v||(!h.special&&!v)?'selected':''}>${v}</option>`).join('')}</select></div></div>`;
+  const sg=S.filter(s=>s.group_id===h.group_id);
+  if(sg.length)x+=`<details><summary>Đoạn audio đã cắt (${sg.length})</summary>${sg.map(s=>`<div class="seg"><b>${esc(s.label||s.speaker||s.kind)}</b><span>${esc(s.text)}</span>${F[s.clip_audio]?`<audio controls preload="none" src="${url(s.clip_audio)}"></audio>`:'<code>không có file</code>'}</div>`).join('')}</details>`;
+  x+=`</div>`;
+  g.forEach((r,k)=>{
+    const i=Q.indexOf(r),iss=issues(r,!k);
+    x+=`<div class="card"><h3>Câu ${r.question_no}<button data-del="${i}">Xoá câu</button></h3>${iss.map(m=>`<span class="warn">${esc(m)}</span>`).join('')}
+    ${r.part!=1?fl(i,'question','Câu hỏi',2):''}`;
+    (r.part==2?'abc':'abcd').split('').forEach(c=>{
+      const f='option_'+c,C=c.toUpperCase();
+      x+=`<div class="opt"><b>${C}</b><input type="radio" name="ans${i}" value="${C}" data-f="correct_answer" data-i="${i}" ${r.correct_answer===C?'checked':''} title="Đáp án đúng"><input type="text" data-f="${f}" data-i="${i}" value="${esc(r[f])}"></div>`;
+    });
+    x+=`<div class="g2" style="grid-template-columns:110px 1fr"><div><label>Level</label><input type="number" data-f="level" data-i="${i}" value="${esc(r.level)}"></div></div>
+    ${fl(i,'explanation','Giải thích chung',4)}${fl(i,'option_explanations','Giải thích từng đáp án',4)}<div>${iss.filter(m=>/giải thích/i.test(m)).map(m=>`<span class="warn">${esc(m)}</span>`).join('')}</div>
+    ${fl(i,'script_en','Script (tiếng Anh)',3)}${fl(i,'script_vi','Bản dịch (tiếng Việt)',3)}${vHtml(r,i)}</div>`;
+  });
+  x+=`<button data-add="${esc(h.group_id)}">Thêm câu vào nhóm này</button>`;
+  $('#main').innerHTML=x;
+}
+
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+document.addEventListener('input',e=>{
+  const t=e.target,f=t.dataset.f;
+  if(t.dataset.vf){V[+t.dataset.v][t.dataset.vf]=t.value||null;dirty=1;clearTimeout(window._t);window._t=setTimeout(stats,300);return}
+  if(!f)return;
+  const r=Q[+t.dataset.i];let v=t.value===''?null:t.value;
+  if(f==='level'||f==='group_level')v=v==null?null:+v;
+  if(f==='group_level')G().get(r.group_id).forEach(x=>x.group_level=v);else r[f]=v;
+  if(f==='passage_html'&&$('#pv'))$('#pv').innerHTML=v||'';
+  dirty=1;clearTimeout(window._t);window._t=setTimeout(stats,300);
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.m&&t.files[0]){
+    const f=t.files[0],p=t.dataset.m+'/'+f.name;
+    F[p]=f;delete U[p];Q[+t.dataset.i][t.dataset.m]=p;dirty=1;editor();stats();
+  }
+});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  const d=t.dataset;
+  if(d.g){sel=d.g;list();editor();scrollTo(0,0)}
+  else if(d.vadd){const r=Q[+d.vadd];V.push({_q:r,question_no:r.question_no});dirty=1;editor();stats()}
+  else if(d.vdel){V.splice(+d.vdel,1);dirty=1;editor();stats()}
+  else if(d.clr){Q[+d.i][d.clr]=null;dirty=1;editor();stats()}
+  else if(d.del){
+    if(!confirm('Xoá câu này?'))return;
+    const r=Q[+d.del],last=G().get(r.group_id).length===1;
+    Q.splice(+d.del,1);if(last)sel=Q[0]?.group_id;
+    renum();dirty=1;editor();stats();
+  }
+  else if(d.add){
+    const g=G().get(d.add),l=g[g.length-1],n=blank();
+    ['part','section','group_id','level','group_level','cat_group','cat'].forEach(k=>n[k]=l[k]);
+    n.group_level=l.group_level;n.correct_answer='A';
+    Q.splice(Q.indexOf(l)+1,0,n);renum();dirty=1;editor();stats();
+  }
+});
+$('#addG').onclick=()=>{
+  const p=+prompt('Thêm nhóm câu cho Part nào? (1-7)');if(!(p>=1&&p<=7))return;
+  const n=blank(),gid='new-'+Date.now();
+  Object.assign(n,{part:p,section:p<=4?'listening':'reading',group_id:gid,level:1,correct_answer:'A'});
+  let at=0;Q.forEach((r,i)=>{if(r.part<=p)at=i+1});
+  Q.splice(at,0,n);sel=gid;renum();dirty=1;list();editor();stats();
+};
+function renum(){
+  Q.forEach((r,i)=>r.question_no=i+1);
+  G().forEach(g=>{const a=g[0].question_no,b=g[g.length-1].question_no;g.forEach(r=>r.group_range=a==b?String(a):a+'-'+b)});
+}
+
+function build(){
+  const mp={};Q.forEach(r=>{if(r._o!=null)mp[r._o]=r.question_no});
+  const w=XLSX.utils.book_new();
+  wb.SheetNames.forEach(n=>{
+    let s=wb.Sheets[n];
+    if(n==='Questions')s=XLSX.utils.json_to_sheet(Q.map(r=>Object.fromEntries(H.map(h=>[h,r[h]??null]))),{header:H});
+    else if(n==='Vocab'){
+      const hd=XLSX.utils.sheet_to_json(s,{header:1})[0];
+      const a=V.filter(v=>v._q&&Q.includes(v._q)).sort((x,y)=>x._q.question_no-y._q.question_no).map(v=>{const o={};hd.forEach(h=>o[h]=v[h]??null);o.question_no=v._q.question_no;return o});
+      s=XLSX.utils.json_to_sheet(a,{header:hd});
+    }
+    else if(n==='Audio_Segments'){
+      const hd=XLSX.utils.sheet_to_json(s,{header:1})[0];
+      const a=XLSX.utils.sheet_to_json(s,{defval:null}).filter(x=>x.question_no==null||mp[x.question_no]!=null)
+        .map(x=>{if(x.question_no!=null)x.question_no=mp[x.question_no];return x});
+      s=XLSX.utils.json_to_sheet(a,{header:hd});
+    }
+    XLSX.utils.book_append_sheet(w,s,n);
+  });
+  return w;
+}
+function dl(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('#xl').onclick=()=>{XLSX.writeFile(build(),name+'_edited.xlsx');dirty=0};
+$('#zp').onclick=async()=>{
+  const b=$('#zp');b.disabled=true;b.textContent='Đang nén...';
+  try{
+    const z=new JSZip();
+    z.file(name+'_edited.xlsx',XLSX.write(build(),{type:'array',bookType:'xlsx'}));
+    for(const p in F)z.file(p,F[p]);
+    dl(await z.generate?await z.generateAsync({type:'blob',compression:'STORE'}):null,name+'_edited.zip');dirty=0;
+  }catch(err){alert('Lỗi khi nén: '+err.message)}
+  b.disabled=false;b.textContent='Xuất ZIP (Excel + media)';
+};
+$('#chk').onclick=()=>{
+  let x='<div class="card"><h2>Kết quả kiểm tra</h2>',n=0;
+  G().forEach(g=>g.forEach((r,k)=>{const s=issues(r,!k);if(s.length){n++;x+=`<p><button data-g="${esc(r.group_id)}">Câu ${r.question_no}</button> ${s.map(m=>`<span class="warn">${esc(m)}</span>`).join('')}</p>`}}));
+  $('#main').innerHTML=x+(n?`<p>${n} câu cần xem lại.</p>`:'<p>Không phát hiện lỗi.</p>')+'</div>';
+};
+async function sha(f){const b=await crypto.subtle.digest('SHA-256',await f.arrayBuffer());return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const pad=r=>String(r).split('-').map(x=>x.padStart(3,'0')).join('-');
+const ext=p=>(p.match(/\.[^.]+$/)||[''])[0].toLowerCase();
+const uid=()=>crypto.randomUUID();
+function codeOf(){
+  const c=($('#code').value||'').replace(/[^A-Za-z0-9]/g,'');
+  if(!c){alert('Nhập mã đề (ví dụ ETStest1) trước khi xuất.');$('#code').focus();return null}
+  return c;
+}
+async function exportData(code,hash){
+  const M=new Map();
+  const add=(p,fn,dir)=>{
+    if(!p)return null;
+    if(!M.has(p))M.set(p,{id:uid(),path:p,dir,filename:fn+ext(p),key:`exams/${code}/${dir}/${fn}${ext(p)}`});
+    return M.get(p).id;
+  };
+  const groups=[...G().values()].map(g=>{
+    const h=g[0],b=`${code}_Part${h.part}_${pad(h.group_range)}`;
+    return{
+      id:uid(),part:h.part,section:h.section,range:h.group_range,level:h.group_level,cat_group:h.cat_group,cat:h.cat,special:h.special,
+      audio_media_id:add(h.audio,b,'audio'),image_media_id:add(h.image,b,'image'),
+      passage:h.passage_text||h.passage_html?{text:h.passage_text,html:h.passage_html}:null,
+      audio_segments:S.filter(s=>s.group_id===h.group_id).map(s=>({id:uid(),seq:s.seq,kind:s.kind,label:s.label,speaker:s.speaker,text:s.text,start_sec:s.start_sec,end_sec:s.end_sec,media_id:add(s.clip_audio,b+'_s'+String(s.seq).padStart(2,'0'),'audio_split')})),
+      questions:g.map(r=>{const m=pe(r);return{
+        id:uid(),no:r.question_no,text:r.question,level:r.level,correct:r.correct_answer,
+        options:KS(r).map(k=>({id:uid(),key:k,text:r['option_'+k.toLowerCase()],is_correct:k===r.correct_answer,label:m[k]?m[k].t:null,explanation:m[k]?m[k].n:null})),
+        explanation:r.explanation,script:{en:r.script_en,vi:r.script_vi},
+        vocab:V.filter(v=>v._q===r).map(v=>Object.assign({id:uid()},Object.fromEntries(VF.map(f=>[f,v[f]??null]))))
+      }})
+    };
+  });
+  const media=[];
+  for(const e of M.values()){
+    const f=F[e.path];if(!f)continue;
+    const o={id:e.id,filename:e.filename,key:e.key,mime:f.type||'application/octet-stream',size:f.size};
+    if(hash)o.sha256=await sha(f);
+    media.push(o);
+  }
+  return{M,out:{schema:'exam.v1',exam:{id:uid(),code,exported_at:new Date().toISOString(),counts:{groups:groups.length,questions:Q.length,vocab:V.filter(v=>Q.includes(v._q)).length,media:media.length}},media,groups,dictionary:D}};
+}
+$('#js').onclick=async()=>{
+  let bad=0;G().forEach(g=>g.forEach((r,k)=>{if(issues(r,!k).length)bad++}));
+  if(bad&&!confirm(bad+' câu còn lỗi kiểm tra. Vẫn xuất JSON?'))return;
+  const code=codeOf();if(!code)return;
+  const d=await exportData(code,true);
+  dl(new Blob([JSON.stringify(d.out,null,2)],{type:'application/json'}),code+'.exam.json');dirty=0;
+};
+$('#mz').onclick=async()=>{
+  const code=codeOf();if(!code)return;
+  const b=$('#mz');b.disabled=true;
+  try{
+    const d=await exportData(code,false),z=new JSZip();
+    d.M.forEach(e=>{if(F[e.path])z.file(e.dir+'/'+e.filename,F[e.path])});
+    dl(await z.generateAsync({type:'blob',compression:'STORE'}),code+'_media.zip');
+  }catch(err){alert('Lỗi: '+err.message)}
+  b.disabled=false;
+};
+</script>
+</body>
+</html>

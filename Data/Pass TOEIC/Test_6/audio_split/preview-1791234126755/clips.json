@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234126755_s01",
+    "clip_audio": "audio_split/preview-1791234126755/preview-1791234126755_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "I could email you a draft of the proposal.",
+    "start_sec": 1.96,
+    "end_sec": 3.88,
+    "duration_sec": 1.92,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234126755_s02",
+    "clip_audio": "audio_split/preview-1791234126755/preview-1791234126755_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Thanks, I need it for the meeting.",
+    "start_sec": 5.58,
+    "end_sec": 7.24,
+    "duration_sec": 1.66,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234126755_s03",
+    "clip_audio": "audio_split/preview-1791234126755/preview-1791234126755_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "By four o'clock this afternoon.",
+    "start_sec": 9.34,
+    "end_sec": 10.86,
+    "duration_sec": 1.52,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234126755_s04",
+    "clip_audio": "audio_split/preview-1791234126755/preview-1791234126755_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Why don't we order new office chairs?",
+    "start_sec": 13.26,
+    "end_sec": 14.85,
+    "duration_sec": 1.59,
+    "text_source": "script_excel"
+  }
+]

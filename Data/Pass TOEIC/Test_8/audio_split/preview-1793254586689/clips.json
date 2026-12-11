@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793254586689_s01",
+    "clip_audio": "audio_split/preview-1793254586689/preview-1793254586689_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "You cleaned out the office fridge, didn't you?",
+    "start_sec": 2.01,
+    "end_sec": 4.06,
+    "duration_sec": 2.05,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793254586689_s02",
+    "clip_audio": "audio_split/preview-1793254586689/preview-1793254586689_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Yes, on Friday after lunch.",
+    "start_sec": 5.63,
+    "end_sec": 7.74,
+    "duration_sec": 2.11,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793254586689_s03",
+    "clip_audio": "audio_split/preview-1793254586689/preview-1793254586689_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The bridge is closed for repairs.",
+    "start_sec": 9.77,
+    "end_sec": 11.51,
+    "duration_sec": 1.74,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793254586689_s04",
+    "clip_audio": "audio_split/preview-1793254586689/preview-1793254586689_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, she called him back.",
+    "start_sec": 13.84,
+    "end_sec": 15.29,
+    "duration_sec": 1.45,
+    "text_source": "script_excel"
+  }
+]

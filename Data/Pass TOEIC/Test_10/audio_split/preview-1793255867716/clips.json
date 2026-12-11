@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255867716_s01",
+    "clip_audio": "audio_split/preview-1793255867716/preview-1793255867716_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Have you seen the memo about the holiday schedule?",
+    "start_sec": 1.82,
+    "end_sec": 4.14,
+    "duration_sec": 2.32,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255867716_s02",
+    "clip_audio": "audio_split/preview-1793255867716/preview-1793255867716_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "That memory card is full.",
+    "start_sec": 5.86,
+    "end_sec": 7.38,
+    "duration_sec": 1.52,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255867716_s03",
+    "clip_audio": "audio_split/preview-1793255867716/preview-1793255867716_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Yes, the office closes early on Friday.",
+    "start_sec": 9.44,
+    "end_sec": 11.98,
+    "duration_sec": 2.54,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255867716_s04",
+    "clip_audio": "audio_split/preview-1793255867716/preview-1793255867716_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, he sent it to her.",
+    "start_sec": 14.39,
+    "end_sec": 15.68,
+    "duration_sec": 1.29,
+    "text_source": "script_excel"
+  }
+]

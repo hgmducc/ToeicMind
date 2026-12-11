@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-8d80173b-5f14-4597-a6de-421d7f67f5ff_s01",
+    "clip_audio": "audio_split/job-8d80173b-5f14-4597-a6de-421d7f67f5ff/job-8d80173b-5f14-4597-a6de-421d7f67f5ff_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "You'll all remember the customer survey our branch mailed out last month.",
+    "start_sec": 6.01,
+    "end_sec": 10.14,
+    "duration_sec": 4.13,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-8d80173b-5f14-4597-a6de-421d7f67f5ff_s02",
+    "clip_audio": "audio_split/job-8d80173b-5f14-4597-a6de-421d7f67f5ff/job-8d80173b-5f14-4597-a6de-421d7f67f5ff_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Well, the results arrived yesterday, and nearly three hundred people responded, which is a substantial sample.",
+    "start_sec": 10.5,
+    "end_sec": 17.48,
+    "duration_sec": 6.98,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-8d80173b-5f14-4597-a6de-421d7f67f5ff_s03",
+    "clip_audio": "audio_split/job-8d80173b-5f14-4597-a6de-421d7f67f5ff/job-8d80173b-5f14-4597-a6de-421d7f67f5ff_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "The feedback ranges from our lobby layout to the wording on our bank statements.",
+    "start_sec": 17.99,
+    "end_sec": 22.74,
+    "duration_sec": 4.75,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-8d80173b-5f14-4597-a6de-421d7f67f5ff_s04",
+    "clip_audio": "audio_split/job-8d80173b-5f14-4597-a6de-421d7f67f5ff/job-8d80173b-5f14-4597-a6de-421d7f67f5ff_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Above all, they were pleased with the speed of our account setup, specifically the forms we complete before a new customer arrives.",
+    "start_sec": 23.1,
+    "end_sec": 31.18,
+    "duration_sec": 8.08,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-8d80173b-5f14-4597-a6de-421d7f67f5ff_s05",
+    "clip_audio": "audio_split/job-8d80173b-5f14-4597-a6de-421d7f67f5ff/job-8d80173b-5f14-4597-a6de-421d7f67f5ff_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "However, we received low marks for how we explain our online banking service.",
+    "start_sec": 31.5,
+    "end_sec": 36.74,
+    "duration_sec": 5.24,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-8d80173b-5f14-4597-a6de-421d7f67f5ff_s06",
+    "clip_audio": "audio_split/job-8d80173b-5f14-4597-a6de-421d7f67f5ff/job-8d80173b-5f14-4597-a6de-421d7f67f5ff_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "So before Friday, I'd like each of you to sit down with your team and walk through the mobile app.",
+    "start_sec": 36.92,
+    "end_sec": 42.74,
+    "duration_sec": 5.82,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255901355_s01",
+    "clip_audio": "audio_split/preview-1793255901355/preview-1793255901355_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "The clinic is giving free flu jabs this week.",
+    "start_sec": 2.1,
+    "end_sec": 4.48,
+    "duration_sec": 2.38,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255901355_s02",
+    "clip_audio": "audio_split/preview-1793255901355/preview-1793255901355_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "She flew home yesterday.",
+    "start_sec": 6.05,
+    "end_sec": 7.1,
+    "duration_sec": 1.05,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255901355_s03",
+    "clip_audio": "audio_split/preview-1793255901355/preview-1793255901355_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Take two tablets a day.",
+    "start_sec": 9.35,
+    "end_sec": 10.67,
+    "duration_sec": 1.32,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255901355_s04",
+    "clip_audio": "audio_split/preview-1793255901355/preview-1793255901355_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "I got mine on Monday.",
+    "start_sec": 12.88,
+    "end_sec": 13.88,
+    "duration_sec": 1.0,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255926764_s01",
+    "clip_audio": "audio_split/preview-1793255926764/preview-1793255926764_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Q22: Could you lend me your hole punch for a minute?",
+    "start_sec": 0.36,
+    "end_sec": 4.18,
+    "duration_sec": 3.82,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255926764_s02",
+    "clip_audio": "audio_split/preview-1793255926764/preview-1793255926764_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Our flight lands at noon.",
+    "start_sec": 5.83,
+    "end_sec": 7.24,
+    "duration_sec": 1.41,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255926764_s03",
+    "clip_audio": "audio_split/preview-1793255926764/preview-1793255926764_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Sorry, mine is jammed.",
+    "start_sec": 9.41,
+    "end_sec": 10.77,
+    "duration_sec": 1.36,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255926764_s04",
+    "clip_audio": "audio_split/preview-1793255926764/preview-1793255926764_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Two boxes, please.",
+    "start_sec": 12.92,
+    "end_sec": 13.8,
+    "duration_sec": 0.88,
+    "text_source": "script_excel"
+  }
+]

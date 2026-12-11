@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1793255854337_s01",
+    "clip_audio": "audio_split/preview-1793255854337/preview-1793255854337_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Where can I find an extension cord?",
+    "start_sec": 1.84,
+    "end_sec": 3.82,
+    "duration_sec": 1.98,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1793255854337_s02",
+    "clip_audio": "audio_split/preview-1793255854337/preview-1793255854337_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Here's my business card.",
+    "start_sec": 5.54,
+    "end_sec": 6.44,
+    "duration_sec": 0.9,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1793255854337_s03",
+    "clip_audio": "audio_split/preview-1793255854337/preview-1793255854337_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Yes, ours is too short.",
+    "start_sec": 8.54,
+    "end_sec": 10.16,
+    "duration_sec": 1.62,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1793255854337_s04",
+    "clip_audio": "audio_split/preview-1793255854337/preview-1793255854337_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "In the closet next to the copy room.",
+    "start_sec": 12.24,
+    "end_sec": 14.14,
+    "duration_sec": 1.9,
+    "text_source": "script_excel"
+  }
+]

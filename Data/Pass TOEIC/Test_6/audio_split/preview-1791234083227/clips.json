@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234083227_s01",
+    "clip_audio": "audio_split/preview-1791234083227/preview-1791234083227_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "What's the HR department's onboarding process like?",
+    "start_sec": 1.71,
+    "end_sec": 4.62,
+    "duration_sec": 2.91,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234083227_s02",
+    "clip_audio": "audio_split/preview-1791234083227/preview-1791234083227_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "It's very detailed.",
+    "start_sec": 6.24,
+    "end_sec": 7.26,
+    "duration_sec": 1.02,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234083227_s03",
+    "clip_audio": "audio_split/preview-1791234083227/preview-1791234083227_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I didn't order the printer paper.",
+    "start_sec": 9.48,
+    "end_sec": 10.99,
+    "duration_sec": 1.51,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234083227_s04",
+    "clip_audio": "audio_split/preview-1791234083227/preview-1791234083227_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "David enjoys mentoring newcomers.",
+    "start_sec": 13.2,
+    "end_sec": 15.44,
+    "duration_sec": 2.24,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791233500271_s01",
+    "clip_audio": "audio_split/preview-1791233500271/preview-1791233500271_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Isn't the project summary supposed to be finalized today?",
+    "start_sec": 2.15,
+    "end_sec": 5.2,
+    "duration_sec": 3.05,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791233500271_s02",
+    "clip_audio": "audio_split/preview-1791233500271/preview-1791233500271_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "No, he doesn't need the keys.",
+    "start_sec": 6.82,
+    "end_sec": 8.5,
+    "duration_sec": 1.68,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791233500271_s03",
+    "clip_audio": "audio_split/preview-1791233500271/preview-1791233500271_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "There's still a lot of data to verify.",
+    "start_sec": 10.59,
+    "end_sec": 12.55,
+    "duration_sec": 1.96,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791233500271_s04",
+    "clip_audio": "audio_split/preview-1791233500271/preview-1791233500271_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Some extra office supplies.",
+    "start_sec": 14.94,
+    "end_sec": 16.44,
+    "duration_sec": 1.5,
+    "text_source": "script_excel"
+  }
+]

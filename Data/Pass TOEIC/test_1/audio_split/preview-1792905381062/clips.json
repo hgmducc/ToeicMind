@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1792905381062_s01",
+    "clip_audio": "audio_split/preview-1792905381062/preview-1792905381062_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "A display rack is filled with plants.",
+    "start_sec": 7.47,
+    "end_sec": 9.76,
+    "duration_sec": 2.29,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1792905381062_s02",
+    "clip_audio": "audio_split/preview-1792905381062/preview-1792905381062_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The woman is placing potted plants into a bag.",
+    "start_sec": 11.63,
+    "end_sec": 14.54,
+    "duration_sec": 2.91,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1792905381062_s03",
+    "clip_audio": "audio_split/preview-1792905381062/preview-1792905381062_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "A watering can is placed on the ground.",
+    "start_sec": 16.45,
+    "end_sec": 18.8,
+    "duration_sec": 2.35,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1792905381062_s04",
+    "clip_audio": "audio_split/preview-1792905381062/preview-1792905381062_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "The woman is reaching into a crate.",
+    "start_sec": 20.8,
+    "end_sec": 22.62,
+    "duration_sec": 1.82,
+    "text_source": "option_labels"
+  }
+]

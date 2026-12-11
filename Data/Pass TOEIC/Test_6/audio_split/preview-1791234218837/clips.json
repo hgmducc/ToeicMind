@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791234218837_s01",
+    "clip_audio": "audio_split/preview-1791234218837/preview-1791234218837_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Shouldn't we renew the software licenses?",
+    "start_sec": 1.76,
+    "end_sec": 3.82,
+    "duration_sec": 2.06,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791234218837_s02",
+    "clip_audio": "audio_split/preview-1791234218837/preview-1791234218837_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "At nine o'clock tomorrow.",
+    "start_sec": 5.59,
+    "end_sec": 6.78,
+    "duration_sec": 1.19,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791234218837_s03",
+    "clip_audio": "audio_split/preview-1791234218837/preview-1791234218837_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I think the current ones work fine.",
+    "start_sec": 9.04,
+    "end_sec": 10.65,
+    "duration_sec": 1.61,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791234218837_s04",
+    "clip_audio": "audio_split/preview-1791234218837/preview-1791234218837_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "No, I didn't buy them.",
+    "start_sec": 12.79,
+    "end_sec": 14.23,
+    "duration_sec": 1.44,
+    "text_source": "script_excel"
+  }
+]

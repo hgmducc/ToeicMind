@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "preview-1791232777245_s01",
+    "clip_audio": "audio_split/preview-1791232777245/preview-1791232777245_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 15 Are they moving those file cabinets to the basement?",
+    "start_sec": 0.0,
+    "end_sec": 4.68,
+    "duration_sec": 4.68,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "preview-1791232777245_s02",
+    "clip_audio": "audio_split/preview-1791232777245/preview-1791232777245_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "She likes the new chairs.",
+    "start_sec": 6.35,
+    "end_sec": 7.6,
+    "duration_sec": 1.25,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "preview-1791232777245_s03",
+    "clip_audio": "audio_split/preview-1791232777245/preview-1791232777245_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "No, the cafeteria isn't open at night.",
+    "start_sec": 9.64,
+    "end_sec": 12.16,
+    "duration_sec": 2.52,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "preview-1791232777245_s04",
+    "clip_audio": "audio_split/preview-1791232777245/preview-1791232777245_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "I'll help with those heavy items.",
+    "start_sec": 14.38,
+    "end_sec": 15.89,
+    "duration_sec": 1.51,
+    "text_source": "script_excel"
+  }
+]

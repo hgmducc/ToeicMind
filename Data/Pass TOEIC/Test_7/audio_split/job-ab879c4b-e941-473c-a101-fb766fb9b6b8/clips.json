@@ -1,0 +1,41 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-ab879c4b-e941-473c-a101-fb766fb9b6b8_s01",
+    "clip_audio": "audio_split/job-ab879c4b-e941-473c-a101-fb766fb9b6b8/job-ab879c4b-e941-473c-a101-fb766fb9b6b8_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Because the strings have to be adjusted slowly.",
+    "start_sec": 30.12,
+    "end_sec": 33.32,
+    "duration_sec": 3.2,
+    "text_source": "whisper"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-ab879c4b-e941-473c-a101-fb766fb9b6b8_s02",
+    "clip_audio": "audio_split/job-ab879c4b-e941-473c-a101-fb766fb9b6b8/job-ab879c4b-e941-473c-a101-fb766fb9b6b8_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Please call me back by noon tomorrow and tell me whether Thursday works for you.",
+    "start_sec": 33.86,
+    "end_sec": 37.96,
+    "duration_sec": 4.1,
+    "text_source": "whisper"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-ab879c4b-e941-473c-a101-fb766fb9b6b8_s03",
+    "clip_audio": "audio_split/job-ab879c4b-e941-473c-a101-fb766fb9b6b8/job-ab879c4b-e941-473c-a101-fb766fb9b6b8_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "My number is 555-0163.",
+    "start_sec": 38.3,
+    "end_sec": 41.9,
+    "duration_sec": 3.6,
+    "text_source": "whisper"
+  }
+]

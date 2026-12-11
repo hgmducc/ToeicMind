@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "job-52410384-614f-4f99-b343-798d8213f5ce_s01",
+    "clip_audio": "audio_split/job-52410384-614f-4f99-b343-798d8213f5ce/job-52410384-614f-4f99-b343-798d8213f5ce_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Hi, Mr. Delgado.",
+    "start_sec": 5.9,
+    "end_sec": 6.94,
+    "duration_sec": 1.04,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "job-52410384-614f-4f99-b343-798d8213f5ce_s02",
+    "clip_audio": "audio_split/job-52410384-614f-4f99-b343-798d8213f5ce/job-52410384-614f-4f99-b343-798d8213f5ce_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I work at Northgate Media, and I'm a research assistant for a new documentary series about traditional crafts and trades.",
+    "start_sec": 7.73,
+    "end_sec": 15.16,
+    "duration_sec": 7.43,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "job-52410384-614f-4f99-b343-798d8213f5ce_s03",
+    "clip_audio": "audio_split/job-52410384-614f-4f99-b343-798d8213f5ce/job-52410384-614f-4f99-b343-798d8213f5ce_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I'm calling because we'd like to bring you on as a regular guest for our series.",
+    "start_sec": 16.02,
+    "end_sec": 20.24,
+    "duration_sec": 4.22,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "job-52410384-614f-4f99-b343-798d8213f5ce_s04",
+    "clip_audio": "audio_split/job-52410384-614f-4f99-b343-798d8213f5ce/job-52410384-614f-4f99-b343-798d8213f5ce_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I attended the talk you gave at the spring craft fair, and I learned a great deal.",
+    "start_sec": 20.81,
+    "end_sec": 25.46,
+    "duration_sec": 4.65,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "job-52410384-614f-4f99-b343-798d8213f5ce_s05",
+    "clip_audio": "audio_split/job-52410384-614f-4f99-b343-798d8213f5ce/job-52410384-614f-4f99-b343-798d8213f5ce_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Since you're an expert on hand tools and workshop methods from the past, your knowledge would be valuable as we plan each episode.",
+    "start_sec": 25.86,
+    "end_sec": 33.56,
+    "duration_sec": 7.7,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "job-52410384-614f-4f99-b343-798d8213f5ce_s06",
+    "clip_audio": "audio_split/job-52410384-614f-4f99-b343-798d8213f5ce/job-52410384-614f-4f99-b343-798d8213f5ce_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "We'd be thrilled to work with you, and we're offering a generous appearance fee.",
+    "start_sec": 33.86,
+    "end_sec": 38.34,
+    "duration_sec": 4.48,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "job-52410384-614f-4f99-b343-798d8213f5ce_s07",
+    "clip_audio": "audio_split/job-52410384-614f-4f99-b343-798d8213f5ce/job-52410384-614f-4f99-b343-798d8213f5ce_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I can e-mail you the schedule—I'll use the address that you have on your Web site.",
+    "start_sec": 38.54,
+    "end_sec": 43.26,
+    "duration_sec": 4.72,
+    "text_source": "script_excel"
+  }
+]
