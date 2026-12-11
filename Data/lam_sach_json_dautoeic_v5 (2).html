@@ -187,6 +187,8 @@ ul.chk small{color:var(--mut);display:block}
   <button class="btn pri" id="addSlot">+ Thêm ô dán JSON</button>
   <button class="btn" id="pick">Tải file JSON…</button>
   <button class="btn" id="xlPick">📥 Chuẩn hóa từ Excel…</button>
+  <button class="btn" id="xlDirPick" title="Mở thư mục đề có sẵn (Excel + audio/ + image/ + audio_split/) để đặt tên chuẩn, AI viết lại giải thích và lưu thư mục đề hoàn chỉnh">📂 Mở thư mục đề…</button>
+  <input type="file" id="xlDir" webkitdirectory multiple hidden>
   <input type="file" id="xlFile" accept=".xlsx,.xlsm,.xls" hidden>
   <button class="btn" id="clear" hidden>Làm mới</button>
   <input type="file" id="file" accept=".json,.jsonl,application/json,text/plain" multiple hidden>
@@ -2309,14 +2311,14 @@ async function throttle(m){
     await sleep(w);
   }
 }
-async function callGemini(model, prompt, media){
+async function callGemini(model, prompt, media, cfg){
   const parts = [{text:prompt}].concat((media.items || []).flatMap(m => [{text:`[${m.label}]`}, {inline_data:{mime_type:m.mime, data:m.b64}}]));
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 300000);
   let resp;
   try{
     resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
       method:'POST', signal:ctl.signal, headers:{'Content-Type':'application/json', 'x-goog-api-key':AI.key},
-      body:JSON.stringify({contents:[{parts}], generationConfig:{temperature:0, maxOutputTokens:MAX_OUT, responseMimeType:'application/json'}})});
+      body:JSON.stringify({contents:[{parts}], generationConfig:Object.assign({temperature:0, maxOutputTokens:MAX_OUT, responseMimeType:'application/json'}, cfg || {})})});
   }catch(e){ throw new Error(e.name === 'AbortError' ? model + ' không phản hồi sau 5 phút.' : 'Lỗi mạng: ' + e.message); }
   finally{ clearTimeout(tm); }
   if (!resp.ok){
@@ -2332,11 +2334,11 @@ async function callGemini(model, prompt, media){
   if (!arr) throw new Error(model + ': không bóc được JSON từ phản hồi: ' + text.slice(0, 200));
   return arr;
 }
-async function callModel(model, prompt, media){   // 1 model: thử lại tối đa 3 lần với lỗi 429/5xx/mạng
+async function callModel(model, prompt, media, cfg){   // 1 model: thử lại tối đa 3 lần với lỗi 429/5xx/mạng
   let last;
   for (let a = 0; a < 3; a++){
     await throttle(model); useQuota(model);
-    try{ return await callGemini(model, prompt, media); }
+    try{ return await callGemini(model, prompt, media, cfg); }
     catch(e){
       last = e;
       if (e.status >= 400 && e.status < 500 && e.status !== 429){ refundQuota(model); throw e; }
@@ -2621,7 +2623,8 @@ updateQuota();
 
 <script>
 /* ===== Chuẩn hóa lại file Excel (đã xuất từ trang này) ===== */
-const XL = {wb:null, handle:null, name:'', fixes:[], unres:[], warns:[], trims:0, cefrFix:0};
+const XL = {wb:null, handle:null, name:'', fixes:[], unres:[], warns:[], trims:0, cefrFix:0,
+  F:null, root:'', Q:[], H:[], S:[], SH:[], renamed:0, bak:new Map(), run:false, stop:false};
 const CEFR_OK = ['A1','A2','B1','B2','C1','C2'];
 function xlHeaderMap(ws){
   const rng = XLSX.utils.decode_range(ws['!ref'] || 'A1:A1'), map = {};
@@ -2674,7 +2677,8 @@ function xlRender(){
     h += `</table><p class="m">Quy ước: <b>x.phr</b> → <b>phr</b>; riêng <b>v.phr</b> dạng động từ + tiểu từ (go through, set aside…) → <b>phr.v</b>; conj → prep; pron/det/other → phr.</p>`;
   }
   XL.warns.forEach(w => { h += `<div class="err" style="font-weight:400">⚠ ${esc(w)}</div>`; });
-  body.innerHTML = h;
+  body.innerHTML = h + xlExtraHtml();
+  xlExtraBind();
   $('#xlDl').onclick = xlDownload;
   body.querySelectorAll('.xlSel').forEach(sel => sel.onchange = () => {
     const u = XL.unres[+sel.dataset.i], ws = XL.wb.Sheets['Vocab'], {map} = xlHeaderMap(ws), addr = XLSX.utils.encode_cell({r:u.r, c:map.pos});
@@ -2682,6 +2686,8 @@ function xlRender(){
   });
 }
 async function xlDownload(){
+  if (XL.renamed && !confirm('Tên file media đã đổi trong Excel nhưng file trên máy vẫn mang tên cũ. Nên dùng "Lưu thành thư mục đề" hoặc "Tải ZIP thư mục đề". Vẫn chỉ lưu đè Excel?')) return;
+  xlSync();
   const left = XL.unres.filter(u => !u.chosen).length;
   if (left && !confirm(`Còn ${left} dòng pos chưa hợp lệ. Vẫn lưu file?`)) return;
   const out = XLSX.write(XL.wb, {type:'array', bookType:'xlsx'});
@@ -2700,10 +2706,12 @@ async function xlDownload(){
 async function xlLoad(file, handle){
   try{
     XL.name = file.name; XL.handle = handle || null; XL.wb = XLSX.read(await file.arrayBuffer(), {type:'array'});
+    xlReadRows();
     xlNormalize(XL.wb); xlRender();
   }catch(e){ const b = $('#xlBox'); b.hidden = false; $('#xlBody').innerHTML = `<div class="err">Không đọc được file Excel: ${esc(e.message || e)}</div>`; }
 }
 $('#xlPick').onclick = async () => {
+  XL.F = null; XL.root = '';
   if (window.showOpenFilePicker){
     try{
       const [h] = await showOpenFilePicker({types:[{description:'Excel', accept:{'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':['.xlsx','.xlsm']}}]});
