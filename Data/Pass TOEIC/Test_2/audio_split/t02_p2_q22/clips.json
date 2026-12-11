@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t02_p2_q22_s01",
+    "clip_audio": "audio_split/t02_p2_q22/t02_p2_q22_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 22. The staff orientation was mandatory, wasn't it?",
+    "start_sec": 0.0,
+    "end_sec": 4.62,
+    "duration_sec": 4.62,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t02_p2_q22_s02",
+    "clip_audio": "audio_split/t02_p2_q22/t02_p2_q22_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The staff lounge is down the hall.",
+    "start_sec": 6.17,
+    "end_sec": 8.08,
+    "duration_sec": 1.91,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t02_p2_q22_s03",
+    "clip_audio": "audio_split/t02_p2_q22/t02_p2_q22_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "No, in the second-floor auditorium.",
+    "start_sec": 10.18,
+    "end_sec": 12.69,
+    "duration_sec": 2.51,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t02_p2_q22_s04",
+    "clip_audio": "audio_split/t02_p2_q22/t02_p2_q22_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Only for new employees.",
+    "start_sec": 14.73,
+    "end_sec": 16.13,
+    "duration_sec": 1.4,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t02_p2_q31_s01",
+    "clip_audio": "audio_split/t02_p2_q31/t02_p2_q31_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 31. They sent the memo to all departments, didn't they?",
+    "start_sec": 0.0,
+    "end_sec": 4.6,
+    "duration_sec": 4.6,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t02_p2_q31_s02",
+    "clip_audio": "audio_split/t02_p2_q31/t02_p2_q31_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "I usually read those messages later.",
+    "start_sec": 6.24,
+    "end_sec": 8.14,
+    "duration_sec": 1.9,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t02_p2_q31_s03",
+    "clip_audio": "audio_split/t02_p2_q31/t02_p2_q31_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The new project proposal.",
+    "start_sec": 10.24,
+    "end_sec": 11.56,
+    "duration_sec": 1.32,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t02_p2_q31_s04",
+    "clip_audio": "audio_split/t02_p2_q31/t02_p2_q31_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Check your email.",
+    "start_sec": 13.8,
+    "end_sec": 14.44,
+    "duration_sec": 0.64,
+    "text_source": "script_excel"
+  }
+]

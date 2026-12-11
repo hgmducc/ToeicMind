@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t09_p2_q24_s01",
+    "clip_audio": "audio_split/t09_p2_q24/t09_p2_q24_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "How should I sort these old documents?",
+    "start_sec": 2.23,
+    "end_sec": 4.06,
+    "duration_sec": 1.83,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t09_p2_q24_s02",
+    "clip_audio": "audio_split/t09_p2_q24/t09_p2_q24_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "It's a short walk from here.",
+    "start_sec": 5.8,
+    "end_sec": 7.14,
+    "duration_sec": 1.34,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t09_p2_q24_s03",
+    "clip_audio": "audio_split/t09_p2_q24/t09_p2_q24_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Next to the copier.",
+    "start_sec": 9.25,
+    "end_sec": 10.29,
+    "duration_sec": 1.04,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t09_p2_q24_s04",
+    "clip_audio": "audio_split/t09_p2_q24/t09_p2_q24_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Alphabetically, by client name.",
+    "start_sec": 12.62,
+    "end_sec": 14.2,
+    "duration_sec": 1.58,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t02_p2_q13_s01",
+    "clip_audio": "audio_split/t02_p2_q13/t02_p2_q13_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Let's begin our discussion about the new schedule.",
+    "start_sec": 2.18,
+    "end_sec": 4.58,
+    "duration_sec": 2.4,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t02_p2_q13_s02",
+    "clip_audio": "audio_split/t02_p2_q13/t02_p2_q13_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "That's a good idea—we've got a lot to cover.",
+    "start_sec": 6.33,
+    "end_sec": 8.6,
+    "duration_sec": 2.27,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t02_p2_q13_s03",
+    "clip_audio": "audio_split/t02_p2_q13/t02_p2_q13_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "A copy of the revised schedule.",
+    "start_sec": 10.83,
+    "end_sec": 12.58,
+    "duration_sec": 1.75,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t02_p2_q13_s04",
+    "clip_audio": "audio_split/t02_p2_q13/t02_p2_q13_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "No, in conference room B.",
+    "start_sec": 14.74,
+    "end_sec": 16.48,
+    "duration_sec": 1.74,
+    "text_source": "script_excel"
+  }
+]

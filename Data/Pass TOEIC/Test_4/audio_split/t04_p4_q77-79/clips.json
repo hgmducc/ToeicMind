@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t04_p4_q77-79_s01",
+    "clip_audio": "audio_split/t04_p4_q77-79/t04_p4_q77-79_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Welcome, new customer service agents, to today's session on complaint calls, situations where a caller contacts us about a product that isn't working.",
+    "start_sec": 6.05,
+    "end_sec": 15.86,
+    "duration_sec": 9.81,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t04_p4_q77-79_s02",
+    "clip_audio": "audio_split/t04_p4_q77-79/t04_p4_q77-79_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Toward the end of the session, you'll each be given a list of the issues callers raise most often.",
+    "start_sec": 16.92,
+    "end_sec": 22.7,
+    "duration_sec": 5.78,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t04_p4_q77-79_s03",
+    "clip_audio": "audio_split/t04_p4_q77-79/t04_p4_q77-79_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Now, the people you're speaking with are frustrated and may not be patient.",
+    "start_sec": 23.14,
+    "end_sec": 27.62,
+    "duration_sec": 4.48,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t04_p4_q77-79_s04",
+    "clip_audio": "audio_split/t04_p4_q77-79/t04_p4_q77-79_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Your job is to convince them that their complaint is being taken seriously.",
+    "start_sec": 27.62,
+    "end_sec": 32.78,
+    "duration_sec": 5.16,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "t04_p4_q77-79_s05",
+    "clip_audio": "audio_split/t04_p4_q77-79/t04_p4_q77-79_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Stay calm and avoid interrupting.",
+    "start_sec": 33.6,
+    "end_sec": 35.92,
+    "duration_sec": 2.32,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "t04_p4_q77-79_s06",
+    "clip_audio": "audio_split/t04_p4_q77-79/t04_p4_q77-79_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Now let's watch a few videos of real phone calls to see what works and what doesn't.",
+    "start_sec": 36.69,
+    "end_sec": 42.48,
+    "duration_sec": 5.79,
+    "text_source": "script_excel"
+  }
+]

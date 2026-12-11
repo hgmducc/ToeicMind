@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t03_p2_q30_s01",
+    "clip_audio": "audio_split/t03_p2_q30/t03_p2_q30_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Can I borrow the company truck to move some equipment from the warehouse?",
+    "start_sec": 1.76,
+    "end_sec": 5.02,
+    "duration_sec": 3.26,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t03_p2_q30_s02",
+    "clip_audio": "audio_split/t03_p2_q30/t03_p2_q30_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Our new driver is very capable.",
+    "start_sec": 6.82,
+    "end_sec": 8.62,
+    "duration_sec": 1.8,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t03_p2_q30_s03",
+    "clip_audio": "audio_split/t03_p2_q30/t03_p2_q30_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "No, thanks, I've already done that.",
+    "start_sec": 10.76,
+    "end_sec": 12.74,
+    "duration_sec": 1.98,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t03_p2_q30_s04",
+    "clip_audio": "audio_split/t03_p2_q30/t03_p2_q30_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "The keys are in the top drawer.",
+    "start_sec": 15.01,
+    "end_sec": 16.36,
+    "duration_sec": 1.35,
+    "text_source": "script_excel"
+  }
+]

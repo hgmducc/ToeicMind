@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t04_p2_q13_s01",
+    "clip_audio": "audio_split/t04_p2_q13/t04_p2_q13_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 13 Isn't there a sale on these leather jackets?",
+    "start_sec": 0.0,
+    "end_sec": 3.98,
+    "duration_sec": 3.98,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t04_p2_q13_s02",
+    "clip_audio": "audio_split/t04_p2_q13/t04_p2_q13_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Yes, a fifteen percent reduction.",
+    "start_sec": 5.63,
+    "end_sec": 7.9,
+    "duration_sec": 2.27,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t04_p2_q13_s03",
+    "clip_audio": "audio_split/t04_p2_q13/t04_p2_q13_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "A train schedule for tomorrow.",
+    "start_sec": 10.24,
+    "end_sec": 11.72,
+    "duration_sec": 1.48,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t04_p2_q13_s04",
+    "clip_audio": "audio_split/t04_p2_q13/t04_p2_q13_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "My printer is out of paper.",
+    "start_sec": 14.03,
+    "end_sec": 15.32,
+    "duration_sec": 1.29,
+    "text_source": "script_excel"
+  }
+]

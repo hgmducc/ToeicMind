@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t03_p4_q77-79_s01",
+    "clip_audio": "audio_split/t03_p4_q77-79/t03_p4_q77-79_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Attention, everyone—the leadership here at Verrix Systems has approved a major change to how we operate.",
+    "start_sec": 5.84,
+    "end_sec": 12.64,
+    "duration_sec": 6.8,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t03_p4_q77-79_s02",
+    "clip_audio": "audio_split/t03_p4_q77-79/t03_p4_q77-79_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "As you know, we're best known for the accounting software we build for small retail shops.",
+    "start_sec": 13.22,
+    "end_sec": 18.8,
+    "duration_sec": 5.58,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t03_p4_q77-79_s03",
+    "clip_audio": "audio_split/t03_p4_q77-79/t03_p4_q77-79_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Now, starting in September, we'll set up our own in-house customer support team instead of relying on an outside vendor.",
+    "start_sec": 19.32,
+    "end_sec": 27.7,
+    "duration_sec": 8.38,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t03_p4_q77-79_s04",
+    "clip_audio": "audio_split/t03_p4_q77-79/t03_p4_q77-79_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "We've decided to make this change so our support staff can respond to user feedback far more quickly.",
+    "start_sec": 28.28,
+    "end_sec": 35.14,
+    "duration_sec": 6.86,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "t03_p4_q77-79_s05",
+    "clip_audio": "audio_split/t03_p4_q77-79/t03_p4_q77-79_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "As a result, some of you will be given new shift schedules.",
+    "start_sec": 35.9,
+    "end_sec": 39.56,
+    "duration_sec": 3.66,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "t03_p4_q77-79_s06",
+    "clip_audio": "audio_split/t03_p4_q77-79/t03_p4_q77-79_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "They'll be e-mailed to you before lunch.",
+    "start_sec": 40.47,
+    "end_sec": 42.68,
+    "duration_sec": 2.21,
+    "text_source": "script_excel"
+  }
+]

@@ -29,6 +29,7 @@ TestResults/
 *.coveragexml
 __pycache__/
 *.pyc
+/Data/_backup_rename/
 
 # IDE and local temporary files
 .vs/

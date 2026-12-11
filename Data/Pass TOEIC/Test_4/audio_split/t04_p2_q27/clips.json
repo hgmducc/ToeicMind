@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t04_p2_q27_s01",
+    "clip_audio": "audio_split/t04_p2_q27/t04_p2_q27_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Does the new application work properly?",
+    "start_sec": 2.22,
+    "end_sec": 4.12,
+    "duration_sec": 1.9,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t04_p2_q27_s02",
+    "clip_audio": "audio_split/t04_p2_q27/t04_p2_q27_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "I haven't tested it yet.",
+    "start_sec": 5.79,
+    "end_sec": 7.04,
+    "duration_sec": 1.25,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t04_p2_q27_s03",
+    "clip_audio": "audio_split/t04_p2_q27/t04_p2_q27_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "They're not serving lunch today.",
+    "start_sec": 9.28,
+    "end_sec": 10.7,
+    "duration_sec": 1.42,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t04_p2_q27_s04",
+    "clip_audio": "audio_split/t04_p2_q27/t04_p2_q27_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "I really enjoyed the workshop.",
+    "start_sec": 13.01,
+    "end_sec": 14.36,
+    "duration_sec": 1.35,
+    "text_source": "script_excel"
+  }
+]

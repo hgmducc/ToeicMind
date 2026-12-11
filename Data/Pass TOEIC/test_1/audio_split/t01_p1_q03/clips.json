@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t01_p1_q03_s01",
+    "clip_audio": "audio_split/t01_p1_q03/t01_p1_q03_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "A diner is wiping off a dining table.",
+    "start_sec": 7.19,
+    "end_sec": 9.48,
+    "duration_sec": 2.29,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t01_p1_q03_s02",
+    "clip_audio": "audio_split/t01_p1_q03/t01_p1_q03_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "A diner is paying for a recent order.",
+    "start_sec": 11.37,
+    "end_sec": 13.46,
+    "duration_sec": 2.09,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t01_p1_q03_s03",
+    "clip_audio": "audio_split/t01_p1_q03/t01_p1_q03_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "A waiter is bringing dishes to a table.",
+    "start_sec": 15.44,
+    "end_sec": 17.56,
+    "duration_sec": 2.12,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t01_p1_q03_s04",
+    "clip_audio": "audio_split/t01_p1_q03/t01_p1_q03_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "Some laptops are being arranged on a counter.",
+    "start_sec": 19.36,
+    "end_sec": 21.86,
+    "duration_sec": 2.5,
+    "text_source": "option_labels"
+  }
+]

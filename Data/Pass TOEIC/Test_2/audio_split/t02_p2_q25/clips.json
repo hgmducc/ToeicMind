@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t02_p2_q25_s01",
+    "clip_audio": "audio_split/t02_p2_q25/t02_p2_q25_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 25. Dr. Rivera treats patients in the Riverside clinic.",
+    "start_sec": 0.0,
+    "end_sec": 5.04,
+    "duration_sec": 5.04,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t02_p2_q25_s02",
+    "clip_audio": "audio_split/t02_p2_q25/t02_p2_q25_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The patient was happy with the medical care.",
+    "start_sec": 6.78,
+    "end_sec": 8.8,
+    "duration_sec": 2.02,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t02_p2_q25_s03",
+    "clip_audio": "audio_split/t02_p2_q25/t02_p2_q25_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Oh, that's right next to my office.",
+    "start_sec": 10.95,
+    "end_sec": 12.61,
+    "duration_sec": 1.66,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t02_p2_q25_s04",
+    "clip_audio": "audio_split/t02_p2_q25/t02_p2_q25_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "We have some smartphones in our warehouse.",
+    "start_sec": 14.94,
+    "end_sec": 16.85,
+    "duration_sec": 1.91,
+    "text_source": "script_excel"
+  }
+]

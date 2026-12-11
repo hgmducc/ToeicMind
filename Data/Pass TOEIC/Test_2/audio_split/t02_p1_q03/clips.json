@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t02_p1_q03_s01",
+    "clip_audio": "audio_split/t02_p1_q03/t02_p1_q03_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Some plastic bins are being loaded onto trucks.",
+    "start_sec": 7.16,
+    "end_sec": 9.76,
+    "duration_sec": 2.6,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t02_p1_q03_s02",
+    "clip_audio": "audio_split/t02_p1_q03/t02_p1_q03_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "A motorcycle is parked beside a shop.",
+    "start_sec": 11.66,
+    "end_sec": 13.76,
+    "duration_sec": 2.1,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t02_p1_q03_s03",
+    "clip_audio": "audio_split/t02_p1_q03/t02_p1_q03_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Some metal ladders have been placed outside.",
+    "start_sec": 15.64,
+    "end_sec": 17.88,
+    "duration_sec": 2.24,
+    "text_source": "option_labels"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t02_p1_q03_s04",
+    "clip_audio": "audio_split/t02_p1_q03/t02_p1_q03_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "A potted plant has been placed on the table.",
+    "start_sec": 20.02,
+    "end_sec": 22.22,
+    "duration_sec": 2.2,
+    "text_source": "option_labels"
+  }
+]

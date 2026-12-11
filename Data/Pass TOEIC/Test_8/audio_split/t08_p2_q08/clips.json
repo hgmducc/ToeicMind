@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t08_p2_q08_s01",
+    "clip_audio": "audio_split/t08_p2_q08/t08_p2_q08_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Why are the forklifts parked outside today?",
+    "start_sec": 1.7,
+    "end_sec": 3.82,
+    "duration_sec": 2.12,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t08_p2_q08_s02",
+    "clip_audio": "audio_split/t08_p2_q08/t08_p2_q08_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Because the floors are being painted.",
+    "start_sec": 5.52,
+    "end_sec": 7.1,
+    "duration_sec": 1.58,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t08_p2_q08_s03",
+    "clip_audio": "audio_split/t08_p2_q08/t08_p2_q08_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I'll need a lift home later.",
+    "start_sec": 9.2,
+    "end_sec": 10.62,
+    "duration_sec": 1.42,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t08_p2_q08_s04",
+    "clip_audio": "audio_split/t08_p2_q08/t08_p2_q08_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Around six this morning.",
+    "start_sec": 12.82,
+    "end_sec": 14.06,
+    "duration_sec": 1.24,
+    "text_source": "script_excel"
+  }
+]

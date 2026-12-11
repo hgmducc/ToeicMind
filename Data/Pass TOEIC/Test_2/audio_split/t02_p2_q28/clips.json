@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t02_p2_q28_s01",
+    "clip_audio": "audio_split/t02_p2_q28/t02_p2_q28_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 28. When will you submit the quarterly budget?",
+    "start_sec": 0.0,
+    "end_sec": 4.12,
+    "duration_sec": 4.12,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t02_p2_q28_s02",
+    "clip_audio": "audio_split/t02_p2_q28/t02_p2_q28_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "I'm waiting for approval from the department manager.",
+    "start_sec": 5.8,
+    "end_sec": 8.36,
+    "duration_sec": 2.56,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t02_p2_q28_s03",
+    "clip_audio": "audio_split/t02_p2_q28/t02_p2_q28_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "In the main conference room.",
+    "start_sec": 10.61,
+    "end_sec": 11.87,
+    "duration_sec": 1.26,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t02_p2_q28_s04",
+    "clip_audio": "audio_split/t02_p2_q28/t02_p2_q28_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Expenses increased by five percent.",
+    "start_sec": 14.03,
+    "end_sec": 16.25,
+    "duration_sec": 2.22,
+    "text_source": "script_excel"
+  }
+]

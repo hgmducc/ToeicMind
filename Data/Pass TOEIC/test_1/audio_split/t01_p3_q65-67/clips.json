@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t01_p3_q65-67_s01",
+    "clip_audio": "audio_split/t01_p3_q65-67/t01_p3_q65-67_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M",
+    "text": "Nadia, I finally went through last month's visitor numbers for the zoo's Web site.",
+    "start_sec": 7.28,
+    "end_sec": 12.2,
+    "duration_sec": 4.92,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t01_p3_q65-67_s02",
+    "clip_audio": "audio_split/t01_p3_q65-67/t01_p3_q65-67_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M/W",
+    "text": "One of our pages hardly gets opened at all, even though it's been up since the spring. Really?",
+    "start_sec": 12.44,
+    "end_sec": 18.18,
+    "duration_sec": 5.74,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t01_p3_q65-67_s03",
+    "clip_audio": "audio_split/t01_p3_q65-67/t01_p3_q65-67_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "Which one? We put a lot of work into every page.",
+    "start_sec": 18.91,
+    "end_sec": 22.4,
+    "duration_sec": 3.49,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t01_p3_q65-67_s04",
+    "clip_audio": "audio_split/t01_p3_q65-67/t01_p3_q65-67_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M",
+    "text": "I checked again this morning — it's the page about our membership program.",
+    "start_sec": 22.99,
+    "end_sec": 27.04,
+    "duration_sec": 4.05,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "t01_p3_q65-67_s05",
+    "clip_audio": "audio_split/t01_p3_q65-67/t01_p3_q65-67_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M",
+    "text": "Nothing on the home page points to it, so visitors never find their way there.",
+    "start_sec": 27.04,
+    "end_sec": 31.94,
+    "duration_sec": 4.9,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "t01_p3_q65-67_s06",
+    "clip_audio": "audio_split/t01_p3_q65-67/t01_p3_q65-67_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M",
+    "text": "Could you add a link?",
+    "start_sec": 32.41,
+    "end_sec": 33.26,
+    "duration_sec": 0.85,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "t01_p3_q65-67_s07",
+    "clip_audio": "audio_split/t01_p3_q65-67/t01_p3_q65-67_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "I'd be glad to, but our director is away until Friday, and she'd want to look at any change to the site first.",
+    "start_sec": 33.88,
+    "end_sec": 40.08,
+    "duration_sec": 6.2,
+    "text_source": "script_excel"
+  }
+]

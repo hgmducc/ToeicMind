@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t03_p2_q12_s01",
+    "clip_audio": "audio_split/t03_p2_q12/t03_p2_q12_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 12. When will the workshop take place?",
+    "start_sec": 0.22,
+    "end_sec": 3.76,
+    "duration_sec": 3.54,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t03_p2_q12_s02",
+    "clip_audio": "audio_split/t03_p2_q12/t03_p2_q12_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "This Thursday afternoon.",
+    "start_sec": 5.35,
+    "end_sec": 6.46,
+    "duration_sec": 1.11,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t03_p2_q12_s03",
+    "clip_audio": "audio_split/t03_p2_q12/t03_p2_q12_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "No, I didn't get it.",
+    "start_sec": 8.58,
+    "end_sec": 9.52,
+    "duration_sec": 0.94,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t03_p2_q12_s04",
+    "clip_audio": "audio_split/t03_p2_q12/t03_p2_q12_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "I bought a jacket yesterday.",
+    "start_sec": 11.72,
+    "end_sec": 12.72,
+    "duration_sec": 1.0,
+    "text_source": "script_excel"
+  }
+]

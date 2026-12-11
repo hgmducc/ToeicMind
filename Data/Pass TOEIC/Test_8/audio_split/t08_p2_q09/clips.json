@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t08_p2_q09_s01",
+    "clip_audio": "audio_split/t08_p2_q09/t08_p2_q09_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Do you repair broken zippers here?",
+    "start_sec": 1.81,
+    "end_sec": 3.56,
+    "duration_sec": 1.75,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t08_p2_q09_s02",
+    "clip_audio": "audio_split/t08_p2_q09/t08_p2_q09_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "What's your zip code?",
+    "start_sec": 5.18,
+    "end_sec": 6.14,
+    "duration_sec": 0.96,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t08_p2_q09_s03",
+    "clip_audio": "audio_split/t08_p2_q09/t08_p2_q09_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Yes, our tailor can do that.",
+    "start_sec": 8.2,
+    "end_sec": 10.14,
+    "duration_sec": 1.94,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t08_p2_q09_s04",
+    "clip_audio": "audio_split/t08_p2_q09/t08_p2_q09_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "It's a dark blue winter coat.",
+    "start_sec": 12.42,
+    "end_sec": 13.93,
+    "duration_sec": 1.51,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t09_p2_q22_s01",
+    "clip_audio": "audio_split/t09_p2_q22/t09_p2_q22_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 22. What's the address for tomorrow's factory tour?",
+    "start_sec": 0.0,
+    "end_sec": 4.38,
+    "duration_sec": 4.38,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t09_p2_q22_s02",
+    "clip_audio": "audio_split/t09_p2_q22/t09_p2_q22_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "I had to borrow a laptop.",
+    "start_sec": 6.0,
+    "end_sec": 7.16,
+    "duration_sec": 1.16,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t09_p2_q22_s03",
+    "clip_audio": "audio_split/t09_p2_q22/t09_p2_q22_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "It's on Brisden Road, next to the train station.",
+    "start_sec": 9.44,
+    "end_sec": 12.02,
+    "duration_sec": 2.58,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t09_p2_q22_s04",
+    "clip_audio": "audio_split/t09_p2_q22/t09_p2_q22_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "At twelve thirty.",
+    "start_sec": 14.15,
+    "end_sec": 15.15,
+    "duration_sec": 1.0,
+    "text_source": "script_excel"
+  }
+]

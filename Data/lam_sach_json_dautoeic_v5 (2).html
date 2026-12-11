@@ -208,7 +208,7 @@ ul.chk small{color:var(--mut);display:block}
   <details class="report" id="aiBox">
     <summary>🤖 Phân tích AI (Gemini Flash)<small id="aiSum"></small></summary>
     <div class="rbody">
-      <p class="hint">Bấm <b>Phân tích AI</b>: trang tự tải ảnh + audio/video của từng cụm về máy (hoặc đọc từ thư mục local nếu bạn chọn) rồi gửi kèm cho Gemini để (1) phân loại level + chủ đề theo chuẩn, (2) điền các trường còn trống: <code>explanation</code> (giữ nguyên bản gốc, chỉ bổ sung khi thiếu, theo format Bước 1/2/3 + Mẹo), <code>script_en</code>, <code>script_vi</code>; riêng <code>option_explanations</code> luôn do AI viết lại theo 1 format cố định và <b>thay toàn bộ</b> dữ liệu gốc. Giá trị AI điền được đánh dấu <span class="aim">AI</span> và ghi vào đúng cột khi xuất Excel. Mọi lượt gọi dùng đúng model bạn chọn ở ô Model. Cột <code>level</code> giữ giá trị gốc (<code>difficulty_level</code>); chỉ khi dữ liệu gốc trống mới nhờ AI chấm level (1–4); câu đã có <code>difficulty_level</code> thì không gửi AI chấm level và không bị cân chỉnh. Sheet <code>Vocab</code> được chuẩn hóa theo cột base / pos / meaning_base / term / term_meaning_vi / question_no / example_en / example_vi / ipa / cefr, ô nào thiếu thì AI điền.</p>
+      <p class="hint">Bấm <b>Phân tích AI</b>: trang tự tải ảnh + audio/video của từng cụm về máy (hoặc đọc từ thư mục local nếu bạn chọn) rồi gửi kèm cho Gemini để (1) phân loại level + chủ đề theo chuẩn, (2) điền các trường còn trống: <code>explanation</code> (giữ nguyên bản gốc, chỉ bổ sung khi thiếu; tích "Viết lại cả explanation đã có" để AI viết lại toàn bộ theo văn phong giáo viên tự soạn), <code>script_en</code>, <code>script_vi</code>; riêng <code>option_explanations</code> luôn do AI viết lại (dạng <code>A: ... - Đúng. lý do</code>, Đúng/Sai được kiểm khớp đáp án) và <b>thay toàn bộ</b> dữ liệu gốc. Giá trị AI điền được đánh dấu <span class="aim">AI</span> và ghi vào đúng cột khi xuất Excel. Mọi lượt gọi dùng đúng model bạn chọn ở ô Model. Cột <code>level</code> giữ giá trị gốc (<code>difficulty_level</code>); chỉ khi dữ liệu gốc trống mới nhờ AI chấm level (1–4); câu đã có <code>difficulty_level</code> thì không gửi AI chấm level và không bị cân chỉnh. Sheet <code>Vocab</code> được chuẩn hóa theo cột base / pos / meaning_base / term / term_meaning_vi / question_no / example_en / example_vi / ipa / cefr, ô nào thiếu thì AI điền.</p>
       <div class="rbtns">
         <label>API Key <input class="ai-in" type="password" id="aiKey" placeholder="Gemini API key (AIza…)" style="width:260px"></label>
         <label>Model <select class="ai-in" id="aiModel"><option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option><option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite</option></select></label>
@@ -225,6 +225,7 @@ ul.chk small{color:var(--mut);display:block}
       <div class="rbtns">
         <label class="chk"><input type="checkbox" id="cClassify" checked> Phân loại level + chủ đề</label>
         <label class="chk"><input type="checkbox" id="cFill" checked> Điền trường còn thiếu</label>
+        <label class="chk" title="Bình thường chỉ điền explanation khi bản gốc trống. Bật để AI viết lại cả explanation đã có theo văn phong giáo viên tự soạn (không theo khuôn Bước 1/2/3)."><input type="checkbox" id="cRewrite"> Viết lại cả explanation đã có (văn phong tự nhiên)</label>
         <label class="chk"><input type="checkbox" id="cCalib" checked> Cân chuẩn level theo điểm</label>
         <label class="chk"><input type="checkbox" id="cAiSheet" checked> Thêm cột group_level, cat_group, cat, special vào sheet Questions</label>
         <label class="chk"><input type="checkbox" id="cDict"> Kèm sheet Dict (giải nghĩa mã cat)</label>
@@ -540,6 +541,9 @@ function buildReport(){
     <div class="rbtns"><button class="btn pri" id="xlsx">Tải Excel (.xlsx)</button><button class="btn pri" id="zip">Tải gói ZIP (Excel + image/ + audio/)</button>
       <button class="btn" id="dir">Lưu vào thư mục…</button><button class="btn" id="exp">JSON đã gộp</button>
       <button class="btn sm" id="bat">Script tải media .bat</button><button class="btn sm" id="sh">Script tải media .sh</button></div>
+    <div class="rbtns"><label class="chk"><input type="checkbox" id="cHuman"${S.human !== false ? ' checked' : ''}> Đặt tên dễ đọc cho group_id và file media</label>
+      <label class="chk">Mã đề: <input class="ai-in" type="text" id="exCodeIn" value="${esc(S.expCode || '')}" placeholder="${esc(exCode())}" style="width:80px" autocomplete="off"></label>
+      <span class="m">→ group_id <code>${esc(exCode())}-p3-32-34-shopping</code>, file <code>audio/${esc(exCode())}_p3_q32-34.mp3</code></span></div>
     <div class="rbtns"><label class="chk"><input type="checkbox" id="cFirst"${S.first ? ' checked' : ''}> Dữ liệu dùng chung (audio, ảnh, đoạn văn, script) chỉ ghi ở dòng đầu mỗi nhóm</label></div>
     <div class="m" id="xmsg" style="margin-top:8px"></div>`;
   const nw = w.filter(i => i.lvl === 'warn').length;
@@ -595,6 +599,16 @@ const exName = () => {
   const n = String(raw).replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').replace(/\s+/g, ' ').trim().replace(/^\.+|[. ]+$/g, '');
   return n || 'toeic-de-thi';
 };
+/* Tên dễ đọc: mã đề tNN lấy từ ô "Mã đề", nếu trống thì lấy số đầu tiên trong tên xuất (Test_7 -> t07) */
+const pad2 = n => String(n).padStart(2, '0');
+const slugify = s => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const humanOn = () => { const e = $('#cHuman'); return e ? e.checked : S.human !== false; };
+const exCode = () => {
+  const el = $('#exCodeIn'), raw = slugify(el ? el.value : (S.expCode || '')).replace(/-/g, '');
+  if (raw) return raw;
+  const m = exName().match(/\d+/);
+  return 't' + pad2(m ? +m[0] : 1);
+};
 const xm = t => { const el = $('#xmsg'); if (el) el.textContent = t || ''; };
 const toHtml = s => /<\/?[a-z][^>]*>/i.test(s) ? cleanHTML(s) : fmt(s);
 function h2t(h){
@@ -608,19 +622,33 @@ function h2t(h){
 }
 function collect(){
   const media = [], rows = [], vocab = [], multi = S.tests.length > 1, first = S.first;
-  const reg = (u, kind) => {
+  const human = humanOn();
+  const reg = (u, kind, base) => {   // base: tên dễ đọc (vd t01_p3_q32-34); null = giữ tên gốc trong URL
     if (!u) return '';
     const key = String(u).split('?')[0];
     let m = media.find(x => x.key === key);
     if (!m){
-      let f = key.split('/').pop() || 'file';
-      if (media.some(x => x.kind === kind && x.file === f)) f = (key.split('/').slice(-2, -1)[0] || 'x') + '_' + f;
+      let f;
+      if (human && base){
+        const ext = extOf(key) || (kind === 'image' ? 'jpg' : 'mp3');
+        f = base + '.' + ext;
+        for (let n = 2; media.some(x => x.kind === kind && x.file === f); n++) f = `${base}-${n}.${ext}`;
+      } else {
+        f = key.split('/').pop() || 'file';
+        if (media.some(x => x.kind === kind && x.file === f)) f = (key.split('/').slice(-2, -1)[0] || 'x') + '_' + f;
+      }
       m = {key, url:u, kind, file:f, path:kind + '/' + f}; media.push(m);
     }
     return m.path;
   };
-  S.tests.forEach(t => groupUp(S.data.filter(x => x._test === t)).forEach(g => {
-    const f = g[0], part = f._part, slug = f.passage_id || ('p' + part + '-q' + f._qn);
+  S.tests.forEach((t, ti) => groupUp(S.data.filter(x => x._test === t)).forEach(g => {
+    const f = g[0], part = f._part, code = multi ? 't' + pad2(ti + 1) : exCode();
+    const lo = g[0]._qn, hi = g[g.length - 1]._qn, one = lo === hi;
+    // group_id + tên file kiểu người soạn: t01-p3-32-34-shopping, audio/t01_p3_q32-34.mp3
+    const cat = !one && typeof aiCols === 'function' ? (aiCols(f) || {}).cat : '';
+    const slug = !human ? (f.passage_id || ('p' + part + '-q' + f._qn))
+      : one ? `${code}-p${part}-${pad2(lo)}` : `${code}-p${part}-${lo}-${hi}` + (cat ? '-' + slugify(cat) : '');
+    const base = one ? `${code}_p${part}_q${pad2(lo)}` : `${code}_p${part}_q${lo}-${hi}`;
     const sA = first && shared(g, 'audio_url'), sI = first && shared(g, 'image_url');
     const title = part >= 6 ? (f._ptitle || '') : '', ptxt = f._ptxt || '';
     let pText = '', pHtml = '', en = '';
@@ -637,7 +665,8 @@ function collect(){
       const o = Object.fromEntries(x._opts.map(p => [p.L, p.t]));
       const T = multi ? {test:x._test} : {};
       rows.push({...T, question_no:x._qn, part, section:x.section || (part <= 4 ? 'listening' : 'reading'), group_id:slug, group_range:range,
-        audio:(h || !sA) ? reg(x.audio_url, 'audio') : '', image:(h || !sI) ? reg(x.image_url, 'image') : '',
+        audio:(h || !sA) ? reg(x.audio_url, 'audio', shared(g, 'audio_url') || one ? base : `${code}_p${part}_q${pad2(x._qn)}`) : '',
+        image:(h || !sI) ? reg(x.image_url, 'image', shared(g, 'image_url') || one ? base : `${code}_p${part}_q${pad2(x._qn)}`) : '',
         passage_text:h ? cap(pText) : '', passage_html:h ? cap(pHtml) : '',
         question:stem, option_a:o.A ?? '', option_b:o.B ?? '', option_c:o.C ?? '', option_d:o.D ?? '',
         correct_answer:x._ans, explanation:cap([x.explanation_vi, x.explanation_en].filter(Boolean).join('\n\n')),
@@ -999,8 +1028,13 @@ document.addEventListener('toggle', e => {
 
 /* ================= Ô dán / chọn file / kéo thả ================= */
 $('#repBody').addEventListener('click', e => { const b = e.target.closest('button'); if (b && ACT[b.id]) ACT[b.id](); });
-$('#repBody').addEventListener('change', e => { if (e.target.id === 'cFirst') S.first = e.target.checked; });
+$('#repBody').addEventListener('change', e => {
+  if (e.target.id === 'cFirst') S.first = e.target.checked;
+  if (e.target.id === 'cHuman') S.human = e.target.checked;
+  if (e.target.id === 'exCodeIn' || e.target.id === 'exNameIn') buildReport();   // cập nhật ví dụ tên
+});
 $('#repBody').addEventListener('input', e => {
+  if (e.target.id === 'exCodeIn'){ S.expCode = e.target.value; return; }
   if (e.target.id !== 'exNameIn') return;
   S.expName = e.target.value;
   const h = $('#exNameHint'), n = exName();
@@ -2044,6 +2078,7 @@ const EXT_MIME = { mp3:'audio/mp3', wav:'audio/wav', m4a:'audio/m4a', aac:'audio
 const MULTI = () => S.tests.length > 1;
 const qk = x => x._test + '|' + x._qn;
 const gkeyOf = rows => rows[0]._test + '|' + (rows[0].passage_id || 'q' + rows[0]._qn);
+const rewriteOn = () => { const e = document.getElementById('cRewrite'); return !!(e && e.checked); };
 const blankv = v => EMPTY(v) || /^\s*(null|none|n\/a|undefined)?\s*$/i.test(String(v));
 const curAX = () => AX.groups.filter(g => g.test === S.test);
 const rangeOf = g => g.from === g.to ? g.from : g.from + '-' + g.to;
@@ -2079,7 +2114,7 @@ function needOf(rows){
   if (blankv(vi) && canTr){ n.script_vi = true; any = true; }
   rows.forEach(x => {
     const it = {};
-    if (blankv(x.explanation_vi) && blankv(x.explanation_en)) it.explanation = true;
+    if ((blankv(x.explanation_vi) && blankv(x.explanation_en)) || (rewriteOn() && !(FILL.q[qk(x)] || {}).explanation)) it.explanation = true;
     if (!(FILL.q[qk(x)] || {}).option_explanations) it.option_explanations = true;   // luôn nhờ AI viết lại, bỏ dữ liệu gốc
     const vn = vocabNeed(x); if (vn.length) it.vocab = vn;
     if (it.explanation || it.option_explanations || it.vocab){ n.items[x._qn] = it; any = true; }
@@ -2118,7 +2153,7 @@ function applyFill(){
       }
       const qf = FILL.q[qk(x)];
       if (qf){
-        if (qf.explanation && blankv(x.explanation_vi) && blankv(x.explanation_en)) x.explanation_vi = qf.explanation;
+        if (qf.explanation && (rewriteOn() || (blankv(x.explanation_vi) && blankv(x.explanation_en)))){ x.explanation_vi = qf.explanation; if (rewriteOn()) x.explanation_en = ''; }
         if (qf.option_explanations) x.dich_nghia_dap_an = qf.option_explanations;   // AI là chuẩn: ghi đè cả dữ liệu gốc
       }
     });
@@ -2322,11 +2357,11 @@ const FILL_RULES = `You are an expert TOEIC teacher. The questions below belong 
 FIELDS
 - script_en (listening groups, Parts 1-4): the exact transcript of the audio in English, word for word as spoken. Part 1: the statements as "(A) ...", "(B) ...", "(C) ...", "(D) ...", one per line. Part 2: first line = the question or statement heard, then "(A) ...", "(B) ...", "(C) ...", one per line. Part 3: one line per turn starting with the speaker ("Man:", "Woman:", "Man 2:", "Woman 2:" ...). Part 4: the whole talk, with a blank line where the topic shifts. If no audio is attached to the group, return "" (do not guess).
 - script_vi: the Vietnamese translation of the same text, same line structure. Listening groups: translate the transcript (the one you write for script_en, or the given SCRIPT). Part 5: translate the sentence with the blank filled by the correct answer. Part 6: translate the whole passage with every blank filled by its correct answer (keep the blank number in parentheses, e.g. "(131)"). Part 7: translate every document of the set in order, separated by a blank line.
-- explanation (per question; ONLY when named on the NEED line, i.e. the source has none; never rewrite an explanation that is given): Vietnamese, ONE paragraph in this fixed format: "Bước 1: Xác định dạng câu hỏi. ... Bước 2: Phân tích câu. ... Bước 3: Chọn đáp án <letter> (<Vietnamese meaning>). Mẹo: <one short tip>." Step 2 must explain why the correct answer (ans) is right and why the others are wrong, quoting the key English words heard, seen or read (Listening: key words of the transcript or picture; Part 5: the grammar or vocabulary point; Part 6-7: the sentence or detail in the text that proves it). If ans is missing, work it out yourself.
-- option_explanations (per question; named on EVERY NEED line; ALL earlier option explanations are discarded, write them fresh from the material): a JSON object with one key per option listed in the NEED line ("A", "B", ...), every value in exactly this fixed format: "<Vietnamese meaning or translation of the option; for Part 5/6 add the word class, e.g. thoroughly (adv): một cách kỹ lưỡng> — Đúng. <short reason>" for the correct option, or "<...> — Sai. <short reason>" for a wrong one. Exactly one option is Đúng (the ans). Keep the English words of the option in English; each value is one sentence, no line breaks.
+- explanation (per question; ONLY when named on the NEED line; if an old EXPLANATION is given, use it only as a source of facts and write a new one in your own words): Vietnamese, one short paragraph of 2-4 sentences (Part 7 up to 5), written the way an experienced Vietnamese TOEIC teacher writes an answer key by hand for students. Point to the evidence: quote the key English words heard, seen or read in double quotes with a short Vietnamese gloss (Listening: words of the transcript or what the picture shows; Part 5: the grammar or vocabulary point; Part 6-7: the sentence or detail that proves it), say why the answer (ans) fits and, when useful, name the trap in the most tempting wrong option. NO fixed template: never write "Bước 1/Bước 2/Bước 3" or a "Mẹo:" heading, and vary how explanations open (do not start every one with "Đáp án đúng là" or "Câu hỏi hỏi về"). Mention the answer letter at most once and only the letter ans. If ans is missing, work it out yourself.
+- option_explanations (per question; named on EVERY NEED line; ALL earlier option explanations are discarded, write them fresh from the material): a JSON object with one key per option listed in the NEED line ("A", "B", ...), every value in this format: "<the option in English followed by its Vietnamese meaning in parentheses; for Part 5/6 write word (word class): meaning, e.g. thoroughly (adv): một cách kỹ lưỡng> - Đúng. <reason>" for the correct option, or "<...> - Sai. <reason>" for a wrong one. Exactly one option is Đúng (the ans). The reason is one short sentence specific to that option (what in the material makes it fit, or exactly why it does not: wrong detail, wrong time, similar sound, not mentioned...); do not repeat the same reason wording across options. Each value is one line.
 - vocab (per question, only for the VOCAB lines): for every VOCAB line give an object {"i":<index>, ...} with ONLY the keys listed after NEED. Keys: base = lemma (dictionary form, lowercase); pos = EXACTLY one of these 7 codes and nothing else: n (noun), v (verb), adj (adjective), adv (adverb), prep (preposition), phr.v (phrasal verb, e.g. \"carry out\"), phr (any other multi-word phrase/collocation/idiom). Never output conj, pron, det, other or any other value: a conjunction -> prep, pronoun/determiner/anything else that fits none -> phr; meaning_base = short Vietnamese core meaning of the base word for that pos, senses separated by commas (e.g. "cầm, giữ"); term = the surface form as it appears in the question; term_meaning_vi = the Vietnamese meaning of the TERM as it is used in THIS question's sentence/passage (e.g. term "holding" -> "đang cầm"; term "held" in an event sentence -> "tổ chức"), so it may differ from meaning_base; ipa = US IPA without slashes; cefr = A1-C2; example_en = one short natural business-English sentence using the term in that same form; example_vi = its Vietnamese translation. Never invent a word that is not on a VOCAB line.
 
-STYLE: natural Vietnamese for TOEIC learners; keep the English words of the material in English; plain text only (no markdown, no HTML).
+STYLE: natural, plain Vietnamese as a real teacher writes it, not a machine template; keep the English words of the material in English; plain text only (no markdown, no HTML, no emoji, no bullet lists); do not use the long dash characters "—" or "–", use commas or a normal hyphen "-" instead.
 
 OUTPUT: ONLY a JSON array, no commentary. For every group that needs script_en or script_vi: {"g":<first question number of the group>,"script_en":"...","script_vi":"..."} (only the keys needed). For every question that needs explanation or option_explanations: {"q":<question number>,"explanation":"...","option_explanations":{"A":"...","B":"..."},"vocab":[{"i":0,"base":"...","meaning_base":"..."}]} (only the keys needed; explanation only when named on the NEED line; vocab only when the question has VOCAB lines). Cover EVERY item with a NEED line; never skip one.`;
 function fillBlock(g, att){
@@ -2361,6 +2396,31 @@ function fmtOpt(v){
   else if (v && typeof v === 'object') v = Object.entries(v).map(([k, t]) => `${k}: ${t}`).join('\n');
   return cl(v);
 }
+/* ----- Hậu kiểm văn bản AI: bỏ dấu gạch dài, khuôn "Bước 1/2", và ép Đúng/Sai khớp đáp án ----- */
+const tidyText = s => String(s || '').replace(/\*\*|__|`/g, '').replace(/\s*[—–]\s*/g, ' - ').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, ' ').trim();
+const MARK = /[-–—]\s*(Đúng|Sai)(?=[\s,.:;!?)]|$)/g;
+function checkExpl(v, ans){   // '' = không đạt, sẽ được gọi lại ở vòng bù
+  v = tidyText(v);
+  if (v.length < 30 || /Bước\s*\d/i.test(v)) return '';
+  const m = v.match(/(?:[Cc]họn(?: đáp án)?|[Đđ]áp án(?: đúng)?(?: là)?)\s*\(?([A-D])\)?(?![\wÀ-ỹ])/);
+  return m && ans && m[1] !== ans ? '' : v;
+}
+function fixOptLines(v, ans, keys){   // "A: label - Đúng. lý do" cho từng đáp án; sai lệch với ans thì bỏ ('')
+  const by = {};
+  String(v || '').split('\n').forEach(l => { const m = l.match(/^\s*([A-D])\s*[:.)]\s*(.*)$/); if (m) by[m[1]] = m[2]; });
+  const out = [];
+  for (const k of keys){
+    const body = tidyText(by[k]);
+    const m = body.match(/^(.*?)\s+-\s+(Đúng|Sai)[.,:]?\s*(.*)$/);
+    if (!m || !m[1].trim()) return '';
+    if (ans && (m[2] === 'Đúng') !== (k === ans)) return '';
+    const label = m[1].replace(MARK, '$1').replace(/\s+-\s+/g, ', ').replace(/[.\s]+$/, '');
+    let why = m[3].replace(MARK, '$1').trim();
+    if (why && !/[.!?]$/.test(why)) why += '.';
+    out.push(`${k}: ${label} - ${m[2]}.${why ? ' ' + why : ''}`);
+  }
+  return out.join('\n');
+}
 function ingestFill(groups, arr){
   const byG = new Map(), byQ = new Map();
   (Array.isArray(arr) ? arr : []).forEach(o => { if (!o || typeof o !== 'object') return; if (o.g != null) byG.set(+o.g, o); if (o.q != null) byQ.set(+o.q, o); });
@@ -2373,7 +2433,8 @@ function ingestFill(groups, arr){
       const nd = n.items[it.no]; if (!nd) return; const o = byQ.get(it.no) || {};
       ['explanation', 'option_explanations'].forEach(f => {
         if (!nd[f]) return;
-        const v = f === 'explanation' ? cl(o[f]) : fmtOpt(o[f]);
+        const keys = Object.keys(it.o).length ? Object.keys(it.o) : (g.part === 2 ? ['A', 'B', 'C'] : ['A', 'B', 'C', 'D']);
+        const v = f === 'explanation' ? checkExpl(cl(o[f]), it.ans) : fixOptLines(fmtOpt(o[f]), it.ans, keys);
         if (v) (FILL.q[it.key] = FILL.q[it.key] || {})[f] = v; else left++;
       });
       if (nd.vocab){
@@ -2536,6 +2597,7 @@ $('#bQuotaReset').onclick = () => { if (confirm('Đặt lại bộ đếm lượ
 $('#bAiMedia').onclick = () => $('#aiMediaIn').click();
 $('#aiMediaIn').onchange = e => { pickLocal(e.target.files); e.target.value = ''; };
 $('#cCalib').onchange = () => rerender(false);
+$('#cRewrite').onchange = () => sync();   // dựng lại dữ liệu để áp/bỏ explanation AI đã viết lại
 const aiScope = () => $('#cAllTests').checked ? AX.groups : curAX();
 $('#bAiRun').onclick = () => runAI(aiScope());
 $('#bAiPart').onclick = () => {

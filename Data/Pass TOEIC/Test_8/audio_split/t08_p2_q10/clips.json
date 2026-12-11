@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t08_p2_q10_s01",
+    "clip_audio": "audio_split/t08_p2_q10/t08_p2_q10_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Where's the power cable for this projector?",
+    "start_sec": 1.74,
+    "end_sec": 3.68,
+    "duration_sec": 1.94,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t08_p2_q10_s02",
+    "clip_audio": "audio_split/t08_p2_q10/t08_p2_q10_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "We need a much bigger table.",
+    "start_sec": 5.34,
+    "end_sec": 6.84,
+    "duration_sec": 1.5,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t08_p2_q10_s03",
+    "clip_audio": "audio_split/t08_p2_q10/t08_p2_q10_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Since the meeting started.",
+    "start_sec": 8.98,
+    "end_sec": 10.3,
+    "duration_sec": 1.32,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t08_p2_q10_s04",
+    "clip_audio": "audio_split/t08_p2_q10/t08_p2_q10_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "In the cabinet below the screen.",
+    "start_sec": 12.57,
+    "end_sec": 14.35,
+    "duration_sec": 1.78,
+    "text_source": "script_excel"
+  }
+]

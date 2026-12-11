@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t08_p2_q26_s01",
+    "clip_audio": "audio_split/t08_p2_q26/t08_p2_q26_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "How many people have applied for the receptionist job?",
+    "start_sec": 2.28,
+    "end_sec": 4.94,
+    "duration_sec": 2.66,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t08_p2_q26_s02",
+    "clip_audio": "audio_split/t08_p2_q26/t08_p2_q26_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "This apple pie is delicious.",
+    "start_sec": 6.48,
+    "end_sec": 8.16,
+    "duration_sec": 1.68,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t08_p2_q26_s03",
+    "clip_audio": "audio_split/t08_p2_q26/t08_p2_q26_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Twenty-five, as of this morning.",
+    "start_sec": 10.49,
+    "end_sec": 12.31,
+    "duration_sec": 1.82,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t08_p2_q26_s04",
+    "clip_audio": "audio_split/t08_p2_q26/t08_p2_q26_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "On Monday, I think.",
+    "start_sec": 14.59,
+    "end_sec": 15.49,
+    "duration_sec": 0.9,
+    "text_source": "script_excel"
+  }
+]

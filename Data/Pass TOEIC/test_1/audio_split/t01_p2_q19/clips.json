@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t01_p2_q19_s01",
+    "clip_audio": "audio_split/t01_p2_q19/t01_p2_q19_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Is your performance review scheduled for this afternoon?",
+    "start_sec": 2.07,
+    "end_sec": 4.72,
+    "duration_sec": 2.65,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t01_p2_q19_s02",
+    "clip_audio": "audio_split/t01_p2_q19/t01_p2_q19_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "You can store your bag in the locker.",
+    "start_sec": 6.41,
+    "end_sec": 8.24,
+    "duration_sec": 1.83,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t01_p2_q19_s03",
+    "clip_audio": "audio_split/t01_p2_q19/t01_p2_q19_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I'll need to confirm with my manager.",
+    "start_sec": 10.52,
+    "end_sec": 12.2,
+    "duration_sec": 1.68,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t01_p2_q19_s04",
+    "clip_audio": "audio_split/t01_p2_q19/t01_p2_q19_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, it was completed last Tuesday.",
+    "start_sec": 14.34,
+    "end_sec": 16.66,
+    "duration_sec": 2.32,
+    "text_source": "script_excel"
+  }
+]

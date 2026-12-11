@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t02_p2_q12_s01",
+    "clip_audio": "audio_split/t02_p2_q12/t02_p2_q12_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "The shuttle departs at ten, doesn't it?",
+    "start_sec": 2.0,
+    "end_sec": 3.68,
+    "duration_sec": 1.68,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t02_p2_q12_s02",
+    "clip_audio": "audio_split/t02_p2_q12/t02_p2_q12_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The sales department is on the tenth floor.",
+    "start_sec": 5.31,
+    "end_sec": 7.66,
+    "duration_sec": 2.35,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t02_p2_q12_s03",
+    "clip_audio": "audio_split/t02_p2_q12/t02_p2_q12_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "A ten-dollar fare.",
+    "start_sec": 9.83,
+    "end_sec": 11.07,
+    "duration_sec": 1.24,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t02_p2_q12_s04",
+    "clip_audio": "audio_split/t02_p2_q12/t02_p2_q12_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "No, it's been delayed thirty minutes.",
+    "start_sec": 13.39,
+    "end_sec": 15.25,
+    "duration_sec": 1.86,
+    "text_source": "script_excel"
+  }
+]

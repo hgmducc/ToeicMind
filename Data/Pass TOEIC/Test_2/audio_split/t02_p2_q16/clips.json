@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t02_p2_q16_s01",
+    "clip_audio": "audio_split/t02_p2_q16/t02_p2_q16_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "When's the shuttle going to be at the hotel?",
+    "start_sec": 2.02,
+    "end_sec": 4.04,
+    "duration_sec": 2.02,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t02_p2_q16_s02",
+    "clip_audio": "audio_split/t02_p2_q16/t02_p2_q16_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "That ticket is mine.",
+    "start_sec": 5.66,
+    "end_sec": 6.74,
+    "duration_sec": 1.08,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t02_p2_q16_s03",
+    "clip_audio": "audio_split/t02_p2_q16/t02_p2_q16_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Right outside the hotel.",
+    "start_sec": 8.83,
+    "end_sec": 10.11,
+    "duration_sec": 1.28,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t02_p2_q16_s04",
+    "clip_audio": "audio_split/t02_p2_q16/t02_p2_q16_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "At ten fifteen.",
+    "start_sec": 12.32,
+    "end_sec": 13.28,
+    "duration_sec": 0.96,
+    "text_source": "script_excel"
+  }
+]

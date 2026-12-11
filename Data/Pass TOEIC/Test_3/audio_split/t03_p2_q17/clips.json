@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t03_p2_q17_s01",
+    "clip_audio": "audio_split/t03_p2_q17/t03_p2_q17_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 17. Does this staircase lead to the cafeteria or to the terrace?",
+    "start_sec": 0.0,
+    "end_sec": 5.44,
+    "duration_sec": 5.44,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t03_p2_q17_s02",
+    "clip_audio": "audio_split/t03_p2_q17/t03_p2_q17_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "We ordered new chairs yesterday.",
+    "start_sec": 7.22,
+    "end_sec": 8.8,
+    "duration_sec": 1.58,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t03_p2_q17_s03",
+    "clip_audio": "audio_split/t03_p2_q17/t03_p2_q17_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "How much does the new printer cost?",
+    "start_sec": 10.94,
+    "end_sec": 12.82,
+    "duration_sec": 1.88,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t03_p2_q17_s04",
+    "clip_audio": "audio_split/t03_p2_q17/t03_p2_q17_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "To the terrace, I believe.",
+    "start_sec": 15.01,
+    "end_sec": 16.27,
+    "duration_sec": 1.26,
+    "text_source": "script_excel"
+  }
+]

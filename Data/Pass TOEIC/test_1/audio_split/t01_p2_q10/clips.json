@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t01_p2_q10_s01",
+    "clip_audio": "audio_split/t01_p2_q10/t01_p2_q10_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Who emailed the presentation slides to the marketing team?",
+    "start_sec": 1.83,
+    "end_sec": 5.08,
+    "duration_sec": 3.25,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t01_p2_q10_s02",
+    "clip_audio": "audio_split/t01_p2_q10/t01_p2_q10_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Our project manager.",
+    "start_sec": 6.73,
+    "end_sec": 7.74,
+    "duration_sec": 1.01,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t01_p2_q10_s03",
+    "clip_audio": "audio_split/t01_p2_q10/t01_p2_q10_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The presentation covers the new sales targets.",
+    "start_sec": 9.99,
+    "end_sec": 12.63,
+    "duration_sec": 2.64,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t01_p2_q10_s04",
+    "clip_audio": "audio_split/t01_p2_q10/t01_p2_q10_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Some handouts and reference guides.",
+    "start_sec": 15.05,
+    "end_sec": 16.8,
+    "duration_sec": 1.75,
+    "text_source": "script_excel"
+  }
+]

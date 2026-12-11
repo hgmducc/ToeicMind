@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t08_p2_q29_s01",
+    "clip_audio": "audio_split/t08_p2_q29/t08_p2_q29_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Don't our first-aid certificates run out this spring?",
+    "start_sec": 2.14,
+    "end_sec": 4.8,
+    "duration_sec": 2.66,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t08_p2_q29_s02",
+    "clip_audio": "audio_split/t08_p2_q29/t08_p2_q29_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "My aide will call you back.",
+    "start_sec": 6.43,
+    "end_sec": 7.68,
+    "duration_sec": 1.25,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t08_p2_q29_s03",
+    "clip_audio": "audio_split/t08_p2_q29/t08_p2_q29_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Bandages and some tape.",
+    "start_sec": 9.74,
+    "end_sec": 11.2,
+    "duration_sec": 1.46,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t08_p2_q29_s04",
+    "clip_audio": "audio_split/t08_p2_q29/t08_p2_q29_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Which month did we get them?",
+    "start_sec": 13.4,
+    "end_sec": 14.58,
+    "duration_sec": 1.18,
+    "text_source": "script_excel"
+  }
+]

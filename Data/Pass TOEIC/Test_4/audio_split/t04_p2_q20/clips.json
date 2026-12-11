@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t04_p2_q20_s01",
+    "clip_audio": "audio_split/t04_p2_q20/t04_p2_q20_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 20 There's paper in the copy room, right?",
+    "start_sec": 0.0,
+    "end_sec": 3.5,
+    "duration_sec": 3.5,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t04_p2_q20_s02",
+    "clip_audio": "audio_split/t04_p2_q20/t04_p2_q20_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The main office closes at five o'clock.",
+    "start_sec": 5.2,
+    "end_sec": 7.12,
+    "duration_sec": 1.92,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t04_p2_q20_s03",
+    "clip_audio": "audio_split/t04_p2_q20/t04_p2_q20_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "They decided to hire a new coordinator.",
+    "start_sec": 9.53,
+    "end_sec": 11.73,
+    "duration_sec": 2.2,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t04_p2_q20_s04",
+    "clip_audio": "audio_split/t04_p2_q20/t04_p2_q20_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, I just loaded the tray.",
+    "start_sec": 13.98,
+    "end_sec": 15.76,
+    "duration_sec": 1.78,
+    "text_source": "script_excel"
+  }
+]

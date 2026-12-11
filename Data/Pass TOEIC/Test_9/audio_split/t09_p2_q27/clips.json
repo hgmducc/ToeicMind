@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t09_p2_q27_s01",
+    "clip_audio": "audio_split/t09_p2_q27/t09_p2_q27_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "When are the new hires finishing their training?",
+    "start_sec": 2.15,
+    "end_sec": 4.48,
+    "duration_sec": 2.33,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t09_p2_q27_s02",
+    "clip_audio": "audio_split/t09_p2_q27/t09_p2_q27_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "We sat by the fire all evening.",
+    "start_sec": 6.13,
+    "end_sec": 8.02,
+    "duration_sec": 1.89,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t09_p2_q27_s03",
+    "clip_audio": "audio_split/t09_p2_q27/t09_p2_q27_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "At the main office.",
+    "start_sec": 10.2,
+    "end_sec": 11.18,
+    "duration_sec": 0.98,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t09_p2_q27_s04",
+    "clip_audio": "audio_split/t09_p2_q27/t09_p2_q27_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Nobody's told me yet.",
+    "start_sec": 13.36,
+    "end_sec": 14.44,
+    "duration_sec": 1.08,
+    "text_source": "script_excel"
+  }
+]

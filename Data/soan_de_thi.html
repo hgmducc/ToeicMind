@@ -51,6 +51,12 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--acc);font-weight:600}
 .vr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .vr .v-example_en,.vr .v-example_vi{grid-column:span 2}
 .empty{padding:60px 10px;text-align:center;color:var(--mut)}
+.aitag{background:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:5px;font-size:11px;font-weight:600}
+#aiBox{margin-bottom:10px;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+#aiBox label{margin:6px 0 2px}#aiBox input,#aiBox select{margin-bottom:0}
+#aiBox .row button{padding:3px 8px;font-size:12px}
+#aiMsg{font-size:12px;margin-top:6px}#aiLog{max-height:160px;overflow:auto;font-size:11px;white-space:pre-wrap;background:#f4f6f8;padding:6px;border-radius:5px;margin:4px 0 0}
+.hchk{display:flex;gap:4px;align-items:center;font-size:12px;margin:0;color:#fff;font-weight:400}
 @media(max-width:800px){.wrap{grid-template-columns:1fr}#side{position:static;max-height:240px}.g2{grid-template-columns:1fr 1fr}.seg{grid-template-columns:1fr}}
 </style>
 </head>
@@ -60,15 +66,28 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--acc);font-weight:600}
   <label class="btn" style="margin:0;font-size:14px;color:#fff;font-weight:400">Chọn thư mục đề<input id="dir" type="file" webkitdirectory multiple hidden></label>
   <button id="addG" disabled>Thêm nhóm câu</button>
   <button id="chk" disabled>Kiểm tra toàn bộ</button><input id="code" placeholder="Mã đề, vd ETStest1" title="Mã đề dùng để đặt tên file media"><button id="js" disabled>Xuất JSON</button><button id="mz" disabled>Xuất media đã đặt tên</button><button id="xl" disabled>Xuất Excel</button>
-  <button id="zp" disabled>Xuất ZIP (Excel + media)</button>
+  <button id="hn" disabled title="Đổi group_id và tên file audio/ảnh/clip sang dạng t01-p3-32-34-shopping, audio/t01_p3_q32-34.mp3">Đặt tên chuẩn</button>
+  <button id="zp" disabled>Xuất ZIP (Excel + media)</button><button id="fd" disabled title="Ghi ra một thư mục đề hoàn chỉnh: Excel + audio/ + image/ + audio_split/">Lưu thành thư mục</button>
+  <label class="hchk" title="Tự đặt tên chuẩn trước khi xuất ZIP / lưu thư mục"><input type="checkbox" id="hnx" checked>Đặt tên chuẩn khi xuất</label>
   <span id="stat">Chưa mở thư mục</span>
 </header>
 <div class="wrap">
-  <aside id="side"><input id="q" placeholder="Tìm trong đề..." type="search"><div id="gl"></div></aside>
+  <aside id="side">
+    <details id="aiBox"><summary>AI viết lại giải thích</summary>
+      <p class="mut" style="font-size:12px;margin:6px 0">Gemini viết lại <b>explanation</b> và <b>option_explanations</b> theo văn phong giáo viên tự soạn. Câu hỏi, đáp án, script, đoạn văn giữ nguyên. Đúng/Sai do code đặt theo đáp án đúng.</p>
+      <label>API key</label><input id="aiKey" type="password" placeholder="AIza..." autocomplete="off">
+      <label>Model</label><input id="aiModel" list="aiModels"><datalist id="aiModels"><option value="gemini-3.5-flash-lite"><option value="gemini-3.1-flash-lite"></datalist>
+      <label>Số lượt mỗi phút</label><input id="aiRpm" type="number" min="1" max="60">
+      <div class="row"><label style="margin:0;font-weight:400;color:inherit"><input type="checkbox" id="aiE" checked> explanation</label><label style="margin:0;font-weight:400;color:inherit"><input type="checkbox" id="aiO" checked> option_explanations</label></div>
+      <div class="row"><button id="aiOne" disabled>Nhóm đang mở</button><button id="aiAll" disabled>Toàn bộ đề</button></div>
+      <div class="row"><button id="aiStop" disabled>Dừng</button><button id="aiUndo" disabled>Hoàn tác AI</button></div>
+      <div id="aiMsg" class="mut"></div><details><summary style="font-size:12px">Nhật ký</summary><pre id="aiLog"></pre></details>
+    </details>
+    <input id="q" placeholder="Tìm trong đề..." type="search"><div id="gl"></div></aside>
   <main id="main"><p class="empty">Bấm “Chọn thư mục đề” và chọn thư mục gốc chứa file .xlsx cùng các thư mục audio, image, audio_split.</p></main>
 </div>
 <script>
-let wb,Q=[],H=[],S=[],D=[],V=[],F={},U={},sel=null,dirty=0,name='de-thi';
+let wb,Q=[],H=[],S=[],D=[],V=[],F={},U={},sel=null,dirty=0,name='de-thi',root='',renamed=0;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PN={1:'Mô tả tranh',2:'Hỏi – đáp',3:'Hội thoại',4:'Bài nói ngắn',5:'Điền câu',6:'Điền đoạn văn',7:'Đọc hiểu'};
@@ -121,7 +140,7 @@ $('#dir').onchange=async e=>{
     else if(/\.(mp3|wav|m4a|ogg|png|jpe?g|gif|webp|svg)$/i.test(p))F[p]=f;
   });
   if(!xf)return alert('Không tìm thấy file .xlsx ở thư mục gốc.');
-  name=xf.name.replace(/\.xlsx$/i,'');$('#code').value=name.replace(/[^A-Za-z0-9]/g,'');
+  name=xf.name.replace(/\.xlsx$/i,'');root=(xf.webkitRelativePath||'').split('/')[0]||name;renamed=0;$('#code').value=name.replace(/[^A-Za-z0-9]/g,'');
   wb=XLSX.read(await xf.arrayBuffer());
   if(!wb.Sheets.Questions)return alert('File Excel không có sheet "Questions".');
   H=XLSX.utils.sheet_to_json(wb.Sheets.Questions,{header:1})[0];
@@ -131,7 +150,7 @@ $('#dir').onchange=async e=>{
   D=wb.Sheets.Dict?XLSX.utils.sheet_to_json(wb.Sheets.Dict,{defval:null}):[];
   V=wb.Sheets.Vocab?XLSX.utils.sheet_to_json(wb.Sheets.Vocab,{defval:null}):[];
   V.forEach(v=>v._q=Q.find(r=>r._o==v.question_no));
-  document.querySelectorAll('header button').forEach(b=>b.disabled=false);
+  document.querySelectorAll('header button').forEach(b=>b.disabled=false);aiBtns();
   sel=Q[0]?.group_id;dirty=0;list();editor();stats();
 };
 
@@ -193,7 +212,7 @@ function editor(){
   x+=`</div>`;
   g.forEach((r,k)=>{
     const i=Q.indexOf(r),iss=issues(r,!k);
-    x+=`<div class="card"><h3>Câu ${r.question_no}<button data-del="${i}">Xoá câu</button></h3>${iss.map(m=>`<span class="warn">${esc(m)}</span>`).join('')}
+    x+=`<div class="card"><h3>Câu ${r.question_no}${r._ai?'<span class="aitag">AI đã viết lại</span>':''}<button data-del="${i}">Xoá câu</button></h3>${iss.map(m=>`<span class="warn">${esc(m)}</span>`).join('')}
     ${r.part!=1?fl(i,'question','Câu hỏi',2):''}`;
     (r.part==2?'abc':'abcd').split('').forEach(c=>{
       const f='option_'+c,C=c.toUpperCase();
@@ -279,16 +298,215 @@ function build(){
   return w;
 }
 function dl(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-$('#xl').onclick=()=>{XLSX.writeFile(build(),name+'_edited.xlsx');dirty=0};
+$('#xl').onclick=()=>{
+  if(renamed&&!confirm('Tên file media đã được đổi trong Excel nhưng file trên máy vẫn mang tên cũ. Hãy dùng "Xuất ZIP" hoặc "Lưu thành thư mục" để có cả media. Vẫn xuất riêng Excel?'))return;
+  XLSX.writeFile(build(),name+'_edited.xlsx');dirty=0};
+/* ===== Đặt tên chuẩn: group_id + file audio/ảnh/clip =====
+   p1-q1 -> t01-p1-01 · uuid -> t01-p3-32-34-shopping · audio/job-....mp3 -> audio/t01_p3_q32-34.mp3
+   audio_split/job-.../job-..._s01.mp3 -> audio_split/t01_p3_q32-34/t01_p3_q32-34_s01.mp3  (chạy lại nhiều lần vẫn ra cùng kết quả) */
+const p2=n=>String(n).padStart(2,'0');
+const slug=s=>String(s??'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+function testCode(){const m=($('#code').value||'').match(/\d+/)||name.match(/\d+/);return 't'+p2(m?+m[0]:1)}
+const splitPath=p=>{const i=p.lastIndexOf('/'),f=p.slice(i+1),j=f.lastIndexOf('.');return{dir:i<0?'':p.slice(0,i),stem:j<0?f:f.slice(0,j),ext:j<0?'':f.slice(j).toLowerCase()}};
+function humanize(){
+  const code=testCode(),gm=new Map(),pm=new Map(),sm=new Map(),used=new Set(Object.keys(F).map(k=>k.toLowerCase()));
+  const take=(old,stem,kind)=>{
+    if(!old||pm.has(old))return;
+    const s=splitPath(old),dir=s.dir||kind;let nw=`${dir}/${stem}${s.ext}`,n=2;
+    while(nw!==old&&used.has(nw.toLowerCase()))nw=`${dir}/${stem}-${n++}${s.ext}`;
+    used.delete(old.toLowerCase());used.add(nw.toLowerCase());pm.set(old,nw);
+    if(kind==='audio')sm.set(s.stem,splitPath(nw).stem);
+  };
+  G().forEach(g=>{
+    const h=g[0],lo=+g[0].question_no,hi=+g[g.length-1].question_no,one=lo===hi;
+    const cat=one?'':(g.find(r=>r.cat)||{}).cat;
+    gm.set(h.group_id,one?`${code}-p${h.part}-${p2(lo)}`:`${code}-p${h.part}-${lo}-${hi}`+(cat?'-'+slug(cat):''));
+    const base=one?`${code}_p${h.part}_q${p2(lo)}`:`${code}_p${h.part}_q${lo}-${hi}`;
+    const auds=[...new Set(g.map(r=>r.audio).filter(Boolean))],imgs=[...new Set(g.map(r=>r.image).filter(Boolean))];
+    auds.forEach((a,i)=>take(a,auds.length>1?`${code}_p${h.part}_q${p2(g.find(r=>r.audio===a).question_no)}`:base,'audio'));
+    imgs.forEach((a,i)=>take(a,i?`${base}-${i+1}`:base,'image'));
+  });
+  const seg=p=>p&&String(p).split('/').map(x=>{for(const[o,n]of sm){if(x===o)return n;if(x.startsWith(o+'_')||x.startsWith(o+'.'))return n+x.slice(o.length)}return x}).join('/');
+  const ids=[...gm.values()];if(new Set(ids).size!==ids.length)throw new Error('group_id mới bị trùng, hãy kiểm tra lại số câu.');
+  let n=0;const set=(o,k,v)=>{if(v!=null&&o[k]!==v){o[k]=v;n++}};
+  Q.forEach(r=>{set(r,'group_id',gm.get(r.group_id));if(r.audio)set(r,'audio',pm.get(r.audio));if(r.image)set(r,'image',pm.get(r.image))});
+  S.forEach(s=>{set(s,'group_id',gm.get(s.group_id));if(s.source_audio)set(s,'source_audio',pm.get(s.source_audio)||seg(s.source_audio));if(s.clip_id)set(s,'clip_id',seg(s.clip_id));if(s.clip_audio)set(s,'clip_audio',seg(s.clip_audio))});
+  const F2={};let files=0;for(const k in F){const nk=pm.get(k)||(k.startsWith('audio_split/')?seg(k):k);if(nk!==k)files++;F2[nk]=F[k]}
+  Object.values(U).forEach(u=>URL.revokeObjectURL(u));F=F2;U={};
+  sel=gm.get(sel)||sel;
+  if(files)renamed=1;if(n||files)dirty=1;
+  list();editor();stats();
+  return{cells:n,files};
+}
+$('#hn').onclick=()=>{
+  try{const r=humanize();alert(r.cells||r.files?`Đã đổi ${r.cells} ô và ${r.files} file media (trong bộ nhớ).\nHãy "Xuất ZIP" hoặc "Lưu thành thư mục" để lấy thư mục đề với tên mới.`:'Tên đã đúng chuẩn, không cần đổi.')}
+  catch(e){alert(e.message)}
+};
+const prepExport=()=>{if($('#hnx').checked)humanize()};
+const xlsxBytes=()=>XLSX.write(build(),{type:'array',bookType:'xlsx'});
 $('#zp').onclick=async()=>{
   const b=$('#zp');b.disabled=true;b.textContent='Đang nén...';
   try{
-    const z=new JSZip();
-    z.file(name+'_edited.xlsx',XLSX.write(build(),{type:'array',bookType:'xlsx'}));
-    for(const p in F)z.file(p,F[p]);
-    dl(await z.generate?await z.generateAsync({type:'blob',compression:'STORE'}):null,name+'_edited.zip');dirty=0;
+    prepExport();
+    const z=new JSZip(),d=z.folder(root||name);   // ZIP chứa sẵn một thư mục đề: <tên>.xlsx + audio/ image/ audio_split/
+    d.file(name+'.xlsx',xlsxBytes());
+    for(const p in F)d.file(p,F[p]);
+    dl(await z.generateAsync({type:'blob',compression:'STORE'}),(root||name)+'.zip');dirty=0;renamed=0;
   }catch(err){alert('Lỗi khi nén: '+err.message)}
   b.disabled=false;b.textContent='Xuất ZIP (Excel + media)';
+};
+$('#fd').onclick=async()=>{
+  if(!window.showDirectoryPicker)return alert('Trình duyệt chưa hỗ trợ ghi thư mục, hãy dùng Chrome/Edge hoặc nút "Xuất ZIP".');
+  const b=$('#fd'),txt=b.textContent;
+  try{
+    const parent=await showDirectoryPicker({mode:'readwrite'});
+    const dname=root||name;
+    let exists=true;try{await parent.getDirectoryHandle(dname)}catch(e){exists=false}
+    if(exists&&!confirm(`Trong thư mục đã chọn đã có "${dname}". Ghi đè vào đó? (File cũ khác tên vẫn còn lại; không nên chọn đúng thư mục đề đang mở.)`))return;
+    b.disabled=true;prepExport();
+    const dir=await parent.getDirectoryHandle(dname,{create:true});
+    const put=async(path,data)=>{const ps=path.split('/');let d=dir;for(const s of ps.slice(0,-1))d=await d.getDirectoryHandle(s,{create:true});const w=await(await d.getFileHandle(ps.at(-1),{create:true})).createWritable();await w.write(data);await w.close()};
+    await put(name+'.xlsx',new Blob([xlsxBytes()]));
+    const ks=Object.keys(F);let i=0;
+    for(const p of ks){await put(p,F[p]);b.textContent=`Đang ghi ${++i}/${ks.length}`}
+    dirty=0;renamed=0;alert(`Đã lưu thư mục "${dname}": ${name}.xlsx và ${ks.length} file media.`);
+  }catch(e){if(e.name!=='AbortError')alert('Lỗi khi lưu thư mục: '+e.message)}
+  b.disabled=false;b.textContent=txt;
+};
+
+/* ===== AI viết lại explanation + option_explanations (Gemini) ===== */
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,String(v))}catch(e){return ''}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const AI={key:ls('gemini_key'),model:ls('soan_ai_model')||'gemini-3.5-flash-lite',rpm:+ls('soan_ai_rpm')||10,run:false,stop:false,starts:[],bak:new Map()};
+$('#aiKey').value=AI.key;$('#aiModel').value=AI.model;$('#aiRpm').value=AI.rpm;
+function aiBtns(){const on=Q.length>0;$('#aiOne').disabled=$('#aiAll').disabled=!on||AI.run;$('#aiStop').disabled=!AI.run;$('#aiUndo').disabled=AI.run||!AI.bak.size}
+const aiMsg=t=>{$('#aiMsg').textContent=t};
+const aiLog=t=>{const p=$('#aiLog');p.textContent+=`[${new Date().toLocaleTimeString()}] ${t}\n`;p.scrollTop=p.scrollHeight};
+const AI_RULES=`You are an experienced Vietnamese TOEIC teacher writing the answer key of ONE TOEIC test by hand for your students. For every question listed at the end, write in Vietnamese:
+
+1) "explanation": one short paragraph of 2-4 sentences (Part 7 up to 5). Point to the evidence: quote the key English words from the transcript, audio, sentence or passage in double quotes with a short Vietnamese gloss (Part 5-6: name the grammar or vocabulary point). Say why the ANSWER fits and, when useful, the trap in the most tempting wrong option (paraphrase, similar sound, wrong time, wrong person, not mentioned...).
+2) "options": one entry per option letter given. "label" = the option in English followed by its Vietnamese meaning in parentheses (Part 5-6: word (word class): meaning, e.g. "upcoming (adj): sắp tới"; a Part 1-2 sentence: "In the main auditorium. (Tại hội trường chính)"). "reason" = ONE short sentence specific to that option: why it is right, or exactly why it is wrong. Do not write the words "Đúng" or "Sai" in label or reason.
+
+FACTS: use only the material given (question, options, ANSWER, transcript, passage, OLD notes). Never invent names, numbers, times or places. The OLD notes are facts only: do not copy their wording or structure.
+
+STYLE (important, it must read like a human teacher, not a machine):
+- No fixed template: never write "Bước 1", "Bước 2", "Mẹo:" or headings. Vary how explanations open from one question to the next (do not start every one with "Đáp án đúng là", "Câu hỏi hỏi về" or "Ta thấy").
+- Mention an answer letter at most once and only the ANSWER letter.
+- Vary the reasons of the wrong options; never repeat the same sentence such as "Không được nhắc đến trong bài" for every option.
+- Plain text, no markdown, no emoji, no lists, no line breaks. Do not use the long dashes "—" or "–"; use commas or a normal hyphen.`;
+const SCHEMA={type:'ARRAY',items:{type:'OBJECT',properties:{q:{type:'INTEGER'},explanation:{type:'STRING'},options:{type:'ARRAY',items:{type:'OBJECT',properties:{key:{type:'STRING'},label:{type:'STRING'},reason:{type:'STRING'}},required:['key','label','reason']}}},required:['q','explanation','options']}};
+function gText(g){
+  const h=g[0],p=+h.part;let s=`\n### Part ${p}, questions ${h.group_range}\n`;
+  if(p>=6&&h.passage_text)s+=`PASSAGE:\n${h.passage_text}\n`;
+  if((p===3||p===4)&&h.script_en)s+=`TRANSCRIPT:\n${h.script_en}\n`;
+  if(p===1)s+='(The photo is not attached: what it shows is described in the OLD notes.)\n';
+  g.forEach(r=>{
+    s+=`\nQ${r.question_no}${r.question?': '+r.question:''}\n`;
+    KS(r).forEach(k=>{const o=r['option_'+k.toLowerCase()];if(o!=null&&o!=='')s+=`(${k}) ${o}\n`});
+    s+=`ANSWER: ${r.correct_answer}\n`;
+    if(p<=2&&r.script_en)s+=`AUDIO: ${String(r.script_en).replace(/\s*\n+\s*/g,' / ')}\n`;
+    if(p===5&&r.script_vi)s+=`SENTENCE (vi): ${r.script_vi}\n`;
+    if(r.explanation)s+=`OLD EXPLANATION (facts only): ${String(r.explanation).replace(/\s+/g,' ')}\n`;
+    if(r.option_explanations)s+=`OLD OPTION NOTES (facts only): ${String(r.option_explanations).replace(/\s+/g,' ')}\n`;
+  });
+  return s;
+}
+const aiPrompt=b=>`${AI_RULES}\n\nMATERIAL:${b.map(gText).join('')}\n\nReturn a JSON array with exactly one object for each of these questions: ${b.flatMap(g=>g.map(r=>r.question_no)).join(', ')}.`;
+function aiBatches(groups){
+  const out=[];let cur=[],n=0,len=0;
+  groups.forEach(g=>{const l=gText(g).length;if(cur.length&&(n+g.length>10||len+l>14000)){out.push(cur);cur=[];n=0;len=0}cur.push(g);n+=g.length;len+=l});
+  if(cur.length)out.push(cur);return out;
+}
+async function throttle(){
+  for(;;){const t=Date.now();AI.starts=AI.starts.filter(x=>t-x<60000);if(AI.starts.length<AI.rpm){AI.starts.push(t);return}await sleep(60000-(t-AI.starts[0])+50)}
+}
+async function gemini(prompt){
+  for(let a=0;;a++){
+    if(AI.stop)throw new Error('đã dừng');
+    await throttle();
+    let r;
+    try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(AI.model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':AI.key},
+      body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:.8,responseMimeType:'application/json',responseSchema:SCHEMA}})})}
+    catch(e){if(a>=3)throw new Error('lỗi mạng: '+e.message);await sleep(5000*(a+1));continue}
+    if(r.ok){const d=await r.json();const t=(d.candidates?.[0]?.content?.parts||[]).filter(x=>!x.thought).map(x=>x.text||'').join('');return JSON.parse(t)}
+    const tx=await r.text();let m=tx.slice(0,200);try{m=JSON.parse(tx).error.message}catch(e){}
+    if((r.status===429||r.status>=500)&&a<3){const w=(r.status===429?20000:5000)*(a+1);aiLog(`HTTP ${r.status}, thử lại sau ${w/1000}s`);await sleep(w);continue}
+    throw new Error(`HTTP ${r.status}: ${m}`);
+  }
+}
+const tidy=s=>String(s??'').replace(/\*\*|__|`/g,'').replace(/\s*[—–]\s*/g,' - ').replace(/\s+/g,' ').trim();
+const MARK=/[-–—]\s*(Đúng|Sai)(?=[\s,.:;!?)]|$)/g;
+function aiBuild(r,o){   // trả {e,o} hoặc chuỗi lý do bị loại
+  const ans=String(r.correct_answer||'').toUpperCase(),ks=KS(r);
+  if(!ks.includes(ans))return 'chưa có đáp án đúng';
+  const e=tidy(o.explanation);
+  if(e.length<30)return 'giải thích quá ngắn';
+  if(/Bước\s*\d/i.test(e))return 'vẫn theo khuôn Bước 1/2';
+  const mm=e.match(/(?:[Cc]họn(?: đáp án)?|[Đđ]áp án(?: đúng)?(?: là)?)\s*\(?([A-D])\)?(?![\wÀ-ỹ])/);
+  if(mm&&mm[1]!==ans)return 'giải thích nhắc đáp án '+mm[1];
+  const by=new Map((o.options||[]).map(x=>[String(x.key||'').toUpperCase().replace(/[^A-D]/g,''),x]));
+  const lines=[];
+  for(const k of ks){
+    const x=by.get(k);if(!x)return 'thiếu giải thích đáp án '+k;
+    const label=tidy(x.label).replace(MARK,'$1').replace(/\s+-\s+/g,', ').replace(/[.\s]+$/,'');
+    let why=tidy(x.reason).replace(MARK,'$1').replace(/^(Đúng|Sai)[.,:]?\s*/,'');
+    if(!label||!why)return 'thiếu giải thích đáp án '+k;
+    if(!/[.!?]$/.test(why))why+='.';
+    lines.push(`${k}: ${label} - ${k===ans?'Đúng':'Sai'}. ${why}`);
+  }
+  return{e,o:lines.join('\n')};
+}
+function aiApply(batch,arr){
+  const by=new Map((Array.isArray(arr)?arr:[]).map(o=>[+o.q,o])),bad=[];let ok=0;
+  batch.forEach(g=>g.forEach(r=>{
+    const o=by.get(+r.question_no),res=o?aiBuild(r,o):'không có trong phản hồi';
+    if(typeof res==='string'){bad.push(`câu ${r.question_no}: ${res}`);return}
+    if(!AI.bak.has(r))AI.bak.set(r,{explanation:r.explanation,option_explanations:r.option_explanations,_ai:r._ai});
+    if($('#aiE').checked)r.explanation=res.e;
+    if($('#aiO').checked)r.option_explanations=res.o;
+    r._ai=1;ok++;
+  }));
+  return{ok,bad};
+}
+async function aiRun(groups){
+  if(AI.run)return;
+  AI.key=$('#aiKey').value.trim();if(!AI.key)return aiMsg('Nhập API key trước.');
+  if(!$('#aiE').checked&&!$('#aiO').checked)return aiMsg('Chọn ít nhất một cột để viết lại.');
+  AI.model=$('#aiModel').value.trim()||'gemini-3.5-flash-lite';AI.rpm=Math.max(1,+$('#aiRpm').value||10);
+  ls('gemini_key',AI.key);ls('soan_ai_model',AI.model);ls('soan_ai_rpm',AI.rpm);
+  groups=groups.filter(g=>g.some(r=>r.correct_answer));
+  if(!groups.length)return aiMsg('Không có câu nào có đáp án đúng để viết lại.');
+  AI.run=true;AI.stop=false;aiBtns();
+  const done=new Set();let fail=[];
+  const round=async(gs,tag)=>{
+    const bs=aiBatches(gs);let i=0,k=0;fail=[];
+    aiLog(`${tag}: ${bs.length} lượt gọi ${AI.model}, ${gs.reduce((a,g)=>a+g.length,0)} câu.`);
+    await Promise.all(Array.from({length:Math.min(3,bs.length)},async()=>{
+      while(k<bs.length&&!AI.stop){
+        const b=bs[k++],rg=`${b[0][0].group_range}${b.length>1?' → '+b[b.length-1][0].group_range:''}`;
+        try{const r=aiApply(b,await gemini(aiPrompt(b)));b.forEach(g=>g.forEach(x=>{if(x._ai)done.add(x)}));
+          if(r.bad.length){aiLog(`Câu ${rg}: ${r.bad.join('; ')}`);fail.push(...b.filter(g=>g.some(x=>r.bad.some(m=>m.startsWith('câu '+x.question_no+':')))))}}
+        catch(e){aiLog(`Câu ${rg}: lỗi ${e.message}`);fail.push(...b)}
+        aiMsg(`${tag}: ${++i}/${bs.length} lượt · đã viết lại ${done.size} câu`);editor();
+      }
+    }));
+  };
+  try{
+    await round(groups,'Lượt chính');
+    if(fail.length&&!AI.stop)await round([...new Set(fail)],'Vòng bù');
+    const left=groups.reduce((a,g)=>a+g.filter(r=>!done.has(r)).length,0);
+    aiMsg(`${AI.stop?'Đã dừng. ':'Xong. '}Viết lại ${done.size} câu${left?`, ${left} câu giữ bản cũ (xem Nhật ký)`:''}. Hãy đọc lại rồi xuất.`);
+  }finally{
+    AI.run=false;if(done.size)dirty=1;aiBtns();editor();stats();
+  }
+}
+$('#aiOne').onclick=()=>{const g=G().get(sel);if(g)aiRun([g])};
+$('#aiAll').onclick=()=>{if(confirm(`Viết lại giải thích cho toàn bộ ${Q.length} câu bằng ${$('#aiModel').value}?`))aiRun([...G().values()])};
+$('#aiStop').onclick=()=>{AI.stop=true;aiMsg('Đang dừng sau lượt hiện tại...')};
+$('#aiUndo').onclick=()=>{
+  if(!confirm(`Trả lại giải thích cũ cho ${AI.bak.size} câu đã được AI viết lại?`))return;
+  AI.bak.forEach((v,r)=>{r.explanation=v.explanation;r.option_explanations=v.option_explanations;if(v._ai)r._ai=v._ai;else delete r._ai});
+  AI.bak.clear();dirty=1;aiBtns();editor();stats();aiMsg('Đã hoàn tác.');
 };
 $('#chk').onclick=()=>{
   let x='<div class="card"><h2>Kết quả kiểm tra</h2>',n=0;

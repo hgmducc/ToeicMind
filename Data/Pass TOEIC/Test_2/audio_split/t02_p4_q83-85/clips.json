@@ -1,0 +1,67 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t02_p4_q83-85_s01",
+    "clip_audio": "audio_split/t02_p4_q83-85/t02_p4_q83-85_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I called this meeting today because I wanted to go over changes to the way our company reimburses travel expenses.",
+    "start_sec": 6.32,
+    "end_sec": 12.88,
+    "duration_sec": 6.56,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t02_p4_q83-85_s02",
+    "clip_audio": "audio_split/t02_p4_q83-85/t02_p4_q83-85_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "It has come to my attention that several colleagues were confused by the revised procedure described in last month's staff bulletin.",
+    "start_sec": 14.19,
+    "end_sec": 21.78,
+    "duration_sec": 7.59,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t02_p4_q83-85_s03",
+    "clip_audio": "audio_split/t02_p4_q83-85/t02_p4_q83-85_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I attached a summary to the calendar invitation, and I asked you to bring a notebook so that you can write down anything unclear as we go.",
+    "start_sec": 21.78,
+    "end_sec": 30.78,
+    "duration_sec": 9.0,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t02_p4_q83-85_s04",
+    "clip_audio": "audio_split/t02_p4_q83-85/t02_p4_q83-85_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Once we've finished reviewing the procedure, you can see Marcela near the door if you'd like a blank form.",
+    "start_sec": 31.44,
+    "end_sec": 37.56,
+    "duration_sec": 6.12,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "t02_p4_q83-85_s05",
+    "clip_audio": "audio_split/t02_p4_q83-85/t02_p4_q83-85_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "She has a whole stack of them.",
+    "start_sec": 37.82,
+    "end_sec": 39.7,
+    "duration_sec": 1.88,
+    "text_source": "script_excel"
+  }
+]

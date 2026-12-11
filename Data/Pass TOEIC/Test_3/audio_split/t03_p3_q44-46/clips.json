@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t03_p3_q44-46_s01",
+    "clip_audio": "audio_split/t03_p3_q44-46/t03_p3_q44-46_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Hello. I'm calling to buy a copy of your paper from March of last year.",
+    "start_sec": 5.66,
+    "end_sec": 10.46,
+    "duration_sec": 4.8,
+    "text_source": "whisper"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t03_p3_q44-46_s02",
+    "clip_audio": "audio_split/t03_p3_q44-46/t03_p3_q44-46_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "My grandmother's garden was on the front page.",
+    "start_sec": 10.68,
+    "end_sec": 13.54,
+    "duration_sec": 2.86,
+    "text_source": "whisper"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t03_p3_q44-46_s03",
+    "clip_audio": "audio_split/t03_p3_q44-46/t03_p3_q44-46_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Well, our back issues sell out within a month, but I can print you a full-size copy from our archives.",
+    "start_sec": 14.14,
+    "end_sec": 20.0,
+    "duration_sec": 5.86,
+    "text_source": "whisper"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t03_p3_q44-46_s04",
+    "clip_audio": "audio_split/t03_p3_q44-46/t03_p3_q44-46_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I just need the exact date so I can look it up.",
+    "start_sec": 20.16,
+    "end_sec": 23.44,
+    "duration_sec": 3.28,
+    "text_source": "whisper"
+  },
+  {
+    "seq": 5,
+    "clip_id": "t03_p3_q44-46_s05",
+    "clip_audio": "audio_split/t03_p3_q44-46/t03_p3_q44-46_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "It was the day after the spring flower show downtown.",
+    "start_sec": 23.88,
+    "end_sec": 26.8,
+    "duration_sec": 2.92,
+    "text_source": "whisper"
+  },
+  {
+    "seq": 6,
+    "clip_id": "t03_p3_q44-46_s06",
+    "clip_audio": "audio_split/t03_p3_q44-46/t03_p3_q44-46_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Can you hold the line for a moment while I check? Sure.",
+    "start_sec": 28.72,
+    "end_sec": 31.74,
+    "duration_sec": 3.02,
+    "text_source": "whisper"
+  },
+  {
+    "seq": 7,
+    "clip_id": "t03_p3_q44-46_s07",
+    "clip_audio": "audio_split/t03_p3_q44-46/t03_p3_q44-46_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "My family is putting together an exhibit for the town fair next month, and I'd like to display the page there. Oh! How nice.",
+    "start_sec": 32.34,
+    "end_sec": 40.3,
+    "duration_sec": 7.96,
+    "text_source": "whisper"
+  }
+]

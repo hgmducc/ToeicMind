@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t01_p4_q83-85_s01",
+    "clip_audio": "audio_split/t01_p4_q83-85/t01_p4_q83-85_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Attention, passengers. All afternoon trains to Fairmont will depart from platform four instead of platform two.",
+    "start_sec": 5.34,
+    "end_sec": 12.94,
+    "duration_sec": 7.6,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t01_p4_q83-85_s02",
+    "clip_audio": "audio_split/t01_p4_q83-85/t01_p4_q83-85_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Our maintenance crew is repairing the escalator on the main concourse.",
+    "start_sec": 13.62,
+    "end_sec": 17.56,
+    "duration_sec": 3.94,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t01_p4_q83-85_s03",
+    "clip_audio": "audio_split/t01_p4_q83-85/t01_p4_q83-85_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "They expect the work to continue through the evening, and we apologize for the inconvenience.",
+    "start_sec": 18.31,
+    "end_sec": 23.42,
+    "duration_sec": 5.11,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t01_p4_q83-85_s04",
+    "clip_audio": "audio_split/t01_p4_q83-85/t01_p4_q83-85_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "We realize that many of you are unfamiliar with the new platform.",
+    "start_sec": 23.85,
+    "end_sec": 27.42,
+    "duration_sec": 3.57,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "t01_p4_q83-85_s05",
+    "clip_audio": "audio_split/t01_p4_q83-85/t01_p4_q83-85_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Station staff in orange vests are on duty in the main hall.",
+    "start_sec": 27.94,
+    "end_sec": 31.78,
+    "duration_sec": 3.84,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "t01_p4_q83-85_s06",
+    "clip_audio": "audio_split/t01_p4_q83-85/t01_p4_q83-85_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Also, a reminder that the ticket machines have been moved to the lower level, next to the newsstand.",
+    "start_sec": 32.25,
+    "end_sec": 38.34,
+    "duration_sec": 6.09,
+    "text_source": "script_excel"
+  }
+]

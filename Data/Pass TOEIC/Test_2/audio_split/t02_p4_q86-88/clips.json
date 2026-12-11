@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t02_p4_q86-88_s01",
+    "clip_audio": "audio_split/t02_p4_q86-88/t02_p4_q86-88_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "As head of the product design team, I have the customer survey from the last quarter, and the comments are discouraging.",
+    "start_sec": 6.03,
+    "end_sec": 12.5,
+    "duration_sec": 6.47,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t02_p4_q86-88_s02",
+    "clip_audio": "audio_split/t02_p4_q86-88/t02_p4_q86-88_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "It's obvious that shoppers are no longer satisfied with the heavy backpacks we've been making.",
+    "start_sec": 12.74,
+    "end_sec": 17.92,
+    "duration_sec": 5.18,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t02_p4_q86-88_s03",
+    "clip_audio": "audio_split/t02_p4_q86-88/t02_p4_q86-88_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "My impression is that people are tired of stiff, bulky straps.",
+    "start_sec": 18.18,
+    "end_sec": 22.24,
+    "duration_sec": 4.06,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t02_p4_q86-88_s04",
+    "clip_audio": "audio_split/t02_p4_q86-88/t02_p4_q86-88_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "We can't keep doing this.",
+    "start_sec": 22.72,
+    "end_sec": 24.24,
+    "duration_sec": 1.52,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "t02_p4_q86-88_s05",
+    "clip_audio": "audio_split/t02_p4_q86-88/t02_p4_q86-88_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "There's a growing preference for lightweight bags that stay dry in bad weather.",
+    "start_sec": 24.52,
+    "end_sec": 29.04,
+    "duration_sec": 4.52,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "t02_p4_q86-88_s06",
+    "clip_audio": "audio_split/t02_p4_q86-88/t02_p4_q86-88_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I've already gathered several fabric samples from an upstate supplier.",
+    "start_sec": 29.04,
+    "end_sec": 33.36,
+    "duration_sec": 4.32,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "t02_p4_q86-88_s07",
+    "clip_audio": "audio_split/t02_p4_q86-88/t02_p4_q86-88_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I brought a few of them, and now I'll pass them around for you to touch.",
+    "start_sec": 33.36,
+    "end_sec": 37.42,
+    "duration_sec": 4.06,
+    "text_source": "script_excel"
+  }
+]

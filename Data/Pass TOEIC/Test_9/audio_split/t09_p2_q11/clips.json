@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t09_p2_q11_s01",
+    "clip_audio": "audio_split/t09_p2_q11/t09_p2_q11_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 11. When can we go to the new history museum?",
+    "start_sec": 0.0,
+    "end_sec": 4.0,
+    "duration_sec": 4.0,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t09_p2_q11_s02",
+    "clip_audio": "audio_split/t09_p2_q11/t09_p2_q11_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "It's a very historic building.",
+    "start_sec": 5.61,
+    "end_sec": 7.22,
+    "duration_sec": 1.61,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t09_p2_q11_s03",
+    "clip_audio": "audio_split/t09_p2_q11/t09_p2_q11_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "In early April, I heard.",
+    "start_sec": 9.49,
+    "end_sec": 11.05,
+    "duration_sec": 1.56,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t09_p2_q11_s04",
+    "clip_audio": "audio_split/t09_p2_q11/t09_p2_q11_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Right across from the park.",
+    "start_sec": 13.14,
+    "end_sec": 14.48,
+    "duration_sec": 1.34,
+    "text_source": "script_excel"
+  }
+]

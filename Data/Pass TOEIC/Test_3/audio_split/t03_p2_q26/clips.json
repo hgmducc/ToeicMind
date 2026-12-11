@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t03_p2_q26_s01",
+    "clip_audio": "audio_split/t03_p2_q26/t03_p2_q26_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "The marketing department's hiring for three positions.",
+    "start_sec": 2.3,
+    "end_sec": 4.98,
+    "duration_sec": 2.68,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t03_p2_q26_s02",
+    "clip_audio": "audio_split/t03_p2_q26/t03_p2_q26_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The printer on the fourth floor needs paper.",
+    "start_sec": 6.8,
+    "end_sec": 8.9,
+    "duration_sec": 2.1,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t03_p2_q26_s03",
+    "clip_audio": "audio_split/t03_p2_q26/t03_p2_q26_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "What are the job requirements?",
+    "start_sec": 11.06,
+    "end_sec": 12.34,
+    "duration_sec": 1.28,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t03_p2_q26_s04",
+    "clip_audio": "audio_split/t03_p2_q26/t03_p2_q26_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, I approved the budget last week.",
+    "start_sec": 14.48,
+    "end_sec": 16.88,
+    "duration_sec": 2.4,
+    "text_source": "script_excel"
+  }
+]

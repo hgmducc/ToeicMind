@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t03_p2_q31_s01",
+    "clip_audio": "audio_split/t03_p2_q31/t03_p2_q31_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "How often should the safety equipment be checked?",
+    "start_sec": 2.21,
+    "end_sec": 4.58,
+    "duration_sec": 2.37,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t03_p2_q31_s02",
+    "clip_audio": "audio_split/t03_p2_q31/t03_p2_q31_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Around two hundred dollars.",
+    "start_sec": 6.23,
+    "end_sec": 9.28,
+    "duration_sec": 3.05,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t03_p2_q31_s03",
+    "clip_audio": "audio_split/t03_p2_q31/t03_p2_q31_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Because the manager requested it today.",
+    "start_sec": 9.88,
+    "end_sec": 12.24,
+    "duration_sec": 2.36,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t03_p2_q31_s04",
+    "clip_audio": "audio_split/t03_p2_q31/t03_p2_q31_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "The schedule's in the safety handbook.",
+    "start_sec": 14.45,
+    "end_sec": 16.59,
+    "duration_sec": 2.14,
+    "text_source": "script_excel"
+  }
+]

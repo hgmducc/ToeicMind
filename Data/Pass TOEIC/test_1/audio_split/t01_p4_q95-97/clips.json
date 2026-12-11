@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t01_p4_q95-97_s01",
+    "clip_audio": "audio_split/t01_p4_q95-97/t01_p4_q95-97_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "In local news, the long-awaited Halstead Market Hall officially opened this morning.",
+    "start_sec": 6.92,
+    "end_sec": 12.04,
+    "duration_sec": 5.12,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t01_p4_q95-97_s02",
+    "clip_audio": "audio_split/t01_p4_q95-97/t01_p4_q95-97_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "What sets the building apart is the glass roof above the main entrance.",
+    "start_sec": 12.77,
+    "end_sec": 16.84,
+    "duration_sec": 4.07,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t01_p4_q95-97_s03",
+    "clip_audio": "audio_split/t01_p4_q95-97/t01_p4_q95-97_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "The management office has unveiled the complete list of vendors.",
+    "start_sec": 17.63,
+    "end_sec": 21.3,
+    "duration_sec": 3.67,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t01_p4_q95-97_s04",
+    "clip_audio": "audio_split/t01_p4_q95-97/t01_p4_q95-97_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "And we spoke with the owner of Fielder's Bakery about her plans for the coming season.",
+    "start_sec": 22.36,
+    "end_sec": 27.04,
+    "duration_sec": 4.68,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "t01_p4_q95-97_s05",
+    "clip_audio": "audio_split/t01_p4_q95-97/t01_p4_q95-97_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "She told us her staff can hardly wait to start baking there in March.",
+    "start_sec": 28.1,
+    "end_sec": 31.84,
+    "duration_sec": 3.74,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "t01_p4_q95-97_s06",
+    "clip_audio": "audio_split/t01_p4_q95-97/t01_p4_q95-97_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "A photographer from our station covered the opening, and her work is posted on our Web site.",
+    "start_sec": 33.12,
+    "end_sec": 38.38,
+    "duration_sec": 5.26,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t09_p4_q95-97_s01",
+    "clip_audio": "audio_split/t09_p4_q95-97/t09_p4_q95-97_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Right, let's run through this week's reviews for our new client, a chain of sports shops.",
+    "start_sec": 7.46,
+    "end_sec": 12.4,
+    "duration_sec": 4.94,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t09_p4_q95-97_s02",
+    "clip_audio": "audio_split/t09_p4_q95-97/t09_p4_q95-97_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "The schedule shows that we'll go over a different piece of the campaign each day.",
+    "start_sec": 12.74,
+    "end_sec": 16.92,
+    "duration_sec": 4.18,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t09_p4_q95-97_s03",
+    "clip_audio": "audio_split/t09_p4_q95-97/t09_p4_q95-97_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "But there's a change.",
+    "start_sec": 17.32,
+    "end_sec": 18.26,
+    "duration_sec": 0.94,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t09_p4_q95-97_s04",
+    "clip_audio": "audio_split/t09_p4_q95-97/t09_p4_q95-97_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "The client has decided to drop the bus posters, so that review is off the list.",
+    "start_sec": 18.56,
+    "end_sec": 23.62,
+    "duration_sec": 5.06,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "t09_p4_q95-97_s05",
+    "clip_audio": "audio_split/t09_p4_q95-97/t09_p4_q95-97_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Also, their marketing director wants to sit in on a review.",
+    "start_sec": 23.94,
+    "end_sec": 27.56,
+    "duration_sec": 3.62,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "t09_p4_q95-97_s06",
+    "clip_audio": "audio_split/t09_p4_q95-97/t09_p4_q95-97_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "She's most interested in the television advert, since it'll be shown during the national basketball finals next month.",
+    "start_sec": 27.56,
+    "end_sec": 34.8,
+    "duration_sec": 7.24,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "t09_p4_q95-97_s07",
+    "clip_audio": "audio_split/t09_p4_q95-97/t09_p4_q95-97_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "So please bring your very strongest ideas to that session, and tell me by tomorrow afternoon if you want some help.",
+    "start_sec": 35.18,
+    "end_sec": 42.84,
+    "duration_sec": 7.66,
+    "text_source": "script_excel"
+  }
+]

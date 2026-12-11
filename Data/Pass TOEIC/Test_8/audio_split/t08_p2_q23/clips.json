@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t08_p2_q23_s01",
+    "clip_audio": "audio_split/t08_p2_q23/t08_p2_q23_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Is the side gate to the car park open again?",
+    "start_sec": 2.08,
+    "end_sec": 4.26,
+    "duration_sec": 2.18,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t08_p2_q23_s02",
+    "clip_audio": "audio_split/t08_p2_q23/t08_p2_q23_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "I came in that way today.",
+    "start_sec": 5.86,
+    "end_sec": 7.28,
+    "duration_sec": 1.42,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t08_p2_q23_s03",
+    "clip_audio": "audio_split/t08_p2_q23/t08_p2_q23_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "What a beautiful sight!",
+    "start_sec": 9.64,
+    "end_sec": 10.79,
+    "duration_sec": 1.15,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t08_p2_q23_s04",
+    "clip_audio": "audio_split/t08_p2_q23/t08_p2_q23_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "It's next to the bike racks.",
+    "start_sec": 13.09,
+    "end_sec": 14.68,
+    "duration_sec": 1.59,
+    "text_source": "script_excel"
+  }
+]

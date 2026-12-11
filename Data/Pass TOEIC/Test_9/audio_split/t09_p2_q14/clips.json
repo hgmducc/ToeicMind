@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t09_p2_q14_s01",
+    "clip_audio": "audio_split/t09_p2_q14/t09_p2_q14_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 14. Do you have anything for a sore throat?",
+    "start_sec": 0.0,
+    "end_sec": 3.7,
+    "duration_sec": 3.7,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t09_p2_q14_s02",
+    "clip_audio": "audio_split/t09_p2_q14/t09_p2_q14_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Please don't throw that away.",
+    "start_sec": 5.38,
+    "end_sec": 6.52,
+    "duration_sec": 1.14,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t09_p2_q14_s03",
+    "clip_audio": "audio_split/t09_p2_q14/t09_p2_q14_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Yes, this syrup works well.",
+    "start_sec": 8.62,
+    "end_sec": 10.52,
+    "duration_sec": 1.9,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t09_p2_q14_s04",
+    "clip_audio": "audio_split/t09_p2_q14/t09_p2_q14_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "I'll take two boxes, please.",
+    "start_sec": 12.75,
+    "end_sec": 14.17,
+    "duration_sec": 1.42,
+    "text_source": "script_excel"
+  }
+]

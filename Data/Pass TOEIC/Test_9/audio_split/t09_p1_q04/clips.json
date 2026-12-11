@@ -1,0 +1,67 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t09_p1_q04_s01",
+    "clip_audio": "audio_split/t09_p1_q04/t09_p1_q04_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number Four Look at the picture marked number four in your test book.",
+    "start_sec": 0.22,
+    "end_sec": 5.06,
+    "duration_sec": 4.84,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t09_p1_q04_s02",
+    "clip_audio": "audio_split/t09_p1_q04/t09_p1_q04_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "They're climbing a rock wall.",
+    "start_sec": 7.47,
+    "end_sec": 8.86,
+    "duration_sec": 1.39,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t09_p1_q04_s03",
+    "clip_audio": "audio_split/t09_p1_q04/t09_p1_q04_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "They're lying on a padded mat.",
+    "start_sec": 10.73,
+    "end_sec": 12.22,
+    "duration_sec": 1.49,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t09_p1_q04_s04",
+    "clip_audio": "audio_split/t09_p1_q04/t09_p1_q04_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "They're unpacking their gym bags.",
+    "start_sec": 14.21,
+    "end_sec": 15.84,
+    "duration_sec": 1.63,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "t09_p1_q04_s05",
+    "clip_audio": "audio_split/t09_p1_q04/t09_p1_q04_s05.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "Some water bottles are being filled.",
+    "start_sec": 17.62,
+    "end_sec": 19.36,
+    "duration_sec": 1.74,
+    "text_source": "script_excel"
+  }
+]

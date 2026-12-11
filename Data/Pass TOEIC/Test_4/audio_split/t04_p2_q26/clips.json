@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t04_p2_q26_s01",
+    "clip_audio": "audio_split/t04_p2_q26/t04_p2_q26_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "The accounting department created a job posting for an auditor.",
+    "start_sec": 2.29,
+    "end_sec": 5.6,
+    "duration_sec": 3.31,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t04_p2_q26_s02",
+    "clip_audio": "audio_split/t04_p2_q26/t04_p2_q26_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "I didn't realize they were recruiting.",
+    "start_sec": 7.25,
+    "end_sec": 8.9,
+    "duration_sec": 1.65,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t04_p2_q26_s03",
+    "clip_audio": "audio_split/t04_p2_q26/t04_p2_q26_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The estimated fee for express delivery.",
+    "start_sec": 11.29,
+    "end_sec": 13.55,
+    "duration_sec": 2.26,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t04_p2_q26_s04",
+    "clip_audio": "audio_split/t04_p2_q26/t04_p2_q26_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "No, we haven't visited that branch.",
+    "start_sec": 15.82,
+    "end_sec": 17.95,
+    "duration_sec": 2.13,
+    "text_source": "script_excel"
+  }
+]

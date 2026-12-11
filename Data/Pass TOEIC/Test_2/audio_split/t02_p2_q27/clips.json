@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t02_p2_q27_s01",
+    "clip_audio": "audio_split/t02_p2_q27/t02_p2_q27_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 27. Do the event tickets go on sale online or at the box office?",
+    "start_sec": 0.0,
+    "end_sec": 5.7,
+    "duration_sec": 5.7,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t02_p2_q27_s02",
+    "clip_audio": "audio_split/t02_p2_q27/t02_p2_q27_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "In the main auditorium.",
+    "start_sec": 7.36,
+    "end_sec": 8.58,
+    "duration_sec": 1.22,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t02_p2_q27_s03",
+    "clip_audio": "audio_split/t02_p2_q27/t02_p2_q27_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "They're all sold out already.",
+    "start_sec": 10.77,
+    "end_sec": 12.01,
+    "duration_sec": 1.24,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t02_p2_q27_s04",
+    "clip_audio": "audio_split/t02_p2_q27/t02_p2_q27_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Sure, no problem.",
+    "start_sec": 14.17,
+    "end_sec": 15.35,
+    "duration_sec": 1.18,
+    "text_source": "script_excel"
+  }
+]

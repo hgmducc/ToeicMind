@@ -1,0 +1,41 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t02_p4_q77-79_s01",
+    "clip_audio": "audio_split/t02_p4_q77-79/t02_p4_q77-79_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Matter most in the long run.",
+    "start_sec": 30.0,
+    "end_sec": 31.78,
+    "duration_sec": 1.78,
+    "text_source": "whisper"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t02_p4_q77-79_s02",
+    "clip_audio": "audio_split/t02_p4_q77-79/t02_p4_q77-79_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Many owners stay with the same delivery company for years, purely out of habit.",
+    "start_sec": 32.02,
+    "end_sec": 37.34,
+    "duration_sec": 5.32,
+    "text_source": "whisper"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t02_p4_q77-79_s03",
+    "clip_audio": "audio_split/t02_p4_q77-79/t02_p4_q77-79_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "That's understandable, but I'd encourage you to test a newer service as well.",
+    "start_sec": 37.68,
+    "end_sec": 42.26,
+    "duration_sec": 4.58,
+    "text_source": "whisper"
+  }
+]

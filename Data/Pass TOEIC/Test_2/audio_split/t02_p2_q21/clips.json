@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t02_p2_q21_s01",
+    "clip_audio": "audio_split/t02_p2_q21/t02_p2_q21_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Let's take a shuttle to the train station.",
+    "start_sec": 2.13,
+    "end_sec": 3.88,
+    "duration_sec": 1.75,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t02_p2_q21_s02",
+    "clip_audio": "audio_split/t02_p2_q21/t02_p2_q21_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The train station is right near the main entrance.",
+    "start_sec": 5.56,
+    "end_sec": 7.96,
+    "duration_sec": 2.4,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t02_p2_q21_s03",
+    "clip_audio": "audio_split/t02_p2_q21/t02_p2_q21_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Sure, that'll be much faster.",
+    "start_sec": 10.11,
+    "end_sec": 12.01,
+    "duration_sec": 1.9,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t02_p2_q21_s04",
+    "clip_audio": "audio_split/t02_p2_q21/t02_p2_q21_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "I park my car in the garage nearby.",
+    "start_sec": 14.31,
+    "end_sec": 16.24,
+    "duration_sec": 1.93,
+    "text_source": "script_excel"
+  }
+]

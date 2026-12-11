@@ -1,0 +1,67 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t08_p1_q04_s01",
+    "clip_audio": "audio_split/t08_p1_q04/t08_p1_q04_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 4. Look at the picture marked number 4 in your test book.",
+    "start_sec": 0.22,
+    "end_sec": 5.06,
+    "duration_sec": 4.84,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t08_p1_q04_s02",
+    "clip_audio": "audio_split/t08_p1_q04/t08_p1_q04_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Some paintings are displayed on a wall.",
+    "start_sec": 7.4,
+    "end_sec": 9.46,
+    "duration_sec": 2.06,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t08_p1_q04_s03",
+    "clip_audio": "audio_split/t08_p1_q04/t08_p1_q04_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "A canvas is being painted.",
+    "start_sec": 11.31,
+    "end_sec": 12.86,
+    "duration_sec": 1.55,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t08_p1_q04_s04",
+    "clip_audio": "audio_split/t08_p1_q04/t08_p1_q04_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Some easels surround a tall stool.",
+    "start_sec": 14.9,
+    "end_sec": 16.9,
+    "duration_sec": 2.0,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "t08_p1_q04_s05",
+    "clip_audio": "audio_split/t08_p1_q04/t08_p1_q04_s05.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "Some brushes are lying on the floor.",
+    "start_sec": 18.88,
+    "end_sec": 20.62,
+    "duration_sec": 1.74,
+    "text_source": "script_excel"
+  }
+]

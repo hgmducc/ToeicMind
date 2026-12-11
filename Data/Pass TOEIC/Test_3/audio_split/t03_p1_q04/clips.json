@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t03_p1_q04_s01",
+    "clip_audio": "audio_split/t03_p1_q04/t03_p1_q04_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "They're exiting the building.",
+    "start_sec": 7.48,
+    "end_sec": 8.74,
+    "duration_sec": 1.26,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t03_p1_q04_s02",
+    "clip_audio": "audio_split/t03_p1_q04/t03_p1_q04_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "They're seated across from each other.",
+    "start_sec": 10.57,
+    "end_sec": 12.2,
+    "duration_sec": 1.63,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t03_p1_q04_s03",
+    "clip_audio": "audio_split/t03_p1_q04/t03_p1_q04_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "One of the women is looking into a backpack.",
+    "start_sec": 13.88,
+    "end_sec": 15.92,
+    "duration_sec": 2.04,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t03_p1_q04_s04",
+    "clip_audio": "audio_split/t03_p1_q04/t03_p1_q04_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "One of the women is opening an umbrella.",
+    "start_sec": 17.94,
+    "end_sec": 19.68,
+    "duration_sec": 1.74,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t03_p4_q71-73_s01",
+    "clip_audio": "audio_split/t03_p4_q71-73/t03_p4_q71-73_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Let's move on to the next item—the town's summer food fair opens in three weeks, and there's still plenty to do.",
+    "start_sec": 6.45,
+    "end_sec": 13.92,
+    "duration_sec": 7.47,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t03_p4_q71-73_s02",
+    "clip_audio": "audio_split/t03_p4_q71-73/t03_p4_q71-73_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Every restaurant we invited has reserved a booth, and a local band has agreed to play.",
+    "start_sec": 14.8,
+    "end_sec": 20.04,
+    "duration_sec": 5.24,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t03_p4_q71-73_s03",
+    "clip_audio": "audio_split/t03_p4_q71-73/t03_p4_q71-73_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Luckily, we can reuse the same tents and grills from last year's fair.",
+    "start_sec": 20.94,
+    "end_sec": 25.62,
+    "duration_sec": 4.68,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t03_p4_q71-73_s04",
+    "clip_audio": "audio_split/t03_p4_q71-73/t03_p4_q71-73_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "However, we don't have enough tables for the dining area.",
+    "start_sec": 26.4,
+    "end_sec": 29.76,
+    "duration_sec": 3.36,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "t03_p4_q71-73_s05",
+    "clip_audio": "audio_split/t03_p4_q71-73/t03_p4_q71-73_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Priya, you handle our budget, so could you find out today whether we can afford to rent a few more?",
+    "start_sec": 30.49,
+    "end_sec": 37.22,
+    "duration_sec": 6.73,
+    "text_source": "script_excel"
+  }
+]

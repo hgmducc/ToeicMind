@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t01_p3_q38-40_s01",
+    "clip_audio": "audio_split/t01_p3_q38-40/t01_p3_q38-40_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "Thanks for agreeing to help with next Friday's author reading, Viktor.",
+    "start_sec": 5.25,
+    "end_sec": 9.06,
+    "duration_sec": 3.81,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t01_p3_q38-40_s02",
+    "clip_audio": "audio_split/t01_p3_q38-40/t01_p3_q38-40_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "We're hoping to sell plenty of copies of her book that evening.",
+    "start_sec": 9.62,
+    "end_sec": 12.84,
+    "duration_sec": 3.22,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t01_p3_q38-40_s03",
+    "clip_audio": "audio_split/t01_p3_q38-40/t01_p3_q38-40_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M",
+    "text": "Happy to help.",
+    "start_sec": 13.53,
+    "end_sec": 14.22,
+    "duration_sec": 0.69,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t01_p3_q38-40_s04",
+    "clip_audio": "audio_split/t01_p3_q38-40/t01_p3_q38-40_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M",
+    "text": "What should I start with?",
+    "start_sec": 14.88,
+    "end_sec": 15.84,
+    "duration_sec": 0.96,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "t01_p3_q38-40_s05",
+    "clip_audio": "audio_split/t01_p3_q38-40/t01_p3_q38-40_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "Well, I could use some help setting up the chairs in the main hall.",
+    "start_sec": 16.45,
+    "end_sec": 20.1,
+    "duration_sec": 3.65,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "t01_p3_q38-40_s06",
+    "clip_audio": "audio_split/t01_p3_q38-40/t01_p3_q38-40_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "M",
+    "text": "Sure. How many people are we expecting?",
+    "start_sec": 20.76,
+    "end_sec": 22.88,
+    "duration_sec": 2.12,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "t01_p3_q38-40_s07",
+    "clip_audio": "audio_split/t01_p3_q38-40/t01_p3_q38-40_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "W",
+    "text": "About sixty. I'll e-mail you the room layout tonight so you can see where everything goes.",
+    "start_sec": 23.42,
+    "end_sec": 28.7,
+    "duration_sec": 5.28,
+    "text_source": "script_excel"
+  }
+]

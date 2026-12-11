@@ -1,0 +1,67 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t02_p4_q80-82_s01",
+    "clip_audio": "audio_split/t02_p4_q80-82/t02_p4_q80-82_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "As the regional director, I'm pleased to report that we've filled a record number of online orders for air conditioners this summer, and I want to acknowledge your tremendous effort.",
+    "start_sec": 4.95,
+    "end_sec": 15.8,
+    "duration_sec": 10.85,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t02_p4_q80-82_s02",
+    "clip_audio": "audio_split/t02_p4_q80-82/t02_p4_q80-82_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "First, every employee will receive a one-time gift certificate for our store.",
+    "start_sec": 16.34,
+    "end_sec": 22.04,
+    "duration_sec": 5.7,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t02_p4_q80-82_s03",
+    "clip_audio": "audio_split/t02_p4_q80-82/t02_p4_q80-82_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Your manager will explain how the amount was determined and when it will be distributed.",
+    "start_sec": 22.4,
+    "end_sec": 28.04,
+    "duration_sec": 5.64,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t02_p4_q80-82_s04",
+    "clip_audio": "audio_split/t02_p4_q80-82/t02_p4_q80-82_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Also, I'd like to provide more flexibility in your weekly schedule, so all staff members will be allowed to select their own shifts.",
+    "start_sec": 28.66,
+    "end_sec": 38.34,
+    "duration_sec": 9.68,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "t02_p4_q80-82_s05",
+    "clip_audio": "audio_split/t02_p4_q80-82/t02_p4_q80-82_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Please submit your preferences to the front desk before the end of the month.",
+    "start_sec": 38.82,
+    "end_sec": 43.8,
+    "duration_sec": 4.98,
+    "text_source": "script_excel"
+  }
+]

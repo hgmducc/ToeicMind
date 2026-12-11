@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t02_p4_q95-97_s01",
+    "clip_audio": "audio_split/t02_p4_q95-97/t02_p4_q95-97_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Good afternoon, and welcome to the Fairview Rail Station.",
+    "start_sec": 6.49,
+    "end_sec": 9.48,
+    "duration_sec": 2.99,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t02_p4_q95-97_s02",
+    "clip_audio": "audio_split/t02_p4_q95-97/t02_p4_q95-97_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Please be advised that the main ticket counter is closed this week because of some machine installation work.",
+    "start_sec": 9.94,
+    "end_sec": 15.96,
+    "duration_sec": 6.02,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t02_p4_q95-97_s03",
+    "clip_audio": "audio_split/t02_p4_q95-97/t02_p4_q95-97_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "In the meantime, a temporary counter has been set up just across from the library.",
+    "start_sec": 16.69,
+    "end_sec": 21.7,
+    "duration_sec": 5.01,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t02_p4_q95-97_s04",
+    "clip_audio": "audio_split/t02_p4_q95-97/t02_p4_q95-97_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Signs have been posted throughout the lobby to guide you to the new location.",
+    "start_sec": 22.12,
+    "end_sec": 26.62,
+    "duration_sec": 4.5,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "t02_p4_q95-97_s05",
+    "clip_audio": "audio_split/t02_p4_q95-97/t02_p4_q95-97_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Fortunately, train timetables won't be affected by the change.",
+    "start_sec": 27.24,
+    "end_sec": 31.56,
+    "duration_sec": 4.32,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "t02_p4_q95-97_s06",
+    "clip_audio": "audio_split/t02_p4_q95-97/t02_p4_q95-97_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Finally, use the Fairview Rail app to see live updates on when the next train leaves.",
+    "start_sec": 31.94,
+    "end_sec": 37.88,
+    "duration_sec": 5.94,
+    "text_source": "script_excel"
+  }
+]

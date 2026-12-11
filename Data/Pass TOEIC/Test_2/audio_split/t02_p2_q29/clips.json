@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t02_p2_q29_s01",
+    "clip_audio": "audio_split/t02_p2_q29/t02_p2_q29_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 29. Who's hosting the client luncheon this afternoon?",
+    "start_sec": 0.0,
+    "end_sec": 4.6,
+    "duration_sec": 4.6,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t02_p2_q29_s02",
+    "clip_audio": "audio_split/t02_p2_q29/t02_p2_q29_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The updated catering menu.",
+    "start_sec": 6.29,
+    "end_sec": 7.9,
+    "duration_sec": 1.61,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t02_p2_q29_s03",
+    "clip_audio": "audio_split/t02_p2_q29/t02_p2_q29_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I'll be traveling to Chicago.",
+    "start_sec": 10.11,
+    "end_sec": 11.43,
+    "duration_sec": 1.32,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t02_p2_q29_s04",
+    "clip_audio": "audio_split/t02_p2_q29/t02_p2_q29_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Right after lunch.",
+    "start_sec": 13.7,
+    "end_sec": 14.56,
+    "duration_sec": 0.86,
+    "text_source": "script_excel"
+  }
+]

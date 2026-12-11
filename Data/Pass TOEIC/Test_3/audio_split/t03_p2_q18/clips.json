@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t03_p2_q18_s01",
+    "clip_audio": "audio_split/t03_p2_q18/t03_p2_q18_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 18. The Distribution Center is in Atlanta, right?",
+    "start_sec": 0.0,
+    "end_sec": 4.06,
+    "duration_sec": 4.06,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t03_p2_q18_s02",
+    "clip_audio": "audio_split/t03_p2_q18/t03_p2_q18_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The annual budget report.",
+    "start_sec": 5.72,
+    "end_sec": 7.24,
+    "duration_sec": 1.52,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t03_p2_q18_s03",
+    "clip_audio": "audio_split/t03_p2_q18/t03_p2_q18_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Let me check the online database.",
+    "start_sec": 9.45,
+    "end_sec": 11.07,
+    "duration_sec": 1.62,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t03_p2_q18_s04",
+    "clip_audio": "audio_split/t03_p2_q18/t03_p2_q18_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "By the end of the week.",
+    "start_sec": 13.62,
+    "end_sec": 14.5,
+    "duration_sec": 0.88,
+    "text_source": "script_excel"
+  }
+]

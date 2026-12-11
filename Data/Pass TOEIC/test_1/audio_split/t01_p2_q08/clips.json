@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t01_p2_q08_s01",
+    "clip_audio": "audio_split/t01_p2_q08/t01_p2_q08_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "When does the delivery truck arrive?",
+    "start_sec": 1.71,
+    "end_sec": 3.5,
+    "duration_sec": 1.79,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t01_p2_q08_s02",
+    "clip_audio": "audio_split/t01_p2_q08/t01_p2_q08_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Yes, I know it.",
+    "start_sec": 5.18,
+    "end_sec": 6.3,
+    "duration_sec": 1.12,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t01_p2_q08_s03",
+    "clip_audio": "audio_split/t01_p2_q08/t01_p2_q08_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "About twenty boxes.",
+    "start_sec": 8.29,
+    "end_sec": 9.49,
+    "duration_sec": 1.2,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t01_p2_q08_s04",
+    "clip_audio": "audio_split/t01_p2_q08/t01_p2_q08_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Not until tomorrow morning.",
+    "start_sec": 11.75,
+    "end_sec": 13.15,
+    "duration_sec": 1.4,
+    "text_source": "script_excel"
+  }
+]

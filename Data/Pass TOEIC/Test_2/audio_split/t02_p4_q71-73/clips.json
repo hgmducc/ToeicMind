@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t02_p4_q71-73_s01",
+    "clip_audio": "audio_split/t02_p4_q71-73/t02_p4_q71-73_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Team, please stop washing that van for a minute.",
+    "start_sec": 5.57,
+    "end_sec": 8.52,
+    "duration_sec": 2.95,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t02_p4_q71-73_s02",
+    "clip_audio": "audio_split/t02_p4_q71-73/t02_p4_q71-73_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Several of you have complained about how noisy and unreliable our old dryer is, so I ordered a replacement, and the supplier delivered it this morning!",
+    "start_sec": 8.86,
+    "end_sec": 18.2,
+    "duration_sec": 9.34,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t02_p4_q71-73_s03",
+    "clip_audio": "audio_split/t02_p4_q71-73/t02_p4_q71-73_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "It handles a full-size vehicle in under two minutes, and it's considerably quieter than the current one.",
+    "start_sec": 18.81,
+    "end_sec": 25.32,
+    "duration_sec": 6.51,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t02_p4_q71-73_s04",
+    "clip_audio": "audio_split/t02_p4_q71-73/t02_p4_q71-73_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "The only problem is that we're still waiting for the wide brushes that were supposed to arrive with it.",
+    "start_sec": 25.32,
+    "end_sec": 31.32,
+    "duration_sec": 6.0,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "t02_p4_q71-73_s05",
+    "clip_audio": "audio_split/t02_p4_q71-73/t02_p4_q71-73_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "So we'll have to manage with the old dryer for another week, unfortunately.",
+    "start_sec": 31.9,
+    "end_sec": 35.94,
+    "duration_sec": 4.04,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "t02_p4_q71-73_s06",
+    "clip_audio": "audio_split/t02_p4_q71-73/t02_p4_q71-73_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Also, one more thing — while you're finishing up with customers, please remember to mention that we now stay open until eight on Fridays and Saturdays.",
+    "start_sec": 36.91,
+    "end_sec": 46.74,
+    "duration_sec": 9.83,
+    "text_source": "script_excel"
+  }
+]

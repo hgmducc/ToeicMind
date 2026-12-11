@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t09_p2_q29_s01",
+    "clip_audio": "audio_split/t09_p2_q29/t09_p2_q29_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Could you send your speech to me?",
+    "start_sec": 2.12,
+    "end_sec": 3.68,
+    "duration_sec": 1.56,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t09_p2_q29_s02",
+    "clip_audio": "audio_split/t09_p2_q29/t09_p2_q29_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "I was speechless at first.",
+    "start_sec": 5.24,
+    "end_sec": 6.52,
+    "duration_sec": 1.28,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t09_p2_q29_s03",
+    "clip_audio": "audio_split/t09_p2_q29/t09_p2_q29_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The audience really loved it.",
+    "start_sec": 8.67,
+    "end_sec": 10.11,
+    "duration_sec": 1.44,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t09_p2_q29_s04",
+    "clip_audio": "audio_split/t09_p2_q29/t09_p2_q29_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "The long one or the short one?",
+    "start_sec": 12.15,
+    "end_sec": 13.77,
+    "duration_sec": 1.62,
+    "text_source": "script_excel"
+  }
+]

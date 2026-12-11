@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t01_p2_q29_s01",
+    "clip_audio": "audio_split/t01_p2_q29/t01_p2_q29_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "You're conducting the job interview in the morning, aren't you?",
+    "start_sec": 2.16,
+    "end_sec": 5.1,
+    "duration_sec": 2.94,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t01_p2_q29_s02",
+    "clip_audio": "audio_split/t01_p2_q29/t01_p2_q29_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "The senior applicant from HR.",
+    "start_sec": 6.7,
+    "end_sec": 8.58,
+    "duration_sec": 1.88,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t01_p2_q29_s03",
+    "clip_audio": "audio_split/t01_p2_q29/t01_p2_q29_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "No, the new office is not ready.",
+    "start_sec": 10.82,
+    "end_sec": 12.47,
+    "duration_sec": 1.65,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t01_p2_q29_s04",
+    "clip_audio": "audio_split/t01_p2_q29/t01_p2_q29_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Actually, it depends on my workload.",
+    "start_sec": 14.76,
+    "end_sec": 16.32,
+    "duration_sec": 1.56,
+    "text_source": "script_excel"
+  }
+]

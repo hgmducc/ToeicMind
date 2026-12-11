@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t09_p2_q21_s01",
+    "clip_audio": "audio_split/t09_p2_q21/t09_p2_q21_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 21. Could you fold these beach towels for the front display?",
+    "start_sec": 0.0,
+    "end_sec": 4.72,
+    "duration_sec": 4.72,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t09_p2_q21_s02",
+    "clip_audio": "audio_split/t09_p2_q21/t09_p2_q21_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Sure, right after I help this customer.",
+    "start_sec": 6.37,
+    "end_sec": 8.56,
+    "duration_sec": 2.19,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t09_p2_q21_s03",
+    "clip_audio": "audio_split/t09_p2_q21/t09_p2_q21_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The tower closes at five.",
+    "start_sec": 10.84,
+    "end_sec": 12.29,
+    "duration_sec": 1.45,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t09_p2_q21_s04",
+    "clip_audio": "audio_split/t09_p2_q21/t09_p2_q21_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "They're made of cotton.",
+    "start_sec": 14.58,
+    "end_sec": 15.48,
+    "duration_sec": 0.9,
+    "text_source": "script_excel"
+  }
+]

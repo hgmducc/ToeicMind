@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t04_p1_q01_s01",
+    "clip_audio": "audio_split/t04_p1_q01/t04_p1_q01_s01.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "She's opening a large umbrella.",
+    "start_sec": 7.17,
+    "end_sec": 8.84,
+    "duration_sec": 1.67,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t04_p1_q01_s02",
+    "clip_audio": "audio_split/t04_p1_q01/t04_p1_q01_s02.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "She's adjusting her coat.",
+    "start_sec": 10.78,
+    "end_sec": 12.04,
+    "duration_sec": 1.26,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t04_p1_q01_s03",
+    "clip_audio": "audio_split/t04_p1_q01/t04_p1_q01_s03.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "She's standing near a street mailbox.",
+    "start_sec": 13.91,
+    "end_sec": 15.72,
+    "duration_sec": 1.81,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t04_p1_q01_s04",
+    "clip_audio": "audio_split/t04_p1_q01/t04_p1_q01_s04.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "She's boarding a public bus.",
+    "start_sec": 17.89,
+    "end_sec": 19.44,
+    "duration_sec": 1.55,
+    "text_source": "script_excel"
+  }
+]

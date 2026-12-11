@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t02_p2_q14_s01",
+    "clip_audio": "audio_split/t02_p2_q14/t02_p2_q14_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "There's a pharmacy on Oak Street, isn't there?",
+    "start_sec": 2.02,
+    "end_sec": 4.2,
+    "duration_sec": 2.18,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t02_p2_q14_s02",
+    "clip_audio": "audio_split/t02_p2_q14/t02_p2_q14_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Yes, it's very close.",
+    "start_sec": 5.79,
+    "end_sec": 6.98,
+    "duration_sec": 1.19,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t02_p2_q14_s03",
+    "clip_audio": "audio_split/t02_p2_q14/t02_p2_q14_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "A prescription and some vitamins.",
+    "start_sec": 9.19,
+    "end_sec": 11.01,
+    "duration_sec": 1.82,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t02_p2_q14_s04",
+    "clip_audio": "audio_split/t02_p2_q14/t02_p2_q14_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "I'll call the clinic later.",
+    "start_sec": 13.5,
+    "end_sec": 14.57,
+    "duration_sec": 1.07,
+    "text_source": "script_excel"
+  }
+]

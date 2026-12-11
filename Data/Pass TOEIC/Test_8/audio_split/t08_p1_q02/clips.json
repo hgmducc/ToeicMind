@@ -1,0 +1,67 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t08_p1_q02_s01",
+    "clip_audio": "audio_split/t08_p1_q02/t08_p1_q02_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 2. Look at the picture marked number 2 in your test book.",
+    "start_sec": 0.22,
+    "end_sec": 4.89,
+    "duration_sec": 4.67,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t08_p1_q02_s02",
+    "clip_audio": "audio_split/t08_p1_q02/t08_p1_q02_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "He's raising the hood of a car.",
+    "start_sec": 7.3,
+    "end_sec": 8.9,
+    "duration_sec": 1.6,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t08_p1_q02_s03",
+    "clip_audio": "audio_split/t08_p1_q02/t08_p1_q02_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "He's sitting behind the wheel.",
+    "start_sec": 10.77,
+    "end_sec": 12.04,
+    "duration_sec": 1.27,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t08_p1_q02_s04",
+    "clip_audio": "audio_split/t08_p1_q02/t08_p1_q02_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "He's removing his scarf.",
+    "start_sec": 13.96,
+    "end_sec": 15.2,
+    "duration_sec": 1.24,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "t08_p1_q02_s05",
+    "clip_audio": "audio_split/t08_p1_q02/t08_p1_q02_s05.mp3",
+    "kind": "option",
+    "label": "D",
+    "speaker": "",
+    "text": "He has his hands in his pockets.",
+    "start_sec": 17.19,
+    "end_sec": 18.68,
+    "duration_sec": 1.49,
+    "text_source": "script_excel"
+  }
+]

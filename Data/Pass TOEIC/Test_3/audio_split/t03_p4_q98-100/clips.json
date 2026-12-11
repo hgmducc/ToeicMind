@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t03_p4_q98-100_s01",
+    "clip_audio": "audio_split/t03_p4_q98-100/t03_p4_q98-100_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Hi, Rosalind. Great news—you've been booked for your first shoot with Kestrel Shoes!",
+    "start_sec": 6.87,
+    "end_sec": 11.92,
+    "duration_sec": 5.05,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t03_p4_q98-100_s02",
+    "clip_audio": "audio_split/t03_p4_q98-100/t03_p4_q98-100_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "You'll be photographed wearing their new spring styles for a magazine.",
+    "start_sec": 12.33,
+    "end_sec": 15.88,
+    "duration_sec": 3.55,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t03_p4_q98-100_s03",
+    "clip_audio": "audio_split/t03_p4_q98-100/t03_p4_q98-100_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I've sent an e-mail with the schedule and the fitting details.",
+    "start_sec": 16.44,
+    "end_sec": 19.6,
+    "duration_sec": 3.16,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t03_p4_q98-100_s04",
+    "clip_audio": "audio_split/t03_p4_q98-100/t03_p4_q98-100_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "The client already knows exactly what they want, so please look at some of the brand's earlier advertisements.",
+    "start_sec": 20.19,
+    "end_sec": 26.32,
+    "duration_sec": 6.13,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "t03_p4_q98-100_s05",
+    "clip_audio": "audio_split/t03_p4_q98-100/t03_p4_q98-100_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "One last note—since you're new to the city, you might be wondering how to reach the shoot.",
+    "start_sec": 26.32,
+    "end_sec": 32.66,
+    "duration_sec": 6.34,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "t03_p4_q98-100_s06",
+    "clip_audio": "audio_split/t03_p4_q98-100/t03_p4_q98-100_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "You could take the red line to Bramble, but I'd recommend riding the blue line to the last stop.",
+    "start_sec": 33.2,
+    "end_sec": 38.8,
+    "duration_sec": 5.6,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "t03_p4_q98-100_s07",
+    "clip_audio": "audio_split/t03_p4_q98-100/t03_p4_q98-100_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "It's a longer trip, but the last stop is much closer to the studio.",
+    "start_sec": 39.52,
+    "end_sec": 44.12,
+    "duration_sec": 4.6,
+    "text_source": "script_excel"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t01_p2_q13_s01",
+    "clip_audio": "audio_split/t01_p2_q13/t01_p2_q13_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "What time can I pick up my repaired watch?",
+    "start_sec": 2.21,
+    "end_sec": 4.18,
+    "duration_sec": 1.97,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t01_p2_q13_s02",
+    "clip_audio": "audio_split/t01_p2_q13/t01_p2_q13_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "No, the service isn't expensive.",
+    "start_sec": 5.76,
+    "end_sec": 7.78,
+    "duration_sec": 2.02,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t01_p2_q13_s03",
+    "clip_audio": "audio_split/t01_p2_q13/t01_p2_q13_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "At the main customer service counter.",
+    "start_sec": 10.03,
+    "end_sec": 12.07,
+    "duration_sec": 2.04,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t01_p2_q13_s04",
+    "clip_audio": "audio_split/t01_p2_q13/t01_p2_q13_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "It should be ready by four o'clock.",
+    "start_sec": 14.39,
+    "end_sec": 15.64,
+    "duration_sec": 1.25,
+    "text_source": "script_excel"
+  }
+]

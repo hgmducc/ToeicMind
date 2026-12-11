@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t09_p2_q20_s01",
+    "clip_audio": "audio_split/t09_p2_q20/t09_p2_q20_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 20. Where's the best place to watch the sunset around here?",
+    "start_sec": 0.0,
+    "end_sec": 4.52,
+    "duration_sec": 4.52,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t09_p2_q20_s02",
+    "clip_audio": "audio_split/t09_p2_q20/t09_p2_q20_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "These plates are still warm.",
+    "start_sec": 6.16,
+    "end_sec": 7.58,
+    "duration_sec": 1.42,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t09_p2_q20_s03",
+    "clip_audio": "audio_split/t09_p2_q20/t09_p2_q20_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I only arrived yesterday.",
+    "start_sec": 9.73,
+    "end_sec": 10.96,
+    "duration_sec": 1.23,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t09_p2_q20_s04",
+    "clip_audio": "audio_split/t09_p2_q20/t09_p2_q20_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Around seven thirty.",
+    "start_sec": 13.14,
+    "end_sec": 14.2,
+    "duration_sec": 1.06,
+    "text_source": "script_excel"
+  }
+]

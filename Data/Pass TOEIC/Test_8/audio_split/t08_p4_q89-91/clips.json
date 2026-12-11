@@ -1,0 +1,93 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t08_p4_q89-91_s01",
+    "clip_audio": "audio_split/t08_p4_q89-91/t08_p4_q89-91_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Good afternoon. This is Amadeo, calling from Harvenna Grill about the team lunch you've reserved in our private dining room next Friday.",
+    "start_sec": 6.31,
+    "end_sec": 14.72,
+    "duration_sec": 8.41,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t08_p4_q89-91_s02",
+    "clip_audio": "audio_split/t08_p4_q89-91/t08_p4_q89-91_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Our chef has put together the set menu you requested, and I'm sure your group will enjoy it.",
+    "start_sec": 15.5,
+    "end_sec": 21.28,
+    "duration_sec": 5.78,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t08_p4_q89-91_s03",
+    "clip_audio": "audio_split/t08_p4_q89-91/t08_p4_q89-91_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "You also mentioned that the lunch is to welcome two people who've just joined your team.",
+    "start_sec": 21.9,
+    "end_sec": 26.64,
+    "duration_sec": 4.74,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t08_p4_q89-91_s04",
+    "clip_audio": "audio_split/t08_p4_q89-91/t08_p4_q89-91_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "If you wish, we can print the menus with a short greeting for them at the top.",
+    "start_sec": 26.64,
+    "end_sec": 31.66,
+    "duration_sec": 5.02,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "t08_p4_q89-91_s05",
+    "clip_audio": "audio_split/t08_p4_q89-91/t08_p4_q89-91_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Just e-mail me the wording, since the print shop needs some notice.",
+    "start_sec": 32.33,
+    "end_sec": 36.18,
+    "duration_sec": 3.85,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "t08_p4_q89-91_s06",
+    "clip_audio": "audio_split/t08_p4_q89-91/t08_p4_q89-91_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Also, please phone me by noon on Wednesday to confirm how many guests are coming.",
+    "start_sec": 36.64,
+    "end_sec": 41.42,
+    "duration_sec": 4.78,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 7,
+    "clip_id": "t08_p4_q89-91_s07",
+    "clip_audio": "audio_split/t08_p4_q89-91/t08_p4_q89-91_s07.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "My number is 555-0113.",
+    "start_sec": 41.88,
+    "end_sec": 43.66,
+    "duration_sec": 1.78,
+    "text_source": "script_excel"
+  }
+]

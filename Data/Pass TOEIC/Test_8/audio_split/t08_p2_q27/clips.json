@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t08_p2_q27_s01",
+    "clip_audio": "audio_split/t08_p2_q27/t08_p2_q27_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Could you switch off the lights when you leave?",
+    "start_sec": 2.23,
+    "end_sec": 3.86,
+    "duration_sec": 1.63,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t08_p2_q27_s02",
+    "clip_audio": "audio_split/t08_p2_q27/t08_p2_q27_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Panos is staying later than me.",
+    "start_sec": 5.46,
+    "end_sec": 7.16,
+    "duration_sec": 1.7,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t08_p2_q27_s03",
+    "clip_audio": "audio_split/t08_p2_q27/t08_p2_q27_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "This jacket is much lighter.",
+    "start_sec": 9.24,
+    "end_sec": 10.84,
+    "duration_sec": 1.6,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t08_p2_q27_s04",
+    "clip_audio": "audio_split/t08_p2_q27/t08_p2_q27_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, she turned them on earlier.",
+    "start_sec": 13.01,
+    "end_sec": 14.73,
+    "duration_sec": 1.72,
+    "text_source": "script_excel"
+  }
+]

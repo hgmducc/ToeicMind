@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t03_p2_q28_s01",
+    "clip_audio": "audio_split/t03_p2_q28/t03_p2_q28_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Does your company create promotional videos in-house?",
+    "start_sec": 2.06,
+    "end_sec": 4.66,
+    "duration_sec": 2.6,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t03_p2_q28_s02",
+    "clip_audio": "audio_split/t03_p2_q28/t03_p2_q28_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "We're going to hire an outside firm.",
+    "start_sec": 6.73,
+    "end_sec": 8.44,
+    "duration_sec": 1.71,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t03_p2_q28_s03",
+    "clip_audio": "audio_split/t03_p2_q28/t03_p2_q28_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The Recording Studio across the street.",
+    "start_sec": 10.62,
+    "end_sec": 12.52,
+    "duration_sec": 1.9,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t03_p2_q28_s04",
+    "clip_audio": "audio_split/t03_p2_q28/t03_p2_q28_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "The video editor was promoted recently.",
+    "start_sec": 14.86,
+    "end_sec": 16.78,
+    "duration_sec": 1.92,
+    "text_source": "script_excel"
+  }
+]

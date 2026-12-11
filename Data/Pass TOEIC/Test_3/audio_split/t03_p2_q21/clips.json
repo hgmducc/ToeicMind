@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t03_p2_q21_s01",
+    "clip_audio": "audio_split/t03_p2_q21/t03_p2_q21_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Should we sign up for the mentoring program?",
+    "start_sec": 2.16,
+    "end_sec": 4.06,
+    "duration_sec": 1.9,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t03_p2_q21_s02",
+    "clip_audio": "audio_split/t03_p2_q21/t03_p2_q21_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "An experienced senior advisor.",
+    "start_sec": 5.73,
+    "end_sec": 7.76,
+    "duration_sec": 2.03,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t03_p2_q21_s03",
+    "clip_audio": "audio_split/t03_p2_q21/t03_p2_q21_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "The spare paper is in the supply closet.",
+    "start_sec": 10.08,
+    "end_sec": 12.27,
+    "duration_sec": 2.19,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t03_p2_q21_s04",
+    "clip_audio": "audio_split/t03_p2_q21/t03_p2_q21_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "It could benefit our entire team.",
+    "start_sec": 14.6,
+    "end_sec": 16.46,
+    "duration_sec": 1.86,
+    "text_source": "script_excel"
+  }
+]

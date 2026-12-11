@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t02_p2_q17_s01",
+    "clip_audio": "audio_split/t02_p2_q17/t02_p2_q17_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "The projected cost for this renovation is higher than we expected.",
+    "start_sec": 2.16,
+    "end_sec": 5.66,
+    "duration_sec": 3.5,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t02_p2_q17_s02",
+    "clip_audio": "audio_split/t02_p2_q17/t02_p2_q17_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "We'll contact the contractor to see if we can reduce it.",
+    "start_sec": 7.42,
+    "end_sec": 10.44,
+    "duration_sec": 3.02,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t02_p2_q17_s03",
+    "clip_audio": "audio_split/t02_p2_q17/t02_p2_q17_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "There's a bank branch right across the street.",
+    "start_sec": 12.66,
+    "end_sec": 14.95,
+    "duration_sec": 2.29,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t02_p2_q17_s04",
+    "clip_audio": "audio_split/t02_p2_q17/t02_p2_q17_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "The main finance office on the second floor.",
+    "start_sec": 17.29,
+    "end_sec": 19.5,
+    "duration_sec": 2.21,
+    "text_source": "script_excel"
+  }
+]

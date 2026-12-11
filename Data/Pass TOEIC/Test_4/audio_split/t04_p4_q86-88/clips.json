@@ -1,0 +1,80 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t04_p4_q86-88_s01",
+    "clip_audio": "audio_split/t04_p4_q86-88/t04_p4_q86-88_s01.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "I've just received details about this year's hospitality training course.",
+    "start_sec": 5.97,
+    "end_sec": 9.84,
+    "duration_sec": 3.87,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t04_p4_q86-88_s02",
+    "clip_audio": "audio_split/t04_p4_q86-88/t04_p4_q86-88_s02.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "It looks like it'll be especially useful for us this year.",
+    "start_sec": 10.1,
+    "end_sec": 13.24,
+    "duration_sec": 3.14,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t04_p4_q86-88_s03",
+    "clip_audio": "audio_split/t04_p4_q86-88/t04_p4_q86-88_s03.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "It'll be held over four days at the end of the month.",
+    "start_sec": 13.67,
+    "end_sec": 16.24,
+    "duration_sec": 2.57,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t04_p4_q86-88_s04",
+    "clip_audio": "audio_split/t04_p4_q86-88/t04_p4_q86-88_s04.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Now, I know the course is scheduled during our busiest week, but this is a rare chance.",
+    "start_sec": 16.54,
+    "end_sec": 21.48,
+    "duration_sec": 4.94,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 5,
+    "clip_id": "t04_p4_q86-88_s05",
+    "clip_audio": "audio_split/t04_p4_q86-88/t04_p4_q86-88_s05.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "The sessions cover guest service and menu planning, which will be valuable given that we'll be adding a lounge and an outdoor patio next spring!",
+    "start_sec": 21.78,
+    "end_sec": 30.04,
+    "duration_sec": 8.26,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 6,
+    "clip_id": "t04_p4_q86-88_s06",
+    "clip_audio": "audio_split/t04_p4_q86-88/t04_p4_q86-88_s06.mp3",
+    "kind": "sentence",
+    "label": "",
+    "speaker": "",
+    "text": "Speaking of which, Marisol met with both of the architects last week and is now going to walk us through the drawings.",
+    "start_sec": 30.69,
+    "end_sec": 37.72,
+    "duration_sec": 7.03,
+    "text_source": "script_excel"
+  }
+]

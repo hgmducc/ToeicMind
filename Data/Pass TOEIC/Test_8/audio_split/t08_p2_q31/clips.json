@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t08_p2_q31_s01",
+    "clip_audio": "audio_split/t08_p2_q31/t08_p2_q31_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "The old fire station is becoming an art center.",
+    "start_sec": 2.21,
+    "end_sec": 4.92,
+    "duration_sec": 2.71,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t08_p2_q31_s02",
+    "clip_audio": "audio_split/t08_p2_q31/t08_p2_q31_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "That's great for the neighborhood.",
+    "start_sec": 6.8,
+    "end_sec": 7.92,
+    "duration_sec": 1.12,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t08_p2_q31_s03",
+    "clip_audio": "audio_split/t08_p2_q31/t08_p2_q31_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Who was the sender?",
+    "start_sec": 10.26,
+    "end_sec": 11.2,
+    "duration_sec": 0.94,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t08_p2_q31_s04",
+    "clip_audio": "audio_split/t08_p2_q31/t08_p2_q31_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, she painted it.",
+    "start_sec": 13.27,
+    "end_sec": 14.49,
+    "duration_sec": 1.22,
+    "text_source": "script_excel"
+  }
+]

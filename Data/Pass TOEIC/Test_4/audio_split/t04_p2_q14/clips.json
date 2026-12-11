@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t04_p2_q14_s01",
+    "clip_audio": "audio_split/t04_p2_q14/t04_p2_q14_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 14 How's the new marketing coordinator fitting in?",
+    "start_sec": 0.0,
+    "end_sec": 4.32,
+    "duration_sec": 4.32,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t04_p2_q14_s02",
+    "clip_audio": "audio_split/t04_p2_q14/t04_p2_q14_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "No, she doesn't need any additional training.",
+    "start_sec": 5.85,
+    "end_sec": 8.38,
+    "duration_sec": 2.53,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t04_p2_q14_s03",
+    "clip_audio": "audio_split/t04_p2_q14/t04_p2_q14_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "I haven't received any negative reports so far.",
+    "start_sec": 10.59,
+    "end_sec": 13.35,
+    "duration_sec": 2.76,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t04_p2_q14_s04",
+    "clip_audio": "audio_split/t04_p2_q14/t04_p2_q14_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Let's revise the marketing budget this afternoon.",
+    "start_sec": 15.6,
+    "end_sec": 17.92,
+    "duration_sec": 2.32,
+    "text_source": "script_excel"
+  }
+]

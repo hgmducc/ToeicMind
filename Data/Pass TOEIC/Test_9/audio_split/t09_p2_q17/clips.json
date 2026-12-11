@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t09_p2_q17_s01",
+    "clip_audio": "audio_split/t09_p2_q17/t09_p2_q17_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Number 17. Should we hand out the event programmes at the door or leave them on the seats?",
+    "start_sec": 0.0,
+    "end_sec": 6.16,
+    "duration_sec": 6.16,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t09_p2_q17_s02",
+    "clip_audio": "audio_split/t09_p2_q17/t09_p2_q17_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "It'll get here eventually.",
+    "start_sec": 8.07,
+    "end_sec": 9.08,
+    "duration_sec": 1.01,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t09_p2_q17_s03",
+    "clip_audio": "audio_split/t09_p2_q17/t09_p2_q17_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Yes, the hall is booked.",
+    "start_sec": 11.26,
+    "end_sec": 12.48,
+    "duration_sec": 1.22,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t09_p2_q17_s04",
+    "clip_audio": "audio_split/t09_p2_q17/t09_p2_q17_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "On the chairs—it's quicker.",
+    "start_sec": 14.62,
+    "end_sec": 16.22,
+    "duration_sec": 1.6,
+    "text_source": "script_excel"
+  }
+]

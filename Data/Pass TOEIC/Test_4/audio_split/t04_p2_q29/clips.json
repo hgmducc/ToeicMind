@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t04_p2_q29_s01",
+    "clip_audio": "audio_split/t04_p2_q29/t04_p2_q29_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Who scheduled the planning session?",
+    "start_sec": 2.14,
+    "end_sec": 3.94,
+    "duration_sec": 1.8,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t04_p2_q29_s02",
+    "clip_audio": "audio_split/t04_p2_q29/t04_p2_q29_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "Conference Room A.",
+    "start_sec": 5.58,
+    "end_sec": 6.58,
+    "duration_sec": 1.0,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t04_p2_q29_s03",
+    "clip_audio": "audio_split/t04_p2_q29/t04_p2_q29_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "That's been postponed.",
+    "start_sec": 8.77,
+    "end_sec": 9.59,
+    "duration_sec": 0.82,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t04_p2_q29_s04",
+    "clip_audio": "audio_split/t04_p2_q29/t04_p2_q29_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, I can attend.",
+    "start_sec": 11.93,
+    "end_sec": 12.88,
+    "duration_sec": 0.95,
+    "text_source": "script_excel"
+  }
+]

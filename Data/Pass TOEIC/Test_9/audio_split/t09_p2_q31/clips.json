@@ -1,0 +1,54 @@
+[
+  {
+    "seq": 1,
+    "clip_id": "t09_p2_q31_s01",
+    "clip_audio": "audio_split/t09_p2_q31/t09_p2_q31_s01.mp3",
+    "kind": "question",
+    "label": "",
+    "speaker": "",
+    "text": "Bank fees have gone up again, haven't they?",
+    "start_sec": 2.19,
+    "end_sec": 4.14,
+    "duration_sec": 1.95,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 2,
+    "clip_id": "t09_p2_q31_s02",
+    "clip_audio": "audio_split/t09_p2_q31/t09_p2_q31_s02.mp3",
+    "kind": "option",
+    "label": "A",
+    "speaker": "",
+    "text": "My feet are really sore from walking.",
+    "start_sec": 5.71,
+    "end_sec": 7.56,
+    "duration_sec": 1.85,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 3,
+    "clip_id": "t09_p2_q31_s03",
+    "clip_audio": "audio_split/t09_p2_q31/t09_p2_q31_s03.mp3",
+    "kind": "option",
+    "label": "B",
+    "speaker": "",
+    "text": "Yes, I saw that on my statement.",
+    "start_sec": 9.67,
+    "end_sec": 11.77,
+    "duration_sec": 2.1,
+    "text_source": "script_excel"
+  },
+  {
+    "seq": 4,
+    "clip_id": "t09_p2_q31_s04",
+    "clip_audio": "audio_split/t09_p2_q31/t09_p2_q31_s04.mp3",
+    "kind": "option",
+    "label": "C",
+    "speaker": "",
+    "text": "Yes, he paid them yesterday.",
+    "start_sec": 13.99,
+    "end_sec": 15.43,
+    "duration_sec": 1.44,
+    "text_source": "script_excel"
+  }
+]
