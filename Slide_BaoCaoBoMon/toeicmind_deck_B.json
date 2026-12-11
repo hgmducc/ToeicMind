@@ -1,0 +1,316 @@
+{
+ "title": "ToeicMind – Báo cáo bộ môn",
+ "author": "Hoàng Minh Đức",
+ "brand": {
+  "kicker": "ToeicMind"
+ },
+ "theme": {
+  "preset": "forest",
+  "accent": "0F766E",
+  "onAccent": "FFFFFF",
+  "ink": "101828",
+  "muted": "5B6577",
+  "panel": "F1F5F6",
+  "callout": "E3F1EF",
+  "link": "0F766E",
+  "font": "Segoe UI"
+ },
+ "footer": "ToeicMind · Khóa luận tốt nghiệp · Khoa CNTT – HVNNVN",
+ "slides": [
+  {
+   "type": "cover",
+   "title": "ToeicMind",
+   "subtitle": "Xây dựng website học và\nluyện thi TOEIC",
+   "body": "SV: Hoàng Minh Đức · K67 Công nghệ phần mềm\nGVHD: ThS. Đỗ Thị Nhâm",
+   "byline": "Khoa CNTT – Học viện Nông nghiệp Việt Nam",
+   "image": "img/hinh_4.2_cover.png",
+   "notes": "Kính chào thầy cô. Đề tài khóa luận là xây dựng website học và luyện thi TOEIC, sản phẩm có tên ToeicMind. Đề tài do sinh viên Hoàng Minh Đức, K67 ngành Công nghệ phần mềm, thực hiện dưới sự hướng dẫn của ThS. Đỗ Thị Nhâm. Trong khoảng mười phút, phần trình bày đi qua vấn đề, sản phẩm làm được gì, kiến trúc, kết quả và những việc còn thiếu.\n\n--- Dành cho người trình bày, không đọc ---\nAssumed (confirm before presenting): Thời lượng nói khoảng 10 phút, khoảng 1 phút mỗi slide. Slide bìa không ghi ngày trình bày (theo yêu cầu).\nSources: BaoCao_KLTN_ToeicMind_HoangMinhDuc.docx"
+  },
+  {
+   "type": "bullets",
+   "section": "Vấn đề",
+   "numbered": true,
+   "title": "Tự ôn TOEIC vẫn tốn kém, rời rạc, thiếu định hướng",
+   "source": "Nguồn: Báo cáo KLTN ToeicMind, mục 1.1",
+   "items": [
+    {
+     "text": "Chi phí cao",
+     "detail": "Khóa học trực tuyến thường từ vài triệu đồng"
+    },
+    {
+     "text": "Tài liệu rời rạc, thiếu giải thích tiếng Việt",
+     "detail": "Nhiều nơi chỉ có đáp án"
+    },
+    {
+     "text": "Thiếu môi trường thi thật",
+     "detail": "Xem đáp án ngay, không tính giờ chặt chẽ"
+    },
+    {
+     "text": "Không biết mình yếu ở đâu",
+     "detail": "Kết quả thường chỉ có tổng điểm"
+    },
+    {
+     "text": "Từ vựng không có lịch ôn",
+     "detail": "Ghi chép rời rạc nên nhanh quên"
+    }
+   ],
+   "notes": "Nhiều trường và doanh nghiệp dùng điểm TOEIC, nên số người tự ôn rất lớn, nhưng người tự ôn gặp năm khó khăn chính. Khóa học trực tuyến thường tốn vài triệu đồng; còn đề miễn phí thì nằm rải rác, nhiều nơi chỉ có đáp án, không có giải thích tiếng Việt. Nhiều trang cho xem đáp án ngay hoặc không tính giờ chặt chẽ, nên người học khó quen với 200 câu trong 120 phút. Kết quả thường chỉ có tổng điểm, nên người học không biết yếu ở Part nào; từ mới thì ghi chép rời rạc, không có lịch ôn nên nhanh quên.\n\n--- Dành cho người trình bày, không đọc ---\nHỏi: Báo cáo mục 1.1 nêu sáu khó khăn, sao slide chỉ có năm? — Đáp: Khó khăn thứ sáu, ứng dụng miễn phí như Duolingo không bám cấu trúc 7 Part, được nói ở slide so sánh sản phẩm.\nHỏi: Người soạn đề gặp khó khăn gì? — Đáp: Nhập tay 200 câu kèm đáp án, giải thích, tệp nghe và ảnh rất tốn công, dễ sai và khó sửa kịp; slide 6 trình bày cách hệ thống giải quyết.\nSources: Báo cáo, mục 1.1; BaoCao_KLTN_ToeicMind_HoangMinhDuc.docx"
+  },
+  {
+   "type": "table",
+   "section": "Khảo sát",
+   "title": "Sản phẩm hiện có mới giải quyết từng phần nhu cầu",
+   "source": "Nguồn: Báo cáo KLTN ToeicMind, mục 2.1, Bảng 2.1",
+   "columns": [
+    "Sản phẩm",
+    "Ưu điểm",
+    "Hạn chế"
+   ],
+   "widths": [
+    0.8,
+    1.3,
+    1.3
+   ],
+   "rows": [
+    [
+     "STUDY4",
+     "Kho đề lớn, có đề miễn phí",
+     "Phục vụ nhiều kỳ thi, TOEIC chỉ là một phần"
+    ],
+    [
+     "Prep",
+     "Lộ trình bài bản, AI chấm chữa",
+     "Trả phí, học phí từ 2.625.000 đ"
+    ],
+    [
+     "ZIM, Ms Hoa",
+     "Đề thi thử có giải thích",
+     "Ít chia câu theo chủ điểm, độ khó"
+    ],
+    [
+     "Santa",
+     "Dự đoán điểm, chỉ ra Part yếu",
+     "Nhiều tính năng trong gói trả phí"
+    ],
+    [
+     "Duolingo, Anki",
+     "Miễn phí; ôn từ theo lặp lại ngắt quãng",
+     "Không theo đề TOEIC; Anki phải tự tạo thẻ"
+    ]
+   ],
+   "callout": "ToeicMind gom thi thật, giải thích tiếng Việt, ôn điểm yếu và lịch ôn từ vựng vào một nơi.",
+   "notes": "Đề tài đã dùng thử và so sánh các sản phẩm phổ biến trong và ngoài nước; mỗi sản phẩm mới giải quyết được một phần. STUDY4 có kho đề lớn nhưng phục vụ nhiều kỳ thi; Prep bài bản nhưng học phí từ 2.625.000 đồng; ZIM hay Ms Hoa có giải thích nhưng ít chia câu theo chủ điểm và độ khó; Santa phân tích điểm yếu tốt nhưng nhiều tính năng trả phí. Duolingo miễn phí nhưng dạy tiếng Anh tổng quát, còn Anki ôn từ rất tốt nhưng người học phải tự tạo thẻ. Khoảng trống ToeicMind nhắm tới là gom thi thử giống thi thật, giải thích tiếng Việt, ôn theo điểm yếu và lịch ôn từ vựng vào một nơi, với chi phí thấp; điểm yếu hiện tại là kho đề còn ít.\n\n--- Dành cho người trình bày, không đọc ---\nKhông nói: Không nêu số liệu nào của các sản phẩm khác ngoài những gì có trong Bảng 2.1.\nSố liệu: Anki: phải tự tạo bộ thẻ, không gắn với đề đã làm (Bảng 2.1).\nSources: Báo cáo, mục 2.1 và Bảng 2.1; mục 4.5; BaoCao_KLTN_ToeicMind_HoangMinhDuc.docx"
+  },
+  {
+   "type": "stats",
+   "section": "Mục tiêu",
+   "title": "Mục tiêu: website ôn TOEIC Nghe – Đọc đủ, chi phí thấp",
+   "source": "Nguồn: Báo cáo KLTN ToeicMind, mục 1.2 và 1.3",
+   "stats": [
+    {
+     "value": "7 Part",
+     "label": "Nghe – Đọc",
+     "detail": "200 câu, 120 phút;\nchưa có Nói – Viết"
+    },
+    {
+     "value": "3",
+     "label": "tác nhân",
+     "detail": "Khách, Người học,\nQuản trị viên"
+    },
+    {
+     "value": "2",
+     "label": "trang web",
+     "detail": "Người học và quản trị,\nchạy trên trình duyệt"
+    },
+    {
+     "value": "VNPay",
+     "label": "thanh toán",
+     "detail": "Môi trường thử nghiệm\n(sandbox)"
+    }
+   ],
+   "banner": "Người học ôn có định hướng; quản trị viên soạn, kiểm tra đề thuận tiện.",
+   "notes": "Từ khoảng trống đó, mục tiêu của đề tài là một website giúp người tự học ôn TOEIC Nghe – Đọc đầy đủ, có định hướng và chi phí thấp. Phía quản trị, hệ thống giúp soạn, kiểm tra và quản lý đề thuận tiện. Phạm vi là bài thi Nghe – Đọc đủ 7 Part, 200 câu trong 120 phút; kỹ năng Nói và Viết chưa làm. Hệ thống có ba tác nhân là Khách, Người học và Quản trị viên, chạy trên trình duyệt, và cổng VNPay mới tích hợp ở môi trường thử nghiệm.\n\n--- Dành cho người trình bày, không đọc ---\nSources: Báo cáo, mục 1.2 và 1.3; BaoCao_KLTN_ToeicMind_HoangMinhDuc.docx"
+  },
+  {
+   "type": "cards",
+   "section": "Người học",
+   "numbering": "none",
+   "title": "Người học có đủ công cụ từ thi thử đến ôn từ vựng",
+   "source": "Nguồn: Báo cáo KLTN ToeicMind, mục 2.1.5, 4.2, 4.3.1",
+   "cards": [
+    {
+     "heading": "Luyện đề",
+     "body": "Luyện thi tính giờ thật\nLuyện tập có giải thích\nNgân hàng theo chủ điểm",
+     "emphasis": "Tự nộp bài khi hết giờ"
+    },
+    {
+     "heading": "Học kỹ năng",
+     "body": "Từ vựng: lịch ôn SM-2\nNgữ pháp: 15 chủ điểm\nLuyện nghe chép",
+     "emphasis": "6/15 chủ điểm đã có bài học"
+    },
+    {
+     "heading": "Cá nhân hóa",
+     "body": "Kiểm tra đầu vào, mục tiêu\nGợi ý bài theo phần yếu\nNội dung cơ bản miễn phí",
+     "emphasis": "VIP từ 99.000 đ/tháng"
+    }
+   ],
+   "notes": "Trang người học có sáu nhóm công cụ. Quan trọng nhất là hai chế độ làm đề: Luyện thi tính giờ trên máy chủ và tự nộp khi hết giờ, còn Luyện tập cho xem đáp án và giải thích tiếng Việt ngay. Mỗi câu hỏi gắn Part, Level từ 1 đến 4 và chủ điểm; ngân hàng câu hỏi lấy tối đa 20 câu mỗi lượt theo thẻ người học chọn. Từ vựng được ôn theo lịch SM-2 cải biên; ngoài ra có bài ngữ pháp và luyện nghe chép. Kiểm tra đầu vào và mục tiêu giúp hệ thống gợi ý bài theo phần còn yếu; nội dung cơ bản miễn phí, phần nâng cao mở bằng gói VIP từ 99.000 đồng một tháng.\n\n--- Dành cho người trình bày, không đọc ---\nSources: Báo cáo, mục 2.1.5, 4.2, 4.3.1 và 5.2; BaoCao_KLTN_ToeicMind_HoangMinhDuc.docx"
+  },
+  {
+   "type": "flow",
+   "section": "Quản trị",
+   "title": "Quản trị viên đưa cả đề 200 câu lên nhanh, ít sai sót",
+   "source": "Nguồn: Báo cáo KLTN ToeicMind, mục 4.2 và 4.3.2",
+   "steps": [
+    {
+     "heading": "Nhập đề",
+     "body": "Excel, audio, ảnh; hoặc ghép câu từ ngân hàng"
+    },
+    {
+     "heading": "Kiểm tra lỗi",
+     "body": "Có lỗi thì không lưu, báo theo từng dòng"
+    },
+    {
+     "heading": "Xuất bản",
+     "body": "Chỉ khi đủ 200 câu, đáp án, giải thích, audio"
+    },
+    {
+     "heading": "Nhận báo lỗi, sửa",
+     "body": "Câu ghép liên kết câu gốc: sửa một nơi, mọi đề theo"
+    }
+   ],
+   "notes": "Phía quản trị, mục tiêu là đưa cả đề 200 câu lên nhanh và ít sai sót. Quản trị viên tải cả thư mục đề gồm tệp Excel, tệp nghe và ảnh, hoặc ghép đề bằng cách lấy câu từ ngân hàng câu hỏi; máy chủ kiểm tra lại toàn bộ, có lỗi thì không lưu và báo theo từng dòng. Trước khi xuất bản, hệ thống kiểm tra đủ 200 câu, mỗi câu một đáp án đúng, có giải thích và có audio. Khi người học báo lỗi, quản trị viên sửa ngay; câu ghép từ ngân hàng liên kết với câu gốc nên sửa một nơi thì các đề khác cập nhật theo.\n\n--- Dành cho người trình bày, không đọc ---\nSources: Báo cáo, mục 4.2 và 4.3.2; BaoCao_KLTN_ToeicMind_HoangMinhDuc.docx"
+  },
+  {
+   "type": "cards",
+   "section": "Kiến trúc",
+   "numbering": "01",
+   "title": "Tách API và hai trang web, dùng chung CSDL 35 bảng",
+   "source": "Nguồn: Báo cáo KLTN ToeicMind, Hình 3.14, 3.15; mục 3.6, 3.7",
+   "cards": [
+    {
+     "heading": "Hai trang web",
+     "body": "React + Vite\nNgười học và quản trị\nGọi API qua HTTPS",
+     "emphasis": "Tự làm mới phiên đăng nhập"
+    },
+    {
+     "heading": "Máy chủ API",
+     "body": "ASP.NET Core (.NET 10)\n134 API, chia 3 lớp\nTự nộp bài khi hết giờ",
+     "emphasis": "JWT: 15 phút / 7 ngày"
+    },
+    {
+     "heading": "Dữ liệu, dịch vụ",
+     "body": "SQL Server qua EF Core\nGoogle, OTP email, R2\nVNPay (sandbox)",
+     "emphasis": "35 bảng, 7 nhóm"
+    }
+   ],
+   "notes": "Về kiến trúc, hệ thống tách thành máy chủ API và hai trang web React, giao tiếp qua API và dùng chung một cơ sở dữ liệu SQL Server 35 bảng, chia 7 nhóm. Máy chủ viết bằng ASP.NET Core trên .NET 10, có 134 API, chia lớp Controller, Service, Repository rồi tới DbContext của Entity Framework Core; một tác vụ nền tự nộp các bài thi đã hết giờ. Đăng nhập dùng JWT: mã truy cập hiệu lực 15 phút, mã làm mới 7 ngày, trang web tự làm mới phiên nên người dùng không phải đăng nhập lại. Bên ngoài, hệ thống dùng đăng nhập Google, gửi OTP qua email, lưu tệp nghe và ảnh trên Cloudflare R2, và thanh toán qua VNPay ở môi trường thử nghiệm.\n\n--- Dành cho người trình bày, không đọc ---\nHỏi: 35 bảng chia thế nào? — Đáp: 7 nhóm: người dùng 3, danh mục 5, đề thi 8, làm bài 6, từ vựng 5, ngữ pháp – nghe – báo lỗi 5, VIP 3.\nSources: Báo cáo, Hình 3.14, Hình 3.15, mục 3.6, 3.7 và 4.2; BaoCao_KLTN_ToeicMind_HoangMinhDuc.docx"
+  },
+  {
+   "type": "table",
+   "section": "Thuật toán",
+   "title": "Từ càng nhớ tốt, lịch ôn càng thưa: SM-2 cải biên",
+   "source": "Nguồn: Báo cáo KLTN ToeicMind, mục 4.2, Bảng 4.2",
+   "columns": [
+    "Mức chấm",
+    "Lần ôn tiếp theo",
+    "Hệ số dễ"
+   ],
+   "widths": [
+    1.25,
+    1.55,
+    1.0
+   ],
+   "rows": [
+    [
+     "Quên: sai tất cả",
+     "Sau 10 phút",
+     "Giảm 0,20"
+    ],
+    [
+     "Khó: sai một phần hoặc chậm",
+     "1 ngày, sau đó × 1,2",
+     "Giảm 0,15"
+    ],
+    [
+     "Nhớ: đúng hết, tốc độ thường",
+     "1 → 3 ngày, sau đó × hệ số dễ",
+     "Giữ nguyên"
+    ],
+    [
+     "Dễ: đúng hết, trả lời nhanh",
+     "4 → 7 ngày, sau đó × hệ số dễ × 1,3",
+     "Tăng 0,15"
+    ],
+    [
+     "Giới hạn chung",
+     "1–365 ngày; từ 21 ngày là đã thuộc",
+     "Bắt đầu 2,5; giữ từ 1,3 đến 3,0"
+    ]
+   ],
+   "notes": "Phần từ vựng dùng thuật toán lặp lại ngắt quãng SM-2 cải biên, tự cài đặt trong lớp VocabScheduler, không dùng thư viện có sẵn. Mỗi lượt học, người học trả lời hai đến ba câu hỏi cho một từ; dựa vào số câu đúng và thời gian trả lời, từ được xếp vào một trong bốn mức Quên, Khó, Nhớ, Dễ. Quên thì ôn lại sau 10 phút; Nhớ thì ôn sau 1 ngày, rồi 3 ngày, rồi nhân với hệ số dễ; Dễ thì giãn nhanh hơn nữa. Hệ số dễ bắt đầu từ 2,5 và giữ trong khoảng 1,3 đến 3,0; khoảng ôn từ 1 đến 365 ngày, và từ có khoảng ôn từ 21 ngày trở lên được tính là đã thuộc.\n\n--- Dành cho người trình bày, không đọc ---\nHỏi: Khác gì SM-2 gốc? — Đáp: Dùng 4 mức chấm thay thang điểm 0–5, tăng giảm hệ số dễ theo lượng cố định thay công thức, và hẹn lần ôn thứ hai sau 3 ngày thay 6 ngày.\nHỏi: Từ mới bấm 'Đã biết' thì sao? — Đáp: Chưa tính lịch ngay mà kiểm tra lại ở 2 lần học tiếp theo, mỗi lần 1 câu; đúng cả 2 lần mới bắt đầu tính lịch, sai thì học lại từ đầu.\nSources: Báo cáo, mục 4.2 và Bảng 4.2; mã nguồn VocabScheduler; BaoCao_KLTN_ToeicMind_HoangMinhDuc.docx"
+  },
+  {
+   "type": "image",
+   "section": "Kết quả",
+   "side": "left",
+   "title": "Sản phẩm đã chạy hoàn chỉnh trên cả hai trang",
+   "source": "Nguồn: Báo cáo KLTN ToeicMind, mục 4.3, 4.4, Bảng 4.3, mục 5.1",
+   "image": "img/montage_ketqua_B.png",
+   "caption": "Luyện thi có đồng hồ · Thẻ lật từ vựng · Quản lý bộ đề (Hình 4.8, 4.14, 4.17)",
+   "heading": "Số liệu chính",
+   "points": [
+    "35 bảng dữ liệu, 134 API phân quyền",
+    "Người học 8 mục, quản trị 12 mục",
+    "26/26 tình huống kiểm thử đạt",
+    "Full Test đúng 149/200 câu → 865 điểm\n(Nghe 465, Đọc 400)"
+   ],
+   "notes": "Sản phẩm đã chạy hoàn chỉnh trên cả hai trang; ảnh bên trái là màn hình Luyện thi, thẻ lật từ vựng và trang quản lý bộ đề. Hệ thống có cơ sở dữ liệu 35 bảng và 134 API; trang người học có 8 mục, trang quản trị có 12 mục. Đề tài kiểm thử chức năng bằng 26 tình huống gửi yêu cầu tới API, và cả 26 tình huống đều đạt. Một bài Full Test đúng 149 trên 200 câu được quy đổi 865 điểm, gồm Nghe 465 và Đọc 400, khớp với bảng quy đổi.\n\n--- Dành cho người trình bày, không đọc ---\nAssumed (confirm before presenting): Ảnh chụp dùng dữ liệu thử nghiệm và tài khoản minh họa (báo cáo mục 4.3 có ghi chú này).\nKhông nói: Chưa kiểm thử thanh toán thật, đăng nhập Google, gửi email thật và tải nhiều người dùng đồng thời — nói rõ nếu được hỏi.\nSources: Báo cáo, mục 4.3, 4.4, Bảng 4.3 và mục 5.1; BaoCao_KLTN_ToeicMind_HoangMinhDuc.docx"
+  },
+  {
+   "type": "bullets",
+   "section": "Đánh giá",
+   "title": "Còn thiếu nội dung và kiểm thử; tiếp theo là triển khai thật",
+   "source": "Nguồn: Báo cáo KLTN ToeicMind, mục 5.2 và 5.3",
+   "columns": [
+    {
+     "heading": "Hạn chế",
+     "items": [
+      "Nội dung ít: 2 đề mẫu, 6/15 bài ngữ pháp",
+      "Chưa kiểm thử tải nhiều người dùng",
+      "VNPay mới ở môi trường thử nghiệm",
+      "Chưa tự xóa tài khoản, xác minh email"
+     ]
+    },
+    {
+     "heading": "Hướng phát triển",
+     "items": [
+      {
+       "text": "Làm trước: thêm đề, bài ngữ pháp",
+       "detail": "Viết kiểm thử tự động, lên máy chủ thật"
+      },
+      {
+       "text": "Sau đó: sổ tay câu sai, nhắc học",
+       "detail": "Nhắc học qua email"
+      },
+      {
+       "text": "Khi đủ dữ liệu: AI, dự đoán điểm",
+       "detail": "Xa hơn: Nói – Viết, ứng dụng điện thoại"
+      }
+     ]
+    }
+   ],
+   "notes": "Đề tài còn một số hạn chế: kho nội dung mới có 2 đề mẫu với 400 câu hỏi và 6 trên 15 chủ điểm ngữ pháp có bài học, chưa kiểm thử với nhiều người dùng đồng thời, và VNPay mới chạy ở môi trường thử nghiệm. Một số chức năng còn thiếu là tự xóa tài khoản, xác minh email, chế độ làm thử cho khách; từ vựng chưa chia chủ đề và quản trị viên chưa có màn hình quản lý từ vựng. Việc nên làm trước là bổ sung đề và bài ngữ pháp, viết kiểm thử tự động cho máy chủ và triển khai lên máy chủ thật. Sau đó mới thêm sổ tay câu sai, nhắc học qua email, rồi dùng AI giải thích lỗi sai và mô hình dự đoán điểm khi đã đủ dữ liệu; xa hơn là Nói – Viết và ứng dụng điện thoại.\n\n--- Dành cho người trình bày, không đọc ---\nKhông nói: Gợi ý lộ trình hiện dựa trên thống kê kết quả làm bài, chưa dùng học máy — không nói là có AI.\nSources: Báo cáo, mục 5.2 và 5.3; BaoCao_KLTN_ToeicMind_HoangMinhDuc.docx"
+  },
+  {
+   "type": "closing",
+   "title": "Cảm ơn thầy cô đã lắng nghe",
+   "body": "Rất mong nhận được góp ý của thầy cô",
+   "lines": [
+    "Hoàng Minh Đức · K67 Công nghệ phần mềm",
+    "GVHD: ThS. Đỗ Thị Nhâm"
+   ],
+   "notes": "Phần trình bày đến đây là hết. Xin cảm ơn thầy cô đã lắng nghe. Rất mong nhận được ý kiến góp ý của thầy cô để ToeicMind được hoàn thiện hơn.\n\n--- Dành cho người trình bày, không đọc ---\nSources: BaoCao_KLTN_ToeicMind_HoangMinhDuc.docx"
+  }
+ ]
+}
