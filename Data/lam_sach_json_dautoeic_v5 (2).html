@@ -2664,7 +2664,7 @@ function xlRender(){
   const groups = {}; XL.fixes.forEach(f => { const k = f.old + ' → ' + f.nv; (groups[k] = groups[k] || []).push(f); });
   $('#xlSum').textContent = ` — ${XL.name}: ${XL.fixes.length} pos đã sửa · ${XL.unres.length} cần chọn tay`;
   let h = `<div class="rbtns"><button class="btn pri" id="xlDl">💾 Lưu đè vào file gốc</button>
-    <span class="m">Chỉ sheet Vocab bị thay đổi; Questions và Audio_Segments giữ nguyên.</span> <b class="m" id="xlMsg"></b></div>`;
+    <span class="m">Chỉ ghi file Excel (Vocab đã chuẩn hóa + các thay đổi ở dưới). Đổi tên media thì dùng "Lưu thành thư mục đề".</span> <b class="m" id="xlMsg"></b></div>`;
   h += `<p class="m" style="margin:8px 0">Đã cắt khoảng trắng thừa: ${XL.trims} ô · chuẩn hóa cefr (viết hoa): ${XL.cefrFix} ô</p>`;
   if (XL.unres.length){
     h += `<h4 style="margin:12px 0 4px">⚠ ${XL.unres.length} dòng có pos không hợp lệ — chọn 1 trong 7 giá trị</h4><table class="calib"><tr><th>Dòng</th><th>base</th><th>term</th><th>pos hiện tại</th><th>Chọn</th></tr>`;
@@ -2721,6 +2721,259 @@ $('#xlPick').onclick = async () => {
   $('#xlFile').click();
 };
 $('#xlFile').onchange = e => { const f = e.target.files[0]; if (f) xlLoad(f, null); e.target.value = ''; };
+
+/* ===== Thư mục đề có sẵn: đặt tên chuẩn + AI viết lại giải thích + lưu thư mục đề hoàn chỉnh ===== */
+const XL_MEDIA = /\.(mp3|wav|m4a|ogg|aac|flac|png|jpe?g|gif|webp|svg)$/i;
+function xlReadRows(){
+  const rd = n => { const ws = XL.wb.Sheets[n]; if (!ws) return [[], []]; return [XLSX.utils.sheet_to_json(ws, {header:1})[0] || [], XLSX.utils.sheet_to_json(ws, {defval:null})]; };
+  [XL.H, XL.Q] = rd('Questions'); [XL.SH, XL.S] = rd('Audio_Segments');
+  XL.renamed = 0; XL.bak = new Map();
+}
+function xlSync(){   // ghi lại 2 sheet đã sửa vào workbook (giữ thứ tự cột và độ rộng cột)
+  [['Questions', XL.Q, XL.H], ['Audio_Segments', XL.S, XL.SH]].forEach(([n, rows, hd]) => {
+    const old = XL.wb.Sheets[n]; if (!old || !hd.length) return;
+    const ws = XLSX.utils.json_to_sheet(rows.map(r => Object.fromEntries(hd.map(h => [h, r[h] ?? null]))), {header:hd});
+    if (old['!cols']) ws['!cols'] = old['!cols'];
+    XL.wb.Sheets[n] = ws;
+  });
+}
+const xlGroups = () => { const m = new Map(); XL.Q.forEach(r => { if (r.question_no == null) return; if (!m.has(r.group_id)) m.set(r.group_id, []); m.get(r.group_id).push(r); }); return [...m.values()]; };
+const xlKeys = r => (+r.part === 2 ? 'ABC' : 'ABCD').split('');
+const xlCode = () => { const el = $('#xlCode'), raw = slugify(el ? el.value : '').replace(/-/g, ''); if (raw) return raw; const m = (XL.root + ' ' + XL.name).match(/\d+/); return 't' + pad2(m ? +m[0] : 1); };
+const xlSplitPath = p => { const i = p.lastIndexOf('/'), f = p.slice(i + 1), j = f.lastIndexOf('.'); return {dir:i < 0 ? '' : p.slice(0, i), stem:j < 0 ? f : f.slice(0, j), ext:j < 0 ? '' : f.slice(j).toLowerCase()}; };
+/* p1-q1 -> t01-p1-01 · uuid -> t01-p3-32-34-shopping · audio/job-...mp3 -> audio/t01_p3_q32-34.mp3
+   audio_split/job-.../job-..._s01.mp3 -> audio_split/t01_p3_q32-34/t01_p3_q32-34_s01.mp3 (chạy lại vẫn ra cùng kết quả) */
+function xlHumanize(){
+  const code = xlCode(), gm = new Map(), pm = new Map(), sm = new Map(), used = new Set(Object.keys(XL.F || {}).map(k => k.toLowerCase()));
+  const take = (old, stem, kind) => {
+    if (!old || pm.has(old)) return;
+    const s = xlSplitPath(old), dir = s.dir || kind; let nw = `${dir}/${stem}${s.ext}`, n = 2;
+    while (nw !== old && used.has(nw.toLowerCase())) nw = `${dir}/${stem}-${n++}${s.ext}`;
+    used.delete(old.toLowerCase()); used.add(nw.toLowerCase()); pm.set(old, nw);
+    if (kind === 'audio') sm.set(s.stem, xlSplitPath(nw).stem);
+  };
+  xlGroups().forEach(g => {
+    const h = g[0], lo = +g[0].question_no, hi = +g[g.length - 1].question_no, one = lo === hi;
+    const cat = one ? '' : (g.find(r => r.cat) || {}).cat;
+    gm.set(h.group_id, one ? `${code}-p${h.part}-${pad2(lo)}` : `${code}-p${h.part}-${lo}-${hi}` + (cat ? '-' + slugify(cat) : ''));
+    const base = one ? `${code}_p${h.part}_q${pad2(lo)}` : `${code}_p${h.part}_q${lo}-${hi}`;
+    const auds = [...new Set(g.map(r => r.audio).filter(Boolean))], imgs = [...new Set(g.map(r => r.image).filter(Boolean))];
+    auds.forEach(a => take(a, auds.length > 1 ? `${code}_p${h.part}_q${pad2(g.find(r => r.audio === a).question_no)}` : base, 'audio'));
+    imgs.forEach((a, i) => take(a, i ? `${base}-${i + 1}` : base, 'image'));
+  });
+  const ids = [...gm.values()];
+  if (new Set(ids).size !== ids.length) throw new Error('group_id mới bị trùng, hãy kiểm tra cột question_no.');
+  const seg = p => String(p).split('/').map(x => { for (const [o, n] of sm){ if (x === o) return n; if (x.startsWith(o + '_') || x.startsWith(o + '.')) return n + x.slice(o.length); } return x; }).join('/');
+  let cells = 0; const set = (o, k, v) => { if (v != null && o[k] !== v){ o[k] = v; cells++; } };
+  XL.Q.forEach(r => { set(r, 'group_id', gm.get(r.group_id)); if (r.audio) set(r, 'audio', pm.get(r.audio)); if (r.image) set(r, 'image', pm.get(r.image)); });
+  XL.S.forEach(r => { set(r, 'group_id', gm.get(r.group_id)); if (r.source_audio) set(r, 'source_audio', pm.get(r.source_audio) || seg(r.source_audio));
+    if (r.clip_id) set(r, 'clip_id', seg(r.clip_id)); if (r.clip_audio) set(r, 'clip_audio', seg(r.clip_audio)); });
+  let files = 0;
+  if (XL.F){
+    const F2 = {};
+    for (const k in XL.F){
+      let nk = pm.get(k) || (k.startsWith('audio_split/') ? seg(k) : k);
+      if (nk !== k) files++;
+      F2[nk] = XL.F[k];
+    }
+    XL.F = F2;
+  }
+  if (files || (!XL.F && [...pm].some(([a, b]) => a !== b))) XL.renamed = 1;
+  return {cells, files, groups:gm.size};
+}
+const xlExcelName = () => XL.name.replace(/\.xlsx?m?$/i, '') + '.xlsx';
+async function xlSaveDir(){
+  if (!window.showDirectoryPicker) return xlNote('Trình duyệt chưa hỗ trợ ghi thư mục, hãy dùng Chrome/Edge hoặc "Tải ZIP thư mục đề".');
+  const dname = XL.root || XL.name.replace(/\.[^.]+$/, '');
+  try{
+    const parent = await showDirectoryPicker({mode:'readwrite'});
+    let exists = true; try{ await parent.getDirectoryHandle(dname); }catch(e){ exists = false; }
+    if (exists && !confirm(`Trong thư mục đã chọn đã có "${dname}". Ghi vào đó? (File cũ khác tên vẫn còn lại. Không nên chọn chính thư mục cha của đề đang mở.)`)) return;
+    if ($('#xlAutoName').checked) xlHumanize();
+    xlSync();
+    const dir = await parent.getDirectoryHandle(dname, {create:true});
+    const put = async (path, data) => { const ps = path.split('/'); let d = dir; for (const s of ps.slice(0, -1)) d = await d.getDirectoryHandle(s, {create:true});
+      const w = await (await d.getFileHandle(ps[ps.length - 1], {create:true})).createWritable(); await w.write(data); await w.close(); };
+    await put(xlExcelName(), new Blob([XLSX.write(XL.wb, {type:'array', bookType:'xlsx'})]));
+    const ks = Object.keys(XL.F || {}); let i = 0;
+    for (const p of ks){ await put(p, XL.F[p]); if (++i % 20 === 0) xlNote(`Đang ghi ${i}/${ks.length} file…`); }
+    XL.renamed = 0; xlRefresh();
+    xlNote(`✓ Đã lưu thư mục "${dname}": ${xlExcelName()} + ${ks.length} file media.`);
+  }catch(e){ if (e.name !== 'AbortError') xlNote('✗ Lỗi khi lưu thư mục: ' + e.message); }
+}
+async function xlSaveZip(){
+  if (!window.JSZip) return xlNote('Chưa tải được thư viện JSZip (cần internet lần đầu).');
+  try{
+    if ($('#xlAutoName').checked) xlHumanize();
+    xlSync();
+    const dname = XL.root || XL.name.replace(/\.[^.]+$/, ''), z = new JSZip(), d = z.folder(dname);
+    d.file(xlExcelName(), XLSX.write(XL.wb, {type:'array', bookType:'xlsx'}));
+    for (const p in (XL.F || {})) d.file(p, XL.F[p]);
+    xlNote('Đang nén…');
+    dl(dname + '.zip', await z.generateAsync({type:'blob', compression:'STORE'}));
+    XL.renamed = 0; xlRefresh(); xlNote(`✓ Đã tạo ${dname}.zip (thư mục đề hoàn chỉnh).`);
+  }catch(e){ xlNote('✗ Lỗi khi nén: ' + e.message); }
+}
+
+/* ----- AI viết lại explanation + option_explanations theo văn phong giáo viên tự soạn ----- */
+const XL_RULES = `You are an experienced Vietnamese TOEIC teacher writing the answer key of ONE TOEIC test by hand for your students. For every question listed at the end, write in Vietnamese:
+
+1) "explanation": one short paragraph of 2-4 sentences (Part 7 up to 5). Point to the evidence: quote the key English words from the transcript, audio, sentence or passage in double quotes with a short Vietnamese gloss (Part 5-6: name the grammar or vocabulary point). Say why the ANSWER fits and, when useful, the trap in the most tempting wrong option (paraphrase, similar sound, wrong time, wrong person, not mentioned...).
+2) "options": one entry per option letter given. "label" = the option in English followed by its Vietnamese meaning in parentheses (Part 5-6: word (word class): meaning, e.g. "upcoming (adj): sắp tới"; a Part 1-2 sentence: "In the main auditorium. (Tại hội trường chính)"). "reason" = ONE short sentence specific to that option: why it is right, or exactly why it is wrong. Do not write the words "Đúng" or "Sai" in label or reason.
+
+FACTS: use only the material given (question, options, ANSWER, transcript, passage, OLD notes). Never invent names, numbers, times or places. The OLD notes are facts only: do not copy their wording or structure.
+
+STYLE (it must read like a human teacher, not a machine):
+- No fixed template: never write "Bước 1", "Bước 2", "Mẹo:" or headings. Vary how explanations open from one question to the next (do not start every one with "Đáp án đúng là", "Câu hỏi hỏi về" or "Ta thấy").
+- Mention an answer letter at most once and only the ANSWER letter.
+- Vary the reasons of the wrong options; never repeat one sentence such as "Không được nhắc đến trong bài" for every option.
+- Plain text, no markdown, no emoji, no lists, no line breaks. Do not use the long dashes "—" or "–"; use commas or a normal hyphen.
+
+OUTPUT: ONLY a JSON array, one object per question: {"q":<question number>,"explanation":"...","options":[{"key":"A","label":"...","reason":"..."}, ...]}.`;
+const XL_SCHEMA = {type:'ARRAY', items:{type:'OBJECT', properties:{q:{type:'INTEGER'}, explanation:{type:'STRING'},
+  options:{type:'ARRAY', items:{type:'OBJECT', properties:{key:{type:'STRING'}, label:{type:'STRING'}, reason:{type:'STRING'}}, required:['key', 'label', 'reason']}}}, required:['q', 'explanation', 'options']}};
+function xlGText(g){
+  const h = g[0], p = +h.part; let s = `\n### Part ${p}, questions ${h.group_range}\n`;
+  if (p >= 6 && h.passage_text) s += `PASSAGE:\n${h.passage_text}\n`;
+  if ((p === 3 || p === 4) && h.script_en) s += `TRANSCRIPT:\n${h.script_en}\n`;
+  if (p === 1) s += '(The photo is not attached: what it shows is described in the OLD notes.)\n';
+  g.forEach(r => {
+    s += `\nQ${r.question_no}${r.question ? ': ' + r.question : ''}\n`;
+    xlKeys(r).forEach(k => { const o = r['option_' + k.toLowerCase()]; if (o != null && o !== '') s += `(${k}) ${o}\n`; });
+    s += `ANSWER: ${r.correct_answer}\n`;
+    if (p <= 2 && r.script_en) s += `AUDIO: ${String(r.script_en).replace(/\s*\n+\s*/g, ' / ')}\n`;
+    if (p === 5 && r.script_vi) s += `SENTENCE (vi): ${r.script_vi}\n`;
+    if (r.explanation) s += `OLD EXPLANATION (facts only): ${String(r.explanation).replace(/\s+/g, ' ')}\n`;
+    if (r.option_explanations) s += `OLD OPTION NOTES (facts only): ${String(r.option_explanations).replace(/\s+/g, ' ')}\n`;
+  });
+  return s;
+}
+const xlPrompt = b => `${XL_RULES}\n\nMATERIAL:${b.map(xlGText).join('')}\n\nReturn exactly one object for each of these questions: ${b.flatMap(g => g.map(r => r.question_no)).join(', ')}.`;
+function xlBatches(groups){
+  const out = []; let cur = [], n = 0, len = 0;
+  groups.forEach(g => { const l = xlGText(g).length; if (cur.length && (n + g.length > 10 || len + l > 14000)){ out.push(cur); cur = []; n = 0; len = 0; } cur.push(g); n += g.length; len += l; });
+  if (cur.length) out.push(cur); return out;
+}
+function xlAiBuild(r, o){   // {e, o} hoặc chuỗi lý do bị loại
+  const ans = String(r.correct_answer || '').trim().toUpperCase(), ks = xlKeys(r);
+  if (!ks.includes(ans)) return 'chưa có đáp án đúng';
+  const e = checkExpl(o.explanation, ans);
+  if (!e) return 'giải thích quá ngắn, theo khuôn Bước 1/2 hoặc nhắc sai đáp án';
+  const by = new Map((Array.isArray(o.options) ? o.options : []).map(x => [String((x && x.key) || '').toUpperCase().replace(/[^A-D]/g, ''), x || {}]));
+  const lines = [];
+  for (const k of ks){
+    const x = by.get(k); if (!x) return 'thiếu giải thích đáp án ' + k;
+    const label = tidyText(x.label).replace(/\s*[-,]?\s*(Đúng|Sai)[.!]?\s*$/, '').replace(MARK, '$1').replace(/\s+-\s+/g, ', ').replace(/[.\s]+$/, '');
+    let why = tidyText(x.reason).replace(MARK, '$1').replace(/^(Đúng|Sai)[.,:]?\s*/, '');
+    if (!label || !why) return 'thiếu giải thích đáp án ' + k;
+    if (!/[.!?]$/.test(why)) why += '.';
+    lines.push(`${k}: ${label} - ${k === ans ? 'Đúng' : 'Sai'}. ${why}`);   // Đúng/Sai do code đặt theo đáp án
+  }
+  return {e, o:lines.join('\n')};
+}
+async function xlAiRun(groups){
+  if (XL.run || RUNNING) return;
+  if (!AI.key) return xlAiMsg('⚠ Nhập và lưu Gemini API key ở mục "🤖 Phân tích AI" trước.');
+  const doE = $('#xlAiE').checked, doO = $('#xlAiO').checked;
+  if (!doE && !doO) return xlAiMsg('⚠ Chọn ít nhất một cột để viết lại.');
+  groups = groups.filter(g => g.some(r => r.correct_answer));
+  if (!groups.length) return xlAiMsg('⚠ Không có câu nào có đáp án đúng.');
+  const done = new Set(); XL.run = true; XL.stop = false; xlRefresh();
+  const round = async (gs, tag) => {
+    const bs = xlBatches(gs), fail = []; let k = 0, i = 0;
+    if (bs.length > AI.MAX_TOTAL - usedOf(AI.model)){ xlAiMsg(`⚠ Cần ${bs.length} lượt nhưng ${AI.model} chỉ còn ${AI.MAX_TOTAL - usedOf(AI.model)} lượt (tăng giới hạn ở mục Phân tích AI).`); return fail; }
+    aiLog(`[Viết lại giải thích] ${tag}: ${bs.length} lượt ${AI.model}, ${gs.reduce((a, g) => a + g.length, 0)} câu.`);
+    await Promise.all(Array.from({length:Math.min(3, bs.length)}, async () => {
+      while (k < bs.length && !XL.stop){
+        const b = bs[k++], rg = b[0][0].group_range + (b.length > 1 ? ' → ' + b[b.length - 1][0].group_range : '');
+        try{
+          const arr = await callModel(AI.model, xlPrompt(b), {items:[]}, {temperature:.8, responseSchema:XL_SCHEMA});
+          const byQ = new Map((arr || []).filter(o => o && o.q != null).map(o => [+o.q, o])), bad = [];
+          b.forEach(g => { let gBad = false; g.forEach(r => {
+            const o = byQ.get(+r.question_no), res = o ? xlAiBuild(r, o) : 'không có trong phản hồi';
+            if (typeof res === 'string'){ bad.push(`câu ${r.question_no}: ${res}`); gBad = true; return; }
+            if (!XL.bak.has(r)) XL.bak.set(r, {explanation:r.explanation, option_explanations:r.option_explanations});
+            if (doE) r.explanation = res.e;
+            if (doO) r.option_explanations = res.o;
+            done.add(r);
+          }); if (gBad) fail.push(g); });
+          if (bad.length) aiLog(`  Câu ${rg}: giữ bản cũ ở ${bad.join('; ')}`);
+        }catch(e){ aiLog(`  Câu ${rg}: lỗi ${e.message}`); fail.push(...b); }
+        xlAiMsg(`${tag}: ${++i}/${bs.length} lượt · đã viết lại ${done.size} câu`);
+      }
+    }));
+    return fail;
+  };
+  try{
+    const fail = await round(groups, 'Lượt chính');
+    if (fail.length && !XL.stop) await round([...new Set(fail)], 'Vòng bù');
+    const left = groups.reduce((a, g) => a + g.filter(r => !done.has(r)).length, 0);
+    xlAiMsg(`${XL.stop ? 'Đã dừng. ' : '✓ Xong. '}Viết lại ${done.size} câu${left ? `, ${left} câu giữ bản cũ (xem Nhật ký trong mục Phân tích AI)` : ''}. Xem mẫu bên dưới rồi lưu.`);
+  }catch(e){ xlAiMsg('✗ ' + e.message); }
+  finally{ XL.run = false; xlRefresh(); }
+}
+
+/* ----- Giao diện của chế độ thư mục đề ----- */
+const xlNote = t => { const el = $('#xlNote'); if (el) el.textContent = t || ''; };
+const xlAiMsg = t => { const el = $('#xlAiMsg'); if (el) el.textContent = t || ''; };
+function xlExtraHtml(){
+  if (!XL.Q.length) return '';
+  const nF = Object.keys(XL.F || {}).length, nG = xlGroups().length;
+  let h = `<h4 style="margin:16px 0 4px">📂 Thư mục đề ${XL.F ? '"' + esc(XL.root) + '"' : '(chỉ có file Excel)'}</h4>
+    <p class="m" style="margin:4px 0">${XL.Q.length} câu · ${nG} nhóm · ${XL.S.length} đoạn audio đã cắt${XL.F ? ` · ${nF} file media` : ''}</p>`;
+  if (XL.F){
+    h += `<div class="rbtns"><label class="chk">Mã đề <input class="ai-in" id="xlCode" style="width:70px" placeholder="${esc(xlCode())}" autocomplete="off"></label>
+      <button class="btn sm" id="xlName">Đặt tên chuẩn</button>
+      <label class="chk"><input type="checkbox" id="xlAutoName" checked> Tự đặt tên chuẩn khi lưu</label>
+      <span class="m" id="xlNameInfo"></span></div>
+      <div class="rbtns"><button class="btn pri" id="xlDir2">💾 Lưu thành thư mục đề…</button><button class="btn pri" id="xlZip2">Tải ZIP thư mục đề</button>
+      <b class="m" id="xlNote"></b></div>`;
+  } else h += `<p class="m">Muốn đổi luôn tên file audio/ảnh/clip và lưu thư mục đề hoàn chỉnh thì dùng nút "📂 Mở thư mục đề…" ở trên cùng.</p>`;
+  h += `<h4 style="margin:16px 0 4px">✍ AI viết lại giải thích (${esc(AI.model)}, dùng API key ở mục Phân tích AI)</h4>
+    <div class="rbtns"><label class="chk"><input type="checkbox" id="xlAiE" checked> explanation</label><label class="chk"><input type="checkbox" id="xlAiO" checked> option_explanations</label>
+      <select class="ai-in" id="xlAiPart"><option value="0">Tất cả Part</option>${[1, 2, 3, 4, 5, 6, 7].map(p => `<option value="${p}">Part ${p}</option>`).join('')}</select>
+      <button class="btn pri" id="xlAiGo">▶ Viết lại</button><button class="btn sm" id="xlAiStop">Dừng</button><button class="btn sm" id="xlAiUndo">Hoàn tác AI</button></div>
+    <p class="m" style="margin:4px 0">Câu hỏi, đáp án, script, đoạn văn giữ nguyên. Đúng/Sai trong option_explanations do code đặt theo correct_answer; câu nào AI trả sai định dạng thì giữ bản cũ.</p>
+    <div class="ai-progress" id="xlAiMsg"></div><div id="xlAiPrev"></div>`;
+  return h;
+}
+function xlRefresh(){
+  const st = (id, v) => { const e = $('#' + id); if (e) e.disabled = v; };
+  st('xlAiGo', XL.run); st('xlAiStop', !XL.run); st('xlAiUndo', XL.run || !XL.bak.size); st('xlDir2', XL.run); st('xlZip2', XL.run); st('xlName', XL.run);
+  const info = $('#xlNameInfo'); if (info){ const g = xlGroups()[31]; info.textContent = g ? `vd: ${g[0].group_id}  ·  ${g[0].audio || ''}` : ''; }
+  const pv = $('#xlAiPrev');
+  if (pv){
+    const rs = [...XL.bak.keys()].slice(0, 3);
+    pv.innerHTML = rs.map(r => `<div class="blk"><span class="lb">Câu ${esc(r.question_no)} (AI)</span>${fmt(r.explanation)}<br><br>${fmt(r.option_explanations)}</div>`).join('');
+  }
+}
+function xlExtraBind(){
+  const on = (id, f) => { const e = $('#' + id); if (e) e.onclick = f; };
+  on('xlName', () => { try{ const r = xlHumanize(); xlNote(r.cells || r.files ? `✓ Đã đổi ${r.cells} ô và ${r.files} file media (trong bộ nhớ). Bấm Lưu để ghi ra thư mục đề mới.` : 'Tên đã đúng chuẩn.'); xlRefresh(); }catch(e){ xlNote('✗ ' + e.message); } });
+  on('xlDir2', xlSaveDir); on('xlZip2', xlSaveZip);
+  on('xlAiGo', () => { const p = +$('#xlAiPart').value; xlAiRun(xlGroups().filter(g => !p || +g[0].part === p)); });
+  on('xlAiStop', () => { XL.stop = true; xlAiMsg('Đang dừng sau lượt hiện tại…'); });
+  on('xlAiUndo', () => {
+    if (!confirm(`Trả lại giải thích cũ cho ${XL.bak.size} câu đã được AI viết lại?`)) return;
+    XL.bak.forEach((v, r) => Object.assign(r, v)); XL.bak.clear(); xlAiMsg('Đã hoàn tác.'); xlRefresh();
+  });
+  xlRefresh();
+}
+$('#xlDirPick').onclick = () => $('#xlDir').click();
+$('#xlDir').onchange = e => {
+  const fs = [...e.target.files]; e.target.value = '';
+  if (!fs.length) return;
+  const F = {}, xs = [];
+  fs.forEach(f => {
+    const parts = (f.webkitRelativePath || f.name).split('/'), p = parts.slice(1).join('/');
+    if (/\.xlsx$/i.test(p) && !p.includes('/') && !/^~\$/.test(p)) xs.push(f);
+    else if (XL_MEDIA.test(p)) F[p] = f;
+  });
+  if (!xs.length) return alert('Không thấy file .xlsx ở thư mục gốc của đề.');
+  const xf = xs.find(f => /_split\.xlsx$/i.test(f.name)) || xs[0];
+  XL.F = F; XL.root = (xf.webkitRelativePath || '').split('/')[0] || '';
+  xlLoad(xf, null);
+};
 </script>
 </body>
 </html>
