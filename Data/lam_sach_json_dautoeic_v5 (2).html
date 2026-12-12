@@ -17,6 +17,7 @@
     --acc:#6ea0ff;--ok:#4ade80;--okbg:#12301f;--bad:#f87171;--badbg:#3a1717}
 }
 *{box-sizing:border-box}
+[hidden]{display:none !important}   /* để thuộc tính hidden thắng các rule display:flex/grid */
 html{scroll-behavior:smooth}
 body{margin:0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink)}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -178,52 +179,125 @@ ul.chk small{color:var(--mut);display:block}
 .calib__note{color:var(--mut);font-size:12.5px;margin-bottom:6px}
 #aiLogPre{max-height:220px;overflow:auto;font-size:12.5px;white-space:pre-wrap;background:var(--soft);padding:8px;border-radius:8px}
 #aiBox .rbtns{align-items:center}
+
+/* --- Bố cục mới: thanh trên, nhóm nút, cài đặt, thông báo, các bước --- */
+.top{position:relative;gap:10px 16px}
+.top h1{font-size:18px}
+.grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.grp-l{font-size:11.5px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:0 4px}
+.btn{transition:border-color .15s,background .15s,opacity .15s}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled,.btn[disabled]{opacity:.45;cursor:not-allowed;filter:none}
+.btn:focus-visible,.chip:focus-visible,.tabs button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cfg.need>summary{color:var(--bad)}
+.ktest{margin-top:8px;padding:8px 10px;border:1px solid var(--line,#ddd);border-radius:8px;font-size:13px;display:grid;gap:4px}
+.kt span{display:block;margin-left:18px;opacity:.75;font-size:12px;word-break:break-word}
+.kt.ok b{color:#16a34a}.kt.bad b{color:#dc2626}.kt.warn b{color:#d97706}.kt.run b{color:#2563eb}
+.toasts{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;flex-direction:column;gap:8px;max-width:min(420px,calc(100vw - 32px))}
+.toast{background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.18);transition:opacity .3s,transform .3s}
+.toast.ok{background:var(--ok);color:#fff}.toast.warn{background:#b45309;color:#fff}.toast.bad{background:var(--bad);color:#fff}
+.toast.out{opacity:0;transform:translateY(8px)}
+.xl-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 4px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--soft);font-size:12.5px;color:var(--mut)}
+.pill b{color:var(--ink)}
+.pill.warn{background:var(--badbg);color:var(--bad)}
+.steps{display:grid;gap:12px;margin-top:10px}
+.step{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.step>h3{display:flex;gap:10px;align-items:center;margin:0 0 6px;font-size:15px}
+.step>h3 .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:12.5px}
+.step>h3 .st{margin-left:auto}
+.step p.m{margin:4px 0;font-size:13.5px}
+.step .rbtns{margin-top:8px;align-items:center}
+.step details>summary{cursor:pointer;color:var(--acc);font-size:13.5px}
+.bar2{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar2>i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+pre.log{max-height:180px;overflow:auto;font-size:12px;white-space:pre-wrap;background:var(--soft);padding:8px;border-radius:8px;margin:6px 0 0}
+code{font-size:.92em;background:var(--soft);padding:0 4px;border-radius:4px}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;max-width:1100px;margin:20px auto;padding:0 20px}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.gcard h3{margin:0 0 6px;font-size:15.5px}
+.gcard ol{margin:0;padding-left:20px;font-size:14px;color:var(--mut)}
+.gcard li{margin:4px 0}.gcard b{color:var(--ink)}
+@media (max-width:640px){.guide{padding:0 16px}.top{padding:12px 16px}.grp{width:100%}.rbody{padding:4px 16px 14px}.src{padding:10px 16px}.slots{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<div class="top">
-  <h1>Làm sạch JSON &amp; xuất Excel<small id="fname">Dán JSON vào từng ô (hoặc tải file) — dữ liệu hiển thị ngay</small></h1>
-  <button class="btn pri" id="addSlot">+ Thêm ô dán JSON</button>
-  <button class="btn" id="pick">Tải file JSON…</button>
-  <button class="btn" id="xlPick">📥 Chuẩn hóa từ Excel…</button>
-  <button class="btn" id="xlDirPick" title="Mở thư mục đề có sẵn (Excel + audio/ + image/ + audio_split/) để đặt tên chuẩn, AI viết lại giải thích và lưu thư mục đề hoàn chỉnh">📂 Mở thư mục đề…</button>
+<header class="top">
+  <h1>Soạn &amp; làm sạch đề TOEIC<small id="fname">Chọn một trong hai cách bắt đầu bên phải</small></h1>
+  <div class="grp" role="group" aria-label="Đề mới từ JSON">
+    <span class="grp-l">Đề mới · JSON</span>
+    <button class="btn pri" id="addSlot">+ Ô dán JSON</button>
+    <button class="btn" id="pick">Tải file JSON…</button>
+    <button class="btn sm" id="clear" hidden>Làm mới</button>
+  </div>
+  <div class="grp" role="group" aria-label="Đề có sẵn dạng Excel">
+    <span class="grp-l">Đề có sẵn · Excel</span>
+    <button class="btn pri" id="xlDirPick" title="Chọn cả thư mục đề (Excel + audio/ + image/ + audio_split/): đặt tên chuẩn, AI viết lại giải thích, lưu thư mục đề hoàn chỉnh">📂 Mở thư mục đề…</button>
+    <button class="btn" id="xlPick" title="Chỉ mở một file Excel (chuẩn hóa Vocab, AI viết lại giải thích); không đổi được tên file media">Chỉ file Excel…</button>
+  </div>
   <input type="file" id="xlDir" webkitdirectory multiple hidden>
   <input type="file" id="xlFile" accept=".xlsx,.xlsm,.xls" hidden>
-  <button class="btn" id="clear" hidden>Làm mới</button>
   <input type="file" id="file" accept=".json,.jsonl,application/json,text/plain" multiple hidden>
-</div>
+</header>
+<details class="report cfg" id="aiCfg">
+  <summary>⚙ Cài đặt Gemini<small id="cfgSum"></small></summary>
+  <div class="rbody">
+    <div class="rbtns">
+      <label class="chk">API key <input class="ai-in" type="password" id="aiKey" placeholder="AIza…" style="width:240px" autocomplete="off"></label>
+      <label class="chk">Model <input class="ai-in" id="aiModel" list="aiModels" style="width:210px" spellcheck="false"></label>
+      <datalist id="aiModels"><option value="gemini-3.5-flash-lite"><option value="gemini-3.1-flash-lite"></datalist>
+      <button class="btn sm pri" id="bSaveKey">Lưu</button>
+      <button class="btn sm" id="bTestKey" title="Kiểm tra key và model bằng một lượt gọi rất nhỏ">🔌 Test key</button><span class="m" id="keyStatus"></span>
+    </div>
+    <div class="ktest" id="keyTest" hidden></div>
+    <div class="rbtns m">Lượt đã dùng: <span id="qUsed"></span> · giới hạn mỗi model <input class="ai-in" type="number" id="aiMax" min="1" style="width:80px;padding:2px 6px"> · <b id="qPending">0</b> đang chạy · tối đa 10 lượt/phút
+      <button class="btn sm" id="bQuotaReset">Đặt lại bộ đếm</button></div>
+    <p class="hint" style="margin:8px 0 0">Key chỉ lưu trong trình duyệt này. Dùng chung cho "Phân tích AI" (đề JSON) và "AI viết lại giải thích" (đề Excel).</p>
+  </div>
+</details>
+<div class="toasts" id="toasts" aria-live="polite"></div>
 <details class="report" id="xlBox" hidden open>
-  <summary>📥 Chuẩn hóa file Excel<small id="xlSum"></small></summary>
+  <summary>📂 Đề có sẵn<small id="xlSum"></small></summary>
   <div class="rbody" id="xlBody"></div>
 </details>
 <details class="src" id="src" open>
-  <summary>Nguồn dữ liệu JSON<small id="srcSum"></small></summary>
+  <summary>📄 Đề mới từ JSON<small id="srcSum"></small></summary>
   <div class="slots" id="slots"></div>
   <p class="hint" style="margin:8px 0 0">Mỗi ô tương đương một tệp: dán file <b>câu hỏi</b>, file <b>đoạn văn</b> hoặc đề <b>định dạng cũ (có parts)</b>. Có thể kéo thả file vào trang. Trang tự nhận dạng, loại trùng, gộp theo <code>id</code> và ghép đoạn văn qua <code>passage_id</code>.</p>
   <div id="err" class="err" role="alert"></div>
 </details>
 
+<section class="guide" id="guide" aria-label="Cách dùng">
+  <div class="gcard">
+    <h3>📄 Đề mới từ JSON</h3>
+    <ol><li>Dán JSON vào ô hoặc bấm <b>Tải file JSON…</b> (kéo thả cũng được).</li>
+      <li>Xem báo cáo gộp, chạy <b>🤖 Phân tích AI</b> để phân loại và điền phần còn thiếu.</li>
+      <li>Xuất <b>ZIP</b> hoặc <b>Lưu vào thư mục</b>: Excel + <code>audio/</code> + <code>image/</code>, tên đã đặt sẵn dạng <code>t01-p3-32-34-shopping</code>.</li>
+      <li>Chạy tool tách audio để có <code>audio_split/</code>.</li></ol>
+  </div>
+  <div class="gcard">
+    <h3>📂 Đề có sẵn (Excel)</h3>
+    <ol><li>Bấm <b>Mở thư mục đề…</b> và chọn cả thư mục đề, ví dụ <code>Test_5</code>.</li>
+      <li>Đặt tên chuẩn cho <code>group_id</code> và file audio, ảnh, clip.</li>
+      <li>Cho AI viết lại <code>explanation</code> và <code>option_explanations</code>, đọc mẫu rồi giữ hoặc hoàn tác.</li>
+      <li>Lưu thành thư mục đề hoàn chỉnh hoặc tải ZIP.</li></ol>
+  </div>
+</section>
+
 <div id="main" hidden>
   <div class="stats" id="stats"></div>
   <details class="report" id="report" open><summary>Báo cáo gộp dữ liệu<small id="repSum"></small></summary><div class="rbody" id="repBody"></div></details>
   <details class="report" id="aiBox">
-    <summary>🤖 Phân tích AI (Gemini Flash)<small id="aiSum"></small></summary>
+    <summary>🤖 Phân tích AI cho đề JSON<small id="aiSum"></small></summary>
     <div class="rbody">
       <p class="hint">Bấm <b>Phân tích AI</b>: trang tự tải ảnh + audio/video của từng cụm về máy (hoặc đọc từ thư mục local nếu bạn chọn) rồi gửi kèm cho Gemini để (1) phân loại level + chủ đề theo chuẩn, (2) điền các trường còn trống: <code>explanation</code> (giữ nguyên bản gốc, chỉ bổ sung khi thiếu; tích "Viết lại cả explanation đã có" để AI viết lại toàn bộ theo văn phong giáo viên tự soạn), <code>script_en</code>, <code>script_vi</code>; riêng <code>option_explanations</code> luôn do AI viết lại (dạng <code>A: ... - Đúng. lý do</code>, Đúng/Sai được kiểm khớp đáp án) và <b>thay toàn bộ</b> dữ liệu gốc. Giá trị AI điền được đánh dấu <span class="aim">AI</span> và ghi vào đúng cột khi xuất Excel. Mọi lượt gọi dùng đúng model bạn chọn ở ô Model. Cột <code>level</code> giữ giá trị gốc (<code>difficulty_level</code>); chỉ khi dữ liệu gốc trống mới nhờ AI chấm level (1–4); câu đã có <code>difficulty_level</code> thì không gửi AI chấm level và không bị cân chỉnh. Sheet <code>Vocab</code> được chuẩn hóa theo cột base / pos / meaning_base / term / term_meaning_vi / question_no / example_en / example_vi / ipa / cefr, ô nào thiếu thì AI điền.</p>
-      <div class="rbtns">
-        <label>API Key <input class="ai-in" type="password" id="aiKey" placeholder="Gemini API key (AIza…)" style="width:260px"></label>
-        <label>Model <select class="ai-in" id="aiModel"><option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option><option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite</option></select></label>
-        <button class="btn sm" id="bSaveKey">Lưu key</button><span class="m" id="keyStatus"></span>
-      </div>
       <div class="rbtns">
         <button class="btn sm" id="bAiMedia">📁 Chọn thư mục media (local)…</button>
         <input type="file" id="aiMediaIn" webkitdirectory multiple hidden>
         <span class="m" id="aiMediaSt"></span>
         <label class="chk"><input type="checkbox" id="cAllowMiss"> Cho phép chạy khi thiếu media</label>
       </div>
-      <div class="rbtns m">Lượt đã dùng — <span id="qUsed"></span> · giới hạn lượt mỗi model <input class="ai-in" type="number" id="aiMax" min="1" style="width:70px;padding:2px 6px"> · <b id="qPending">0</b> đang chạy · tối đa 10 lượt/phút
-        <button class="btn sm" id="bQuotaReset">Đặt lại bộ đếm</button></div>
       <div class="rbtns">
         <label class="chk"><input type="checkbox" id="cClassify" checked> Phân loại level + chủ đề</label>
         <label class="chk"><input type="checkbox" id="cFill" checked> Điền trường còn thiếu</label>
@@ -262,6 +336,12 @@ ul.chk small{color:var(--mut);display:block}
 
 <script>
 const $ = s => document.querySelector(s);
+/* Thông báo nổi góc dưới: kind = ok | warn | bad | '' */
+function toast(msg, kind, ms){
+  const box = document.getElementById('toasts'); if (!box) return;
+  const el = document.createElement('div'); el.className = 'toast ' + (kind || ''); el.textContent = msg;
+  box.appendChild(el); setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 300); }, ms || (kind === 'bad' ? 7000 : 3500));
+}
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = s => esc(s).replace(/\n/g, '<br>');
 const LET = ['A','B','C','D'];
@@ -436,7 +516,7 @@ function rebuild(){
   const hasData = S.data.length > 0, filled = S.slots.filter(s => s.text.trim()).length;
   $('#main').hidden = !hasData;
   $('#clear').hidden = !filled;
-  $('#fname').textContent = filled ? filled + ' ô JSON có dữ liệu' : 'Dán JSON vào từng ô (hoặc tải file) — dữ liệu hiển thị ngay';
+  $('#fname').textContent = filled ? filled + ' ô JSON có dữ liệu' : 'Chọn một trong hai cách bắt đầu bên phải';
   $('#err').textContent = (!hasData && S.files.length) ? 'Chưa có dữ liệu câu hỏi hợp lệ — cần ít nhất một ô chứa danh sách câu hỏi.' : '';
   if (!hasData) return;
   S.vc = null;
@@ -758,7 +838,9 @@ function decorate(h){
   return h.replace(/_{2,}(\d{1,3})_{2,}/g, '<span class="blank">$1</span>').replace(/\[([1-4])\]/g, '<span class="mark">[$1]</span>');
 }
 function cleanHTML(html){
-  const doc = new DOMParser().parseFromString('<body>' + html + '</body>', 'text/html');
+  // Viết "<\/body>" chứ không viết thẳng: Live Server/Live Preview chèn script vào trước chữ "</ body>" đầu tiên
+  // trong file, nếu chữ đó nằm trong JS thì thẻ script bị đóng giữa chừng và code hiện ra thành chữ trên trang.
+  const doc = new DOMParser().parseFromString('<body>' + html + '<\/body>', 'text/html');
   const walk = n => {
     let out = '';
     n.childNodes.forEach(c => {
@@ -2058,7 +2140,7 @@ const lsGet = k => { try { return localStorage.getItem(k) || ''; } catch (e) { r
 const lsSet = (k, v) => { try { localStorage.setItem(k, String(v)); } catch (e) {} };
 const AI = {
   key: lsGet('gemini_key'),
-  model: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'].includes(lsGet('gemini_model')) ? lsGet('gemini_model') : 'gemini-3.5-flash-lite',   // 1 trong 2 model do người dùng chọn
+  model: lsGet('gemini_model') || 'gemini-3.5-flash-lite',   // gõ đúng ID model trong Google AI Studio
   used: (() => { try{ return JSON.parse(lsGet('toeic_ai_used2')) || {}; }catch(e){ return {}; } })(),
   MAX_TOTAL: +lsGet('toeic_ai_max') || 60,   // giới hạn lượt gọi cho MỖI model
   pending: 0, results: {}, groupRes: {}
@@ -2524,7 +2606,7 @@ const clsTodo = g => g.items.some(it => !AI.results[it.key]) || (GROUPED[g.part]
 function rerender(full){ refreshLevels(); updMissing(); if (full) buildReport(); setTab(S.tab); }
 async function runAI(targets){
   if (RUNNING) return;
-  if (!AI.key) return aiProgress('⚠ Vui lòng nhập và lưu API Key trước.');
+  if (!AI.key){ needKey(); return aiProgress('⚠ Vui lòng nhập và lưu API Key trước (khung ⚙ Cài đặt Gemini ở trên cùng).'); }
   if (!targets.length) return aiProgress('⚠ Chưa có dữ liệu câu hỏi.');
   const doC = $('#cClassify').checked, doF = $('#cFill').checked;
   if (!doC && !doF) return aiProgress('⚠ Hãy tích ít nhất một việc: phân loại hoặc điền dữ liệu thiếu.');
@@ -2589,11 +2671,63 @@ function addAiExtras(wb){   // chỉ còn sheet Dict (giải nghĩa mã loại) 
 }
 
 /* ================= Giao diện ================= */
-$('#bSaveKey').onclick = () => {
-  const k = $('#aiKey').value.trim();
-  if (!k){ $('#keyStatus').textContent = '⚠ Chưa nhập key'; return; }
-  AI.key = k; lsSet('gemini_key', k); $('#keyStatus').textContent = '✓ Đã lưu (…' + k.slice(-6) + ')';
-};
+function cfgSum(){   // tóm tắt trên dòng tiêu đề khung Cài đặt Gemini
+  $('#cfgSum').textContent = AI.key ? ` · ✓ key …${AI.key.slice(-4)} · ${AI.model}` : ' · ⚠ chưa có API key';
+  $('#aiCfg').classList.toggle('need', !AI.key);
+}
+/* Test key: (1) liệt kê model để biết key hợp lệ và model có tồn tại, (2) gọi thử 1 lượt rất nhỏ.
+   Dùng key/model đang gõ trong ô, chưa cần bấm Lưu. Lượt gọi thử không tính vào bộ đếm. */
+async function testKey(){
+  const key = $('#aiKey').value.trim(), model = $('#aiModel').value.trim() || AI.model, box = $('#keyTest'), btn = $('#bTestKey');
+  if (!key){ toast('Nhập API key rồi bấm Test.', 'warn'); $('#aiKey').focus(); return; }
+  const rows = [], show = () => { box.hidden = false; box.innerHTML = rows.join(''); };
+  const row = (st, t, d) => rows.push(`<div class="kt ${st}"><b>${st === 'ok' ? '✓' : st === 'bad' ? '✗' : st === 'warn' ? '⚠' : '…'}</b> ${t}${d ? `<span>${esc(d)}</span>` : ''}</div>`);
+  const api = 'https://generativelanguage.googleapis.com/v1beta/models', H = {'x-goog-api-key':key};
+  const errMsg = async r => { const t = await r.text(); try{ return JSON.parse(t).error?.message || t.slice(0, 200); }catch(e){ return t.slice(0, 200); } };
+  btn.disabled = true; btn.textContent = '⏳ Đang test…'; row('run', 'Đang kiểm tra key…'); show();
+  try{
+    // 1) Key có hợp lệ không, model có trong danh sách không
+    let names = [];
+    try{
+      const r = await fetch(api + '?pageSize=1000', {headers:H});
+      rows.pop();
+      if (!r.ok){ row('bad', `Key không dùng được (HTTP ${r.status})`, await errMsg(r)); show(); toast('Key không hợp lệ.', 'bad'); return; }
+      names = ((await r.json()).models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace(/^models\//, ''));
+      row('ok', `Key hợp lệ · ${names.length} model dùng được`);
+    }catch(e){ rows.pop(); row('bad', 'Không kết nối được tới Google', e.message + ' (kiểm tra mạng / tường lửa)'); show(); return; }
+    const flash = names.filter(n => /flash/.test(n) && !/(tts|image|live|audio|embedding)/.test(n));
+    if (flash.length) $('#aiModels').innerHTML = [...new Set([AI.model, ...flash])].map(n => `<option value="${esc(n)}">`).join('');
+    if (names.includes(model)) row('ok', `Model <code>${esc(model)}</code> có trong danh sách`);
+    else row('warn', `Không thấy <code>${esc(model)}</code> trong danh sách của key này`, flash.length ? 'Gợi ý: ' + flash.slice(0, 6).join(', ') + ' (đã thêm vào ô chọn Model)' : '');
+    show();
+    // 2) Gọi thử 1 lượt nhỏ
+    row('run', `Đang gọi thử ${esc(model)}…`); show();
+    const t0 = performance.now();
+    const r = await fetch(`${api}/${encodeURIComponent(model)}:generateContent`, {method:'POST', headers:{...H, 'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{parts:[{text:'Reply with exactly: OK'}]}], generationConfig:{temperature:0, maxOutputTokens:256}})});
+    const ms = Math.round(performance.now() - t0); rows.pop();
+    if (!r.ok){
+      const m = await errMsg(r);
+      const why = r.status === 429 ? 'Hết hạn mức (quota) hoặc gọi quá nhanh' : r.status === 404 ? 'Model không tồn tại' : r.status === 403 ? 'Key không có quyền dùng model / API chưa bật' : r.status === 400 ? 'Yêu cầu bị từ chối' : 'Lỗi máy chủ';
+      row('bad', `Gọi thử thất bại: ${why} (HTTP ${r.status})`, m); show(); toast('Test thất bại: ' + why, 'bad'); return;
+    }
+    const d = await r.json(), c = d.candidates?.[0], txt = (c?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('').trim();
+    row('ok', `Gọi thử thành công · ${ms} ms`, `Trả lời: "${txt.slice(0, 40) || '(trống)'}" · finishReason ${c?.finishReason || '?'} · ${d.usageMetadata?.totalTokenCount ?? '?'} token`);
+    show(); toast('API hoạt động tốt ✓', 'ok');
+  }finally{ btn.disabled = false; btn.textContent = '🔌 Test key'; }
+}
+$('#bTestKey').onclick = testKey;
+function saveKey(){
+  const k = $('#aiKey').value.trim(), m = $('#aiModel').value.trim();
+  if (m){ AI.model = m; lsSet('gemini_model', m); }
+  if (!k){ $('#keyStatus').textContent = '⚠ Chưa nhập key'; cfgSum(); return false; }
+  AI.key = k; lsSet('gemini_key', k); $('#keyStatus').textContent = '✓ Đã lưu'; updateQuota(); cfgSum();
+  return true;
+}
+$('#bSaveKey').onclick = () => { if (saveKey()) toast('Đã lưu cài đặt Gemini.', 'ok'); };
+$('#aiKey').onchange = () => saveKey();
+/* Mở khung cài đặt và đưa con trỏ vào ô key khi một chức năng AI cần key */
+function needKey(){ const d = $('#aiCfg'); d.open = true; d.scrollIntoView({behavior:'smooth', block:'start'}); setTimeout(() => $('#aiKey').focus(), 300); toast('Nhập Gemini API key trước khi chạy AI.', 'warn'); }
 $('#aiMax').onchange = e => { AI.MAX_TOTAL = Math.max(1, +e.target.value || 60); lsSet('toeic_ai_max', AI.MAX_TOTAL); updateQuota(); };
 $('#bQuotaReset').onclick = () => { if (confirm('Đặt lại bộ đếm lượt gọi của các model về 0?')){ AI.used = {}; saveUsed(); updateQuota(); } };
 $('#bAiMedia').onclick = () => $('#aiMediaIn').click();
@@ -2615,16 +2749,16 @@ $('#bAiReset').onclick = () => {
 };
 $('#testSel').addEventListener('change', () => { renderCalib(); updMissing(); });
 $('#aiKey').value = AI.key; $('#aiModel').value = AI.model;
-$('#aiModel').onchange = e => { AI.model = e.target.value; lsSet('gemini_model', AI.model); updateQuota(); };
-if (AI.key) $('#keyStatus').textContent = '✓ Key đã lưu (…' + AI.key.slice(-6) + ')';
-updateQuota();
+$('#aiModel').onchange = e => { AI.model = e.target.value.trim() || 'gemini-3.5-flash-lite'; e.target.value = AI.model; lsSet('gemini_model', AI.model); updateQuota(); cfgSum(); };
+if (AI.key) $('#keyStatus').textContent = '✓ Key đã lưu';
+updateQuota(); cfgSum();
 
 </script>
 
 <script>
 /* ===== Chuẩn hóa lại file Excel (đã xuất từ trang này) ===== */
 const XL = {wb:null, handle:null, name:'', fixes:[], unres:[], warns:[], trims:0, cefrFix:0,
-  F:null, root:'', Q:[], H:[], S:[], SH:[], renamed:0, bak:new Map(), run:false, stop:false};
+  F:null, root:'', Q:[], H:[], S:[], SH:[], renamed:0, bak:new Map(), run:false, stop:false, saving:false, dirty:0};
 const CEFR_OK = ['A1','A2','B1','B2','C1','C2'];
 function xlHeaderMap(ws){
   const rng = XLSX.utils.decode_range(ws['!ref'] || 'A1:A1'), map = {};
@@ -2662,27 +2796,36 @@ function xlNormalize(wb){
 function xlRender(){
   const box = $('#xlBox'), body = $('#xlBody'); box.hidden = false; box.open = true;
   const groups = {}; XL.fixes.forEach(f => { const k = f.old + ' → ' + f.nv; (groups[k] = groups[k] || []).push(f); });
-  $('#xlSum').textContent = ` — ${XL.name}: ${XL.fixes.length} pos đã sửa · ${XL.unres.length} cần chọn tay`;
-  let h = `<div class="rbtns"><button class="btn pri" id="xlDl">💾 Lưu đè vào file gốc</button>
-    <span class="m">Chỉ ghi file Excel (Vocab đã chuẩn hóa + các thay đổi ở dưới). Đổi tên media thì dùng "Lưu thành thư mục đề".</span> <b class="m" id="xlMsg"></b></div>`;
-  h += `<p class="m" style="margin:8px 0">Đã cắt khoảng trắng thừa: ${XL.trims} ô · chuẩn hóa cefr (viết hoa): ${XL.cefrFix} ô</p>`;
+  $('#xlSum').textContent = ` · ${XL.F ? XL.root : XL.name}`;
+  const nF = Object.keys(XL.F || {}).length, nG = xlGroups().length, left = XL.unres.filter(u => !u.chosen).length;
+  let h = `<div class="xl-head">
+      <span class="pill">Excel <b>${esc(XL.name)}</b></span>
+      <span class="pill"><b>${XL.Q.length}</b> câu · <b>${nG}</b> nhóm</span>
+      <span class="pill"><b>${XL.S.length}</b> đoạn audio đã cắt</span>
+      ${XL.F ? `<span class="pill"><b>${nF}</b> file media</span>` : '<span class="pill warn">chỉ có file Excel, không đổi được tên media</span>'}
+      <button class="btn sm" id="xlClose" style="margin-left:auto">Đóng đề này</button></div>
+    <div class="steps">`;
+  // Bước 1: Vocab
+  h += `<section class="step"><h3><span class="n">1</span>Chuẩn hóa sheet Vocab
+      <span class="st ${left ? 'skip' : 'use'}">${left ? left + ' dòng cần chọn tay' : 'Đã xong'}</span></h3>
+    <p class="m">Tự sửa ${XL.fixes.length} giá trị pos · cắt khoảng trắng thừa ${XL.trims} ô · viết hoa cefr ${XL.cefrFix} ô.</p>`;
   if (XL.unres.length){
-    h += `<h4 style="margin:12px 0 4px">⚠ ${XL.unres.length} dòng có pos không hợp lệ — chọn 1 trong 7 giá trị</h4><table class="calib"><tr><th>Dòng</th><th>base</th><th>term</th><th>pos hiện tại</th><th>Chọn</th></tr>`;
-    XL.unres.forEach((u, i) => { h += `<tr><td>${u.row}</td><td>${esc(u.base)}</td><td>${esc(u.term)}</td><td>${esc(u.old) || '<i>(trống)</i>'}</td><td><select class="ai-in xlSel" data-i="${i}"><option value="">Chọn…</option>${POS_VALID.map(v => `<option>${v}</option>`).join('')}</select></td></tr>`; });
+    h += `<table class="calib"><tr><th>Dòng</th><th>base</th><th>term</th><th>pos hiện tại</th><th>Chọn</th></tr>`;
+    XL.unres.forEach((u, i) => { h += `<tr><td>${u.row}</td><td>${esc(u.base)}</td><td>${esc(u.term)}</td><td>${esc(u.old) || '<i>(trống)</i>'}</td><td><select class="ai-in xlSel" data-i="${i}"><option value="">Chọn…</option>${POS_VALID.map(v => `<option${u.chosen === v ? ' selected' : ''}>${v}</option>`).join('')}</select></td></tr>`; });
     h += `</table>`;
-  } else h += `<p style="color:var(--ok);font-weight:600">✓ Tất cả pos đều nằm trong 7 giá trị hợp lệ.</p>`;
+  }
   if (XL.fixes.length){
-    h += `<h4 style="margin:12px 0 4px">Đã tự sửa</h4><table class="calib"><tr><th>Thay đổi</th><th>Số dòng</th><th>Ví dụ</th></tr>`;
+    h += `<details><summary>Xem các thay đổi đã tự sửa</summary><table class="calib"><tr><th>Thay đổi</th><th>Số dòng</th><th>Ví dụ</th></tr>`;
     Object.entries(groups).sort((a, b) => b[1].length - a[1].length).forEach(([k, a]) => { h += `<tr><td>${esc(k)}</td><td>${a.length}</td><td>${[...new Set(a.map(x => x.base))].slice(0, 5).map(esc).join(', ')}</td></tr>`; });
-    h += `</table><p class="m">Quy ước: <b>x.phr</b> → <b>phr</b>; riêng <b>v.phr</b> dạng động từ + tiểu từ (go through, set aside…) → <b>phr.v</b>; conj → prep; pron/det/other → phr.</p>`;
+    h += `</table><p class="m">Quy ước: <b>x.phr</b> → <b>phr</b>; riêng <b>v.phr</b> dạng động từ + tiểu từ (go through, set aside…) → <b>phr.v</b>; conj → prep; pron/det/other → phr.</p></details>`;
   }
   XL.warns.forEach(w => { h += `<div class="err" style="font-weight:400">⚠ ${esc(w)}</div>`; });
-  body.innerHTML = h + xlExtraHtml();
+  h += `</section>` + xlExtraHtml() + `</div>`;
+  body.innerHTML = h;
   xlExtraBind();
-  $('#xlDl').onclick = xlDownload;
   body.querySelectorAll('.xlSel').forEach(sel => sel.onchange = () => {
     const u = XL.unres[+sel.dataset.i], ws = XL.wb.Sheets['Vocab'], {map} = xlHeaderMap(ws), addr = XLSX.utils.encode_cell({r:u.r, c:map.pos});
-    ws[addr] = {t:'s', v:sel.value}; u.chosen = sel.value;
+    ws[addr] = {t:'s', v:sel.value}; u.chosen = sel.value; XL.dirty = 1;
   });
 }
 async function xlDownload(){
@@ -2697,30 +2840,38 @@ async function xlDownload(){
     try{
       if ((await XL.handle.queryPermission({mode:'readwrite'})) !== 'granted' && (await XL.handle.requestPermission({mode:'readwrite'})) !== 'granted') throw new Error('Chưa được cấp quyền ghi file');
       const w = await XL.handle.createWritable(); await w.write(blob); await w.close();
-      msg(`✓ Đã ghi đè "${XL.name}" tại vị trí gốc.`); return;
+      msg(`✓ Đã ghi đè "${XL.name}" tại vị trí gốc.`); toast('Đã lưu đè file Excel.', 'ok'); XL.dirty = 0; return;
     }catch(e){ msg(`Không ghi đè được (${e.message || e}) — chuyển sang tải xuống.`); }
   }
-  dl(XL.name, blob);   // dự phòng: tải về với đúng tên gốc
+  dl(xlExcelName(), blob); XL.dirty = 0;   // dự phòng: tải về với đúng tên gốc
   if (!XL.handle) msg('Trình duyệt không hỗ trợ ghi đè trực tiếp: đã tải về với tên gốc — hãy chép đè vào thư mục cũ.');
 }
-async function xlLoad(file, handle){
+async function xlLoad(file, handle, folder){   // folder = {F, root} khi mở cả thư mục đề; trả true nếu mở được
+  if (needLib()){ toast('Chưa tải được thư viện SheetJS (cần internet lần đầu).', 'bad'); return false; }
   try{
-    XL.name = file.name; XL.handle = handle || null; XL.wb = XLSX.read(await file.arrayBuffer(), {type:'array'});
+    const wb = XLSX.read(await file.arrayBuffer(), {type:'array'});
+    if (!wb.Sheets['Questions']) throw new Error('file không có sheet "Questions"');
+    XL.wb = wb; XL.name = file.name; XL.handle = handle || null;
+    XL.F = folder ? folder.F : null; XL.root = folder ? folder.root : '';
+    XL.dirty = 0;
     xlReadRows();
     xlNormalize(XL.wb); xlRender();
-  }catch(e){ const b = $('#xlBox'); b.hidden = false; $('#xlBody').innerHTML = `<div class="err">Không đọc được file Excel: ${esc(e.message || e)}</div>`; }
+    if (XL.fixes.length || XL.trims || XL.cefrFix) XL.dirty = 1;
+    return true;
+  }catch(e){ toast('Không đọc được file Excel: ' + (e.message || e), 'bad'); return false; }
 }
 $('#xlPick').onclick = async () => {
-  XL.F = null; XL.root = '';
+  if (XL.dirty && !confirm('Đề đang mở có thay đổi chưa lưu. Mở file khác?')) return;
   if (window.showOpenFilePicker){
     try{
       const [h] = await showOpenFilePicker({types:[{description:'Excel', accept:{'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':['.xlsx','.xlsm']}}]});
-      return xlLoad(await h.getFile(), h);
+      if (await xlLoad(await h.getFile(), h)) xlOpened();
+      return;
     }catch(e){ if (e && e.name === 'AbortError') return; }
   }
   $('#xlFile').click();
 };
-$('#xlFile').onchange = e => { const f = e.target.files[0]; if (f) xlLoad(f, null); e.target.value = ''; };
+$('#xlFile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (f && await xlLoad(f, null)) xlOpened(); };
 
 /* ===== Thư mục đề có sẵn: đặt tên chuẩn + AI viết lại giải thích + lưu thư mục đề hoàn chỉnh ===== */
 const XL_MEDIA = /\.(mp3|wav|m4a|ogg|aac|flac|png|jpe?g|gif|webp|svg)$/i;
@@ -2783,12 +2934,14 @@ function xlHumanize(){
 }
 const xlExcelName = () => XL.name.replace(/\.xlsx?m?$/i, '') + '.xlsx';
 async function xlSaveDir(){
-  if (!window.showDirectoryPicker) return xlNote('Trình duyệt chưa hỗ trợ ghi thư mục, hãy dùng Chrome/Edge hoặc "Tải ZIP thư mục đề".');
+  if (!window.showDirectoryPicker) return xlNote('⚠ Trình duyệt chưa hỗ trợ ghi thư mục, hãy dùng Chrome/Edge hoặc "Tải ZIP thư mục đề".', 'warn');
   const dname = XL.root || XL.name.replace(/\.[^.]+$/, '');
+  let parent;
+  try{ parent = await showDirectoryPicker({mode:'readwrite'}); }catch(e){ return; }
+  let exists = true; try{ await parent.getDirectoryHandle(dname); }catch(e){ exists = false; }
+  if (exists && !confirm(`Trong thư mục đã chọn đã có "${dname}". Ghi vào đó? (File cũ khác tên vẫn còn lại. Không nên chọn chính thư mục cha của đề đang mở.)`)) return;
+  XL.saving = true; xlRefresh(); xlBar('xlSaveBar', 0);
   try{
-    const parent = await showDirectoryPicker({mode:'readwrite'});
-    let exists = true; try{ await parent.getDirectoryHandle(dname); }catch(e){ exists = false; }
-    if (exists && !confirm(`Trong thư mục đã chọn đã có "${dname}". Ghi vào đó? (File cũ khác tên vẫn còn lại. Không nên chọn chính thư mục cha của đề đang mở.)`)) return;
     if ($('#xlAutoName').checked) xlHumanize();
     xlSync();
     const dir = await parent.getDirectoryHandle(dname, {create:true});
@@ -2796,23 +2949,26 @@ async function xlSaveDir(){
       const w = await (await d.getFileHandle(ps[ps.length - 1], {create:true})).createWritable(); await w.write(data); await w.close(); };
     await put(xlExcelName(), new Blob([XLSX.write(XL.wb, {type:'array', bookType:'xlsx'})]));
     const ks = Object.keys(XL.F || {}); let i = 0;
-    for (const p of ks){ await put(p, XL.F[p]); if (++i % 20 === 0) xlNote(`Đang ghi ${i}/${ks.length} file…`); }
-    XL.renamed = 0; xlRefresh();
-    xlNote(`✓ Đã lưu thư mục "${dname}": ${xlExcelName()} + ${ks.length} file media.`);
-  }catch(e){ if (e.name !== 'AbortError') xlNote('✗ Lỗi khi lưu thư mục: ' + e.message); }
+    for (const p of ks){ await put(p, XL.F[p]); if (++i % 10 === 0 || i === ks.length){ xlNote(`Đang ghi ${i}/${ks.length} file…`); xlBar('xlSaveBar', i / ks.length); } }
+    XL.renamed = 0; XL.dirty = 0;
+    xlNote(`✓ Đã lưu thư mục "${dname}": ${xlExcelName()} + ${ks.length} file media.`, 'ok');
+  }catch(e){ xlNote('✗ Lỗi khi lưu thư mục: ' + e.message, 'bad'); }
+  finally{ XL.saving = false; xlRefresh(); }
 }
 async function xlSaveZip(){
-  if (!window.JSZip) return xlNote('Chưa tải được thư viện JSZip (cần internet lần đầu).');
+  if (!window.JSZip) return xlNote('✗ Chưa tải được thư viện JSZip (cần internet lần đầu).', 'bad');
+  XL.saving = true; xlRefresh(); xlBar('xlSaveBar', 0);
   try{
     if ($('#xlAutoName').checked) xlHumanize();
     xlSync();
     const dname = XL.root || XL.name.replace(/\.[^.]+$/, ''), z = new JSZip(), d = z.folder(dname);
     d.file(xlExcelName(), XLSX.write(XL.wb, {type:'array', bookType:'xlsx'}));
     for (const p in (XL.F || {})) d.file(p, XL.F[p]);
-    xlNote('Đang nén…');
-    dl(dname + '.zip', await z.generateAsync({type:'blob', compression:'STORE'}));
-    XL.renamed = 0; xlRefresh(); xlNote(`✓ Đã tạo ${dname}.zip (thư mục đề hoàn chỉnh).`);
-  }catch(e){ xlNote('✗ Lỗi khi nén: ' + e.message); }
+    const blob = await z.generateAsync({type:'blob', compression:'STORE'}, m => { xlBar('xlSaveBar', m.percent / 100); xlNote(`Đang nén… ${Math.round(m.percent)}%`); });
+    dl(dname + '.zip', blob);
+    XL.renamed = 0; XL.dirty = 0; xlNote(`✓ Đã tạo ${dname}.zip (thư mục đề hoàn chỉnh).`, 'ok');
+  }catch(e){ xlNote('✗ Lỗi khi nén: ' + e.message, 'bad'); }
+  finally{ XL.saving = false; xlRefresh(); }
 }
 
 /* ----- AI viết lại explanation + option_explanations theo văn phong giáo viên tự soạn ----- */
@@ -2873,16 +3029,16 @@ function xlAiBuild(r, o){   // {e, o} hoặc chuỗi lý do bị loại
 }
 async function xlAiRun(groups){
   if (XL.run || RUNNING) return;
-  if (!AI.key) return xlAiMsg('⚠ Nhập và lưu Gemini API key ở mục "🤖 Phân tích AI" trước.');
+  if (!AI.key){ needKey(); return xlAiMsg('⚠ Nhập Gemini API key ở khung ⚙ Cài đặt Gemini trên cùng.'); }
   const doE = $('#xlAiE').checked, doO = $('#xlAiO').checked;
   if (!doE && !doO) return xlAiMsg('⚠ Chọn ít nhất một cột để viết lại.');
   groups = groups.filter(g => g.some(r => r.correct_answer));
   if (!groups.length) return xlAiMsg('⚠ Không có câu nào có đáp án đúng.');
-  const done = new Set(); XL.run = true; XL.stop = false; xlRefresh();
+  const done = new Set(), total = groups.reduce((a, g) => a + g.length, 0); XL.run = true; XL.stop = false; xlBar('xlAiBar', 0); xlRefresh();
   const round = async (gs, tag) => {
     const bs = xlBatches(gs), fail = []; let k = 0, i = 0;
-    if (bs.length > AI.MAX_TOTAL - usedOf(AI.model)){ xlAiMsg(`⚠ Cần ${bs.length} lượt nhưng ${AI.model} chỉ còn ${AI.MAX_TOTAL - usedOf(AI.model)} lượt (tăng giới hạn ở mục Phân tích AI).`); return fail; }
-    aiLog(`[Viết lại giải thích] ${tag}: ${bs.length} lượt ${AI.model}, ${gs.reduce((a, g) => a + g.length, 0)} câu.`);
+    if (bs.length > AI.MAX_TOTAL - usedOf(AI.model)){ xlAiMsg(`⚠ Cần ${bs.length} lượt nhưng ${AI.model} chỉ còn ${AI.MAX_TOTAL - usedOf(AI.model)} lượt (tăng giới hạn ở ⚙ Cài đặt Gemini).`, 'warn'); return fail; }
+    xlLog(`[Viết lại giải thích] ${tag}: ${bs.length} lượt ${AI.model}, ${gs.reduce((a, g) => a + g.length, 0)} câu.`);
     await Promise.all(Array.from({length:Math.min(3, bs.length)}, async () => {
       while (k < bs.length && !XL.stop){
         const b = bs[k++], rg = b[0][0].group_range + (b.length > 1 ? ' → ' + b[b.length - 1][0].group_range : '');
@@ -2897,9 +3053,10 @@ async function xlAiRun(groups){
             if (doO) r.option_explanations = res.o;
             done.add(r);
           }); if (gBad) fail.push(g); });
-          if (bad.length) aiLog(`  Câu ${rg}: giữ bản cũ ở ${bad.join('; ')}`);
-        }catch(e){ aiLog(`  Câu ${rg}: lỗi ${e.message}`); fail.push(...b); }
-        xlAiMsg(`${tag}: ${++i}/${bs.length} lượt · đã viết lại ${done.size} câu`);
+          if (bad.length) xlLog(`  Câu ${rg}: giữ bản cũ ở ${bad.join('; ')}`);
+        }catch(e){ xlLog(`  Câu ${rg}: lỗi ${e.message}`); fail.push(...b); }
+        xlAiMsg(`${tag}: ${++i}/${bs.length} lượt · đã viết lại ${done.size}/${total} câu`); xlBar('xlAiBar', done.size / total);
+        if (done.size) XL.dirty = 1; xlRefresh();
       }
     }));
     return fail;
@@ -2908,72 +3065,110 @@ async function xlAiRun(groups){
     const fail = await round(groups, 'Lượt chính');
     if (fail.length && !XL.stop) await round([...new Set(fail)], 'Vòng bù');
     const left = groups.reduce((a, g) => a + g.filter(r => !done.has(r)).length, 0);
-    xlAiMsg(`${XL.stop ? 'Đã dừng. ' : '✓ Xong. '}Viết lại ${done.size} câu${left ? `, ${left} câu giữ bản cũ (xem Nhật ký trong mục Phân tích AI)` : ''}. Xem mẫu bên dưới rồi lưu.`);
-  }catch(e){ xlAiMsg('✗ ' + e.message); }
+    xlAiMsg(`${XL.stop ? 'Đã dừng. ' : '✓ Xong. '}Viết lại ${done.size} câu${left ? `, ${left} câu giữ bản cũ (xem Nhật ký)` : ''}. Đọc mẫu bên dưới rồi lưu ở bước 4.`, left ? 'warn' : 'ok');
+    const pb = $('#xlPrevBox'); if (pb && done.size) pb.open = true;
+  }catch(e){ xlAiMsg('✗ ' + e.message, 'bad'); }
   finally{ XL.run = false; xlRefresh(); }
 }
 
-/* ----- Giao diện của chế độ thư mục đề ----- */
-const xlNote = t => { const el = $('#xlNote'); if (el) el.textContent = t || ''; };
-const xlAiMsg = t => { const el = $('#xlAiMsg'); if (el) el.textContent = t || ''; };
+/* ----- Giao diện của chế độ đề có sẵn ----- */
+const xlNote = (t, kind) => { const el = $('#xlNote'); if (el) el.textContent = t || ''; if (kind && t) toast(t.replace(/^[✓✗⚠]\s*/, ''), kind); };
+const xlAiMsg = (t, kind) => { const el = $('#xlAiMsg'); if (el) el.textContent = t || ''; if (kind && t) toast(t.replace(/^[✓✗⚠]\s*/, ''), kind); };
+const xlBar = (id, frac) => { const el = $('#' + id); if (el) el.style.width = Math.round(Math.max(0, Math.min(1, frac)) * 100) + '%'; };
+function xlLog(t){
+  aiLog(t);
+  const p = $('#xlLog'); if (p){ p.textContent += '[' + new Date().toLocaleTimeString() + '] ' + t + '\n'; p.scrollTop = p.scrollHeight; }
+}
+const xlSample = () => (xlGroups().find(g => g.length > 1 && g[0].audio) || xlGroups()[0] || [{}])[0];
 function xlExtraHtml(){
   if (!XL.Q.length) return '';
-  const nF = Object.keys(XL.F || {}).length, nG = xlGroups().length;
-  let h = `<h4 style="margin:16px 0 4px">📂 Thư mục đề ${XL.F ? '"' + esc(XL.root) + '"' : '(chỉ có file Excel)'}</h4>
-    <p class="m" style="margin:4px 0">${XL.Q.length} câu · ${nG} nhóm · ${XL.S.length} đoạn audio đã cắt${XL.F ? ` · ${nF} file media` : ''}</p>`;
+  let h = `<section class="step"><h3><span class="n">2</span>Đặt tên chuẩn cho group_id và file media<span class="st" id="xlNameSt"></span></h3>`;
   if (XL.F){
-    h += `<div class="rbtns"><label class="chk">Mã đề <input class="ai-in" id="xlCode" style="width:70px" placeholder="${esc(xlCode())}" autocomplete="off"></label>
-      <button class="btn sm" id="xlName">Đặt tên chuẩn</button>
-      <label class="chk"><input type="checkbox" id="xlAutoName" checked> Tự đặt tên chuẩn khi lưu</label>
-      <span class="m" id="xlNameInfo"></span></div>
-      <div class="rbtns"><button class="btn pri" id="xlDir2">💾 Lưu thành thư mục đề…</button><button class="btn pri" id="xlZip2">Tải ZIP thư mục đề</button>
-      <b class="m" id="xlNote"></b></div>`;
-  } else h += `<p class="m">Muốn đổi luôn tên file audio/ảnh/clip và lưu thư mục đề hoàn chỉnh thì dùng nút "📂 Mở thư mục đề…" ở trên cùng.</p>`;
-  h += `<h4 style="margin:16px 0 4px">✍ AI viết lại giải thích (${esc(AI.model)}, dùng API key ở mục Phân tích AI)</h4>
+    h += `<p class="m">group_id <code>t01-p3-32-34-shopping</code>, audio <code>audio/t01_p3_q32-34.mp3</code>, ảnh <code>image/t01_p1_q01.png</code>, clip <code>audio_split/t01_p3_q32-34/…_s01.mp3</code>. Chạy lại nhiều lần vẫn ra cùng kết quả.</p>
+      <div class="rbtns"><label class="chk">Mã đề <input class="ai-in" id="xlCode" style="width:80px" placeholder="${esc(xlCode())}" autocomplete="off"></label>
+        <button class="btn" id="xlName">Đặt tên chuẩn</button>
+        <span class="m" id="xlNameInfo"></span></div>`;
+  } else h += `<p class="m">Cần mở cả thư mục đề (nút "📂 Mở thư mục đề…") thì mới đổi được tên file audio, ảnh, clip cùng lúc với Excel.</p>`;
+  h += `</section>
+    <section class="step"><h3><span class="n">3</span>AI viết lại giải thích<span class="st" id="xlAiSt"></span></h3>
+    <p class="m">Gemini viết lại theo văn phong giáo viên tự soạn. Câu hỏi, đáp án, script, đoạn văn giữ nguyên. Chữ Đúng/Sai do code đặt theo <code>correct_answer</code>; câu nào AI trả sai định dạng thì giữ bản cũ. Model: <b>${esc(AI.model)}</b> (đổi ở ⚙ Cài đặt Gemini).</p>
     <div class="rbtns"><label class="chk"><input type="checkbox" id="xlAiE" checked> explanation</label><label class="chk"><input type="checkbox" id="xlAiO" checked> option_explanations</label>
       <select class="ai-in" id="xlAiPart"><option value="0">Tất cả Part</option>${[1, 2, 3, 4, 5, 6, 7].map(p => `<option value="${p}">Part ${p}</option>`).join('')}</select>
       <button class="btn pri" id="xlAiGo">▶ Viết lại</button><button class="btn sm" id="xlAiStop">Dừng</button><button class="btn sm" id="xlAiUndo">Hoàn tác AI</button></div>
-    <p class="m" style="margin:4px 0">Câu hỏi, đáp án, script, đoạn văn giữ nguyên. Đúng/Sai trong option_explanations do code đặt theo correct_answer; câu nào AI trả sai định dạng thì giữ bản cũ.</p>
-    <div class="ai-progress" id="xlAiMsg"></div><div id="xlAiPrev"></div>`;
+    <div class="bar2"><i id="xlAiBar"></i></div>
+    <div class="ai-progress" id="xlAiMsg"></div>
+    <details id="xlPrevBox"><summary>Xem mẫu câu đã viết lại</summary><div id="xlAiPrev"></div></details>
+    <details><summary>Nhật ký</summary><pre class="log" id="xlLog"></pre></details>
+    </section>
+    <section class="step"><h3><span class="n">4</span>Lưu</h3>`;
+  if (XL.F){
+    h += `<p class="m">Ra một thư mục đề hoàn chỉnh <code>${esc(XL.root)}/</code> gồm <code>${esc(xlExcelName())}</code> + <code>audio/</code> <code>image/</code> <code>audio_split/</code>. Nên lưu ra chỗ khác rồi thay thư mục cũ.</p>
+      <div class="rbtns"><button class="btn pri" id="xlDir2">💾 Lưu thành thư mục đề…</button><button class="btn pri" id="xlZip2">Tải ZIP thư mục đề</button>
+        <label class="chk"><input type="checkbox" id="xlAutoName" checked> Tự đặt tên chuẩn khi lưu</label>
+        <button class="btn sm" id="xlDl" title="Chỉ ghi file Excel, không kèm media">Chỉ tải file Excel</button></div>`;
+  } else h += `<div class="rbtns"><button class="btn pri" id="xlDl">💾 ${XL.handle ? 'Lưu đè vào file gốc' : 'Tải file Excel'}</button></div>`;
+  h += `<div class="bar2"><i id="xlSaveBar"></i></div><p class="m" id="xlNote"></p><b class="m" id="xlMsg"></b></section>`;
   return h;
 }
 function xlRefresh(){
   const st = (id, v) => { const e = $('#' + id); if (e) e.disabled = v; };
-  st('xlAiGo', XL.run); st('xlAiStop', !XL.run); st('xlAiUndo', XL.run || !XL.bak.size); st('xlDir2', XL.run); st('xlZip2', XL.run); st('xlName', XL.run);
-  const info = $('#xlNameInfo'); if (info){ const g = xlGroups()[31]; info.textContent = g ? `vd: ${g[0].group_id}  ·  ${g[0].audio || ''}` : ''; }
+  st('xlAiGo', XL.run); st('xlAiStop', !XL.run); st('xlAiUndo', XL.run || !XL.bak.size); st('xlDir2', XL.run || XL.saving); st('xlZip2', XL.run || XL.saving); st('xlName', XL.run); st('xlDl', XL.run || XL.saving); st('xlClose', XL.run || XL.saving);
+  const smp = xlSample(), info = $('#xlNameInfo');
+  if (info) info.textContent = smp.group_id ? `Hiện tại: ${smp.group_id} · ${smp.audio || ''}` : '';
+  const ns = $('#xlNameSt');
+  if (ns && XL.F){ const ok = /^t\d+-p\d/.test(String(smp.group_id || '')) && !/job-|preview-/.test(String(smp.audio || '')); ns.className = 'st ' + (ok ? 'use' : 'dup'); ns.textContent = ok ? 'Đã đúng chuẩn' : 'Chưa đặt tên'; }
+  const as = $('#xlAiSt'); if (as){ as.className = 'st ' + (XL.bak.size ? 'use' : ''); as.textContent = XL.bak.size ? `${XL.bak.size} câu đã viết lại` : ''; }
   const pv = $('#xlAiPrev');
   if (pv){
-    const rs = [...XL.bak.keys()].slice(0, 3);
-    pv.innerHTML = rs.map(r => `<div class="blk"><span class="lb">Câu ${esc(r.question_no)} (AI)</span>${fmt(r.explanation)}<br><br>${fmt(r.option_explanations)}</div>`).join('');
+    const rs = [...XL.bak.keys()].slice(-3);
+    pv.innerHTML = rs.length ? rs.map(r => `<div class="blk"><span class="lb">Câu ${esc(r.question_no)}</span>${fmt(r.explanation)}<br><br>${fmt(r.option_explanations)}</div>`).join('') : '<p class="m">Chưa có câu nào.</p>';
   }
+}
+function xlClose(){
+  if (XL.dirty && !confirm('Đề đang mở có thay đổi chưa lưu. Vẫn đóng?')) return;
+  Object.assign(XL, {wb:null, F:null, root:'', name:'', Q:[], S:[], H:[], SH:[], bak:new Map(), dirty:0, renamed:0});
+  $('#xlBox').hidden = true; $('#xlBody').innerHTML = ''; $('#src').open = true;
 }
 function xlExtraBind(){
   const on = (id, f) => { const e = $('#' + id); if (e) e.onclick = f; };
-  on('xlName', () => { try{ const r = xlHumanize(); xlNote(r.cells || r.files ? `✓ Đã đổi ${r.cells} ô và ${r.files} file media (trong bộ nhớ). Bấm Lưu để ghi ra thư mục đề mới.` : 'Tên đã đúng chuẩn.'); xlRefresh(); }catch(e){ xlNote('✗ ' + e.message); } });
-  on('xlDir2', xlSaveDir); on('xlZip2', xlSaveZip);
+  on('xlClose', xlClose);
+  on('xlName', () => { try{ const r = xlHumanize(); if (r.cells || r.files) XL.dirty = 1;
+    xlNote(r.cells || r.files ? `✓ Đã đổi ${r.cells} ô và ${r.files} file media (trong bộ nhớ). Bấm Lưu để ghi ra thư mục đề.` : 'Tên đã đúng chuẩn, không cần đổi.', 'ok'); xlRefresh(); }
+    catch(e){ xlNote('✗ ' + e.message, 'bad'); } });
+  on('xlDir2', xlSaveDir); on('xlZip2', xlSaveZip); on('xlDl', xlDownload);
   on('xlAiGo', () => { const p = +$('#xlAiPart').value; xlAiRun(xlGroups().filter(g => !p || +g[0].part === p)); });
   on('xlAiStop', () => { XL.stop = true; xlAiMsg('Đang dừng sau lượt hiện tại…'); });
   on('xlAiUndo', () => {
     if (!confirm(`Trả lại giải thích cũ cho ${XL.bak.size} câu đã được AI viết lại?`)) return;
-    XL.bak.forEach((v, r) => Object.assign(r, v)); XL.bak.clear(); xlAiMsg('Đã hoàn tác.'); xlRefresh();
+    XL.bak.forEach((v, r) => Object.assign(r, v)); XL.bak.clear(); xlAiMsg('Đã hoàn tác.', 'ok'); xlBar('xlAiBar', 0); xlRefresh();
   });
   xlRefresh();
 }
+function xlOpened(){   // sau khi mở đề: thu gọn phần JSON, cuộn tới khung đề
+  $('#src').open = false;
+  setTimeout(() => $('#xlBox').scrollIntoView({behavior:'smooth', block:'start'}), 50);
+}
 $('#xlDirPick').onclick = () => $('#xlDir').click();
-$('#xlDir').onchange = e => {
+$('#xlDir').onchange = async e => {
   const fs = [...e.target.files]; e.target.value = '';
   if (!fs.length) return;
+  if (XL.dirty && !confirm('Đề đang mở có thay đổi chưa lưu. Mở đề khác?')) return;
   const F = {}, xs = [];
   fs.forEach(f => {
     const parts = (f.webkitRelativePath || f.name).split('/'), p = parts.slice(1).join('/');
     if (/\.xlsx$/i.test(p) && !p.includes('/') && !/^~\$/.test(p)) xs.push(f);
     else if (XL_MEDIA.test(p)) F[p] = f;
   });
-  if (!xs.length) return alert('Không thấy file .xlsx ở thư mục gốc của đề.');
+  if (!xs.length) return toast('Không thấy file .xlsx ở thư mục gốc của đề. Hãy chọn đúng thư mục đề (vd Test_5).', 'bad');
   const xf = xs.find(f => /_split\.xlsx$/i.test(f.name)) || xs[0];
-  XL.F = F; XL.root = (xf.webkitRelativePath || '').split('/')[0] || '';
-  xlLoad(xf, null);
+  if (await xlLoad(xf, null, {F, root:(xf.webkitRelativePath || '').split('/')[0] || ''})) xlOpened();
 };
+addEventListener('beforeunload', e => { if (XL.dirty || XL.run){ e.preventDefault(); e.returnValue = ''; } });
+/* Khung hướng dẫn chỉ hiện khi chưa nạp đề nào */
+const updGuide = () => { $('#guide').hidden = !$('#main').hidden || !$('#xlBox').hidden; };
+new MutationObserver(updGuide).observe($('#main'), {attributes:true, attributeFilter:['hidden']});
+new MutationObserver(updGuide).observe($('#xlBox'), {attributes:true, attributeFilter:['hidden']});
+updGuide();
 </script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 // Danh mục khóa học: bài học, danh sách kiểm (checklist), câu hỏi kiểm tra, lịch học.
 // Kiểu mục: read = đọc hiểu một phần (gắn với <section id>), do = tự làm (mở code, chạy thử), quiz = tự động khi đạt ≥ 80%.
 window.COURSE = {
-  root: 'G:/ToeicMind',
+  root: 'C:/Users/Admin/OneDrive/PROJECT_TOEIC/ToeicMind',
   passPercent: 80,
   plan: [
     { day: 1, title: 'Nền tảng hệ thống', lessons: ['l01', 'l02', 'l03'], tip: 'Mục tiêu: vẽ lại được sơ đồ 3 ứng dụng và đường đi của 1 request.' },

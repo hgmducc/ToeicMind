@@ -40,8 +40,9 @@
     String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 
   // ---------- Đường dẫn mở code trong VS Code ----------
+  const OLD_ROOTS = ['G:/ToeicMind']   // đường dẫn của máy cũ: bỏ qua nếu còn lưu trong tiến độ
   function root() {
-    if (state.settings.root) return state.settings.root
+    if (state.settings.root && !OLD_ROOTS.includes(state.settings.root)) return state.settings.root
     if (location.protocol === 'file:') {
       let p = decodeURIComponent(location.pathname)
       const i = p.lastIndexOf('/HuongDanHocCode/')

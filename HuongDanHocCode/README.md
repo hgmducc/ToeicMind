@@ -12,7 +12,7 @@ Trang chủ có:
 - kế hoạch 5 buổi, mỗi buổi khoảng 2 giờ;
 - danh sách kiểm của cả 14 bài.
 
-Để link “mở trong VS Code” chạy đúng, kiểm tra ô **Thư mục dự án** ở cuối trang chủ. Mặc định là `G:/ToeicMind`.
+Để link “mở trong VS Code” chạy đúng, kiểm tra ô **Thư mục dự án** ở cuối trang chủ. Mặc định trang tự nhận thư mục cha của `HuongDanHocCode` (khi mở bằng `file://`); mở qua Live Server thì dùng `root` trong `assets/course.js` (hiện là `C:/Users/Admin/OneDrive/PROJECT_TOEIC/ToeicMind`).
 
 ## Chỉ có 1–2 ngày: `00-doc-code-cap-toc.html`
 
@@ -92,8 +92,8 @@ HuongDanHocCode/
 Cần Node.js và Python có gói `openpyxl`. Chạy từ thư mục gốc dự án:
 
 ```bash
-node HuongDanHocCode/tools/extract-api.mjs "G:/ToeicMind" HuongDanHocCode/tools/endpoints.json
-py HuongDanHocCode/tools/build_data.py "G:/ToeicMind" HuongDanHocCode/assets/data HuongDanHocCode/tools
+node HuongDanHocCode/tools/extract-api.mjs "C:/Users/Admin/OneDrive/PROJECT_TOEIC/ToeicMind" HuongDanHocCode/tools/endpoints.json
+py HuongDanHocCode/tools/build_data.py "C:/Users/Admin/OneDrive/PROJECT_TOEIC/ToeicMind" HuongDanHocCode/assets/data HuongDanHocCode/tools
 ```
 
 `extract-api.mjs` đọc các file trong `ToeicMind/Controllers`. Nó tìm hàm FE/Admin gọi tới từng route, và màn hình nào **import** hàm đó.

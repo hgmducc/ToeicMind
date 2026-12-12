@@ -7,9 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "format": "prettier --write src tests scripts vite.config.js",
-    "format:check": "prettier --check src tests scripts vite.config.js",
-    "test": "node --test",
+    "format": "prettier --write src scripts vite.config.js",
+    "format:check": "prettier --check src scripts vite.config.js",
     "check:payment": "node scripts/check-payment-setup.mjs",
     "test:ui": "node scripts/check-learner-ui.mjs && node scripts/check-vocab-ui.mjs",
     "preview": "vite preview"
